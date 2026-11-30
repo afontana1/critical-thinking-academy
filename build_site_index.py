@@ -12,6 +12,9 @@ ROOT = Path(".")
 SKIP_PARTS = {".git"}
 # Supporting essays are reached through their series' main post.
 LINKED_ESSAY_DIRS = {Path("policy-politics/trump/html")}
+SERIES_MAIN_POSTS = {
+    Path("science-engineering/systems-thinking/4. emergent-properties/blog.html"),
+}
 TITLE_RE = re.compile(r"<title\b[^>]*>(.*?)</title>", re.I | re.S)
 HEADING_RE = re.compile(r"<h([12])\b[^>]*>(.*?)</h\1>", re.I | re.S)
 TAG_RE = re.compile(r"<[^>]+>")
@@ -119,6 +122,8 @@ def collect_posts() -> dict[str, list[tuple[str, str]]]:
         if any(part in SKIP_PARTS for part in path.parts):
             continue
         if any(directory in path.parents for directory in LINKED_ESSAY_DIRS):
+            continue
+        if any(main.parent in path.parents and path != main for main in SERIES_MAIN_POSTS):
             continue
         if path.name.lower() == "index.html":
             continue
