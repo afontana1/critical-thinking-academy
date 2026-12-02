@@ -1,0 +1,17 @@
+flowchart TD
+    A[Design Configuration] --> B[Identify Maintenance Drivers]
+    B --> C[Use Inputs from FMECA, FTA, RCM,<br/>Maintainability Analysis, and LORA]
+    C --> D[Define Maintenance Tasks]
+    D --> E[Identify Task Frequency and Trigger]
+    E --> F[Assign Maintenance Level]
+    F --> G[Estimate Task Time and Labor]
+    G --> H[Identify Required Personnel and Skills]
+    H --> I[Identify Tools, Test Equipment,<br/>Support Equipment]
+    I --> J[Identify Spares, Repair Parts,<br/>Consumables, and Inventories]
+    J --> K[Identify Facilities, Transportation,<br/>Handling, and PHS&T]
+    K --> L[Identify Technical Data and<br/>Computer Resources]
+    L --> M[Assess Design for Supportability]
+    M --> N{Supportable?}
+    N -- No --> O[Recommend Design / Support Improvements]
+    O --> A
+    N -- Yes --> P[Maintenance Plan and Support Resource Requirements]

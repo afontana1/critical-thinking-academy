@@ -1,0 +1,16 @@
+flowchart TD
+    A[Define the Decision Context] --> B[Define Required Function, System Boundary, and Operating Conditions]
+    B --> C[Identify Failure and Degradation Behavior]
+    C --> D[Select Reliability, Availability, and Degradation Models]
+    D --> E[Collect Design, Test, Maintenance, Support, and Field Evidence]
+    E --> F[Estimate Reliability, Availability, and Uncertainty]
+    F --> G[Evaluate Maintainability, Supportability, Durability, and Resilience]
+    G --> H[Evaluate Operational, Safety, Economic, and Lifecycle Consequences]
+    H --> I{Requirements and Risk Acceptable?}
+
+    I -- No --> J[Redesign, Change Support Concept, Restrict Use, Upgrade, or Replace]
+    J --> B
+
+    I -- Yes --> K[Accept, Continue Operation, or Establish Monitoring Controls]
+    K --> L[Continue Lifecycle Monitoring]
+    L --> E

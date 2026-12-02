@@ -1,0 +1,239 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 1000" width="980" height="1000" role="img" aria-labelledby="diagram-title diagram-desc" class="lifecycle-diagram" preserveAspectRatio="xMidYMid meet">
+  <title id="diagram-title">Systems and supportability engineering: analysis and design</title>
+  <desc id="diagram-desc">Concept of Operations → Technical System Requirements and Maintenance Concept; Technical System Requirements and Maintenance Concept → Functional Analysis Functional Flow Data Flow; Functional Analysis Functional Flow Data Flow → System Requirements Allocation; System Requirements Allocation → System Architecture Selection of COTS Elements; System Architecture Selection of COTS Elements → System Reliability Analysis, Modeling, and Allocation; System Reliability Analysis, Modeling, and Allocation → Reliability Prediction; Reliability Prediction → FMECA; FMECA → Fault Tree Analysis; System Architecture Selection of COTS Elements → Maintainability Analysis; Maintainability Analysis → Level of Repair Analysis; Level of Repair Analysis → Maintainability Prediction; Maintainability Prediction → Reliability Centered Maintenance; Reliability Centered Maintenance → Maintenance Task Analysis; FMECA → Maintenance Task Analysis; Fault Tree Analysis → Maintenance Task Analysis; Maintenance Task Analysis → Design Reviews and Evaluation; Design Reviews and Evaluation → Have Requirements Been Met?; Have Requirements Been Met? → Redesign / Improve then return to architecture (No); Redesign / Improve then return to architecture → System Architecture Selection of COTS Elements; Have Requirements Been Met? → Continue to Support Product Development (Yes)</desc>
+  <style>
+svg {color-scheme:light dark; font-family: Arial, sans-serif; --ink:#223347; --muted:#51647b; --line:#637b91; --paper:#f8fafc; --node:#ffffff; --blue:#e8f0f8; --blue-line:#6485a6; --green:#e8f3ee; --green-line:#648f7b; --amber:#fbf2e1; --amber-line:#ad874d; --rose:#f8ecea; --rose-line:#b78178; --cluster:#eff3f7; --cluster-line:#bccbd8; }
+@media(prefers-color-scheme:dark){svg{--ink:#e5edf6;--muted:#b3c2d2;--line:#9eafc0;--paper:#182230;--node:#243346;--blue:#263d53;--blue-line:#88abcb;--green:#253e38;--green-line:#85b29c;--amber:#433a2c;--amber-line:#c8a46c;--rose:#462e34;--rose-line:#c68e8e;--cluster:#202d3b;--cluster-line:#526477;}}
+.diagram-bg {fill:var(--paper)} text{fill:var(--ink);font-family:Arial,sans-serif;}
+.node polygon,.node path,.node rect,.node ellipse{fill:var(--node);stroke:var(--line);stroke-width:1.4}
+.node.blue polygon,.node.blue path,.node.blue rect,.node.blue ellipse{fill:var(--blue);stroke:var(--blue-line)}
+.node.green polygon,.node.green path,.node.green rect,.node.green ellipse{fill:var(--green);stroke:var(--green-line)}
+.node.amber polygon,.node.amber path,.node.amber rect,.node.amber ellipse{fill:var(--amber);stroke:var(--amber-line)}
+.node.rose polygon,.node.rose path,.node.rose rect,.node.rose ellipse{fill:var(--rose);stroke:var(--rose-line)}
+.node.gate text,.node.decision text,.node.green text {font-weight:600}
+.cluster polygon,.cluster path,.cluster rect{fill:var(--cluster);stroke:var(--cluster-line);stroke-width:1.15}
+.cluster text{font-weight:600;fill:var(--muted)}
+.edge path,.edge polyline{stroke:var(--line);stroke-width:1.5;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.edge polygon{fill:var(--line);stroke:var(--line)}
+.edge text{fill:var(--muted);font-weight:600;paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}
+.edge.feedback path,.edge.feedback polyline{stroke:var(--rose-line);stroke-dasharray:5 4}
+.edge.feedback polygon{fill:var(--rose-line);stroke:var(--rose-line)}
+.edge.feedback text{fill:var(--rose-line)}
+</style>
+  <rect x="0" y="0" width="980" height="1000" rx="10" class="diagram-bg" fill="#f8fafc"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#637b91" style="fill:var(--line)"/>
+    </marker>
+    <marker id="feedback-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b78178" style="fill:var(--rose-line)"/>
+    </marker>
+  </defs>
+  <g id="cluster-REQ" class="cluster">
+    <rect x="30" y="105" width="908" height="130" rx="12" fill="#eff3f7" stroke="#bccbd8"/>
+    <text x="484.0" y="126" text-anchor="middle" font-size="14">Requirements and Architecture Definition</text>
+  </g>
+  <g id="cluster-REL" class="cluster">
+    <rect x="30" y="268" width="446" height="238" rx="12" fill="#eff3f7" stroke="#bccbd8"/>
+    <text x="464" y="289" text-anchor="end" font-size="14">Reliability Engineering</text>
+  </g>
+  <g id="cluster-MAIN" class="cluster">
+    <rect x="488" y="268" width="448" height="363" rx="12" fill="#eff3f7" stroke="#bccbd8"/>
+    <text x="924" y="289" text-anchor="end" font-size="14">Maintainability and Maintenance Planning</text>
+  </g>
+  <g id="cluster-DECISION" class="cluster">
+    <rect x="476" y="654" width="228" height="231" rx="12" fill="#eff3f7" stroke="#bccbd8"/>
+    <text x="590.0" y="675" text-anchor="middle" font-size="14">Design Review Decision</text>
+  </g>
+  <g id="edge-A-B" class="edge">
+    <title>A-&gt;B</title>
+    <polyline points="140,86.0 140,144.0" fill="none" stroke="#637b91" marker-end="url(#arrow)"/>
+  </g>
+  <g id="edge-B-C" class="edge">
+    <title>B-&gt;C</title>
+    <polyline points="238.0,180 267.0,180" fill="none" stroke="#637b91" marker-end="url(#arrow)"/>
+  </g>
+  <g id="edge-C-D" class="edge">
+    <title>C-&gt;D</title>
+    <polyline points="463.0,180 492.0,180" fill="none" stroke="#637b91" marker-end="url(#arrow)"/>
+  </g>
+  <g id="edge-D-E" class="edge">
+    <title>D-&gt;E</title>
+    <polyline points="688.0,180 717.0,180" fill="none" stroke="#637b91" marker-end="url(#arrow)"/>
+  </g>
+  <g id="edge-E-F" class="edge">
+    <title>E-&gt;F</title>
+    <polyline points="815,216 815,251 140,251 140,299" fill="none" stroke="#637b91" marker-end="url(#arrow)"/>
+  </g>
+  <g id="edge-F-G" class="edge">
+    <title>F-&gt;G</title>
+    <polyline points="238.0,335 267.0,335" fill="none" stroke="#637b91" marker-end="url(#arrow)"/>
+  </g>
+  <g id="edge-G-H" class="edge">
+    <title>G-&gt;H</title>
+    <polyline points="365,371.0 365,419.0" fill="none" stroke="#637b91" marker-end="url(#arrow)"/>
+  </g>
+  <g id="edge-H-I" class="edge">
+    <title>H-&gt;I</title>
+    <polyline points="267.0,455 238.0,455" fill="none" stroke="#637b91" marker-end="url(#arrow)"/>
+  </g>
+  <g id="edge-E-J" class="edge">
+    <title>E-&gt;J</title>
+    <polyline points="815,216 815,251 590,251 590,299" fill="none" stroke="#637b91" marker-end="url(#arrow)"/>
+  </g>
+  <g id="edge-J-K" class="edge">
+    <title>J-&gt;K</title>
+    <polyline points="688.0,335 717.0,335" fill="none" stroke="#637b91" marker-end="url(#arrow)"/>
+  </g>
+  <g id="edge-K-L" class="edge">
+    <title>K-&gt;L</title>
+    <polyline points="815,371.0 815,419.0" fill="none" stroke="#637b91" marker-end="url(#arrow)"/>
+  </g>
+  <g id="edge-L-M" class="edge">
+    <title>L-&gt;M</title>
+    <polyline points="717.0,455 688.0,455" fill="none" stroke="#637b91" marker-end="url(#arrow)"/>
+  </g>
+  <g id="edge-M-N" class="edge">
+    <title>M-&gt;N</title>
+    <polyline points="590,491.0 590,539.0" fill="none" stroke="#637b91" marker-end="url(#arrow)"/>
+  </g>
+  <g id="edge-H-N" class="edge">
+    <title>H-&gt;N</title>
+    <polyline points="365,491 365,545 480,545 480,563 492,563" fill="none" stroke="#637b91" marker-end="url(#arrow)"/>
+  </g>
+  <g id="edge-I-N" class="edge">
+    <title>I-&gt;N</title>
+    <polyline points="140,491 140,590 492,590" fill="none" stroke="#637b91" marker-end="url(#arrow)"/>
+  </g>
+  <g id="edge-N-O" class="edge">
+    <title>N-&gt;O</title>
+    <polyline points="590,611 590,640 455,640 455,720 492,720" fill="none" stroke="#637b91" marker-end="url(#arrow)"/>
+  </g>
+  <g id="edge-O-P" class="edge">
+    <title>O-&gt;P</title>
+    <polyline points="590,756.0 590,789.0" fill="none" stroke="#637b91" marker-end="url(#arrow)"/>
+  </g>
+  <g id="edge-P-Q" class="edge feedback">
+    <title>P-&gt;Q</title>
+    <polyline points="688,825 717,825" fill="none" stroke="#637b91" marker-end="url(#feedback-arrow)"/>
+    <text x="702" y="813" font-size="14" text-anchor="middle">No</text>
+  </g>
+  <g id="edge-Q-E" class="edge feedback">
+    <title>Q-&gt;E</title>
+    <polyline points="913,825 956,825 956,180 913,180" fill="none" stroke="#637b91" marker-end="url(#feedback-arrow)"/>
+  </g>
+  <g id="edge-P-R" class="edge">
+    <title>P-&gt;R</title>
+    <polyline points="590,861 590,909" fill="none" stroke="#637b91" marker-end="url(#arrow)"/>
+    <text x="608" y="889" font-size="14" text-anchor="middle">Yes</text>
+  </g>
+  <g id="node-A" class="node node blue">
+    <title>A</title>
+    <rect x="42.0" y="14.0" width="196" height="72" rx="9" fill="#ffffff" stroke="#637b91"/>
+    <text x="140" y="55.0" text-anchor="middle" font-size="15">Concept of Operations</text>
+  </g>
+  <g id="node-B" class="node node blue">
+    <title>B</title>
+    <rect x="42.0" y="144.0" width="196" height="72" rx="9" fill="#ffffff" stroke="#637b91"/>
+    <text x="140" y="162.5" text-anchor="middle" font-size="15">Technical System</text>
+    <text x="140" y="177.5" text-anchor="middle" font-size="15">Requirements</text>
+    <text x="140" y="192.5" text-anchor="middle" font-size="15">and Maintenance</text>
+    <text x="140" y="207.5" text-anchor="middle" font-size="15">Concept</text>
+  </g>
+  <g id="node-C" class="node node blue">
+    <title>C</title>
+    <rect x="267.0" y="144.0" width="196" height="72" rx="9" fill="#ffffff" stroke="#637b91"/>
+    <text x="365" y="170.0" text-anchor="middle" font-size="15">Functional Analysis</text>
+    <text x="365" y="185.0" text-anchor="middle" font-size="15">Functional Flow</text>
+    <text x="365" y="200.0" text-anchor="middle" font-size="15">Data Flow</text>
+  </g>
+  <g id="node-D" class="node node blue">
+    <title>D</title>
+    <rect x="492.0" y="144.0" width="196" height="72" rx="9" fill="#ffffff" stroke="#637b91"/>
+    <text x="590" y="177.5" text-anchor="middle" font-size="15">System Requirements</text>
+    <text x="590" y="192.5" text-anchor="middle" font-size="15">Allocation</text>
+  </g>
+  <g id="node-E" class="node node blue">
+    <title>E</title>
+    <rect x="717.0" y="144.0" width="196" height="72" rx="9" fill="#ffffff" stroke="#637b91"/>
+    <text x="815" y="170.0" text-anchor="middle" font-size="15">System Architecture</text>
+    <text x="815" y="185.0" text-anchor="middle" font-size="15">Selection of COTS</text>
+    <text x="815" y="200.0" text-anchor="middle" font-size="15">Elements</text>
+  </g>
+  <g id="node-F" class="node node amber">
+    <title>F</title>
+    <rect x="42.0" y="299.0" width="196" height="72" rx="9" fill="#ffffff" stroke="#637b91"/>
+    <text x="140" y="325.0" text-anchor="middle" font-size="15">System Reliability</text>
+    <text x="140" y="340.0" text-anchor="middle" font-size="15">Analysis,</text>
+    <text x="140" y="355.0" text-anchor="middle" font-size="15">Modeling, and Allocation</text>
+  </g>
+  <g id="node-G" class="node node amber">
+    <title>G</title>
+    <rect x="267.0" y="299.0" width="196" height="72" rx="9" fill="#ffffff" stroke="#637b91"/>
+    <text x="365" y="340.0" text-anchor="middle" font-size="15">Reliability Prediction</text>
+  </g>
+  <g id="node-H" class="node node amber">
+    <title>H</title>
+    <rect x="267.0" y="419.0" width="196" height="72" rx="9" fill="#ffffff" stroke="#637b91"/>
+    <text x="365" y="460.0" text-anchor="middle" font-size="15">FMECA</text>
+  </g>
+  <g id="node-I" class="node node amber">
+    <title>I</title>
+    <rect x="42.0" y="419.0" width="196" height="72" rx="9" fill="#ffffff" stroke="#637b91"/>
+    <text x="140" y="460.0" text-anchor="middle" font-size="15">Fault Tree Analysis</text>
+  </g>
+  <g id="node-J" class="node node amber">
+    <title>J</title>
+    <rect x="492.0" y="299.0" width="196" height="72" rx="9" fill="#ffffff" stroke="#637b91"/>
+    <text x="590" y="340.0" text-anchor="middle" font-size="15">Maintainability Analysis</text>
+  </g>
+  <g id="node-K" class="node node amber">
+    <title>K</title>
+    <rect x="717.0" y="299.0" width="196" height="72" rx="9" fill="#ffffff" stroke="#637b91"/>
+    <text x="815" y="340.0" text-anchor="middle" font-size="15">Level of Repair Analysis</text>
+  </g>
+  <g id="node-L" class="node node amber">
+    <title>L</title>
+    <rect x="717.0" y="419.0" width="196" height="72" rx="9" fill="#ffffff" stroke="#637b91"/>
+    <text x="815" y="460.0" text-anchor="middle" font-size="15">Maintainability Prediction</text>
+  </g>
+  <g id="node-M" class="node node amber">
+    <title>M</title>
+    <rect x="492.0" y="419.0" width="196" height="72" rx="9" fill="#ffffff" stroke="#637b91"/>
+    <text x="590" y="452.5" text-anchor="middle" font-size="15">Reliability Centered</text>
+    <text x="590" y="467.5" text-anchor="middle" font-size="15">Maintenance</text>
+  </g>
+  <g id="node-N" class="node node amber">
+    <title>N</title>
+    <rect x="492.0" y="539.0" width="196" height="72" rx="9" fill="#ffffff" stroke="#637b91"/>
+    <text x="590" y="572.5" text-anchor="middle" font-size="15">Maintenance Task</text>
+    <text x="590" y="587.5" text-anchor="middle" font-size="15">Analysis</text>
+  </g>
+  <g id="node-O" class="node node green">
+    <title>O</title>
+    <rect x="492.0" y="684.0" width="196" height="72" rx="9" fill="#ffffff" stroke="#637b91"/>
+    <text x="590" y="717.5" text-anchor="middle" font-size="15">Design Reviews and</text>
+    <text x="590" y="732.5" text-anchor="middle" font-size="15">Evaluation</text>
+  </g>
+  <g id="node-P" class="node decision amber">
+    <title>P</title>
+    <polygon points="492.0,825 590,789.0 688.0,825 590,861.0" fill="#fbf2e1" stroke="#ad874d"/>
+    <text x="590" y="815.0" text-anchor="middle" font-size="15">Have</text>
+    <text x="590" y="830.0" text-anchor="middle" font-size="15">Requirements</text>
+    <text x="590" y="845.0" text-anchor="middle" font-size="15">Been Met?</text>
+  </g>
+  <g id="node-Q" class="node node rose">
+    <title>Q</title>
+    <rect x="717.0" y="789.0" width="196" height="72" rx="9" fill="#ffffff" stroke="#637b91"/>
+    <text x="815" y="822.5" text-anchor="middle" font-size="15">Redesign / Improve</text>
+    <text x="815" y="837.5" text-anchor="middle" font-size="15">then return to architecture</text>
+  </g>
+  <g id="node-R" class="node node green">
+    <title>R</title>
+    <rect x="492.0" y="909.0" width="196" height="72" rx="9" fill="#ffffff" stroke="#637b91"/>
+    <text x="590" y="935.0" text-anchor="middle" font-size="15">Continue to</text>
+    <text x="590" y="950.0" text-anchor="middle" font-size="15">Support Product</text>
+    <text x="590" y="965.0" text-anchor="middle" font-size="15">Development</text>
+  </g>
+</svg>

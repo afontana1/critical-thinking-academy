@@ -1,0 +1,1635 @@
+<title>Table of Contents</title>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<style>
+      /* Scoped styles for Blogger dark themes. No white table backgrounds. */
+      .ep-post {
+        color: inherit;
+        background: transparent;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        line-height: 1.65;
+        font-size: 1rem;
+        max-width: 980px;
+        margin: 0 auto;
+      }
+
+      .ep-post * {
+        box-sizing: border-box;
+      }
+
+
+      .ep-post {
+        box-sizing: border-box;
+        width: min(100%, 980px);
+        padding-left: 1rem;
+        padding-right: 1rem;
+        overflow-wrap: break-word;
+      }
+
+      .ep-post img,
+      .ep-post video,
+      .ep-post canvas,
+      .ep-post svg {
+        max-width: 100%;
+        height: auto;
+      }
+
+      .ep-post figure {
+        margin: 1.15em 0;
+        max-width: 100%;
+      }
+
+      .ep-post .mermaid {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+
+      .ep-post .mermaid svg {
+        max-width: 100%;
+        height: auto;
+      }
+
+.ep-post h1,
+      .ep-post h2,
+      .ep-post h3,
+      .ep-post h4 {
+        line-height: 1.25;
+        margin: 1.8em 0 0.65em;
+        color: inherit;
+      }
+
+      .ep-post h1 {
+        font-size: 2rem;
+        border-bottom: 1px solid
+          color-mix(in srgb, currentColor 24%, transparent);
+        padding-bottom: 0.35em;
+      }
+
+      .ep-post h2 {
+        font-size: 1.45rem;
+        border-bottom: 1px solid
+          color-mix(in srgb, currentColor 16%, transparent);
+        padding-bottom: 0.25em;
+      }
+
+      .ep-post h3 {
+        font-size: 1.15rem;
+      }
+
+      .ep-post p {
+        margin: 0.75em 0;
+      }
+
+      .ep-post ul,
+      .ep-post ol {
+        margin: 0.65em 0 0.9em 1.35em;
+        padding: 0;
+      }
+
+      .ep-post li {
+        margin: 0.22em 0;
+      }
+
+      .ep-post a {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 0.16em;
+      }
+
+      .ep-post strong {
+        font-weight: 700;
+      }
+
+      .ep-post code {
+        background: color-mix(in srgb, currentColor 10%, transparent);
+        color: inherit;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.25rem;
+        padding: 0.08em 0.28em;
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono",
+          monospace;
+        font-size: 0.92em;
+      }
+
+      .ep-post pre {
+        background: color-mix(in srgb, currentColor 7%, transparent);
+        color: inherit;
+        border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        border-radius: 0.6rem;
+        padding: 1rem;
+        overflow-x: auto;
+      }
+
+      .ep-post pre code {
+        background: transparent;
+        border: 0;
+        padding: 0;
+      }
+
+      .ep-post blockquote {
+        margin: 1em 0;
+        padding: 0.2em 0 0.2em 1em;
+        border-left: 3px solid color-mix(in srgb, currentColor 32%, transparent);
+        color: color-mix(in srgb, currentColor 88%, transparent);
+      }
+
+      /* =========================================================
+   Readable Blogger tables
+   ========================================================= */
+
+      .ep-post .table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        margin: 1.15em 0;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.65rem;
+        background: transparent !important;
+      }
+
+      .ep-post table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        margin: 1.15em 0;
+        font-size: 0.9em;
+        line-height: 1.45;
+        color: inherit;
+        background: transparent !important;
+      }
+
+      .ep-post .table-wrap table {
+        margin: 0;
+      }
+
+      /* Wider tables can scroll, but text still wraps instead of becoming giant. */
+      .ep-post table.wide-table {
+        min-width: 760px;
+      }
+
+      .ep-post table.extra-wide-table {
+        min-width: 920px;
+      }
+
+      /* Long tables should feel more like a reference sheet. */
+      .ep-post table.long-table {
+        font-size: 0.86em;
+      }
+
+      .ep-post thead,
+      .ep-post tbody,
+      .ep-post tr,
+      .ep-post th,
+      .ep-post td {
+        background: transparent !important;
+        color: inherit;
+      }
+
+      .ep-post th,
+      .ep-post td {
+        border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+        padding: 0.48em 0.6em;
+        vertical-align: top;
+        white-space: normal;
+        overflow-wrap: break-word;
+        word-break: normal;
+        hyphens: auto;
+      }
+
+      .ep-post th {
+        font-weight: 700;
+        text-align: left;
+        background: color-mix(in srgb, currentColor 9%, transparent) !important;
+      }
+
+      .ep-post tr:nth-child(even) td {
+        background: color-mix(in srgb, currentColor 4%, transparent) !important;
+      }
+
+      /* First columns are usually labels/terms. Keep them compact but readable. */
+      .ep-post table:not(.extra-wide-table) th:first-child,
+      .ep-post table:not(.extra-wide-table) td:first-child {
+        width: 22%;
+      }
+
+      /* Two-column explanatory tables: give the explanation more room. */
+      .ep-post table.two-col th:first-child,
+      .ep-post table.two-col td:first-child {
+        width: 28%;
+      }
+
+      .ep-post table.two-col th:nth-child(2),
+      .ep-post table.two-col td:nth-child(2) {
+        width: 72%;
+      }
+
+      /* Three-column reference tables. */
+      .ep-post table.three-col th:first-child,
+      .ep-post table.three-col td:first-child {
+        width: 22%;
+      }
+
+      .ep-post table.three-col th:nth-child(2),
+      .ep-post table.three-col td:nth-child(2) {
+        width: 43%;
+      }
+
+      .ep-post table.three-col th:nth-child(3),
+      .ep-post table.three-col td:nth-child(3) {
+        width: 35%;
+      }
+
+      /* Keep short utility columns compact when manually applied. */
+      .ep-post th.short,
+      .ep-post td.short,
+      .ep-post th.date,
+      .ep-post td.date,
+      .ep-post th.number,
+      .ep-post td.number {
+        width: 1%;
+        white-space: nowrap;
+      }
+
+      /* Use on text-heavy columns when editing by hand later. */
+      .ep-post th.long,
+      .ep-post td.long,
+      .ep-post th.description,
+      .ep-post td.description,
+      .ep-post th.notes,
+      .ep-post td.notes {
+        min-width: 14rem;
+        line-height: 1.5;
+        white-space: normal;
+        overflow-wrap: break-word;
+      }
+
+      /* Dense option for especially long tables. */
+      .ep-post table.dense th,
+      .ep-post table.dense td {
+        padding: 0.38em 0.5em;
+        font-size: 0.96em;
+        line-height: 1.42;
+      }
+
+      /* Math support */
+      .ep-post .mjx-container {
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-width: 100%;
+      }
+
+      .ep-post .math-block {
+        margin: 1em 0;
+        overflow-x: auto;
+      }
+
+      @supports not (color: color-mix(in srgb, white 50%, black)) {
+        .ep-post h1,
+        .ep-post h2 {
+          border-bottom-color: rgba(128, 128, 128, 0.35);
+        }
+
+        .ep-post th,
+        .ep-post td {
+          border-color: rgba(128, 128, 128, 0.35);
+        }
+
+        .ep-post th {
+          background: rgba(128, 128, 128, 0.12) !important;
+        }
+
+        .ep-post tr:nth-child(even) td {
+          background: rgba(128, 128, 128, 0.06) !important;
+        }
+
+        .ep-post code,
+        .ep-post pre {
+          background: rgba(128, 128, 128, 0.12);
+          border-color: rgba(128, 128, 128, 0.25);
+        }
+
+        .ep-post .table-wrap {
+          border-color: rgba(128, 128, 128, 0.25);
+        }
+      }
+
+      /* Mobile: convert tables into readable cards instead of squeezed grids. */
+      @media (max-width: 720px) {
+        .ep-post {
+          font-size: 0.98rem;
+        }
+
+        .ep-post h1 {
+          font-size: 1.65rem;
+        }
+
+        .ep-post h2 {
+          font-size: 1.28rem;
+        }
+
+        .ep-post .table-wrap {
+          overflow-x: visible;
+          border: 0;
+          border-radius: 0;
+          margin: 1.1em 0;
+        }
+
+        .ep-post table,
+        .ep-post table.wide-table,
+        .ep-post table.extra-wide-table,
+        .ep-post table.long-table {
+          display: block;
+          width: 100%;
+          min-width: 0;
+          max-width: 100%;
+          font-size: 0.92em;
+          border: 0;
+        }
+
+        .ep-post thead {
+          display: none;
+        }
+
+        .ep-post tbody,
+        .ep-post tr,
+        .ep-post td {
+          display: block;
+          width: 100% !important;
+        }
+
+        .ep-post tr {
+          margin: 0 0 0.9em;
+          border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+          border-radius: 0.65rem;
+          overflow: hidden;
+          background: color-mix(
+            in srgb,
+            currentColor 3%,
+            transparent
+          ) !important;
+        }
+
+        .ep-post td {
+          border: 0;
+          border-bottom: 1px solid
+            color-mix(in srgb, currentColor 14%, transparent);
+          padding: 0.55em 0.7em;
+          line-height: 1.5;
+        }
+
+        .ep-post td:last-child {
+          border-bottom: 0;
+        }
+
+        .ep-post td::before {
+          content: attr(data-label);
+          display: block;
+          margin-bottom: 0.18em;
+          font-size: 0.78em;
+          line-height: 1.25;
+          font-weight: 700;
+          letter-spacing: 0.02em;
+          text-transform: uppercase;
+          color: color-mix(in srgb, currentColor 72%, transparent);
+        }
+      }
+
+
+      /* Phase 2 structural hierarchy */
+      .ep-post .ep-part-banner {
+        margin: 3.2em 0 1.1em;
+        padding: 0.9em 1em;
+        border-top: 2px solid color-mix(in srgb, currentColor 34%, transparent);
+        border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        background: color-mix(in srgb, currentColor 4%, transparent);
+      }
+      .ep-post .ep-part-banner .ep-part-kicker {
+        display: block;
+        font-size: 0.78em;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.72;
+        margin-bottom: 0.18em;
+      }
+      .ep-post .ep-part-banner .ep-part-title {
+        display: block;
+        margin: 0.08em 0 0.24em;
+        padding: 0;
+        border: 0;
+        font-size: 1.72rem;
+        line-height: 1.2;
+        font-weight: 750;
+      }
+      .ep-post h2.ep-source-section {
+        margin-top: 2.2em;
+        padding-top: 0.35em;
+        border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+      }
+      .ep-post .ep-toc {
+        margin: 0.8em 0 2.2em;
+      }
+      .ep-post .ep-toc-part {
+        margin: 1.15em 0;
+      }
+      .ep-post .ep-toc-part > p {
+        margin-bottom: 0.25em;
+        font-weight: 700;
+      }
+      .ep-post .ep-toc-part ul ul {
+        margin-top: 0.25em;
+        margin-bottom: 0.4em;
+      }
+
+
+      /* =========================================================
+         Phase 4: editorial presentation system
+         ========================================================= */
+      .ep-post .chapter-lead {
+        font-size: 1.04em;
+        line-height: 1.68;
+        margin: 0.9em 0 1.2em;
+      }
+
+      .ep-post .concept-callout,
+      .ep-post .formula-callout,
+      .ep-post .core-claim {
+        margin: 1.05em 0;
+        padding: 0.78em 0.95em;
+        border-left: 4px solid color-mix(in srgb, currentColor 34%, transparent);
+        background: color-mix(in srgb, currentColor 5%, transparent);
+        border-radius: 0.35rem;
+      }
+
+      .ep-post .formula-callout {
+        text-align: center;
+        font-weight: 650;
+        letter-spacing: 0.01em;
+      }
+
+      .ep-post ul.compact-grid,
+      .ep-post ul.question-grid {
+        list-style-position: outside;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.28em 1.6em;
+        margin: 0.8em 0 1.05em 1.25em;
+      }
+
+      .ep-post ul.compact-grid li,
+      .ep-post ul.question-grid li {
+        break-inside: avoid;
+        padding-right: 0.4em;
+      }
+
+      .ep-post .checkpoint-block,
+      .ep-post .learning-insight-block {
+        margin: 1.6em 0;
+        padding: 0.35em 1em 0.85em;
+        border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        border-radius: 0.7rem;
+        background: color-mix(in srgb, currentColor 3%, transparent);
+      }
+
+      .ep-post .checkpoint-block > h2,
+      .ep-post .checkpoint-block > h3,
+      .ep-post .learning-insight-block > h3 {
+        margin-top: 0.65em;
+      }
+
+      .ep-post table.comparison-table th:first-child,
+      .ep-post table.comparison-table td:first-child {
+        width: 32%;
+      }
+
+      .ep-post table.worksheet-table th:first-child,
+      .ep-post table.worksheet-table td:first-child {
+        width: 24%;
+      }
+
+      .ep-post table.glossary-table th:first-child,
+      .ep-post table.glossary-table td:first-child {
+        width: 18%;
+      }
+
+      .ep-post table.lens-table th:first-child,
+      .ep-post table.lens-table td:first-child {
+        width: 24%;
+      }
+
+      @media (max-width: 720px) {
+        .ep-post ul.compact-grid,
+        .ep-post ul.question-grid {
+          grid-template-columns: 1fr;
+          gap: 0.2em;
+        }
+
+        .ep-post .concept-callout,
+        .ep-post .formula-callout,
+        .ep-post .core-claim {
+          padding: 0.7em 0.8em;
+        }
+      }
+
+
+      /* =========================================================
+         Phase 6: section-level coherence and navigation
+         ========================================================= */
+      .ep-post .chapter-guide {
+        margin: 0.8em 0 1.25em;
+        padding: 0.72em 0.9em;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.55rem;
+        background: color-mix(in srgb, currentColor 2.5%, transparent);
+      }
+      .ep-post .chapter-guide p {
+        margin: 0.18em 0;
+      }
+      .ep-post .chapter-guide .chapter-path {
+        font-size: 0.94em;
+        opacity: 0.88;
+      }
+      .ep-post .chapter-transition {
+        margin: 1.45em 0 0.4em;
+        padding-top: 0.85em;
+        border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        font-style: italic;
+      }
+      .ep-post .ep-part-banner .ep-part-summary {
+        display: block;
+        margin-top: 0.42em;
+        max-width: 72rem;
+        font-size: 0.92em;
+        line-height: 1.5;
+        font-weight: 400;
+        opacity: 0.82;
+      }
+
+      .ep-post header.ep-part-banner {
+        clear: both;
+        position: relative;
+      }
+      .ep-post .checkpoint-block + header.ep-part-banner {
+        margin-top: 3.8em;
+      }
+</style>
+<style>
+  .image-placeholder {
+    margin: 1.5em 0;
+    padding: 1.25em;
+    text-align: center;
+  }
+  .image-placeholder span {
+    font-size: 0.9em;
+  }
+</style>
+<!-- CTA dark-mode toggle -->
+<style id="cta-theme-toggle-styles">
+  :root { color-scheme: light dark; }
+  .cta-theme-toggle-wrap {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-end;
+    width: min(100%, 980px);
+    margin: 0 auto;
+    padding: 0.75rem 1rem 0.25rem;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .cta-theme-toggle {
+    appearance: none;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 650;
+    line-height: 1;
+    padding: 0.6rem 0.85rem;
+  }
+  .cta-theme-toggle:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+  .cta-theme-toggle:focus-visible { outline: 3px solid #60a5fa; outline-offset: 3px; }
+  html[data-cta-theme="light"] { color-scheme: light; background: #ffffff; }
+  html[data-cta-theme="light"] body,
+  html[data-cta-theme="light"] .ep-post,
+  html[data-cta-theme="light"] article { background-color: #ffffff; color: #1f2937; }
+  html[data-cta-theme="dark"] { color-scheme: dark; background: #111827; }
+  html[data-cta-theme="dark"] body,
+  html[data-cta-theme="dark"] .ep-post,
+  html[data-cta-theme="dark"] article { background-color: #111827; color: #e5e7eb; }
+  html[data-cta-theme="dark"] a { color: #93c5fd; }
+  html[data-cta-theme="dark"] :where(table, th, td, pre, code, blockquote) {
+    border-color: #4b5563;
+  }
+  html[data-cta-theme="dark"] :where(th, td, pre, blockquote) { background-color: #1f2937; }
+  @media (max-width: 720px) {
+    .cta-theme-toggle-wrap { width: 100%; padding: 0.6rem 0.85rem 0.15rem; }
+    .cta-theme-toggle { min-height: 44px; }
+  }
+</style>
+<div class="cta-theme-toggle-wrap" data-cta-theme-toggle="">
+<button aria-label="Switch color theme" aria-pressed="false" class="cta-theme-toggle" type="button">Dark mode</button>
+</div>
+<script data-cta-theme-toggle-script="">
+  (() => {
+    const root = document.documentElement;
+    const key = "cta-color-theme";
+    let saved = null;
+    try { saved = localStorage.getItem(key); } catch (_) {}
+    const preferred = saved === "dark" || saved === "light"
+      ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    root.dataset.ctaTheme = preferred;
+
+    const updateButtons = () => {
+      const dark = root.dataset.ctaTheme === "dark";
+      document.querySelectorAll(".cta-theme-toggle").forEach((button) => {
+        button.textContent = dark ? "Light mode" : "Dark mode";
+        button.setAttribute("aria-pressed", String(dark));
+      });
+    };
+
+    document.querySelectorAll(".cta-theme-toggle").forEach((button) => {
+      button.addEventListener("click", () => {
+        const next = root.dataset.ctaTheme === "dark" ? "light" : "dark";
+        root.dataset.ctaTheme = next;
+        try { localStorage.setItem(key, next); } catch (_) {}
+        updateButtons();
+      });
+    });
+    updateButtons();
+  })();
+</script><article class="ep-post">
+<article class="blog-post-content">
+<nav aria-label="Table of contents" class="ep-toc" id="eng-contents">
+<h2 id="eng-contents-title">Table of Contents</h2>
+<div class="eng-toc-intro"><a href="#eng-introduction">Introduction — Unifying Process and Thinking</a></div><div class="eng-toc-part"><details class="eng-toc-part-details" open=""><summary>Part I — The Unified Framework</summary><div class="eng-toc-part-body"><ul class="eng-toc-chapters"><li><a href="#core-architectural-views">Core architectural views</a></li><li><a href="#core-process">Core Process</a></li></ul></div></details></div><div class="eng-toc-part"><details class="eng-toc-part-details" open=""><summary>Part II — Problem Framing and Concept Development</summary><div class="eng-toc-part-body"><ul class="eng-toc-chapters"><li><a href="#need-opportunity">Need / Opportunity</a></li><li><a href="#stakeholders">Stakeholders</a></li><li><a href="#requirements">Requirements</a></li><li><a href="#concept-selection">Concept Selection</a></li></ul></div></details></div><div class="eng-toc-part"><details class="eng-toc-part-details" open=""><summary>Part III — Architecture and System Realization</summary><div class="eng-toc-part-body"><ul class="eng-toc-chapters"><li><a href="#context-boundary-definition">Context &amp; Boundary Definition</a></li><li><a class="eng-view-link" href="#operational-view" style="--eng-view-accent:#668bad">Operational View</a></li><li><a class="eng-view-link" href="#functional-view" style="--eng-view-accent:#648e79">Functional View</a></li><li><a class="eng-view-link" href="#physical-view" style="--eng-view-accent:#b28b54">Physical View</a></li><li><a class="eng-view-link" href="#environmental-view" style="--eng-view-accent:#a6768b">Environmental View</a></li><li><a href="#integrated-system-model">Integrated System Model</a></li><li><a href="#detailed-design">Detailed Design</a></li><li><a href="#verification-validation-learning-and-evolution">Verification, Validation, Learning, and Evolution</a></li></ul></div></details></div><div class="eng-toc-part"><details class="eng-toc-part-details" open=""><summary>Part IV — Cross-cutting systems thinking lenses</summary><div class="eng-toc-part-body"><ul class="eng-toc-chapters"><li><a href="#big-picture">Big Picture</a></li><li><a href="#generic">Generic</a></li><li><a href="#continuum">Continuum</a></li><li><a href="#temporal">Temporal</a></li><li><a href="#quantitative">Quantitative</a></li><li><a href="#scientific">Scientific</a></li><li><a href="#environmental-lens">Environmental Lens</a></li></ul></div></details></div><div class="eng-toc-part"><details class="eng-toc-part-details" open=""><summary>Part V — Iteration and feedback logic</summary><div class="eng-toc-part-body"><ul class="eng-toc-chapters"><li><a href="#evidence-driven-iteration">Evidence-driven iteration</a></li><li><a href="#environment-driven-reframing">Environment-driven reframing</a></li><li><a href="#concept-driven-reframing">Concept-driven reframing</a></li></ul></div></details></div><a href="#conclusion">Conclusion</a></nav><div class="eng-quick-index"><nav aria-label="Jump to" class="eng-index-links"><span class="eng-nav-label">Jump to</span><a href="#eng-part-2">Problem framing</a><a href="#eng-part-3">Architecture and realization</a><a href="#eng-part-4">Thinking lenses</a><a href="#eng-part-5">Feedback</a><a href="#eng-case-index">Campus mobility case study</a></nav></div><section class="eng-case-index" id="eng-case-index"><h3>Campus mobility case study — stage index</h3><p>Follow the running example through the twelve engineering stages.</p><nav aria-label="Stage" class="eng-index-links"><span class="eng-nav-label">Stage</span><a href="#need-opportunity--case-1">01 · Need / Opportunity</a><a href="#stakeholders--case-1">02 · Stakeholders</a><a href="#requirements--case-1">03 · Requirements</a><a href="#concept-selection--case-1">04 · Concept Selection</a><a href="#context-boundary-definition--case-1">05 · Context &amp; Boundary Definition</a><a href="#operational-view--case-1">06 · Operational View</a><a href="#functional-view--case-1">07 · Functional View</a><a href="#physical-view--case-1">08 · Physical View</a><a href="#environmental-view--case-1">09 · Environmental View</a><a href="#integrated-system-model--case-1">10 · Integrated System Model</a><a href="#detailed-design--case-1">11 · Detailed Design</a><a href="#verification-validation-learning-and-evolution--case-1">12 · Verification, Validation, Learning, and Evolution</a></nav></section><section class="eng-introduction" id="eng-introduction"><h2>Introduction — Unifying Process and Thinking</h2><div class="eng-block eng-concept"><h3 class="eng-block-title" id="eng-introduction--the-limitations-of-process-oriented-pedagogy">The limitations of process-oriented pedagogy</h3><p data-source-block="1">
+    What I’ll try to do here is merge concepts from a systems architecture
+    course I’m currently taking, and a video titled
+    <a href="https://youtu.be/3CkS4qdjicA?si=wXwCcQfkw9k-ucKC">“Systems thinking as it applies to systems engineering”</a>
+    by systems engineer
+    <a href="https://therightrequirement.com/">Joseph Kassner</a>; who was
+    describing some of the shortcomings of systems engineering pedagogy.
+  </p><p data-source-block="2">
+    Kassner’s main thesis is that systems engineering can be taught incomplete.
+    He argues that it is frequently shown as a strict process: identify needs,
+    derive requirements, generate concepts, define the system, and move toward
+    design. While this is the core process, he argues it’s often only
+    tangentially presented as a way of thinking: the big picture, thinking in
+    terms of functions and structures, considering time, possible options,
+    tradeoffs, and evidence, and avoiding narrow reductionist thinking. He
+    argues that a strict process like this without systems thinking becomes
+    rigid, shallow, and mechanical. Teams march through boxes on a chart without
+    noticing that they may be solving the wrong problem, missing key
+    stakeholders, ignoring unintended consequences, or prematurely locking into
+    a design. But at the same time, very high level systems thinking without a
+    process can become broad but vague. It may produce interesting reflections
+    without giving a team a disciplined way to move from insight to architecture
+    and from architecture to implementation.
+  </p><p data-source-block="3">
+    Personally, my experience with systems engineering is not what he describes.
+    But I do think the content he covers is very useful to integrate into a
+    generalized systems engineering thinking framework.
+  </p></div><div class="eng-block eng-concept"><h3 class="eng-block-title" id="eng-introduction--the-unified-systems-engineering-model">The unified systems engineering model</h3><p data-source-block="4">
+    What’s presented here is a unified systems engineering model that combines
+    elements from design thinking and Kassners recommendations. It treats
+    systems engineering as a
+    <strong>need-driven, stakeholder-centered, and environment-aware process</strong>
+    that moves from problem framing to system realization, while continuously
+    applying broader systems-thinking lenses; motivated by the prior article
+    where we described systems science more broadly. It is both a
+    <strong>way of proceeding</strong> and a
+    <strong>way of seeing</strong> engineered systems in real life. This section
+    is designed to teach that model. It explains the core process, the core
+    architectural views (not exhuastive), the cross-cutting thinking lenses, and
+    the iteration logic that makes the whole thing dynamic and recursive rather
+    than linear. Throughout the section, one example will run through the
+    discussion:
+  </p></div><div class="eng-block eng-case"><h3 class="eng-block-title" id="eng-introduction--running-case-study-campus-mobility">Running case study · Campus mobility</h3><blockquote data-source-block="5">
+<p>
+      Imagine a university wants to improve mobility on campus. Students
+      struggle with long walks between dorms, lecture halls, libraries, labs,
+      parking lots, and transit stations. Campus buses are limited.
+      Accessibility is uneven. Parking is congested. The university is
+      considering a fleet of small autonomous electric shuttles. At first
+      glance, the “problem” may seem to be: build an autonomous shuttle. A
+      systems engineer should resist that conclusion. The deeper question is:
+      what mobility problem are we actually trying to solve, for whom, under
+      what constraints, in what environment, and with what long-term
+      consequences? That instinct—to hold off on premature solution fixation and
+      instead structure inquiry—is at the heart of systems engineering.
+    </p>
+</blockquote></div><div class="eng-block eng-everyday"><h3 class="eng-block-title" id="eng-introduction--applications-beyond-engineering">Applications beyond engineering</h3><p data-source-block="6">
+    We will repeatedly return to the shuttle example, but the method is not
+    limited to technical projects. Many of the same questions can be used by an
+    ordinary person planning a family move, starting a business, redesigning a
+    workplace process, choosing a home energy system, or even organizing a
+    community program. Systems engineering is a professional discipline, but its
+    habits of thought are widely useful, especially when combined with broader
+    systems thinking patterns from systems science.
+  </p></div></section><section class="eng-part" id="eng-part-1"><h2 class="eng-part-heading" data-part="Part I">The Unified Framework</h2><section class="eng-chapter"><h3 class="eng-chapter-heading" data-chapter="1" data-source-block="7" id="core-architectural-views">Core architectural views</h3><div class="eng-block eng-concept"><h4 class="eng-block-title" id="core-architectural-views--complementary-perspectives">Complementary perspectives</h4><p data-source-block="8">
+    The unified model uses four main views of the system: operational,
+    functional, physical, and environmental. These are held together by context
+    and boundary definition. The views are not competing descriptions; they are
+    complementary perspectives on the same system of interest (SOI).
+  </p><p data-source-block="9">
+    A systems engineer should move deliberately among them. The operational view
+    prevents technical abstraction from losing touch with real use. The
+    functional view prevents premature commitment to hardware or implementation.
+    The physical view grounds the system in realizable structure. The
+    environmental view ensures that surrounding conditions, dependencies, and
+    consequences are treated as central rather than peripheral. An ordinary
+    person can also use these views. Any meaningful plan has these dimensions:
+    how it is used in life, what it must accomplish, what concrete elements make
+    it possible, and how it interacts with the world around it.
+  </p></div><figure class="eng-framework-figure" data-added-phase="4"><a href="img/architectural-views.svg" rel="noopener" target="_blank"><img alt="Four architectural views framed by context and boundaries." decoding="async" loading="lazy" src="img/architectural-views.svg"/></a><figcaption>Framework 1 · Complementary views of the same system of interest. On small screens, scroll the diagram horizontally; select it to open the SVG.</figcaption></figure><div class="eng-block eng-concept"><h4 class="eng-block-title" id="core-architectural-views--operational-view">Operational view</h4><p data-source-block="10">
+    The operational view is the story of the system in use. It explains the
+    system from the perspective of missions, users, workflows, and observable
+    behaviors. A systems engineer should use the operational view to ground the
+    entire architecture in actual activity. It is often the best bridge between
+    stakeholders and technical teams because it speaks in situations rather than
+    abstract structures.
+  </p></div><div class="eng-block eng-concept"><h4 class="eng-block-title" id="core-architectural-views--functional-view">Functional view</h4><p data-source-block="11">
+    The functional view describes the logical work that must be done. It strips
+    away specific hardware and focuses on transformations, decisions, control,
+    and behavior. A systems engineer uses the functional view to reason clearly
+    about what the system must achieve internally before locking into
+    implementation. It focuses on input/output behavior, the flows of material
+    and information, and the necessary transformations.
+  </p></div><div class="eng-block eng-concept"><h4 class="eng-block-title" id="core-architectural-views--physical-view">Physical view</h4><p data-source-block="12">
+    The physical view is the implemented architecture: components, technologies,
+    connections, layout, and real interfaces between the system and its
+    environment or subsystem components. A systems engineer uses this view to
+    allocate functions into buildable form while managing cost, complexity,
+    maintainability, and physical constraints.
+  </p></div><div class="eng-block eng-concept"><h4 class="eng-block-title" id="core-architectural-views--environmental-view">Environmental view</h4><p data-source-block="13">
+    The environmental view is the system’s relationship with everything around
+    it. It includes both the environment acting on the system and the system
+    acting on the environment. A systems engineer uses this view to uncover
+    hidden dependencies, byproducts, boundary crossings, and overlooked
+    stakeholder effects. This is often where the most important “surprises”
+    live.
+  </p></div><div class="eng-block eng-concept"><h4 class="eng-block-title" id="core-architectural-views--context-and-boundaries">Context and boundaries</h4><p data-source-block="14">
+    All four views depend on clear context and boundaries. A systems engineer
+    should revisit boundary definition whenever confusion emerges about scope,
+    responsibility, interfaces, or environmental effects. Technically, we could
+    introduce a fifth core view: the lifecycle view. I exclude that here
+    basically because im not sure how to diagram it. So I will have a dedicated
+    article for that later.
+  </p></div><nav aria-label="Chapter navigation" class="eng-chapter-nav"><span class="eng-nav-label">Chapter navigation</span><a href="#eng-contents">↑ Contents</a><a href="#core-process">Core Process →</a></nav></section><section class="eng-chapter"><h3 class="eng-chapter-heading" data-chapter="2" data-source-block="15" id="core-process">Core Process</h3><div class="eng-block eng-concept"><h4 class="eng-block-title" id="core-process--process-overview">Process overview</h4><p data-source-block="16">
+    The core process is the disciplined progression by which a vague concern
+    becomes a clear system architecture and then a realizable design:
+  </p><p class="eng-process-sequence" data-source-block="17">
+<strong>Need / Opportunity → Stakeholder Identification → Requirements
+      Elicitation → Concept Selection → Context &amp; Boundary Definition →
+      Operational View → Functional View → Physical View → Environmental View →
+      Integrated System Model → Detailed Design → Verification, Validation,
+      Learning, and Evolution</strong>
+</p><p data-source-block="18">
+    This is not a rigid waterfall. It is a structured path with loops, feedback,
+    reframing, and revision. This core process gives the systems engineer a
+    disciplined way to ask: where are we in the work, what kind of understanding
+    is needed now, and what kind of output should we be producing? It’s
+    important to note that this is not a checklist. Its intended to be used as
+    an organizing backbone for inquiry, communication, and decision-making.
+  </p></div><div class="eng-block eng-concept"><h4 class="eng-block-title" id="core-process--nested-analytical-activities">Nested analytical activities</h4><p data-source-block="19">
+    It is also useful to understand that several kinds of analysis are nested
+    inside this broader flow. Early on, the engineer is often doing
+    <strong>capability analysis</strong> and <strong>gap analysis</strong>, even
+    if those labels are not used explicitly. Capability analysis asks what the
+    current system, organization, or mission can actually do today, and what it
+    needs to be able to do in the future. Gap analysis then asks what is missing
+    between those two states. As the work moves forward, that diagnosis expands
+    into what might be called a <strong>possibility space</strong>, narrows into
+    a <strong>design space</strong>, becomes a more concrete
+    <strong>option space</strong>, and is eventually compared through a
+    <strong>trade space</strong> or a more formal
+    <strong>analysis of alternatives</strong>. A possibility space is the
+    broadest set of imaginable ways to address the need. A design space is the
+    bounded set of feasible design patterns and variables left after constraints
+    are taken seriously. An option space is the smaller set of concrete
+    candidates the team is genuinely willing to compare. A trade space is the
+    field of tradeoffs across evaluation criteria such as cost, safety,
+    complexity, performance, and maintainability. Feasibility studies often sit
+    in the middle of this progression, screening possibilities before the team
+    invests heavily in comparing them.
+  </p><p data-source-block="20">A simple way to see that relationship is this:</p><p class="eng-process-sequence" data-source-block="21">
+<strong>Need / Opportunity → Capability Analysis → Gap Analysis → Stakeholder
+      Identification → Requirements Elicitation → Concept Selection →
+      Feasibility Screening → Tradeoffs and Analysis of Alternatives →
+      Architecture and Design Definition</strong>
+</p><p data-source-block="22">
+    That sequence is not separate from the core process above. It is one way of
+    understanding what kinds of thinking are happening inside it. Capability
+    analysis and gap analysis sharpen the problem. Possibility space, design
+    space, and option space help keep the search open long enough to avoid
+    premature convergence. Trade space and analysis of alternatives help justify
+    why one concept is chosen over another. An
+    <strong>analysis of alternatives</strong> is simply the more formal
+    comparative study in which viable options are evaluated against agreed
+    criteria. The point is not terminology for its own sake. The point is to
+    avoid mistaking one kind of question for another.
+  </p></div><figure class="eng-framework-figure" data-added-phase="4"><a href="img/core-process.svg" rel="noopener" target="_blank"><img alt="The twelve process stages and the nested analytical activity sequence." decoding="async" loading="lazy" src="img/core-process.svg"/></a><figcaption>Framework 2 · Process and nested analysis reading map; not a rigid waterfall. On small screens, scroll the diagram horizontally; select it to open the SVG.</figcaption></figure><div class="eng-block eng-everyday"><h4 class="eng-block-title" id="core-process--application-beyond-engineering">Application beyond engineering</h4><p data-source-block="23">
+    In everyday life, the same idea applies. People often jump from discomfort
+    to solution: “I need a new car,” “I need to quit my job,” “I need to move.”
+    A systems-oriented person pauses and asks: what exactly is the need, who is
+    affected, what constraints matter, what alternatives exist, what environment
+    am I operating in, and how will I know whether the result is actually
+    better?
+  </p></div><p data-source-block="24">
+    What follows next is a detailed explanation of the visualizaton (see below).
+    In each section, we will pose questons that should cross the system thinkers
+    mind at each stage of inquiry.
+  </p><h4 data-source-block="25" id="visualizing-this-process">Visualizing this Process</h4><p data-source-block="26">Below is a diagram representing these steps:</p><figure class="eng-framework-figure" data-added-phase="4"><a href="img/unified-framework.svg" rel="noopener" target="_blank"><img alt="Three dimensions: lenses, views, and process, within continuous iteration." decoding="async" loading="lazy" src="img/unified-framework.svg"/></a><figcaption>Framework 3 · Reading key for the original unified model below. On small screens, scroll the diagram horizontally; select it to open the SVG.</figcaption></figure><figure data-source-block="27">
+<img alt="Unified systems engineering model" src="img/unified_systems_engineering_model_revised_v2.drawio.png"/>
+</figure><p class="eng-figure-tools"><a href="img/unified_systems_engineering_model_revised_v2.drawio.svg" rel="noopener" target="_blank">Open the original unified model (full-size SVG)</a></p><nav aria-label="Chapter navigation" class="eng-chapter-nav"><span class="eng-nav-label">Chapter navigation</span><a href="#core-architectural-views">← Core architectural views</a><a href="#eng-contents">↑ Contents</a><a href="#need-opportunity">Need / Opportunity →</a></nav></section></section><section class="eng-part" id="eng-part-2"><h2 class="eng-part-heading" data-part="Part II">Problem Framing and Concept Development</h2><section class="eng-chapter eng-stage"><h3 class="eng-chapter-heading" data-chapter="3" data-source-block="28" data-stage="Stage 01 of 12" id="need-opportunity">Need / Opportunity</h3><div class="eng-block eng-concept"><h4 class="eng-block-title" id="need-opportunity--purpose">Purpose</h4><p data-source-block="29">
+    The first step is to identify the need or opportunity that motivates action.
+    This may be a deficiency, a risk, a disruption, a new possibility, a
+    changing mission, or an unmet demand. The systems engineer’s job here is not
+    to accept the first stated need at face value, but to probe it, refine it,
+    and distinguish symptoms from root causes.
+  </p></div><div class="eng-block eng-guidance"><h4 class="eng-block-title" id="need-opportunity--capability-and-gap-analysis">Capability and gap analysis</h4><p data-source-block="30">
+    This is also where capability analysis and gap analysis often begin. Before
+    it makes sense to talk seriously about concepts or architectures, we need to
+    understand what the present system can do, what stakeholders need it to do,
+    and what gap separates those two conditions. In other words, this stage is
+    not only about naming a need. It is about characterizing an operational
+    shortfall or opportunity in a way that can later support requirements and
+    design decisions. For beginners, it helps to think of
+    <strong>capability</strong> as an ability to produce an effect under stated
+    conditions. If the campus needs to move people safely and accessibly during
+    rush periods, that is a capability statement. A <strong>gap</strong> is the
+    difference between that desired ability and current performance.
+  </p></div><div class="eng-block eng-case" data-stage="01 / 12" id="need-opportunity--case-1"><h4 class="eng-block-title" data-stage="01 / 12" id="need-opportunity--running-case-study-campus-mobility">Running case study · Campus mobility</h4><div aria-label="Stage 1 of 12" class="eng-stage-progress"><a aria-current="step" aria-label="Stage 1: Need / Opportunity" class="is-current" href="#need-opportunity--case-1" title="Stage 1: Need / Opportunity">1</a><a aria-label="Stage 2: Stakeholders" class="is-future" href="#stakeholders--case-1" title="Stage 2: Stakeholders">2</a><a aria-label="Stage 3: Requirements" class="is-future" href="#requirements--case-1" title="Stage 3: Requirements">3</a><a aria-label="Stage 4: Concept Selection" class="is-future" href="#concept-selection--case-1" title="Stage 4: Concept Selection">4</a><a aria-label="Stage 5: Context &amp; Boundary Definition" class="is-future" href="#context-boundary-definition--case-1" title="Stage 5: Context &amp; Boundary Definition">5</a><a aria-label="Stage 6: Operational View" class="is-future" href="#operational-view--case-1" title="Stage 6: Operational View">6</a><a aria-label="Stage 7: Functional View" class="is-future" href="#functional-view--case-1" title="Stage 7: Functional View">7</a><a aria-label="Stage 8: Physical View" class="is-future" href="#physical-view--case-1" title="Stage 8: Physical View">8</a><a aria-label="Stage 9: Environmental View" class="is-future" href="#environmental-view--case-1" title="Stage 9: Environmental View">9</a><a aria-label="Stage 10: Integrated System Model" class="is-future" href="#integrated-system-model--case-1" title="Stage 10: Integrated System Model">10</a><a aria-label="Stage 11: Detailed Design" class="is-future" href="#detailed-design--case-1" title="Stage 11: Detailed Design">11</a><a aria-label="Stage 12: Verification, Validation, Learning, and Evolution" class="is-future" href="#verification-validation-learning-and-evolution--case-1" title="Stage 12: Verification, Validation, Learning, and Evolution">12</a></div><p data-source-block="31">
+    In the campus shuttle example, the initial statement might be: “We need
+    autonomous shuttles.” A better systems-engineering approach would ask
+    whether the real need is mobility, accessibility, emissions reduction,
+    parking relief, safety improvement, prestige, or some combination.
+    Autonomous shuttles may or may not be the best answer. A systems engineer at
+    this stage should think diagnostically. They should ask what condition is
+    unsatisfactory, what change is desired, what opportunity has emerged, and
+    why action is being considered now rather than earlier or later. They should
+    also be careful not to treat a preferred technology as the need itself.
+  </p><p data-source-block="32">
+    A capability-oriented reading of the same problem might sound like this: the
+    campus currently cannot move people safely, accessibly, and efficiently
+    during peak demand without congestion, parking strain, or emissions impacts.
+    That framing is already better, because it begins to define the needed
+    capability rather than the presumed solution. A gap analysis would then ask
+    what is missing. Is the gap in routing, accessibility coverage, operating
+    hours, reliability, staffing, safety, sustainability, or campus circulation
+    policy? That distinction matters because systems engineering works best when
+    it treats “autonomous shuttles” as one possible response to a gap, not as
+    the gap itself.
+  </p><nav aria-label="Case study navigation" class="eng-case-nav"><span class="eng-nav-label">Case study navigation</span><a href="#eng-case-index">Case study index</a><a href="#stakeholders--case-1">Stakeholders →</a></nav></div><div class="eng-block eng-everyday"><h4 class="eng-block-title" id="need-opportunity--application-beyond-engineering">Application beyond engineering</h4><p data-source-block="33">
+    An ordinary person can use the same discipline. Suppose someone says, “I
+    need a bigger apartment.” Perhaps the real issue is commute time, storage,
+    noise, remote work needs, family planning, or neighborhood safety. Better
+    problem framing improves later decisions. This can be done by asking
+    questions such as:
+  </p></div><div class="eng-block eng-questions"><h4 class="eng-block-title" id="need-opportunity--guiding-questions">Guiding questions</h4><div class="eng-question-groups" data-source-block="34"><section class="eng-question-group"><h5>Problem identification</h5><ul><li>What problem, deficiency, or opportunity is motivating action?</li><li>
+      What evidence suggests this is a real issue rather than a passing
+      complaint?
+    </li><li>
+      Is the stated need actually a need, or is it already a presumed solution?
+    </li><li>Is this a root problem or a symptom of a deeper problem?</li></ul></section><section class="eng-question-group"><h5>Context and urgency</h5><ul><li>Why is this issue important now?</li><li>
+      What has changed in the environment, mission, technology, or stakeholder
+      expectations?
+    </li><li>Is the problem stable, growing, seasonal, or episodic?</li><li>
+      Is the need operational, functional, economic, social, environmental, or
+      political?
+    </li></ul></section><section class="eng-question-group"><h5>Consequences of inaction</h5><ul><li>What happens if nothing is done?</li><li>What harms are currently occurring?</li><li>What opportunities might be lost if no action is taken?</li></ul></section><section class="eng-question-group"><h5>Desired outcomes</h5><ul><li>What would success look like at the highest level?</li><li>What undesirable condition are we trying to reduce?</li><li>What desirable condition are we trying to create?</li></ul></section><section class="eng-question-group"><h5>Capabilities, gaps, and assumptions</h5><ul><li>Are there hidden assumptions in how the need is currently framed?</li><li>What capability is currently missing?</li><li>What can the current system do well, and where does it fall short?</li><li>
+      Is the gap one of performance, coverage, reliability, scale, safety, or
+      coordination?
+    </li></ul></section></div></div><div class="eng-block eng-case" data-stage="01 / 12" id="need-opportunity--case-2"><h4 class="eng-block-title" data-stage="01 / 12" id="need-opportunity--case-study-reframing-the-need">Case study · Reframing the need</h4><p data-source-block="35">
+    For the campus shuttle case, the systems engineer might discover that the
+    real need is not “autonomous transport” but “safe, accessible, low-emission
+    movement across campus during high-demand periods.” That reframing opens
+    many possible concepts, including autonomous shuttles, improved transit
+    routing, e-bike integration, better scheduling, or mixed solutions. That is
+    good systems engineering: widening the search space before narrowing it.
+  </p><nav aria-label="Case study navigation" class="eng-case-nav"><span class="eng-nav-label">Case study navigation</span><a href="#eng-case-index">Case study index</a><a href="#stakeholders--case-1">Stakeholders →</a></nav></div><nav aria-label="Chapter navigation" class="eng-chapter-nav"><span class="eng-nav-label">Chapter navigation</span><a href="#core-process">← Core Process</a><a href="#eng-contents">↑ Contents</a><a href="#stakeholders">Stakeholders →</a></nav></section><section class="eng-chapter eng-stage"><h3 class="eng-chapter-heading" data-chapter="4" data-source-block="36" data-stage="Stage 02 of 12" id="stakeholders">Stakeholders</h3><div class="eng-block eng-concept"><h4 class="eng-block-title" id="stakeholders--purpose-and-stakeholder-perspectives">Purpose and stakeholder perspectives</h4><p data-source-block="37">
+    Once the need is framed, the systems engineer identifies stakeholders. A
+    stakeholder is anyone who uses, operates, maintains, funds, regulates,
+    depends on, is influenced by, or is affected by the system. This includes
+    direct and indirect stakeholders, active and passive ones, and even those
+    who may not yet have been recognized.
+  </p><p data-source-block="38">
+    This step matters because systems fail when they are optimized for one
+    visible group while ignoring others. A system designed only for primary
+    users may burden maintainers, violate regulatory expectations, endanger
+    nearby communities, or create inequitable outcomes for less visible groups.
+  </p></div><div class="eng-block eng-guidance"><h4 class="eng-block-title" id="stakeholders--engineering-guidance-connecting-stakeholders-to-capabilities">Engineering guidance · Connecting stakeholders to capabilities</h4><p data-source-block="39">
+    Stakeholder identification also deepens the earlier capability and gap
+    analysis. A capability is never abstract for very long; it is always a
+    capability for someone, under some conditions, with some consequences if it
+    is absent. Different stakeholders will describe the problem differently, and
+    that is precisely why they matter. A shortfall seen by operators may be
+    invisible to leadership. A burden experienced by maintainers may be
+    completely absent from a user-facing concept pitch. Stakeholders help
+    transform a vaguely stated need into a multi-perspective understanding of
+    what the system must accomplish and what kinds of gaps actually matter.
+  </p></div><div class="eng-block eng-case" data-stage="02 / 12" id="stakeholders--case-1"><h4 class="eng-block-title" data-stage="02 / 12" id="stakeholders--running-case-study-campus-mobility">Running case study · Campus mobility</h4><div aria-label="Stage 2 of 12" class="eng-stage-progress"><a aria-label="Stage 1: Need / Opportunity" class="is-done" href="#need-opportunity--case-1" title="Stage 1: Need / Opportunity">1</a><a aria-current="step" aria-label="Stage 2: Stakeholders" class="is-current" href="#stakeholders--case-1" title="Stage 2: Stakeholders">2</a><a aria-label="Stage 3: Requirements" class="is-future" href="#requirements--case-1" title="Stage 3: Requirements">3</a><a aria-label="Stage 4: Concept Selection" class="is-future" href="#concept-selection--case-1" title="Stage 4: Concept Selection">4</a><a aria-label="Stage 5: Context &amp; Boundary Definition" class="is-future" href="#context-boundary-definition--case-1" title="Stage 5: Context &amp; Boundary Definition">5</a><a aria-label="Stage 6: Operational View" class="is-future" href="#operational-view--case-1" title="Stage 6: Operational View">6</a><a aria-label="Stage 7: Functional View" class="is-future" href="#functional-view--case-1" title="Stage 7: Functional View">7</a><a aria-label="Stage 8: Physical View" class="is-future" href="#physical-view--case-1" title="Stage 8: Physical View">8</a><a aria-label="Stage 9: Environmental View" class="is-future" href="#environmental-view--case-1" title="Stage 9: Environmental View">9</a><a aria-label="Stage 10: Integrated System Model" class="is-future" href="#integrated-system-model--case-1" title="Stage 10: Integrated System Model">10</a><a aria-label="Stage 11: Detailed Design" class="is-future" href="#detailed-design--case-1" title="Stage 11: Detailed Design">11</a><a aria-label="Stage 12: Verification, Validation, Learning, and Evolution" class="is-future" href="#verification-validation-learning-and-evolution--case-1" title="Stage 12: Verification, Validation, Learning, and Evolution">12</a></div><p data-source-block="40">
+    In the shuttle example, obvious stakeholders include students and campus
+    transportation administrators. Less obvious ones include pedestrians,
+    maintenance staff, disability services, emergency responders, insurers,
+    campus police, nearby residents, facilities planners, parents, and city
+    transit authorities. A systems engineer should think broadly here. They
+    should ask not only “who will use this?” but “who will be affected if it
+    fails, changes behavior, or imposes costs?”
+  </p><nav aria-label="Case study navigation" class="eng-case-nav"><span class="eng-nav-label">Case study navigation</span><a href="#need-opportunity--case-1">← Need / Opportunity</a><a href="#eng-case-index">Case study index</a><a href="#requirements--case-1">Requirements →</a></nav></div><div class="eng-block eng-everyday"><h4 class="eng-block-title" id="stakeholders--application-beyond-engineering">Application beyond engineering</h4><p data-source-block="41">
+    In ordinary life, stakeholder thinking helps in family decisions, work
+    decisions, and community planning. A person deciding to change jobs should
+    not only ask what they want, but also how the change affects family,
+    coworkers, clients, health, finances, and future options. This includes
+    questions such as:
+  </p></div><div class="eng-block eng-questions"><h4 class="eng-block-title" id="stakeholders--guiding-questions">Guiding questions</h4><div class="eng-question-groups" data-source-block="42"><section class="eng-question-group"><h5>Direct roles and responsibilities</h5><ul><li>Who will use the system directly?</li><li>Who will operate it?</li><li>Who will maintain, repair, or support it?</li><li>Who will pay for it or allocate resources to it?</li><li>Who will regulate or govern it?</li></ul></section><section class="eng-question-group"><h5>Benefits, harms, and costs</h5><ul><li>Who may be harmed if it malfunctions?</li><li>Who benefits if it succeeds?</li><li>Who bears cost if it succeeds?</li><li>Who bears cost if it fails?</li></ul></section><section class="eng-question-group"><h5>Visibility, vulnerability, and boundary effects</h5><ul><li>Which stakeholders are visible and which are easy to overlook?</li><li>
+      Are there passive stakeholders who do not interact directly but are still
+      affected?
+    </li><li>Are there vulnerable or underserved stakeholders?</li><li>
+      Which stakeholders experience the system at its edges or failure points?
+    </li><li>
+      Are there downstream stakeholders affected by outputs or byproducts?
+    </li><li>
+      Are there upstream stakeholders affecting inputs, policy, or
+      infrastructure?
+    </li></ul></section><section class="eng-question-group"><h5>Conflicts, authority, and knowledge</h5><ul><li>Are there stakeholders with conflicting goals?</li><li>Which stakeholders have decision power?</li><li>Which stakeholders have operational knowledge?</li></ul></section><section class="eng-question-group"><h5>Priorities and definitions of success</h5><ul><li>What does each stakeholder care about most?</li><li>What does “success” mean from each stakeholder’s perspective?</li></ul></section></div></div><div class="eng-block eng-case" data-stage="02 / 12" id="stakeholders--case-2"><h4 class="eng-block-title" data-stage="02 / 12" id="stakeholders--case-study-stakeholder-interests">Case study · Stakeholder interests</h4><p data-source-block="43">In the shuttle example:</p><ul data-source-block="44">
+<li>students want convenience, safety, and short wait times</li>
+<li>disability services want reliable accessibility</li>
+<li>
+      facilities managers care about maintenance and charging infrastructure
+    </li>
+<li>pedestrians care about safety and predictability</li>
+<li>
+      university leadership may care about cost, reputation, and sustainability
+    </li>
+<li>insurers care about risk exposure</li>
+<li>
+      emergency responders care about route clearance and override capability
+    </li>
+</ul><nav aria-label="Case study navigation" class="eng-case-nav"><span class="eng-nav-label">Case study navigation</span><a href="#need-opportunity--case-1">← Need / Opportunity</a><a href="#eng-case-index">Case study index</a><a href="#requirements--case-1">Requirements →</a></nav></div><div class="eng-block eng-guidance"><h4 class="eng-block-title" id="stakeholders--engineering-guidance">Engineering guidance</h4><p data-source-block="45">
+    The systems engineer’s job is to make those perspectives explicit before
+    design hardens. There can be a significant cost of getting locked into
+    irreversible decisions.
+  </p></div><nav aria-label="Chapter navigation" class="eng-chapter-nav"><span class="eng-nav-label">Chapter navigation</span><a href="#need-opportunity">← Need / Opportunity</a><a href="#eng-contents">↑ Contents</a><a href="#requirements">Requirements →</a></nav></section><section class="eng-chapter eng-stage"><h3 class="eng-chapter-heading" data-chapter="5" data-source-block="46" data-stage="Stage 03 of 12" id="requirements">Requirements</h3><div class="eng-block eng-concept"><h4 class="eng-block-title" id="requirements--purpose">Purpose</h4><p data-source-block="47">
+    Requirements translate needs and stakeholder concerns into actionable
+    criteria. They define what the system must achieve and under what
+    constraints. They are not merely a wish list. Good requirements create
+    traceability between the original need and later design decisions.
+  </p></div><div class="eng-block eng-guidance"><h4 class="eng-block-title" id="requirements--engineering-guidance-requirements-and-capability-gaps">Engineering guidance · Requirements and capability gaps</h4><p data-source-block="48">
+    A systems engineer should treat requirements as disciplined statements of
+    necessary capability, performance, constraint, interface, and quality
+    attributes. Some requirements are quantitative; others are qualitative but
+    still structured. The key is that requirements should guide design rather
+    than merely document hopes.
+  </p><p data-source-block="49">
+    This is the point where the earlier capability analysis and gap analysis
+    start becoming concrete. If a capability is missing, the requirement should
+    say what the system must be able to do. If a gap is too much wait time,
+    inadequate accessibility, or unreliable operation under weather conditions,
+    then the requirement must capture the needed threshold or condition.
+    Requirements are the bridge between diagnosis and design. They turn vague
+    ambition into criteria that can later constrain the design space and support
+    verification. This is also why requirements feel more precise than needs: a
+    need says what matters; a requirement states what the system shall do, under
+    what conditions, and often to what measurable threshold.
+  </p></div><div class="eng-block eng-case" data-stage="03 / 12" id="requirements--case-1"><h4 class="eng-block-title" data-stage="03 / 12" id="requirements--running-case-study-campus-mobility">Running case study · Campus mobility</h4><div aria-label="Stage 3 of 12" class="eng-stage-progress"><a aria-label="Stage 1: Need / Opportunity" class="is-done" href="#need-opportunity--case-1" title="Stage 1: Need / Opportunity">1</a><a aria-label="Stage 2: Stakeholders" class="is-done" href="#stakeholders--case-1" title="Stage 2: Stakeholders">2</a><a aria-current="step" aria-label="Stage 3: Requirements" class="is-current" href="#requirements--case-1" title="Stage 3: Requirements">3</a><a aria-label="Stage 4: Concept Selection" class="is-future" href="#concept-selection--case-1" title="Stage 4: Concept Selection">4</a><a aria-label="Stage 5: Context &amp; Boundary Definition" class="is-future" href="#context-boundary-definition--case-1" title="Stage 5: Context &amp; Boundary Definition">5</a><a aria-label="Stage 6: Operational View" class="is-future" href="#operational-view--case-1" title="Stage 6: Operational View">6</a><a aria-label="Stage 7: Functional View" class="is-future" href="#functional-view--case-1" title="Stage 7: Functional View">7</a><a aria-label="Stage 8: Physical View" class="is-future" href="#physical-view--case-1" title="Stage 8: Physical View">8</a><a aria-label="Stage 9: Environmental View" class="is-future" href="#environmental-view--case-1" title="Stage 9: Environmental View">9</a><a aria-label="Stage 10: Integrated System Model" class="is-future" href="#integrated-system-model--case-1" title="Stage 10: Integrated System Model">10</a><a aria-label="Stage 11: Detailed Design" class="is-future" href="#detailed-design--case-1" title="Stage 11: Detailed Design">11</a><a aria-label="Stage 12: Verification, Validation, Learning, and Evolution" class="is-future" href="#verification-validation-learning-and-evolution--case-1" title="Stage 12: Verification, Validation, Learning, and Evolution">12</a></div><p data-source-block="50">
+    In the shuttle example, requirements might include accessibility, maximum
+    wait time, operating hours, safe obstacle detection, battery endurance,
+    emergency stop capability, performance under certain weather conditions, and
+    maintainability targets.
+  </p><nav aria-label="Case study navigation" class="eng-case-nav"><span class="eng-nav-label">Case study navigation</span><a href="#stakeholders--case-1">← Stakeholders</a><a href="#eng-case-index">Case study index</a><a href="#concept-selection--case-1">Concept Selection →</a></nav></div><div class="eng-block eng-everyday"><h4 class="eng-block-title" id="requirements--application-beyond-engineering">Application beyond engineering</h4><p data-source-block="51">
+    An ordinary person can use requirement thinking too. If choosing a home,
+    instead of vaguely saying “I want something nicer,” they can define
+    non-negotiables, preferred qualities, constraints, and measurable
+    thresholds: commute under 35 minutes, within budget, two bedrooms, low-noise
+    area, good school district, near transit. Requirements are typically divided
+    into two categories: functional and non-functional. You might also see
+    “capabilities” and “characteristics”. There are also acceptance criteria,
+    the requirements that must be established in order for the system to be
+    designated as “fulfilled”. You can identify these by asking questions such
+    as:
+  </p></div><div class="eng-block eng-questions"><h4 class="eng-block-title" id="requirements--guiding-questions">Guiding questions</h4><div class="eng-question-groups" data-source-block="52"><section class="eng-question-group"><h5>Capabilities, constraints, and performance</h5><ul><li>What capabilities must the system provide?</li><li>What characteristics must it have?</li><li>What constraints must it obey?</li><li>What performance thresholds matter?</li></ul></section><section class="eng-question-group"><h5>Safety, reliability, maintenance, and interfaces</h5><ul><li>What safety requirements apply?</li><li>What reliability or availability is needed?</li><li>What maintainability expectations exist?</li><li>What interface requirements exist?</li><li>Which requirements protect against failure?</li></ul></section><section class="eng-question-group"><h5>Sources and priorities</h5><ul><li>Which requirements are mandatory and which are desirable?</li><li>Which requirements are derived from stakeholder needs?</li><li>Which are derived from regulation, policy, or standards?</li><li>Which requirements reflect mission success?</li></ul></section><section class="eng-question-group"><h5>Measurability and refinement</h5><ul><li>Which requirements are measurable?</li><li>Which requirements need refinement before they can guide design?</li><li>Are any requirements ambiguous, contradictory, or solution-biased?</li><li>Which requirements may need to change as we learn more?</li></ul></section><section class="eng-question-group"><h5>Lifecycle, environment, and adaptation</h5><ul><li>Which requirements reflect lifecycle concerns?</li><li>Which requirements address environmental interaction?</li><li>
+      Are there requirements for scale, adaptability, upgradeability, or
+      resilience?
+    </li></ul></section></div></div><div class="eng-block eng-guidance"><h4 class="eng-block-title" id="requirements--requirements-formulation-and-examples">Requirements formulation and examples</h4><p data-source-block="53">
+    Requirements have a strict form defined by INCOSE in their “writing good
+    requirements” document. In most documents you’ll see: “The system of
+    interest shall do such-and-such”. That’s the general form. But the main idea
+    is that requirements should be verifiable, atomic, feasible, unambiguous,
+    and able to be validated; you need to be able to show that they have been
+    satisfied. For the shuttle system, some questions could be:
+  </p><ul data-source-block="54">
+<li>The system shall provide wheelchair-accessible boarding.</li>
+<li>The system shall operate on defined campus routes and stops.</li>
+<li>
+      Average passenger wait time during peak periods shall remain below a
+      chosen threshold.
+    </li>
+<li>
+      The system shall detect pedestrians and stop within a defined safe
+      distance.
+    </li>
+<li>
+      The system shall continue safe operation under specified lighting and
+      weather conditions.
+    </li>
+<li>The system shall report faults to fleet operations in real time.</li>
+</ul><p data-source-block="55">
+    A systems engineer also checks whether these requirements are testable,
+    prioritized, and traceable back to stakeholders and needs. These also
+    constrain possible design choices at later stages so it’s important to have
+    these specified. They also begin to bound the design space. Once the system
+    must satisfy explicit thresholds for accessibility, safety, wait time,
+    weather performance, maintainability, and operational oversight, some
+    concepts become less plausible, some become more attractive, and some may be
+    ruled out entirely.
+  </p></div><nav aria-label="Chapter navigation" class="eng-chapter-nav"><span class="eng-nav-label">Chapter navigation</span><a href="#stakeholders">← Stakeholders</a><a href="#eng-contents">↑ Contents</a><a href="#concept-selection">Concept Selection →</a></nav></section><section class="eng-chapter eng-stage"><h3 class="eng-chapter-heading" data-chapter="6" data-source-block="56" data-stage="Stage 04 of 12" id="concept-selection">Concept Selection</h3><div class="eng-block eng-concept"><h4 class="eng-block-title" id="concept-selection--purpose">Purpose</h4><p data-source-block="57">
+    Concept selection is where alternative ways of solving the problem are
+    generated, compared, and evaluated. The systems engineer should avoid
+    converging too early. This stage is not about picking a favorite idea
+    immediately; it is about exploring the design space responsibly.
+  </p></div><div class="eng-block eng-concept"><h4 class="eng-block-title" id="concept-selection--possibility-design-option-and-trade-spaces">Possibility, design, option, and trade spaces</h4><p data-source-block="58">
+    This is where several related ideas become useful. The
+    <strong>possibility space</strong> is the broadest set of things that might
+    solve the problem at all, including ideas that change policy, operations, or
+    scope rather than just hardware or software. The
+    <strong>design space</strong> is narrower: it is the set of feasible
+    architectural patterns, variables, and structural choices that remain once
+    real constraints are taken seriously. The <strong>option space</strong> is
+    narrower still: it is the set of concrete alternatives the team is seriously
+    willing to compare. The <strong>trade space</strong> is not just another
+    list of concepts. It is the comparison landscape across the relevant
+    criteria, such as cost, safety, accessibility, complexity, maintainability,
+    scalability, and mission fit. Put simply: first ask what is imaginable, then
+    what is feasible, then what is worth comparing, and finally what the
+    tradeoffs look like.
+  </p></div><figure class="eng-framework-figure" data-added-phase="4"><a href="img/concept-selection-spaces.svg" rel="noopener" target="_blank"><img alt="Nested possibility, design and option spaces, followed by trade space comparison." decoding="async" loading="lazy" src="img/concept-selection-spaces.svg"/></a><figcaption>Framework 4 · Narrowing the search and comparing viable alternatives. On small screens, scroll the diagram horizontally; select it to open the SVG.</figcaption></figure><div class="eng-block eng-guidance"><h4 class="eng-block-title" id="concept-selection--feasibility-and-analysis-of-alternatives">Feasibility and analysis of alternatives</h4><p data-source-block="59">
+    Feasibility studies often sit right in the middle of this stage. They help
+    filter the possibility space before a team spends energy comparing options
+    that are not realistically viable. In a shuttle project, for example, a
+    feasibility study might examine whether the campus has the right
+    infrastructure, operating environment, regulatory pathway, staffing model,
+    weather tolerance, or maintenance support for autonomous operation. That is
+    different from an analysis of alternatives.
+    <strong>Feasibility</strong> asks whether a concept is credibly doable with
+    the available technology, resources, schedule, and operating conditions.
+    <strong>Analysis of alternatives</strong> asks which of the doable concepts
+    is better overall.
+  </p></div><div class="eng-compare" data-added-phase="4"><div><h5>Feasibility analysis</h5><p>Is the concept credibly doable?</p><p class="eng-small">Technology · Resources · Schedule · Operating conditions</p></div><div><h5>Analysis of alternatives</h5><p>Which viable concept is better overall?</p><p class="eng-small">Cost · Performance · Tradeoffs · Mission fit</p></div></div><div class="eng-block eng-case" data-stage="04 / 12" id="concept-selection--case-1"><h4 class="eng-block-title" data-stage="04 / 12" id="concept-selection--running-case-study-campus-mobility">Running case study · Campus mobility</h4><div aria-label="Stage 4 of 12" class="eng-stage-progress"><a aria-label="Stage 1: Need / Opportunity" class="is-done" href="#need-opportunity--case-1" title="Stage 1: Need / Opportunity">1</a><a aria-label="Stage 2: Stakeholders" class="is-done" href="#stakeholders--case-1" title="Stage 2: Stakeholders">2</a><a aria-label="Stage 3: Requirements" class="is-done" href="#requirements--case-1" title="Stage 3: Requirements">3</a><a aria-current="step" aria-label="Stage 4: Concept Selection" class="is-current" href="#concept-selection--case-1" title="Stage 4: Concept Selection">4</a><a aria-label="Stage 5: Context &amp; Boundary Definition" class="is-future" href="#context-boundary-definition--case-1" title="Stage 5: Context &amp; Boundary Definition">5</a><a aria-label="Stage 6: Operational View" class="is-future" href="#operational-view--case-1" title="Stage 6: Operational View">6</a><a aria-label="Stage 7: Functional View" class="is-future" href="#functional-view--case-1" title="Stage 7: Functional View">7</a><a aria-label="Stage 8: Physical View" class="is-future" href="#physical-view--case-1" title="Stage 8: Physical View">8</a><a aria-label="Stage 9: Environmental View" class="is-future" href="#environmental-view--case-1" title="Stage 9: Environmental View">9</a><a aria-label="Stage 10: Integrated System Model" class="is-future" href="#integrated-system-model--case-1" title="Stage 10: Integrated System Model">10</a><a aria-label="Stage 11: Detailed Design" class="is-future" href="#detailed-design--case-1" title="Stage 11: Detailed Design">11</a><a aria-label="Stage 12: Verification, Validation, Learning, and Evolution" class="is-future" href="#verification-validation-learning-and-evolution--case-1" title="Stage 12: Verification, Validation, Learning, and Evolution">12</a></div><p data-source-block="60">
+    In the shuttle example, the alternatives might include fixed-route
+    autonomous shuttles, on-demand autonomous pods, low-autonomy shuttles with
+    attendants, hybrid transit systems, or non-vehicle alternatives like
+    improved micro-mobility and pedestrian infrastructure.
+  </p><nav aria-label="Case study navigation" class="eng-case-nav"><span class="eng-nav-label">Case study navigation</span><a href="#requirements--case-1">← Requirements</a><a href="#eng-case-index">Case study index</a><a href="#context-boundary-definition--case-1">Context &amp; Boundary Definition →</a></nav></div><div class="eng-block eng-guidance"><h4 class="eng-block-title" id="concept-selection--engineering-guidance-comparing-concepts">Engineering guidance · Comparing concepts</h4><p data-source-block="61">
+    A systems engineer at this stage should think in terms of alternatives,
+    tradeoffs, feasibility, scalability, and fit to mission. They should seek
+    variety, not just versions of the same idea. They should also recognize that
+    different concepts may imply different system boundaries, stakeholders, and
+    environmental impacts. A useful progression is to widen first, then bound,
+    then compare: expand the possibility space, use requirements and feasibility
+    constraints to shape the design space, identify a credible option space, and
+    then explore the trade space through a formal or informal analysis of
+    alternatives. For a beginner, this progression is especially helpful because
+    it separates idea generation from evaluation. Too many early design
+    discussions fail because teams start arguing about tradeoffs before they
+    have even generated genuine alternatives.
+  </p></div><div class="eng-block eng-everyday"><h4 class="eng-block-title" id="concept-selection--application-beyond-engineering">Application beyond engineering</h4><p data-source-block="62">
+    In everyday life, concept selection shows up whenever someone explores
+    multiple ways to reach a goal rather than locking into one habit. For
+    instance, solving “I need more time” might involve delegating, changing
+    schedule structure, reducing commitments, changing work style, or
+    relocating, not just “work harder.” Some of the questions you should apply:
+  </p></div><div class="eng-block eng-questions"><h4 class="eng-block-title" id="concept-selection--guiding-questions">Guiding questions</h4><div class="eng-question-groups" data-source-block="63"><section class="eng-question-group"><h5>Generating and bounding alternatives</h5><ul><li>What fundamentally different concepts could address the need?</li><li>
+      Are we generating true alternatives or superficial variants of one idea?
+    </li><li>Could the right answer be a hybrid concept?</li><li>
+      Which ideas belong to the broad possibility space, and which are serious
+      options?
+    </li></ul></section><section class="eng-question-group"><h5>Assumptions and tradeoffs</h5><ul><li>What assumptions make each concept attractive?</li><li>What assumptions make each concept risky?</li><li>What does each concept optimize for?</li><li>What does each concept sacrifice?</li><li>What criteria define the trade space for this decision?</li></ul></section><section class="eng-question-group"><h5>Stakeholder and environmental fit</h5><ul><li>Which concepts fit stakeholder priorities best?</li><li>Which concepts fit environmental conditions best?</li><li>Which concepts create the fewest unintended consequences?</li></ul></section><section class="eng-question-group"><h5>Feasibility and deployment</h5><ul><li>Which concepts are easiest to phase or pilot?</li><li>Which concepts are technically feasible now?</li><li>Which concepts depend on uncertain future technologies?</li><li>
+      What feasibility questions must be answered before comparing concepts in
+      depth?
+    </li></ul></section><section class="eng-question-group"><h5>Sustainment, scaling, and robustness</h5><ul><li>Which concepts are easiest to maintain and sustain?</li><li>Which concepts scale best?</li><li>Which concepts are robust under uncertainty?</li><li>Which concepts are easiest to explain, operate, and govern?</li><li>Which concepts fail gracefully?</li></ul></section><section class="eng-question-group"><h5>Evidence and uncertainty reduction</h5><ul><li>What evidence would help distinguish between alternatives?</li><li>What prototype, simulation, or analysis would reduce uncertainty?</li></ul></section></div></div><div class="eng-block eng-case" data-stage="04 / 12" id="concept-selection--case-2"><h4 class="eng-block-title" data-stage="04 / 12" id="concept-selection--case-study-alternative-concepts-and-tradeoffs">Case study · Alternative concepts and tradeoffs</h4><p data-source-block="64">For the shuttle case, a systems engineer might compare:</p><ul data-source-block="65">
+<li>
+      fixed-route shuttles: simpler operations, predictable demand, lower
+      complexity
+    </li>
+<li>
+      on-demand pods: flexible service, but harder dispatch and more uncertain
+      interactions
+    </li>
+<li>
+      supervised low-autonomy shuttles: safer near-term deployment, but more
+      labor cost
+    </li>
+<li>
+      hybrid shuttle plus e-bike network: broader mobility coverage, distributed
+      risk
+    </li>
+</ul><p data-source-block="66">
+    A more explicit trade-space comparison might ask how each concept performs
+    against accessibility, average wait time, campus safety, regulatory burden,
+    fleet complexity, maintainability, sustainability goals, and expandability
+    over time. A more formal analysis of alternatives would then use those
+    criteria to justify selection rather than relying on intuition or
+    enthusiasm. The point is not just to choose, but to understand what each
+    concept means for the rest of the system.
+  </p><nav aria-label="Case study navigation" class="eng-case-nav"><span class="eng-nav-label">Case study navigation</span><a href="#requirements--case-1">← Requirements</a><a href="#eng-case-index">Case study index</a><a href="#context-boundary-definition--case-1">Context &amp; Boundary Definition →</a></nav></div><nav aria-label="Chapter navigation" class="eng-chapter-nav"><span class="eng-nav-label">Chapter navigation</span><a href="#requirements">← Requirements</a><a href="#eng-contents">↑ Contents</a><a href="#context-boundary-definition">Context &amp; Boundary Definition →</a></nav></section></section><section class="eng-part" id="eng-part-3"><h2 class="eng-part-heading" data-part="Part III">Architecture and System Realization</h2><section class="eng-chapter eng-stage"><h3 class="eng-chapter-heading" data-chapter="7" data-source-block="67" data-stage="Stage 05 of 12" id="context-boundary-definition">Context &amp; Boundary Definition</h3><div class="eng-block eng-concept"><h4 class="eng-block-title" id="context-boundary-definition--purpose">Purpose</h4><p data-source-block="68">
+    Here the systems engineer defines the system-of-interest and the boundary
+    around it. This is one of the most important but often underappreciated
+    steps in systems work. A system boundary determines what is considered part
+    of the system, what lies outside it, what is controlled, what is assumed,
+    and what interfaces must be managed.
+  </p></div><div class="eng-block eng-case" data-stage="05 / 12" id="context-boundary-definition--case-1"><h4 class="eng-block-title" data-stage="05 / 12" id="context-boundary-definition--running-case-study-campus-mobility">Running case study · Campus mobility</h4><div aria-label="Stage 5 of 12" class="eng-stage-progress"><a aria-label="Stage 1: Need / Opportunity" class="is-done" href="#need-opportunity--case-1" title="Stage 1: Need / Opportunity">1</a><a aria-label="Stage 2: Stakeholders" class="is-done" href="#stakeholders--case-1" title="Stage 2: Stakeholders">2</a><a aria-label="Stage 3: Requirements" class="is-done" href="#requirements--case-1" title="Stage 3: Requirements">3</a><a aria-label="Stage 4: Concept Selection" class="is-done" href="#concept-selection--case-1" title="Stage 4: Concept Selection">4</a><a aria-current="step" aria-label="Stage 5: Context &amp; Boundary Definition" class="is-current" href="#context-boundary-definition--case-1" title="Stage 5: Context &amp; Boundary Definition">5</a><a aria-label="Stage 6: Operational View" class="is-future" href="#operational-view--case-1" title="Stage 6: Operational View">6</a><a aria-label="Stage 7: Functional View" class="is-future" href="#functional-view--case-1" title="Stage 7: Functional View">7</a><a aria-label="Stage 8: Physical View" class="is-future" href="#physical-view--case-1" title="Stage 8: Physical View">8</a><a aria-label="Stage 9: Environmental View" class="is-future" href="#environmental-view--case-1" title="Stage 9: Environmental View">9</a><a aria-label="Stage 10: Integrated System Model" class="is-future" href="#integrated-system-model--case-1" title="Stage 10: Integrated System Model">10</a><a aria-label="Stage 11: Detailed Design" class="is-future" href="#detailed-design--case-1" title="Stage 11: Detailed Design">11</a><a aria-label="Stage 12: Verification, Validation, Learning, and Evolution" class="is-future" href="#verification-validation-learning-and-evolution--case-1" title="Stage 12: Verification, Validation, Learning, and Evolution">12</a></div><p data-source-block="69">
+    In the shuttle example, is the mobile app part of the system? Are charging
+    stations? Is the mapping infrastructure? Are campus road modifications? Is
+    coordination with city transit external or internal? Boundary choices shape
+    design responsibility, integration complexity, and stakeholder expectations.
+    This allows you to understand where to offload responsibilities onto other
+    systems.
+  </p><nav aria-label="Case study navigation" class="eng-case-nav"><span class="eng-nav-label">Case study navigation</span><a href="#concept-selection--case-1">← Concept Selection</a><a href="#eng-case-index">Case study index</a><a href="#operational-view--case-1">Operational View →</a></nav></div><div class="eng-block eng-guidance"><h4 class="eng-block-title" id="context-boundary-definition--engineering-guidance-boundary-discipline">Engineering guidance · Boundary discipline</h4><p data-source-block="70">
+    A good systems engineer uses boundaries deliberately, not casually.
+    Boundaries should clarify, not obscure. They should be explicit about what
+    lies inside design authority and what remains external but influential.
+  </p></div><div class="eng-block eng-everyday"><h4 class="eng-block-title" id="context-boundary-definition--application-beyond-engineering">Application beyond engineering</h4><p data-source-block="71">
+    Everyday decisions also rely on boundary discipline. If a person is trying
+    to “improve health,” is the system just diet, or also sleep, work stress,
+    exercise environment, social habits, and commute? Boundary decisions affect
+    whether the solution is realistic.
+  </p></div><div class="eng-block eng-questions"><h4 class="eng-block-title" id="context-boundary-definition--guiding-questions">Guiding questions</h4><div class="eng-question-groups" data-source-block="72"><section class="eng-question-group"><h5>System scope and boundary</h5><ul><li>What is the system-of-interest?</li><li>What lies inside the system boundary?</li><li>What lies outside but interacts with the system?</li><li>Are we defining the boundary too narrowly?</li><li>Are we defining it so broadly that analysis becomes unmanageable?</li><li>What would happen if the boundary were drawn differently?</li></ul></section><section class="eng-question-group"><h5>Flows and external actors</h5><ul><li>What inputs cross into the system?</li><li>What outputs leave the system?</li><li>Who are the external actors?</li><li>What upstream systems influence it?</li><li>What downstream systems receive its effects?</li><li>Which stakeholders sit at or outside the boundary?</li></ul></section><section class="eng-question-group"><h5>Interfaces, dependencies, and assumptions</h5><ul><li>Which interfaces are under our control?</li><li>Which interfaces are external dependencies?</li><li>What assumptions are being made about the environment?</li><li>What infrastructure is assumed to exist?</li></ul></section><section class="eng-question-group"><h5>Responsibilities, representation, and consequences</h5><ul><li>
+      Which responsibilities belong to this system versus adjacent systems?
+    </li><li>What are the key context diagrams or system maps needed?</li><li>What failures are caused by poor boundary definition?</li><li>How does the boundary affect scope, cost, risk, and accountability?</li></ul></section></div></div><div class="eng-block eng-case" data-stage="05 / 12" id="context-boundary-definition--case-2"><h4 class="eng-block-title" data-stage="05 / 12" id="context-boundary-definition--case-study-defining-the-system-of-interest">Case study · Defining the system of interest</h4><p data-source-block="73">
+    For the shuttle system, the systems engineer might define the
+    system-of-interest as vehicles, dispatch software, user app, charging
+    coordination, or fleet operations interface, But not include campus road
+    paving, city transit network, or personal student smartphones as managed
+    assets.
+  </p><p data-source-block="74">
+    Even then, those external systems still matter. Boundary definition never
+    makes outside systems irrelevant; it only clarifies responsibility.
+  </p><nav aria-label="Case study navigation" class="eng-case-nav"><span class="eng-nav-label">Case study navigation</span><a href="#concept-selection--case-1">← Concept Selection</a><a href="#eng-case-index">Case study index</a><a href="#operational-view--case-1">Operational View →</a></nav></div><nav aria-label="Chapter navigation" class="eng-chapter-nav"><span class="eng-nav-label">Chapter navigation</span><a href="#concept-selection">← Concept Selection</a><a href="#eng-contents">↑ Contents</a><a class="eng-view-link" href="#operational-view" style="--eng-view-accent:#668bad">Operational View →</a></nav></section><section class="eng-chapter eng-stage" style="--eng-view-accent:#668bad"><h3 class="eng-chapter-heading" data-chapter="8" data-source-block="75" data-stage="Stage 06 of 12" id="operational-view">Operational View</h3><div class="eng-block eng-concept"><h4 class="eng-block-title" id="operational-view--purpose">Purpose</h4><p data-source-block="76">
+    The operational view describes the system in use. It is about missions,
+    scenarios, workflows, user interactions, and real-world operation. This is
+    where the systems engineer asks how the system behaves in its operational
+    context.
+  </p></div><div class="eng-block eng-case" data-stage="06 / 12" id="operational-view--case-1"><h4 class="eng-block-title" data-stage="06 / 12" id="operational-view--running-case-study-campus-mobility">Running case study · Campus mobility</h4><div aria-label="Stage 6 of 12" class="eng-stage-progress"><a aria-label="Stage 1: Need / Opportunity" class="is-done" href="#need-opportunity--case-1" title="Stage 1: Need / Opportunity">1</a><a aria-label="Stage 2: Stakeholders" class="is-done" href="#stakeholders--case-1" title="Stage 2: Stakeholders">2</a><a aria-label="Stage 3: Requirements" class="is-done" href="#requirements--case-1" title="Stage 3: Requirements">3</a><a aria-label="Stage 4: Concept Selection" class="is-done" href="#concept-selection--case-1" title="Stage 4: Concept Selection">4</a><a aria-label="Stage 5: Context &amp; Boundary Definition" class="is-done" href="#context-boundary-definition--case-1" title="Stage 5: Context &amp; Boundary Definition">5</a><a aria-current="step" aria-label="Stage 6: Operational View" class="is-current" href="#operational-view--case-1" title="Stage 6: Operational View">6</a><a aria-label="Stage 7: Functional View" class="is-future" href="#functional-view--case-1" title="Stage 7: Functional View">7</a><a aria-label="Stage 8: Physical View" class="is-future" href="#physical-view--case-1" title="Stage 8: Physical View">8</a><a aria-label="Stage 9: Environmental View" class="is-future" href="#environmental-view--case-1" title="Stage 9: Environmental View">9</a><a aria-label="Stage 10: Integrated System Model" class="is-future" href="#integrated-system-model--case-1" title="Stage 10: Integrated System Model">10</a><a aria-label="Stage 11: Detailed Design" class="is-future" href="#detailed-design--case-1" title="Stage 11: Detailed Design">11</a><a aria-label="Stage 12: Verification, Validation, Learning, and Evolution" class="is-future" href="#verification-validation-learning-and-evolution--case-1" title="Stage 12: Verification, Validation, Learning, and Evolution">12</a></div><p data-source-block="77">
+    In the shuttle case, scenarios include boarding, traveling between stops,
+    handling peak class changes, yielding to emergency vehicles, rerouting
+    around construction, loading wheelchairs, stopping for pedestrians, handling
+    low battery, and responding to faults. How will this system work in
+    operation, and how can we identify the failure cases, edge cases, average
+    behavior, or standard operation?
+  </p><nav aria-label="Case study navigation" class="eng-case-nav"><span class="eng-nav-label">Case study navigation</span><a href="#context-boundary-definition--case-1">← Context &amp; Boundary Definition</a><a href="#eng-case-index">Case study index</a><a href="#functional-view--case-1">Functional View →</a></nav></div><div class="eng-block eng-guidance"><h4 class="eng-block-title" id="operational-view--engineering-guidance-scenarios-and-modes">Engineering guidance · Scenarios and modes</h4><p data-source-block="78">
+    A systems engineer should think narratively and behaviorally here. They
+    should imagine actual sequences of use. They should consider normal
+    operation, edge cases, peak cases, degraded cases, and emergency cases. They
+    should ask how the system appears from the perspective of operators, users,
+    and surrounding actors.
+  </p></div><div class="eng-block eng-everyday"><h4 class="eng-block-title" id="operational-view--application-beyond-engineering">Application beyond engineering</h4><p data-source-block="79">
+    Ordinary people use operational thinking when they ask how something will
+    actually work in lived experience. A person planning a new home office setup
+    should not only think about furniture, but about daily workflow: where does
+    the light come from, what happens during calls, how do breaks work, what if
+    children interrupt, where do materials go? Systems engineering just makes
+    this kind of reasoning explicit. Typical questions include:
+  </p></div><div class="eng-block eng-questions"><h4 class="eng-block-title" id="operational-view--guiding-questions">Guiding questions</h4><div class="eng-question-groups" data-source-block="80"><section class="eng-question-group"><h5>Missions, use cases, and success</h5><ul><li>What missions or purposes does the system serve in use?</li><li>What are the main use cases?</li><li>What are the operational scenarios?</li><li>What operational objectives define success?</li><li>
+      What is happening in the field, in the street, in the home, in the
+      institution, or in the mission?
+    </li><li>Who is doing what, when, where, and why?</li><li>What sequence of interactions defines success?</li><li>What are the most critical scenarios?</li></ul></section><section class="eng-question-group"><h5>Operating modes and conditions</h5><ul><li>What are normal operating modes?</li><li>What are degraded or emergency modes?</li><li>What happens at peak demand?</li><li>What happens when something goes wrong?</li><li>What external interactions occur during operation?</li><li>What assumptions are made about the environment during operation?</li><li>What operational rhythms or cycles exist?</li><li>What interruptions, exceptions, or delays occur?</li><li>What pressures occur under real operation?</li></ul></section><section class="eng-question-group"><h5>User journeys and information</h5><ul><li>Who interacts with the system and when?</li><li>How does a user begin interaction with the system?</li><li>How does a user complete interaction with the system?</li><li>What information does the user receive?</li><li>How do users interpret what the system is doing?</li><li>What information must be visible to them?</li></ul></section><section class="eng-question-group"><h5>Human roles and behavior</h5><ul><li>What does the operator monitor?</li><li>What tasks must humans still perform?</li><li>What assumptions are made about user behavior?</li><li>What human behaviors are idealized versus realistic?</li></ul></section><section class="eng-question-group"><h5>Exceptions, failures, and critical scenarios</h5><ul><li>What exceptional cases must be supported?</li><li>What operational failures would be most harmful?</li><li>
+      Which scenarios are routine and which are rare but high consequence?
+    </li></ul></section></div></div><div class="eng-block eng-case" data-stage="06 / 12" id="operational-view--case-2"><h4 class="eng-block-title" data-stage="06 / 12" id="operational-view--case-study-operational-scenario">Case study · Operational scenario</h4><p data-source-block="81">
+    A shuttle scenario might look like this: A student opens the campus app
+    after class, requests a shuttle from the library to the engineering
+    building, sees a three-minute estimated arrival, boards with a wheelchair
+    user already inside, the shuttle pauses for a dense pedestrian crossing,
+    reroutes around a temporary road closure, and alerts operations when one of
+    its sensors begins reporting degraded confidence.
+  </p><p data-source-block="82">
+    That scenario helps the systems engineer derive functions, interfaces,
+    safety logic, and environmental dependencies. You can imagine that if the
+    system concept makes it incredibly difficult for the student to use the
+    system, the system might not be operationally successful.
+  </p><nav aria-label="Case study navigation" class="eng-case-nav"><span class="eng-nav-label">Case study navigation</span><a href="#context-boundary-definition--case-1">← Context &amp; Boundary Definition</a><a href="#eng-case-index">Case study index</a><a href="#functional-view--case-1">Functional View →</a></nav></div><nav aria-label="Chapter navigation" class="eng-chapter-nav"><span class="eng-nav-label">Chapter navigation</span><a href="#context-boundary-definition">← Context &amp; Boundary Definition</a><a href="#eng-contents">↑ Contents</a><a class="eng-view-link" href="#functional-view" style="--eng-view-accent:#648e79">Functional View →</a></nav></section><section class="eng-chapter eng-stage" style="--eng-view-accent:#648e79"><h3 class="eng-chapter-heading" data-chapter="9" data-source-block="83" data-stage="Stage 07 of 12" id="functional-view">Functional View</h3><div class="eng-block eng-concept"><h4 class="eng-block-title" id="functional-view--purpose">Purpose</h4><p data-source-block="84">
+    The functional view describes what the system must do logically, independent
+    of the final physical implementation. It focuses on behaviors,
+    transformations, logical decomposition, and internal relationships between
+    functions.
+  </p></div><div class="eng-block eng-case" data-stage="07 / 12" id="functional-view--case-1"><h4 class="eng-block-title" data-stage="07 / 12" id="functional-view--running-case-study-campus-mobility">Running case study · Campus mobility</h4><div aria-label="Stage 7 of 12" class="eng-stage-progress"><a aria-label="Stage 1: Need / Opportunity" class="is-done" href="#need-opportunity--case-1" title="Stage 1: Need / Opportunity">1</a><a aria-label="Stage 2: Stakeholders" class="is-done" href="#stakeholders--case-1" title="Stage 2: Stakeholders">2</a><a aria-label="Stage 3: Requirements" class="is-done" href="#requirements--case-1" title="Stage 3: Requirements">3</a><a aria-label="Stage 4: Concept Selection" class="is-done" href="#concept-selection--case-1" title="Stage 4: Concept Selection">4</a><a aria-label="Stage 5: Context &amp; Boundary Definition" class="is-done" href="#context-boundary-definition--case-1" title="Stage 5: Context &amp; Boundary Definition">5</a><a aria-label="Stage 6: Operational View" class="is-done" href="#operational-view--case-1" title="Stage 6: Operational View">6</a><a aria-current="step" aria-label="Stage 7: Functional View" class="is-current" href="#functional-view--case-1" title="Stage 7: Functional View">7</a><a aria-label="Stage 8: Physical View" class="is-future" href="#physical-view--case-1" title="Stage 8: Physical View">8</a><a aria-label="Stage 9: Environmental View" class="is-future" href="#environmental-view--case-1" title="Stage 9: Environmental View">9</a><a aria-label="Stage 10: Integrated System Model" class="is-future" href="#integrated-system-model--case-1" title="Stage 10: Integrated System Model">10</a><a aria-label="Stage 11: Detailed Design" class="is-future" href="#detailed-design--case-1" title="Stage 11: Detailed Design">11</a><a aria-label="Stage 12: Verification, Validation, Learning, and Evolution" class="is-future" href="#verification-validation-learning-and-evolution--case-1" title="Stage 12: Verification, Validation, Learning, and Evolution">12</a></div><p data-source-block="85">
+    In the shuttle example, the system must accept trip requests, localize
+    itself, perceive obstacles, plan routes, control motion, manage charging,
+    report faults, authenticate riders if necessary, and communicate with fleet
+    operations. These are functions, not yet components.
+  </p><nav aria-label="Case study navigation" class="eng-case-nav"><span class="eng-nav-label">Case study navigation</span><a href="#operational-view--case-1">← Operational View</a><a href="#eng-case-index">Case study index</a><a href="#physical-view--case-1">Physical View →</a></nav></div><div class="eng-block eng-guidance"><h4 class="eng-block-title" id="functional-view--engineering-guidance-logical-decomposition">Engineering guidance · Logical decomposition</h4><p data-source-block="86">
+    A systems engineer at this stage should avoid prematurely binding functions
+    to hardware or software choices. The question is not yet “what box does
+    this?” but “what must be done?” This preserves flexibility in design and
+    reveals where complexity truly lies. If you have any familiarity with
+    database design, it’s a similar idea; distinguish the conceptual and logical
+    model from the physical hardware implementation.
+  </p></div><div class="eng-block eng-everyday"><h4 class="eng-block-title" id="functional-view--application-beyond-engineering">Application beyond engineering</h4><p data-source-block="87">
+    In ordinary life, functional thinking helps separate what must happen from
+    how it currently happens. If someone wants to improve family scheduling, the
+    functions might be communicating plans, resolving conflicts, tracking
+    obligations, reminding participants, and adjusting in real time. These
+    functions can later be implemented in many ways. The space of possible
+    physical or real implementations mapped onto the functional requirements is
+    many to one (in most cases). Here are some questions you can ask:
+  </p></div><div class="eng-block eng-questions"><h4 class="eng-block-title" id="functional-view--guiding-questions">Guiding questions</h4><div class="eng-question-groups" data-source-block="88"><section class="eng-question-group"><h5>Functions and transformations</h5><ul><li>What functions must the system perform?</li><li>What transformations must occur?</li><li>Which functions are core and which are supporting?</li><li>Can functions be decomposed into subfunctions?</li><li>
+      Are there functions we are assuming rather than explicitly defining?
+    </li><li>What actions or transformations are necessary?</li></ul></section><section class="eng-question-group"><h5>Flows, triggers, and interfaces</h5><ul><li>
+      What internal flows of information, energy, or material are required?
+    </li><li>Which functions depend on external inputs?</li><li>Which functions produce outputs that trigger other functions?</li><li>What functions manage interfaces?</li><li>What triggers each function?</li><li>What flows between functions?</li></ul></section><section class="eng-question-group"><h5>Decisions, control, and coordination</h5><ul><li>What decisions must the system make?</li><li>What control logic is needed?</li><li>What sequence or coordination among functions is required?</li><li>
+      Which functions must happen continuously, periodically, or on demand?
+    </li><li>What control logic governs transitions?</li><li>Which functions are sequential, concurrent, or conditional?</li></ul></section><section class="eng-question-group"><h5>Decomposition and grouping</h5><ul><li>Which functions should remain separate?</li><li>Which functions can be grouped?</li></ul></section><section class="eng-question-group"><h5>Criticality, faults, and degraded operation</h5><ul><li>Which functions are safety-critical?</li><li>Which functions are time-sensitive?</li><li>What functions handle faults, exceptions, or degraded modes?</li><li>What must happen in degraded modes?</li><li>
+      Which functions are critical to safety, reliability, or mission success?
+    </li></ul></section><section class="eng-question-group"><h5>State, memory, and lifecycle</h5><ul><li>What functions manage state, memory, or history?</li><li>
+      What functions are required across the lifecycle, not just in operation?
+    </li><li>What state or memory must be maintained?</li></ul></section></div></div><div class="eng-block eng-case" data-stage="07 / 12" id="functional-view--case-2"><h4 class="eng-block-title" data-stage="07 / 12" id="functional-view--case-study-functions-and-allocation">Case study · Functions and allocation</h4><p data-source-block="89">
+    For the shuttle, the functions might include be something like: receive ride
+    request, determine rider eligibility or identity if needed, assign vehicle,
+    localize position, perceive pedestrians and obstacles, plan trajectory,
+    control steering and braking, monitor battery level, communicate with fleet
+    manager, initiate safe stop when necessary, log system health, and schedule
+    charging.
+  </p><p data-source-block="90">
+    These functions may later map to software modules, human roles, cloud
+    services, sensors, and actuators.
+  </p><nav aria-label="Case study navigation" class="eng-case-nav"><span class="eng-nav-label">Case study navigation</span><a href="#operational-view--case-1">← Operational View</a><a href="#eng-case-index">Case study index</a><a href="#physical-view--case-1">Physical View →</a></nav></div><nav aria-label="Chapter navigation" class="eng-chapter-nav"><span class="eng-nav-label">Chapter navigation</span><a class="eng-view-link" href="#operational-view" style="--eng-view-accent:#668bad">← Operational View</a><a href="#eng-contents">↑ Contents</a><a class="eng-view-link" href="#physical-view" style="--eng-view-accent:#b28b54">Physical View →</a></nav></section><section class="eng-chapter eng-stage" style="--eng-view-accent:#b28b54"><h3 class="eng-chapter-heading" data-chapter="10" data-source-block="91" data-stage="Stage 08 of 12" id="physical-view">Physical View</h3><div class="eng-block eng-concept"><h4 class="eng-block-title" id="physical-view--purpose">Purpose</h4><p data-source-block="92">
+    The physical view describes how the system is embodied. It includes
+    components, technologies, subsystems, physical interfaces, and
+    implementation structure. This is where functions become physically
+    realized.
+  </p></div><div class="eng-block eng-case" data-stage="08 / 12" id="physical-view--case-1"><h4 class="eng-block-title" data-stage="08 / 12" id="physical-view--running-case-study-campus-mobility">Running case study · Campus mobility</h4><div aria-label="Stage 8 of 12" class="eng-stage-progress"><a aria-label="Stage 1: Need / Opportunity" class="is-done" href="#need-opportunity--case-1" title="Stage 1: Need / Opportunity">1</a><a aria-label="Stage 2: Stakeholders" class="is-done" href="#stakeholders--case-1" title="Stage 2: Stakeholders">2</a><a aria-label="Stage 3: Requirements" class="is-done" href="#requirements--case-1" title="Stage 3: Requirements">3</a><a aria-label="Stage 4: Concept Selection" class="is-done" href="#concept-selection--case-1" title="Stage 4: Concept Selection">4</a><a aria-label="Stage 5: Context &amp; Boundary Definition" class="is-done" href="#context-boundary-definition--case-1" title="Stage 5: Context &amp; Boundary Definition">5</a><a aria-label="Stage 6: Operational View" class="is-done" href="#operational-view--case-1" title="Stage 6: Operational View">6</a><a aria-label="Stage 7: Functional View" class="is-done" href="#functional-view--case-1" title="Stage 7: Functional View">7</a><a aria-current="step" aria-label="Stage 8: Physical View" class="is-current" href="#physical-view--case-1" title="Stage 8: Physical View">8</a><a aria-label="Stage 9: Environmental View" class="is-future" href="#environmental-view--case-1" title="Stage 9: Environmental View">9</a><a aria-label="Stage 10: Integrated System Model" class="is-future" href="#integrated-system-model--case-1" title="Stage 10: Integrated System Model">10</a><a aria-label="Stage 11: Detailed Design" class="is-future" href="#detailed-design--case-1" title="Stage 11: Detailed Design">11</a><a aria-label="Stage 12: Verification, Validation, Learning, and Evolution" class="is-future" href="#verification-validation-learning-and-evolution--case-1" title="Stage 12: Verification, Validation, Learning, and Evolution">12</a></div><p data-source-block="93">
+    In the shuttle example, the physical view may include the vehicle chassis,
+    battery system, sensor suite, onboard compute, communications hardware, user
+    display, wheelchair ramp, charging stations, and operations server
+    infrastructure.
+  </p><nav aria-label="Case study navigation" class="eng-case-nav"><span class="eng-nav-label">Case study navigation</span><a href="#functional-view--case-1">← Functional View</a><a href="#eng-case-index">Case study index</a><a href="#environmental-view--case-1">Environmental View →</a></nav></div><div class="eng-block eng-guidance"><h4 class="eng-block-title" id="physical-view--engineering-guidance-physical-architecture">Engineering guidance · Physical architecture</h4><p data-source-block="94">
+    A systems engineer should think concretely here, but still architecturally.
+    The goal is not merely to list parts; it is to define a coherent physical
+    structure that realizes required functions, supports maintenance, manages
+    interfaces, and fits the operational and environmental context.
+  </p></div><div class="eng-block eng-everyday"><h4 class="eng-block-title" id="physical-view--application-beyond-engineering">Application beyond engineering</h4><p data-source-block="95">
+    In everyday life, physical-view thinking appears when implementing a plan.
+    Once a family decides what they need in a kitchen, they must think about
+    actual appliances, layout, storage units, electrical capacity, and spatial
+    constraints. Logical needs become embodied structure. You’ll end up asking
+    questions like:
+  </p></div><div class="eng-block eng-questions"><h4 class="eng-block-title" id="physical-view--guiding-questions">Guiding questions</h4><div class="eng-question-groups" data-source-block="96"><section class="eng-question-group"><h5>Components, allocation, and technology</h5><ul><li>What components and subsystems will make up the system?</li><li>How will functions be allocated to physical elements?</li><li>What technologies are candidate implementations?</li><li>What materials, energy sources, or platforms are involved?</li><li>What parts are mature versus experimental?</li></ul></section><section class="eng-question-group"><h5>Interfaces, modularity, and integration</h5><ul><li>What interfaces exist between components?</li><li>Which components are modular?</li><li>Which components are tightly coupled?</li><li>What dependencies exist on external infrastructure?</li><li>How will physical integration occur?</li></ul></section><section class="eng-question-group"><h5>Physical and resource constraints</h5><ul><li>What physical constraints shape the architecture?</li><li>What elements drive cost, size, weight, power, or complexity?</li><li>What packaging or layout constraints exist?</li><li>How does embodiment affect manufacturability or deployability?</li></ul></section><section class="eng-question-group"><h5>Reliability and safety</h5><ul><li>What redundancy is needed?</li><li>What single points of failure exist?</li><li>How does embodiment affect safety?</li></ul></section><section class="eng-question-group"><h5>Maintenance, upgrades, and evolution</h5><ul><li>What elements are easiest to maintain or replace?</li><li>How will upgrades be supported?</li><li>How well does the physical architecture support future evolution?</li></ul></section></div></div><div class="eng-block eng-case" data-stage="08 / 12" id="physical-view--case-2"><h4 class="eng-block-title" data-stage="08 / 12" id="physical-view--case-study-implementation-choices">Case study · Implementation choices</h4><p data-source-block="97">
+    For the shuttle, the systems engineer may compare lidar-heavy versus
+    camera-heavy perception packages, centralized versus distributed onboard
+    compute, depot charging versus on-route charging, or commercial vehicle
+    platform versus custom-built shuttle chassis. This is physical architecture,
+    not just parts listing.
+  </p><nav aria-label="Case study navigation" class="eng-case-nav"><span class="eng-nav-label">Case study navigation</span><a href="#functional-view--case-1">← Functional View</a><a href="#eng-case-index">Case study index</a><a href="#environmental-view--case-1">Environmental View →</a></nav></div><nav aria-label="Chapter navigation" class="eng-chapter-nav"><span class="eng-nav-label">Chapter navigation</span><a class="eng-view-link" href="#functional-view" style="--eng-view-accent:#648e79">← Functional View</a><a href="#eng-contents">↑ Contents</a><a class="eng-view-link" href="#environmental-view" style="--eng-view-accent:#a6768b">Environmental View →</a></nav></section><section class="eng-chapter eng-stage" style="--eng-view-accent:#a6768b"><h3 class="eng-chapter-heading" data-chapter="11" data-source-block="98" data-stage="Stage 09 of 12" id="environmental-view">Environmental View</h3><div class="eng-block eng-concept"><h4 class="eng-block-title" id="environmental-view--purpose">Purpose</h4><p data-source-block="99">
+    The environmental view describes how the system interacts with its
+    surroundings. It includes external conditions, disturbances, dependencies,
+    source-to-sink flows, byproducts, unintended effects, and impacts beyond the
+    boundary. This view is especially important because many system failures
+    arise not from internal defects alone, but from poor understanding of the
+    system–environment relationship.
+  </p></div><div class="eng-block eng-case" data-stage="09 / 12" id="environmental-view--case-1"><h4 class="eng-block-title" data-stage="09 / 12" id="environmental-view--running-case-study-campus-mobility">Running case study · Campus mobility</h4><div aria-label="Stage 9 of 12" class="eng-stage-progress"><a aria-label="Stage 1: Need / Opportunity" class="is-done" href="#need-opportunity--case-1" title="Stage 1: Need / Opportunity">1</a><a aria-label="Stage 2: Stakeholders" class="is-done" href="#stakeholders--case-1" title="Stage 2: Stakeholders">2</a><a aria-label="Stage 3: Requirements" class="is-done" href="#requirements--case-1" title="Stage 3: Requirements">3</a><a aria-label="Stage 4: Concept Selection" class="is-done" href="#concept-selection--case-1" title="Stage 4: Concept Selection">4</a><a aria-label="Stage 5: Context &amp; Boundary Definition" class="is-done" href="#context-boundary-definition--case-1" title="Stage 5: Context &amp; Boundary Definition">5</a><a aria-label="Stage 6: Operational View" class="is-done" href="#operational-view--case-1" title="Stage 6: Operational View">6</a><a aria-label="Stage 7: Functional View" class="is-done" href="#functional-view--case-1" title="Stage 7: Functional View">7</a><a aria-label="Stage 8: Physical View" class="is-done" href="#physical-view--case-1" title="Stage 8: Physical View">8</a><a aria-current="step" aria-label="Stage 9: Environmental View" class="is-current" href="#environmental-view--case-1" title="Stage 9: Environmental View">9</a><a aria-label="Stage 10: Integrated System Model" class="is-future" href="#integrated-system-model--case-1" title="Stage 10: Integrated System Model">10</a><a aria-label="Stage 11: Detailed Design" class="is-future" href="#detailed-design--case-1" title="Stage 11: Detailed Design">11</a><a aria-label="Stage 12: Verification, Validation, Learning, and Evolution" class="is-future" href="#verification-validation-learning-and-evolution--case-1" title="Stage 12: Verification, Validation, Learning, and Evolution">12</a></div><p data-source-block="100">
+    In the shuttle example, the environment includes pedestrians, weather,
+    lighting, campus road surfaces, construction zones, snow or rain,
+    communications dead zones, campus security procedures, charging
+    infrastructure limits, and even social behavior such as students stepping
+    unpredictably into roads.
+  </p><p data-source-block="101">
+    The environmental view also includes the system’s outputs into the
+    environment: noise, congestion effects, charging loads, altered pedestrian
+    flow, safety risks, and policy implications.
+  </p><nav aria-label="Case study navigation" class="eng-case-nav"><span class="eng-nav-label">Case study navigation</span><a href="#physical-view--case-1">← Physical View</a><a href="#eng-case-index">Case study index</a><a href="#integrated-system-model--case-1">Integrated System Model →</a></nav></div><div class="eng-block eng-guidance"><h4 class="eng-block-title" id="environmental-view--engineering-guidance-environmental-interactions">Engineering guidance · Environmental interactions</h4><p data-source-block="102">
+    A systems engineer should think of the environment not as background scenery
+    but as an active participant in system performance. They should ask what
+    crosses the boundary, what the system depends on, what it disturbs, what
+    disturbs it, and who experiences those effects.
+  </p></div><div class="eng-block eng-everyday"><h4 class="eng-block-title" id="environmental-view--application-beyond-engineering">Application beyond engineering</h4><p data-source-block="103">
+    Ordinary people use environmental thinking when they recognize that plans do
+    not occur in isolation. A new habit, a home renovation, or a career change
+    will interact with family routines, finances, neighborhood, regulations,
+    noise, social expectations, and infrastructure. Environment shapes outcomes.
+  </p></div><div class="eng-block eng-questions"><h4 class="eng-block-title" id="environmental-view--guiding-questions">Guiding questions</h4><div class="eng-question-groups" data-source-block="104"><section class="eng-question-group"><h5>Conditions, disturbance, and assumptions</h5><ul><li>What operating conditions surround the system?</li><li>What external disturbances can affect performance?</li><li>What environmental assumptions are being made?</li><li>Which environmental factors vary over time?</li><li>Which environmental factors are uncertain or adversarial?</li><li>What conditions stress the system?</li><li>What assumptions about the environment may fail?</li><li>What environmental changes can render the design inadequate?</li></ul></section><section class="eng-question-group"><h5>Boundary crossings and flows</h5><ul><li>What inputs cross into the system boundary?</li><li>What outputs cross out of the system boundary?</li><li>
+      What information flows from source to sink through or around the system?
+    </li><li>What energy flows matter?</li><li>What material flows matter?</li><li>What hidden interfaces exist at the boundary?</li><li>What source-to-sink flows matter?</li></ul></section><section class="eng-question-group"><h5>Byproducts and external consequences</h5><ul><li>What byproducts are created?</li><li>What emissions, waste, heat, noise, or congestion result?</li><li>What environmental consequences are unintended but plausible?</li><li>What would the environment “say back” to this design?</li><li>What byproducts or external consequences will exist?</li></ul></section><section class="eng-question-group"><h5>External dependencies and resilience</h5><ul><li>What dependencies exist on infrastructure or institutions?</li><li>What happens if those dependencies fail?</li><li>What resilience is required under environmental stress?</li><li>What dependencies on infrastructure or institutions are hidden?</li><li>What resilience mechanisms are needed?</li></ul></section><section class="eng-question-group"><h5>Indirect stakeholders and burden shifting</h5><ul><li>
+      Which stakeholders are affected indirectly through environmental
+      interaction?
+    </li><li>Does the system shift burdens onto others?</li><li>Who is affected even though they do not use the system?</li></ul></section></div></div><div class="eng-block eng-case" data-stage="09 / 12" id="environmental-view--case-2"><h4 class="eng-block-title" data-stage="09 / 12" id="environmental-view--case-study-dependencies-and-consequences">Case study · Dependencies and consequences</h4><p data-source-block="105">
+    For the shuttle system; heavy rain may reduce sensor performance, snow may
+    obscure lane markings, dense class-change pedestrian surges may create
+    stop-and-go traffic, charging stations may overload local electrical
+    infrastructure, shuttle routes may alter pedestrian behavior in ways that
+    create new hazards, nearby dorm residents may experience noise at night, or
+    students may overtrust automation and behave less cautiously.
+  </p><p data-source-block="106">
+    This is why the environmental view deserves to stand beside the operational,
+    functional, and physical views.
+  </p><nav aria-label="Case study navigation" class="eng-case-nav"><span class="eng-nav-label">Case study navigation</span><a href="#physical-view--case-1">← Physical View</a><a href="#eng-case-index">Case study index</a><a href="#integrated-system-model--case-1">Integrated System Model →</a></nav></div><nav aria-label="Chapter navigation" class="eng-chapter-nav"><span class="eng-nav-label">Chapter navigation</span><a class="eng-view-link" href="#physical-view" style="--eng-view-accent:#b28b54">← Physical View</a><a href="#eng-contents">↑ Contents</a><a href="#integrated-system-model">Integrated System Model →</a></nav></section><section class="eng-chapter eng-stage"><h3 class="eng-chapter-heading" data-chapter="12" data-source-block="107" data-stage="Stage 10 of 12" id="integrated-system-model">Integrated System Model</h3><div class="eng-block eng-concept"><h4 class="eng-block-title" id="integrated-system-model--purpose">Purpose</h4><p data-source-block="108">
+    The integrated system model brings the views together into one coherent
+    representation. It is where traceability, consistency, and
+    architecture-level reasoning happen. Without integration, teams end up with
+    disconnected artifacts: scenarios that do not match requirements, functions
+    that do not map cleanly to physical elements, environmental constraints that
+    are noticed too late, and designs that satisfy no one well.
+  </p></div><div class="eng-block eng-guidance"><h4 class="eng-block-title" id="integrated-system-model--engineering-guidance-shared-understanding-and-traceability">Engineering guidance · Shared understanding and traceability</h4><p data-source-block="109">
+    A systems engineer should think of the integrated model as a shared
+    understanding structure. It may be formal or semi-formal, but it should
+    connect needs, stakeholders, requirements, views, interfaces, assumptions,
+    and design decisions.
+  </p></div><figure class="eng-framework-figure" data-added-phase="4"><a href="img/system-traceability.svg" rel="noopener" target="_blank"><img alt="Traceability from needs to verification, with cross-cutting environmental constraints." decoding="async" loading="lazy" src="img/system-traceability.svg"/></a><figcaption>Framework 5 · Illustrative integration and traceability relationships. On small screens, scroll the diagram horizontally; select it to open the SVG.</figcaption></figure><div class="eng-block eng-everyday"><h4 class="eng-block-title" id="integrated-system-model--application-beyond-engineering">Application beyond engineering</h4><p data-source-block="110">
+    In ordinary life, integration means ensuring that plans are coherent rather
+    than fragmented. Someone may have budget spreadsheets, schedules, goals, and
+    household preferences, but unless they fit together, they do not form a
+    working system.
+  </p></div><div class="eng-block eng-questions"><h4 class="eng-block-title" id="integrated-system-model--guiding-questions">Guiding questions</h4><div class="eng-question-groups" data-source-block="111"><section class="eng-question-group"><h5>Alignment and traceability</h5><ul><li>
+      Do the operational, functional, physical, and environmental views align?
+    </li><li>Are requirements traceable to stakeholders and needs?</li><li>Are functions traceable to operational scenarios?</li><li>Are physical elements traceable to functions?</li><li>Are environmental constraints reflected in the design?</li><li>Are there contradictions across views?</li></ul></section><section class="eng-question-group"><h5>Assumptions, evidence, and decisions</h5><ul><li>What assumptions are shared across the model?</li><li>What decisions are still unresolved?</li><li>
+      What parts of the model are evidence-backed and what parts are
+      speculative?
+    </li><li>What is missing from the current model?</li></ul></section><section class="eng-question-group"><h5>Couplings, interfaces, failures, and lifecycle</h5><ul><li>Where are the most sensitive couplings?</li><li>Are interfaces consistently defined?</li><li>Are failure modes represented?</li><li>Are lifecycle concerns integrated or isolated?</li></ul></section><section class="eng-question-group"><h5>Model uses and communication</h5><ul><li>Can the model support trade studies?</li><li>Can the model support communication across disciplines?</li><li>Does the model help decision-makers understand consequences?</li><li>Is the model understandable to the people who need to use it?</li></ul></section><section class="eng-question-group"><h5>Change management and learning</h5><ul><li>Can the model support change management?</li><li>Can the model be updated as learning occurs?</li></ul></section></div></div><div class="eng-block eng-case" data-stage="10 / 12" id="integrated-system-model--case-1"><h4 class="eng-block-title" data-stage="10 / 12" id="integrated-system-model--running-case-study-integrated-campus-mobility-model">Running case study · Integrated campus mobility model</h4><div aria-label="Stage 10 of 12" class="eng-stage-progress"><a aria-label="Stage 1: Need / Opportunity" class="is-done" href="#need-opportunity--case-1" title="Stage 1: Need / Opportunity">1</a><a aria-label="Stage 2: Stakeholders" class="is-done" href="#stakeholders--case-1" title="Stage 2: Stakeholders">2</a><a aria-label="Stage 3: Requirements" class="is-done" href="#requirements--case-1" title="Stage 3: Requirements">3</a><a aria-label="Stage 4: Concept Selection" class="is-done" href="#concept-selection--case-1" title="Stage 4: Concept Selection">4</a><a aria-label="Stage 5: Context &amp; Boundary Definition" class="is-done" href="#context-boundary-definition--case-1" title="Stage 5: Context &amp; Boundary Definition">5</a><a aria-label="Stage 6: Operational View" class="is-done" href="#operational-view--case-1" title="Stage 6: Operational View">6</a><a aria-label="Stage 7: Functional View" class="is-done" href="#functional-view--case-1" title="Stage 7: Functional View">7</a><a aria-label="Stage 8: Physical View" class="is-done" href="#physical-view--case-1" title="Stage 8: Physical View">8</a><a aria-label="Stage 9: Environmental View" class="is-done" href="#environmental-view--case-1" title="Stage 9: Environmental View">9</a><a aria-current="step" aria-label="Stage 10: Integrated System Model" class="is-current" href="#integrated-system-model--case-1" title="Stage 10: Integrated System Model">10</a><a aria-label="Stage 11: Detailed Design" class="is-future" href="#detailed-design--case-1" title="Stage 11: Detailed Design">11</a><a aria-label="Stage 12: Verification, Validation, Learning, and Evolution" class="is-future" href="#verification-validation-learning-and-evolution--case-1" title="Stage 12: Verification, Validation, Learning, and Evolution">12</a></div><p data-source-block="112">
+    For the shuttle project, the integrated model would connect student mobility
+    needs, stakeholder priorities, operational scenarios like peak travel and
+    emergency interruption, functions like route planning and safe stop,
+    physical components like sensors and batteries, environmental factors like
+    weather and pedestrian density, and verification plans for testing safety
+    and accessibility. That coherence is the difference between a pile of
+    diagrams and a system architecture.
+  </p><nav aria-label="Case study navigation" class="eng-case-nav"><span class="eng-nav-label">Case study navigation</span><a href="#environmental-view--case-1">← Environmental View</a><a href="#eng-case-index">Case study index</a><a href="#detailed-design--case-1">Detailed Design →</a></nav></div><nav aria-label="Chapter navigation" class="eng-chapter-nav"><span class="eng-nav-label">Chapter navigation</span><a class="eng-view-link" href="#environmental-view" style="--eng-view-accent:#a6768b">← Environmental View</a><a href="#eng-contents">↑ Contents</a><a href="#detailed-design">Detailed Design →</a></nav></section><section class="eng-chapter eng-stage"><h3 class="eng-chapter-heading" data-chapter="13" data-source-block="113" data-stage="Stage 11 of 12" id="detailed-design">Detailed Design</h3><div class="eng-block eng-concept"><h4 class="eng-block-title" id="detailed-design--purpose">Purpose</h4><p data-source-block="114">
+    Detailed design translates the architecture into specific realizable
+    elements. This includes subsystem specifications, software design, hardware
+    selection, interface control details, implementation preparation, and
+    verification planning.
+  </p></div><div class="eng-block eng-guidance"><h4 class="eng-block-title" id="detailed-design--engineering-guidance-realizing-architecture">Engineering guidance · Realizing architecture</h4><p data-source-block="115">
+    A systems engineer at this stage still keeps the larger system in view.
+    Detailed design is not permission to forget why the system exists. Instead,
+    it is the stage at which architecture becomes actionable without losing
+    traceability back to need and context.
+  </p></div><div class="eng-block eng-case" data-stage="11 / 12" id="detailed-design--case-1"><h4 class="eng-block-title" data-stage="11 / 12" id="detailed-design--running-case-study-campus-mobility">Running case study · Campus mobility</h4><div aria-label="Stage 11 of 12" class="eng-stage-progress"><a aria-label="Stage 1: Need / Opportunity" class="is-done" href="#need-opportunity--case-1" title="Stage 1: Need / Opportunity">1</a><a aria-label="Stage 2: Stakeholders" class="is-done" href="#stakeholders--case-1" title="Stage 2: Stakeholders">2</a><a aria-label="Stage 3: Requirements" class="is-done" href="#requirements--case-1" title="Stage 3: Requirements">3</a><a aria-label="Stage 4: Concept Selection" class="is-done" href="#concept-selection--case-1" title="Stage 4: Concept Selection">4</a><a aria-label="Stage 5: Context &amp; Boundary Definition" class="is-done" href="#context-boundary-definition--case-1" title="Stage 5: Context &amp; Boundary Definition">5</a><a aria-label="Stage 6: Operational View" class="is-done" href="#operational-view--case-1" title="Stage 6: Operational View">6</a><a aria-label="Stage 7: Functional View" class="is-done" href="#functional-view--case-1" title="Stage 7: Functional View">7</a><a aria-label="Stage 8: Physical View" class="is-done" href="#physical-view--case-1" title="Stage 8: Physical View">8</a><a aria-label="Stage 9: Environmental View" class="is-done" href="#environmental-view--case-1" title="Stage 9: Environmental View">9</a><a aria-label="Stage 10: Integrated System Model" class="is-done" href="#integrated-system-model--case-1" title="Stage 10: Integrated System Model">10</a><a aria-current="step" aria-label="Stage 11: Detailed Design" class="is-current" href="#detailed-design--case-1" title="Stage 11: Detailed Design">11</a><a aria-label="Stage 12: Verification, Validation, Learning, and Evolution" class="is-future" href="#verification-validation-learning-and-evolution--case-1" title="Stage 12: Verification, Validation, Learning, and Evolution">12</a></div><p data-source-block="116">
+    In the shuttle example, detailed design includes braking system
+    specifications, obstacle detection thresholds, charging hardware
+    configuration, route management software, user interface details,
+    maintenance workflows, and verification procedures.
+  </p><nav aria-label="Case study navigation" class="eng-case-nav"><span class="eng-nav-label">Case study navigation</span><a href="#integrated-system-model--case-1">← Integrated System Model</a><a href="#eng-case-index">Case study index</a><a href="#verification-validation-learning-and-evolution--case-1">Verification, Validation, Learning, and Evolution →</a></nav></div><div class="eng-block eng-everyday"><h4 class="eng-block-title" id="detailed-design--application-beyond-engineering">Application beyond engineering</h4><p data-source-block="117">
+    In daily life, detailed design corresponds to turning a plan into actionable
+    specifics: choosing vendors, setting schedules, buying materials, drafting
+    contracts, defining exact steps. You might ask:
+  </p></div><div class="eng-block eng-questions"><h4 class="eng-block-title" id="detailed-design--guiding-questions">Guiding questions</h4><div class="eng-question-groups" data-source-block="118"><section class="eng-question-group"><h5>Specifications, interfaces, and limits</h5><ul><li>What detailed subsystem designs are required?</li><li>What specifications define acceptable implementation?</li><li>Which interfaces need precise control documentation?</li><li>What tolerances, thresholds, or limits matter?</li></ul></section><section class="eng-question-group"><h5>Testability, safety, and maintainability</h5><ul><li>What testability features should be designed in?</li><li>What maintainability considerations should be embodied now?</li><li>How will detailed design preserve safety and resilience?</li><li>How will verification be supported?</li></ul></section><section class="eng-question-group"><h5>Human factors and implementation coordination</h5><ul><li>What human factors details matter?</li><li>What implementation sequencing is needed?</li><li>What dependencies must be coordinated?</li><li>What documentation must exist for operators and maintainers?</li></ul></section><section class="eng-question-group"><h5>Embodiment risks, assumptions, and flexibility</h5><ul><li>What risks are introduced by detailed embodiment choices?</li><li>What design decisions reduce flexibility unnecessarily?</li><li>What details must remain configurable?</li><li>Which assumptions need confirmation before committing fully?</li><li>What parts of the architecture are still unstable?</li></ul></section><section class="eng-question-group"><h5>Change, lifecycle, and architectural intent</h5><ul><li>How will change requests be managed?</li><li>What lifecycle support needs should be built in now?</li><li>Does the detail still reflect the architecture’s intent?</li></ul></section></div></div><div class="eng-block eng-case" data-stage="11 / 12" id="detailed-design--case-2"><h4 class="eng-block-title" data-stage="11 / 12" id="detailed-design--case-study-design-details">Case study · Design details</h4><p data-source-block="119">
+    For the shuttle system, detailed design may determine exact sensor
+    placement, alert timing for operator monitoring, app interface for
+    wheelchair-accessible requests, charger connector specifications, service
+    intervals and access panels, and fallback logic when localization confidence
+    drops. The systems engineer helps ensure that these choices remain
+    consistent with stakeholder needs and system context.
+  </p><nav aria-label="Case study navigation" class="eng-case-nav"><span class="eng-nav-label">Case study navigation</span><a href="#integrated-system-model--case-1">← Integrated System Model</a><a href="#eng-case-index">Case study index</a><a href="#verification-validation-learning-and-evolution--case-1">Verification, Validation, Learning, and Evolution →</a></nav></div><nav aria-label="Chapter navigation" class="eng-chapter-nav"><span class="eng-nav-label">Chapter navigation</span><a href="#integrated-system-model">← Integrated System Model</a><a href="#eng-contents">↑ Contents</a><a href="#verification-validation-learning-and-evolution">Verification, Validation, Learning, and Evolution →</a></nav></section><section class="eng-chapter eng-stage"><h3 class="eng-chapter-heading" data-chapter="14" data-source-block="120" data-stage="Stage 12 of 12" id="verification-validation-learning-and-evolution">
+    Verification, Validation, Learning, and Evolution
+  </h3><div class="eng-block eng-concept"><h4 class="eng-block-title" id="verification-validation-learning-and-evolution--purpose-verification-validation-and-learning">Purpose · Verification, validation, and learning</h4><p data-source-block="121">
+    This final process step closes the loop. Verification asks whether the
+    system was built right. Validation asks whether the right system was built.
+    Learning and evolution recognize that real systems live in changing
+    environments and must be refined over time. A systems engineer should never
+    see this phase as a mere final test gate. It is a source of learning that
+    can send the team back to requirements, concepts, views, or even the
+    original need framing.
+  </p></div><div class="eng-block eng-case" data-stage="12 / 12" id="verification-validation-learning-and-evolution--case-1"><h4 class="eng-block-title" data-stage="12 / 12" id="verification-validation-learning-and-evolution--running-case-study-campus-mobility">Running case study · Campus mobility</h4><div aria-label="Stage 12 of 12" class="eng-stage-progress"><a aria-label="Stage 1: Need / Opportunity" class="is-done" href="#need-opportunity--case-1" title="Stage 1: Need / Opportunity">1</a><a aria-label="Stage 2: Stakeholders" class="is-done" href="#stakeholders--case-1" title="Stage 2: Stakeholders">2</a><a aria-label="Stage 3: Requirements" class="is-done" href="#requirements--case-1" title="Stage 3: Requirements">3</a><a aria-label="Stage 4: Concept Selection" class="is-done" href="#concept-selection--case-1" title="Stage 4: Concept Selection">4</a><a aria-label="Stage 5: Context &amp; Boundary Definition" class="is-done" href="#context-boundary-definition--case-1" title="Stage 5: Context &amp; Boundary Definition">5</a><a aria-label="Stage 6: Operational View" class="is-done" href="#operational-view--case-1" title="Stage 6: Operational View">6</a><a aria-label="Stage 7: Functional View" class="is-done" href="#functional-view--case-1" title="Stage 7: Functional View">7</a><a aria-label="Stage 8: Physical View" class="is-done" href="#physical-view--case-1" title="Stage 8: Physical View">8</a><a aria-label="Stage 9: Environmental View" class="is-done" href="#environmental-view--case-1" title="Stage 9: Environmental View">9</a><a aria-label="Stage 10: Integrated System Model" class="is-done" href="#integrated-system-model--case-1" title="Stage 10: Integrated System Model">10</a><a aria-label="Stage 11: Detailed Design" class="is-done" href="#detailed-design--case-1" title="Stage 11: Detailed Design">11</a><a aria-current="step" aria-label="Stage 12: Verification, Validation, Learning, and Evolution" class="is-current" href="#verification-validation-learning-and-evolution--case-1" title="Stage 12: Verification, Validation, Learning, and Evolution">12</a></div><p data-source-block="122">
+    In the shuttle example, testing may reveal that students do not use the
+    system as expected, that weather disrupts sensor reliability, that
+    maintenance costs are higher than anticipated, or that accessibility
+    features need redesign. Those findings are not annoyances; they are
+    essential knowledge.
+  </p><nav aria-label="Case study navigation" class="eng-case-nav"><span class="eng-nav-label">Case study navigation</span><a href="#detailed-design--case-1">← Detailed Design</a><a href="#eng-case-index">Case study index</a></nav></div><div class="eng-block eng-everyday"><h4 class="eng-block-title" id="verification-validation-learning-and-evolution--application-beyond-engineering">Application beyond engineering</h4><p data-source-block="123">
+    In ordinary life, learning and evolution are what separate rigid plans from
+    adaptive ones. People who treat plans as fixed often fail when reality
+    changes. Systems thinking expects iteration. Some questions for
+    Verification, Validation, Learning, and Evolution are:
+  </p></div><div class="eng-block eng-questions"><h4 class="eng-block-title" id="verification-validation-learning-and-evolution--guiding-questions">Guiding questions</h4><div class="eng-question-groups" data-source-block="124"><section class="eng-question-group"><h5>Requirements, needs, and assumptions</h5><ul><li>Did the implementation satisfy the specified requirements?</li><li>Did the system actually meet stakeholder needs?</li><li>What assumptions were validated?</li><li>What assumptions failed?</li><li>What evidence supports current confidence?</li><li>Where does uncertainty remain?</li></ul></section><section class="eng-question-group"><h5>Real-world performance and consequences</h5><ul><li>What did testing reveal about performance under real conditions?</li><li>What did operation reveal about user behavior?</li><li>What environmental interactions were underestimated?</li><li>What maintenance realities emerged?</li><li>What unexpected side effects occurred?</li></ul></section><section class="eng-question-group"><h5>Revisiting requirements, concepts, and views</h5><ul><li>Which requirements need refinement?</li><li>Which concepts should be revisited?</li><li>Which views need correction?</li><li>What did the team learn about the original problem itself?</li></ul></section><section class="eng-question-group"><h5>Change, evolution, and future projects</h5><ul><li>What should be changed immediately?</li><li>What should be changed in the next lifecycle phase?</li><li>How does the system need to evolve over time?</li><li>What can be generalized for future projects?</li><li>What should be retired or replaced?</li></ul></section></div></div><div class="eng-block eng-case" data-stage="12 / 12" id="verification-validation-learning-and-evolution--case-2"><h4 class="eng-block-title" data-stage="12 / 12" id="verification-validation-learning-and-evolution--case-study-learning-from-the-pilot">Case study · Learning from the pilot</h4><p data-source-block="125">
+    Perhaps pilot testing shows that students value predictability more than
+    flexibility. The team may shift from on-demand pods to fixed routes. Or
+    perhaps the university discovers that the shuttle works well physically but
+    creates crowding near certain dorms. The environmental and operational views
+    would need revision. That is not failure. That is systems engineering doing
+    its job.
+  </p><nav aria-label="Case study navigation" class="eng-case-nav"><span class="eng-nav-label">Case study navigation</span><a href="#detailed-design--case-1">← Detailed Design</a><a href="#eng-case-index">Case study index</a></nav></div><nav aria-label="Chapter navigation" class="eng-chapter-nav"><span class="eng-nav-label">Chapter navigation</span><a href="#detailed-design">← Detailed Design</a><a href="#eng-contents">↑ Contents</a><a href="#big-picture">Big Picture →</a></nav></section></section><section class="eng-part" id="eng-part-4"><h2 class="eng-part-heading" data-part="Part IV" data-source-block="126" id="cross-cutting-systems-thinking-lenses">
+    Cross-cutting systems thinking lenses
+  </h2><div class="eng-lens-overview" data-added-phase="4"><div><h5><a href="#big-picture">Big Picture</a></h5><p>Mission, value, and wider context</p></div><div><h5><a href="#generic">Generic</a></h5><p>Analogies and reusable patterns</p></div><div><h5><a href="#continuum">Continuum</a></h5><p>Gradients and trade spaces</p></div><div><h5><a href="#temporal">Temporal</a></h5><p>Lifecycle, evolution, and sustainment</p></div><div><h5><a href="#quantitative">Quantitative</a></h5><p>Measurement and comparison</p></div><div><h5><a href="#scientific">Scientific</a></h5><p>Hypotheses, evidence, and testing</p></div><div><h5><a href="#environmental-lens">Environmental</a></h5><p>Dependencies and unintended consequences</p></div><div class="eng-lens-note">Applicable throughout the entire process</div></div><p data-source-block="127">
+    The views describe what the system is from different architectural angles.
+    The lenses describe how the systems engineer thinks while moving through the
+    process and views. These lenses are cross-cutting because they apply
+    everywhere. A systems engineer should not use these once and move on. They
+    should repeatedly ask them across needs, stakeholders, requirements,
+    concepts, views, design, and learning. Ordinary people also benefit from
+    these lenses. They improve decision quality by forcing more complete
+    thinking.
+  </p><section class="eng-chapter"><h3 class="eng-chapter-heading" data-chapter="15" data-source-block="128" id="big-picture">Big Picture</h3><div class="eng-block eng-concept"><h4 class="eng-block-title" id="big-picture--lens-and-purpose">Lens and purpose</h4><p data-source-block="129">
+    Big-picture thinking keeps the system connected to its larger mission,
+    value, and broader context. It prevents local optimization from undermining
+    system purpose.
+  </p></div><div class="eng-block eng-questions"><h4 class="eng-block-title" id="big-picture--guiding-questions">Guiding questions</h4><div class="eng-question-groups" data-source-block="130"><section class="eng-question-group"><h5>Purpose and wider context</h5><ul><li>What larger purpose does this system serve?</li><li>What system-of-systems is it part of?</li><li>What wider context shapes its meaning?</li><li>What broader mission must not be lost?</li></ul></section><section class="eng-question-group"><h5>Whole-system success and values</h5><ul><li>Are we optimizing a subsystem at the expense of the whole?</li><li>What would success look like from the highest level?</li><li>What higher-level values are at stake?</li></ul></section></div></div><div class="eng-block eng-case"><h4 class="eng-block-title" id="big-picture--running-case-study-campus-mobility">Running case study · Campus mobility</h4><p data-source-block="131">
+    The shuttle is not just a vehicle system. It is part of campus mobility,
+    accessibility, sustainability, and student experience.
+  </p></div><nav aria-label="Chapter navigation" class="eng-chapter-nav"><span class="eng-nav-label">Chapter navigation</span><a href="#verification-validation-learning-and-evolution">← Verification, Validation, Learning, and Evolution</a><a href="#eng-contents">↑ Contents</a><a href="#generic">Generic →</a></nav></section><section class="eng-chapter"><h3 class="eng-chapter-heading" data-chapter="16" data-source-block="132" id="generic">Generic</h3><div class="eng-block eng-concept"><h4 class="eng-block-title" id="generic--lens-and-purpose">Lens and purpose</h4><p data-source-block="133">
+    The generic lens looks for analogies, comparable systems, patterns, and
+    reusable architecture ideas. It prevents reinventing everything from
+    scratch.
+  </p></div><div class="eng-block eng-questions"><h4 class="eng-block-title" id="generic--guiding-questions">Guiding questions</h4><div class="eng-question-groups" data-source-block="134"><section class="eng-question-group"><h5>Analogues and reference models</h5><ul><li>What similar systems exist?</li><li>What analogous architectures are relevant?</li><li>What reference models can we borrow from?</li><li>What categories does this system belong to?</li></ul></section><section class="eng-question-group"><h5>Proven patterns and known failures</h5><ul><li>What patterns are proven?</li><li>What failure modes are already known from related systems?</li></ul></section></div></div><div class="eng-block eng-case"><h4 class="eng-block-title" id="generic--running-case-study-campus-mobility">Running case study · Campus mobility</h4><p data-source-block="135">
+    Airport people-movers, warehouse AGVs, public microtransit systems,
+    theme-park autonomous vehicles, and fleet logistics platforms all offer
+    lessons for the shuttle example.
+  </p></div><nav aria-label="Chapter navigation" class="eng-chapter-nav"><span class="eng-nav-label">Chapter navigation</span><a href="#big-picture">← Big Picture</a><a href="#eng-contents">↑ Contents</a><a href="#continuum">Continuum →</a></nav></section><section class="eng-chapter"><h3 class="eng-chapter-heading" data-chapter="17" data-source-block="136" id="continuum">Continuum</h3><div class="eng-block eng-concept"><h4 class="eng-block-title" id="continuum--lens-and-purpose">Lens and purpose</h4><p data-source-block="137">
+    The continuum lens resists false binaries. Many system choices are not
+    either/or but ranges, gradients, option space, and trade spaces.
+  </p></div><div class="eng-block eng-questions"><h4 class="eng-block-title" id="continuum--guiding-questions">Guiding questions</h4><div class="eng-question-groups" data-source-block="138"><section class="eng-question-group"><h5>Gradients and alternatives</h5><ul><li>What decisions are being framed too simplistically?</li><li>What variables can vary gradually rather than absolutely?</li><li>What partial or hybrid solutions are possible?</li><li>Where can the system operate at different maturity levels?</li></ul></section><section class="eng-question-group"><h5>Trade spaces and joint optimization</h5><ul><li>What trade spaces exist?</li><li>What dimensions should be optimized jointly rather than separately?</li></ul></section></div></div><div class="eng-block eng-case"><h4 class="eng-block-title" id="continuum--running-case-study-campus-mobility">Running case study · Campus mobility</h4><p data-source-block="139">
+    In the shuttle example, Autonomy is not just manual or fully autonomous.
+    Routes can be fixed, semi-flexible, or on-demand. Human supervision can vary
+    by deployment phase.
+  </p></div><nav aria-label="Chapter navigation" class="eng-chapter-nav"><span class="eng-nav-label">Chapter navigation</span><a href="#generic">← Generic</a><a href="#eng-contents">↑ Contents</a><a href="#temporal">Temporal →</a></nav></section><section class="eng-chapter"><h3 class="eng-chapter-heading" data-chapter="18" data-source-block="140" id="temporal">Temporal</h3><div class="eng-block eng-concept"><h4 class="eng-block-title" id="temporal--lens-and-purpose">Lens and purpose</h4><p data-source-block="141">
+    The temporal lens emphasizes lifecycle, phasing, evolution, sustainment, and
+    obsolescence. Systems live through time; they are not frozen objects.
+  </p></div><div class="eng-block eng-questions"><h4 class="eng-block-title" id="temporal--guiding-questions">Guiding questions</h4><div class="eng-question-groups" data-source-block="142"><section class="eng-question-group"><h5>Entry, scaling, and operation</h5><ul><li>How does the system enter service?</li><li>How will it scale?</li><li>What phases of operation matter?</li></ul></section><section class="eng-question-group"><h5>Change and degradation</h5><ul><li>What degrades over time?</li><li>What changes in stakeholder needs are likely?</li><li>What technological obsolescence risks exist?</li></ul></section><section class="eng-question-group"><h5>Maintenance and end of life</h5><ul><li>How will maintenance and upgrades occur?</li><li>What does retirement or replacement look like?</li></ul></section></div></div><div class="eng-block eng-case"><h4 class="eng-block-title" id="temporal--running-case-study-campus-mobility">Running case study · Campus mobility</h4><p data-source-block="143">
+    A pilot fleet may later expand campus-wide. Batteries age. Campus routes
+    change. Student demand shifts. Regulatory expectations may tighten.
+  </p></div><nav aria-label="Chapter navigation" class="eng-chapter-nav"><span class="eng-nav-label">Chapter navigation</span><a href="#continuum">← Continuum</a><a href="#eng-contents">↑ Contents</a><a href="#quantitative">Quantitative →</a></nav></section><section class="eng-chapter"><h3 class="eng-chapter-heading" data-chapter="19" data-source-block="144" id="quantitative">Quantitative</h3><div class="eng-block eng-concept"><h4 class="eng-block-title" id="quantitative--lens-and-purpose">Lens and purpose</h4><p data-source-block="145">
+    The quantitative lens asks what can be measured, bounded, compared, and
+    prioritized. It brings rigor to trade studies and performance reasoning.
+  </p></div><div class="eng-block eng-questions"><h4 class="eng-block-title" id="quantitative--guiding-questions">Guiding questions</h4><div class="eng-question-groups" data-source-block="146"><section class="eng-question-group"><h5>Measures, thresholds, and margins</h5><ul><li>What measures of effectiveness matter?</li><li>What thresholds define acceptable performance?</li><li>What margins are needed?</li><li>What trade metrics matter most?</li></ul></section><section class="eng-question-group"><h5>Uncertainty, evidence, and data</h5><ul><li>What uncertainties must be quantified?</li><li>Which claims are still vague and need numbers?</li><li>What data would support better decisions?</li></ul></section></div></div><div class="eng-block eng-case"><h4 class="eng-block-title" id="quantitative--running-case-study-campus-mobility">Running case study · Campus mobility</h4><p data-source-block="147">
+    In the shuttle example, relevant measures and metrics might be average wait
+    time, uptime, safety incidents, cost per passenger-mile, utilization rate,
+    charging turnaround time, accessibility fulfillment rate.
+  </p></div><nav aria-label="Chapter navigation" class="eng-chapter-nav"><span class="eng-nav-label">Chapter navigation</span><a href="#temporal">← Temporal</a><a href="#eng-contents">↑ Contents</a><a href="#scientific">Scientific →</a></nav></section><section class="eng-chapter"><h3 class="eng-chapter-heading" data-chapter="20" data-source-block="148" id="scientific">Scientific</h3><div class="eng-block eng-concept"><h4 class="eng-block-title" id="scientific--lens-and-purpose">Lens and purpose</h4><p data-source-block="149">
+    The scientific lens emphasizes hypotheses, evidence, modeling, experiment,
+    and validation. It reminds the systems engineer that uncertain claims
+    require testing.
+  </p></div><div class="eng-block eng-questions"><h4 class="eng-block-title" id="scientific--guiding-questions">Guiding questions</h4><div class="eng-question-groups" data-source-block="150"><section class="eng-question-group"><h5>Assumptions and evidence</h5><ul><li>What assumptions are we making?</li><li>Which assumptions are uncertain?</li><li>What evidence currently supports them?</li></ul></section><section class="eng-question-group"><h5>Models, experiments, and evaluation</h5><ul><li>What simulations or experiments would reduce uncertainty?</li><li>What should be prototyped?</li><li>What model is needed to test feasibility?</li><li>How will we know whether the concept really works?</li></ul></section></div></div><div class="eng-block eng-case"><h4 class="eng-block-title" id="scientific--running-case-study-campus-mobility">Running case study · Campus mobility</h4><p data-source-block="151">
+    In the shuttle example, you can ask: Do students actually prefer on-demand
+    service? Can the perception stack handle dense campus crossings? Does
+    weather significantly degrade performance? These are empirical questions.
+  </p></div><nav aria-label="Chapter navigation" class="eng-chapter-nav"><span class="eng-nav-label">Chapter navigation</span><a href="#quantitative">← Quantitative</a><a href="#eng-contents">↑ Contents</a><a href="#environmental-lens">Environmental Lens →</a></nav></section><section class="eng-chapter"><h3 class="eng-chapter-heading" data-chapter="21" data-source-block="152" id="environmental-lens">Environmental Lens</h3><div class="eng-block eng-concept"><h4 class="eng-block-title" id="environmental-lens--lens-and-purpose">Lens and purpose</h4><p data-source-block="153">
+    The environmental lens keeps the engineer alert to boundary crossings,
+    external conditions, resilience needs, and unintended consequences.
+  </p></div><div class="eng-block eng-questions"><h4 class="eng-block-title" id="environmental-lens--guiding-questions">Guiding questions</h4><div class="eng-question-groups" data-source-block="154"><section class="eng-question-group"><h5>Flows and external effects</h5><ul><li>What is entering the system from outside?</li><li>What is leaving the system?</li><li>What external side effects may occur?</li><li>Which overlooked stakeholders may be affected?</li></ul></section><section class="eng-question-group"><h5>Dependencies, feasibility, and resilience</h5><ul><li>What dependencies are fragile?</li><li>How does the environment reshape feasibility?</li><li>What disturbances demand resilience?</li></ul></section></div></div><div class="eng-block eng-case"><h4 class="eng-block-title" id="environmental-lens--running-case-study-campus-mobility">Running case study · Campus mobility</h4><p data-source-block="155">
+    The shuttle depends on power infrastructure, road quality, weather
+    tolerance, and social norms. It may also alter pedestrian behavior and
+    campus energy use.
+  </p></div><nav aria-label="Chapter navigation" class="eng-chapter-nav"><span class="eng-nav-label">Chapter navigation</span><a href="#scientific">← Scientific</a><a href="#eng-contents">↑ Contents</a><a href="#evidence-driven-iteration">Evidence-driven iteration →</a></nav></section></section><section class="eng-part" id="eng-part-5"><h2 class="eng-part-heading" data-part="Part V" data-source-block="156" id="iteration-and-feedback-logic">Iteration and feedback logic</h2><figure class="eng-framework-figure" data-added-phase="4"><a href="img/iteration-feedback.svg" rel="noopener" target="_blank"><img alt="Three feedback mechanisms and their implications for reframing." decoding="async" loading="lazy" src="img/iteration-feedback.svg"/></a><figcaption>Framework 6 · Iteration and feedback mechanisms. On small screens, scroll the diagram horizontally; select it to open the SVG.</figcaption></figure><p data-source-block="157">
+    The unified model is not linear. Systems engineering becomes powerful when
+    it accepts that learning changes understanding. Verification may reveal
+    flawed requirements. Environmental analysis may reveal overlooked
+    stakeholders. Concept exploration may reveal that the original problem was
+    wrongly framed. A systems engineer should therefore cultivate disciplined
+    flexibility. The point is not to avoid iteration but to make iteration
+    informed and constructive.
+  </p><section class="eng-chapter"><h3 class="eng-chapter-heading" data-chapter="22" data-source-block="158" id="evidence-driven-iteration">Evidence-driven iteration</h3><div class="eng-block eng-concept"><h4 class="eng-block-title" id="evidence-driven-iteration--mechanism">Mechanism</h4><p data-source-block="159">
+    When testing or analysis reveals mismatch, the engineer revisits earlier
+    steps. That is not backtracking in a negative sense; it is refinement.
+  </p></div><div class="eng-block eng-questions"><h4 class="eng-block-title" id="evidence-driven-iteration--guiding-questions">Guiding questions</h4><div class="eng-question-groups" data-source-block="160"><section class="eng-question-group"><h5>Evidence and assumptions</h5><ul><li>What did evidence confirm?</li><li>What did it disconfirm?</li><li>What environmental assumption was wrong?</li></ul></section><section class="eng-question-group"><h5>Revising requirements and architecture</h5><ul><li>Which requirement needs revision?</li><li>Which scenario was unrealistic?</li><li>Which function is missing or misdefined?</li><li>Which physical choice is not viable?</li></ul></section><section class="eng-question-group"><h5>Timing of changes</h5><ul><li>What should be changed now versus later?</li></ul></section></div></div><div class="eng-block eng-case"><h4 class="eng-block-title" id="evidence-driven-iteration--running-case-study-campus-mobility">Running case study · Campus mobility</h4><p data-source-block="161">
+    For the shuttle, testing reveals that average wait time targets cannot be
+    met with the chosen fleet size. The team must revisit requirements,
+    operational assumptions, and possibly concept selection.
+  </p></div><nav aria-label="Chapter navigation" class="eng-chapter-nav"><span class="eng-nav-label">Chapter navigation</span><a href="#environmental-lens">← Environmental Lens</a><a href="#eng-contents">↑ Contents</a><a href="#environment-driven-reframing">Environment-driven reframing →</a></nav></section><section class="eng-chapter"><h3 class="eng-chapter-heading" data-chapter="23" data-source-block="162" id="environment-driven-reframing">Environment-driven reframing</h3><div class="eng-block eng-concept"><h4 class="eng-block-title" id="environment-driven-reframing--mechanism">Mechanism</h4><p data-source-block="163">
+    Sometimes environmental discovery is so important that it changes the
+    problem itself.
+  </p></div><div class="eng-block eng-questions"><h4 class="eng-block-title" id="environment-driven-reframing--guiding-questions">Guiding questions</h4><div class="eng-question-groups" data-source-block="164"><section class="eng-question-group"><h5>Stakeholders and external consequences</h5><ul><li>Did environmental analysis reveal overlooked stakeholders?</li><li>Did it reveal unacceptable byproducts?</li><li>Did it reveal shifted burdens or inequities?</li></ul></section><section class="eng-question-group"><h5>Dependencies and environmental viability</h5><ul><li>Did it reveal dependency on unavailable infrastructure?</li><li>Did it reveal environmental conditions that invalidate the concept?</li></ul></section><section class="eng-question-group"><h5>Reframing the problem</h5><ul><li>Does the original problem need to be redefined?</li></ul></section></div></div><div class="eng-block eng-case"><h4 class="eng-block-title" id="environment-driven-reframing--running-case-study-campus-mobility">Running case study · Campus mobility</h4><p data-source-block="165">
+    Suppose the campus power infrastructure cannot support charging without
+    major upgrades. The system may need a different deployment concept, vehicle
+    type, or mission scope.
+  </p></div><nav aria-label="Chapter navigation" class="eng-chapter-nav"><span class="eng-nav-label">Chapter navigation</span><a href="#evidence-driven-iteration">← Evidence-driven iteration</a><a href="#eng-contents">↑ Contents</a><a href="#concept-driven-reframing">Concept-driven reframing →</a></nav></section><section class="eng-chapter"><h3 class="eng-chapter-heading" data-chapter="24" data-source-block="166" id="concept-driven-reframing">Concept-driven reframing</h3><div class="eng-block eng-concept"><h4 class="eng-block-title" id="concept-driven-reframing--mechanism">Mechanism</h4><p data-source-block="167">
+    Exploring alternatives can reveal that the original framing was too narrow
+    or too broad.
+  </p></div><div class="eng-block eng-questions"><h4 class="eng-block-title" id="concept-driven-reframing--guiding-questions">Guiding questions</h4><div class="eng-question-groups" data-source-block="168"><section class="eng-question-group"><h5>Reconsidering the need and objective</h5><ul><li>Did concept exploration show that the stated need was misleading?</li><li>Did alternative solutions expose a deeper objective?</li><li>Should we restate the mission?</li></ul></section><section class="eng-question-group"><h5>Hybrid concepts and boundary changes</h5><ul><li>Does a hybrid solution better match the real problem?</li><li>Has the system boundary changed because of the concept?</li></ul></section></div></div><div class="eng-block eng-case"><h4 class="eng-block-title" id="concept-driven-reframing--running-case-study-campus-mobility">Running case study · Campus mobility</h4><p data-source-block="169">
+    The team may realize that the university does not primarily need autonomous
+    transport. It needs coordinated campus mobility, of which shuttles are only
+    one piece.
+  </p></div><nav aria-label="Chapter navigation" class="eng-chapter-nav"><span class="eng-nav-label">Chapter navigation</span><a href="#environment-driven-reframing">← Environment-driven reframing</a><a href="#eng-contents">↑ Contents</a></nav></section></section><section class="eng-conclusion" id="eng-conclusion"><h2 data-source-block="170" id="conclusion">Conclusion</h2><p data-source-block="171">
+    Systems engineering is best understood not as a rigid design procedure and
+    not as a loose style of broad thinking, but as a disciplined combination of
+    both. It is a structured progression from need to architecture to design,
+    continuously strengthened by systems-thinking lenses that prevent
+    narrowness, oversimplification, and blindness to context. Its core process
+    ensures forward movement. Its core views ensure architectural completeness.
+    Its cross-cutting lenses ensure intellectual depth. Its feedback logic
+    ensures learning.
+  </p><p data-source-block="172">
+    For a systems engineer, this model provides both a map and a method. It
+    tells them what to examine, how to question it, how to connect it, and when
+    to revisit it. For an ordinary person, it offers a better way to think
+    through any complex decision: define the real need, identify who matters,
+    clarify constraints, compare alternatives, understand how the system works
+    in life, examine its parts, account for the environment, and stay open to
+    learning.
+  </p><p data-source-block="173">
+    A good system is not merely one that works internally. It is one that solves
+    the right problem, for the right people, in the right context, across time,
+    under real environmental conditions, with consequences that are understood
+    rather than ignored.
+  </p></section></article>
+</article>
+<style id="engineering-phases-1-2-css">
+/* Phase 1: structural hierarchy; original typography and width retained. */
+.ep-post .eng-introduction,.ep-post .eng-part,.ep-post .eng-conclusion {margin:2.25em 0;}
+.ep-post .eng-part-heading {margin-top:2.6em;padding:.85em 0 .55em;border-top:2px solid color-mix(in srgb,currentColor 36%,transparent);font-size:1.65em;}
+.ep-post .eng-part-heading::before {content:attr(data-part);display:block;font-size:.55em;font-weight:700;letter-spacing:.09em;text-transform:uppercase;opacity:.72;margin-bottom:.4em;}
+.ep-post .eng-chapter {margin:2.25em 0;}
+.ep-post .eng-chapter-heading {font-size:1.35em;line-height:1.3;margin:1.6em 0 .7em;padding-bottom:.35em;border-bottom:1px solid color-mix(in srgb,currentColor 20%,transparent);}
+
+.ep-post .eng-stage .eng-chapter-heading::after {content:attr(data-stage);display:block;font-size:.55em;font-weight:600;letter-spacing:.07em;text-transform:uppercase;opacity:.7;margin-top:.45em;}
+.ep-post .ep-toc > ol > li {margin:.65em 0;}
+.ep-post .ep-toc ol ol {list-style:none;margin-left:1.2em;}
+.ep-post .ep-toc ol ol li {margin:.25em 0;}
+/* Phase 2: distinguish content roles while leaving all prose and questions expanded. */
+.ep-post .eng-block {margin:1.15em 0;min-width:0;}
+.ep-post .eng-block-title {font-size:1.03em;line-height:1.35;margin:1.1em 0 .45em;}
+.ep-post .eng-block > :last-child {margin-bottom:0;}
+.ep-post .eng-case,.ep-post .eng-everyday {padding:.75em 1em .95em;border-left:3px solid #648a78;background:color-mix(in srgb,#648a78 8%,transparent);border-radius:0 .35em .35em 0;}
+.ep-post .eng-case .eng-block-title,.ep-post .eng-everyday .eng-block-title {margin-top:0;font-size:.94em;}
+.ep-post .eng-case[data-stage] .eng-block-title::after {content:' · Stage ' attr(data-stage);font-weight:400;font-size:.85em;opacity:.75;}
+.ep-post .eng-everyday {border-left-color:color-mix(in srgb,currentColor 30%,transparent);background:transparent;}
+.ep-post .eng-case blockquote {border:0;padding:0;margin:.6em 0;color:inherit;}
+.ep-post .eng-questions {padding-top:.2em;border-top:1px solid color-mix(in srgb,currentColor 17%,transparent);}
+.ep-post .eng-questions .eng-block-title {margin-top:.7em;}
+.ep-post .eng-guidance .eng-block-title {font-weight:700;}
+.ep-post .eng-process-sequence {padding:.65em .8em;border-left:3px solid color-mix(in srgb,currentColor 30%,transparent);background:color-mix(in srgb,currentColor 4%,transparent);}
+@media(max-width:720px){.ep-post .eng-part-heading{font-size:1.4em}.ep-post .eng-chapter-heading{font-size:1.2em}.ep-post .eng-case,.ep-post .eng-everyday{padding:.6em .75em .8em}}
+</style><style id="eng-phases-3-4">
+/* Phase 3 — thematic question clusters; all content stays expanded. */
+.ep-post .eng-question-meta{font-size:.83em;opacity:.78;margin:.25em 0 .8em;}
+.ep-post .eng-question-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8em;align-items:start;}
+.ep-post .eng-question-group{border:1px solid color-mix(in srgb,currentColor 19%,transparent);border-radius:.5em;padding:.75em .9em;min-width:0;break-inside:avoid;}
+.ep-post .eng-question-group h5,.ep-post .eng-compare h5,.ep-post .eng-lens-overview h5{font-size:1em;line-height:1.35;margin:0 0 .45em;font-weight:700;}
+.ep-post .eng-question-group ul{margin:.25em 0 .15em 1.15em;padding:0;}
+.ep-post .eng-question-group li{margin:.35em 0;}
+/* Phase 4 — scalable supplementary figures and comparison aids. */
+.ep-post .eng-framework-figure{margin:1.35em auto;max-width:760px;}
+.ep-post .eng-framework-figure img{display:block;width:100%;height:auto;border:0;}
+.ep-post .eng-framework-figure a{display:block;text-decoration:none;}
+.ep-post .eng-framework-figure figcaption,.ep-post .eng-figure-tools{font-size:.85em;line-height:1.5;margin:.55em 0;text-align:center;opacity:.85;}
+.ep-post .eng-compare,.ep-post .eng-lens-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8em;margin:1.15em 0;}
+.ep-post .eng-compare>div,.ep-post .eng-lens-overview>div{border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:.5em;padding:.8em .95em;}
+.ep-post .eng-compare p,.ep-post .eng-lens-overview p{margin:.35em 0;}
+.ep-post .eng-small,.ep-post .eng-lens-note{font-size:.85em;opacity:.8;}
+.ep-post .eng-lens-note{display:flex;align-items:center;justify-content:center;text-align:center;}
+html[data-cta-theme=dark] .ep-post .eng-framework-figure img{color-scheme:dark;}
+html[data-cta-theme=light] .ep-post .eng-framework-figure img{color-scheme:light;}
+@media(max-width:720px){.ep-post .eng-question-groups,.ep-post .eng-compare,.ep-post .eng-lens-overview{grid-template-columns:1fr;}.ep-post .eng-framework-figure{margin:1em 0;}.ep-post .eng-question-group{padding:.65em .75em;}}
+
+@media(min-width:721px){.ep-post .eng-question-group:last-child:nth-child(odd){grid-column:1/-1;}}
+@media(max-width:720px){.ep-post .eng-framework-figure a{overflow-x:auto;max-width:100%;}.ep-post .eng-framework-figure img{min-width:560px;max-width:none;width:100%;}}
+</style><style id="eng-phases-5-6">
+/* Phases 5–6 — reference navigation and full-width academic typography. */
+.ep-post {width:min(100%,1120px);max-width:1120px;padding-inline:clamp(16px,2.5vw,32px);font-family:system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;font-size:1.075rem;line-height:1.72;}
+.ep-post article {width:100%;max-width:none;min-width:0;margin:0;padding:0;}
+.ep-post p,.ep-post blockquote {max-width:none;}
+.ep-post :is(h1,h2,h3,h4,h5,h6,summary,nav,.eng-question-meta,.eng-stage-progress,.eng-figure-tools,figcaption) {font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+.ep-post h1 {font-size:2.7rem;line-height:1.15;}
+.ep-post h2 {font-size:1.7rem;line-height:1.25;}
+.ep-post .eng-part-heading {font-size:1.8rem;}
+.ep-post .eng-chapter-heading {font-size:1.4rem;}
+.ep-post .eng-block-title {font-size:1.02rem;}
+.ep-post .eng-question-group h5,.ep-post .eng-compare h5,.ep-post .eng-lens-overview h5 {font-size:.94rem;}
+.ep-post .eng-case,.ep-post .eng-everyday {padding:.8em 1em 1em;}
+.ep-post .eng-question-groups {gap:12px;}
+.ep-post .eng-question-group {padding:.8em .95em;}
+.ep-post .eng-framework-figure {max-width:800px;}
+.ep-post .eng-toc-part-details {border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent);padding:.45em 0;}
+.ep-post .eng-toc-part-details>summary {font-weight:650;cursor:pointer;padding:.3em 0;}
+.ep-post .eng-toc-part-body {padding:.1em 0 .4em 1.3em;}
+.ep-post .eng-toc-part-body>a {font-size:.83em;opacity:.82;}
+.ep-post .eng-toc-chapters,.ep-post .eng-toc-subsections {list-style:none;margin:.35em 0 .5em;padding:0;}
+.ep-post .eng-toc-chapters>li {margin:.45em 0;}
+.ep-post .eng-toc-chapters details,.ep-post .eng-toc-intro details {margin:.15em 0 .3em 1.05em;font-size:.83em;}
+.ep-post .eng-toc-chapters details summary,.ep-post .eng-toc-intro details summary {cursor:pointer;opacity:.82;}
+.ep-post .eng-toc-subsections {padding-left:1.2em;border-left:1px solid color-mix(in srgb,currentColor 18%,transparent);}
+.ep-post .eng-toc-subsections li {margin:.2em 0;}
+.ep-post .eng-toc-intro {margin-bottom:.35em;}
+.ep-post .eng-quick-index,.ep-post .eng-case-index {margin:1.3em 0;padding:.85em 1em;border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:.55em;}
+.ep-post .eng-case-index h3 {margin:.1em 0 .3em;font-size:1.08rem;}
+.ep-post .eng-case-index p {margin:.25em 0 .7em;}
+.ep-post :is(.eng-index-links,.eng-related,.eng-chapter-nav,.eng-case-nav,.eng-inline-ref) {display:flex;align-items:baseline;flex-wrap:wrap;gap:.3em .85em;font-size:.80em;line-height:1.5;}
+.ep-post .eng-nav-label {font-weight:650;opacity:.82;flex-basis:100%;}
+.ep-post .eng-index-links a,.ep-post .eng-related a {text-underline-offset:3px;}
+.ep-post .eng-related {margin:1.3em 0 .7em;padding:.65em 0;border-top:1px solid color-mix(in srgb,currentColor 17%,transparent);}
+.ep-post .eng-chapter-nav {justify-content:space-between;padding:.6em 0;border-bottom:1px solid color-mix(in srgb,currentColor 17%,transparent);}
+.ep-post .eng-chapter-nav .eng-nav-label,.ep-post .eng-case-nav .eng-nav-label {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.ep-post .eng-case-nav {margin-top:.8em;padding-top:.55em;border-top:1px solid color-mix(in srgb,currentColor 15%,transparent);}
+.ep-post .eng-inline-ref {margin:.5em 0;}
+.ep-post .eng-inline-ref .eng-nav-label {flex-basis:auto;}
+.ep-post .eng-stage-progress {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:.45em 0 .9em;max-width:440px;}
+.ep-post .eng-stage-progress a {display:block;text-align:center;font-size:.7rem;line-height:1.8;border-radius:3px;text-decoration:none;border:1px solid color-mix(in srgb,currentColor 17%,transparent);}
+.ep-post .eng-stage-progress .is-done {background:color-mix(in srgb,#648a78 28%,transparent);}
+.ep-post .eng-stage-progress .is-current {border-color:#648a78;box-shadow:inset 0 -3px #648a78;font-weight:750;background:color-mix(in srgb,#648a78 16%,transparent);}
+.ep-post [id] {scroll-margin-top:1.25rem;}
+.ep-post a:focus-visible,.ep-post summary:focus-visible {outline:2px solid #648a78;outline-offset:3px;}
+.cta-theme-toggle-wrap {width:min(100%,1120px);padding-inline:clamp(16px,2.5vw,32px);}
+@media(max-width:720px){.ep-post{font-size:1.04rem;padding-inline:16px;line-height:1.72;}.ep-post h1{font-size:2rem;}.ep-post h2,.ep-post .eng-part-heading{font-size:1.4rem;}.ep-post .eng-chapter-heading{font-size:1.22rem;}.ep-post .eng-block-title{font-size:.98rem;}.ep-post .eng-case,.ep-post .eng-everyday{padding:.7em .8em;}.ep-post .eng-chapter-nav{justify-content:flex-start;}.ep-post .eng-toc-part-body{padding-left:.8em;}.ep-post .eng-quick-index,.ep-post .eng-case-index{padding:.7em .8em;}.ep-post .eng-stage-progress{gap:3px;}}
+@media print{.ep-post{max-width:none;width:100%;font-size:11pt;color:#111;background:#fff;}.ep-post .eng-stage-progress,.ep-post .eng-chapter-nav,.ep-post .eng-case-nav,.cta-theme-toggle-wrap{display:none;}.ep-post .eng-question-group,.ep-post figure{break-inside:avoid;}}
+
+.ep-post .eng-chapter[style*="--eng-view-accent"]>.eng-chapter-heading{border-left:4px solid var(--eng-view-accent);padding-left:.65em;}
+.ep-post .eng-view-link{ text-decoration-color:var(--eng-view-accent);text-decoration-thickness:2px;}
+</style>

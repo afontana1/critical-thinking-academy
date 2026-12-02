@@ -1,0 +1,13 @@
+flowchart TD
+    A[Top Event: System Overheats] --> G1{{OR}}
+    G1 --> B[Heat Load Exceeds Limit]
+    G1 --> C[Cooling Function Fails]
+
+    C --> G2{{OR}}
+    G2 --> D[Pump Fails]
+    G2 --> E[Fan Fails]
+    G2 --> F[Coolant Unavailable]
+
+    F --> G3{{AND}}
+    G3 --> H[Coolant Leak]
+    G3 --> I[Low Coolant Not Detected]

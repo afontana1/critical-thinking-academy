@@ -1,0 +1,56 @@
+flowchart TB
+    A[Concept of Operations]
+
+    subgraph REQ[Requirements and Architecture Definition]
+        B[Technical System Requirements<br/>and Maintenance Concept]
+        C[Functional Analysis<br/>Functional Flow<br/>Data Flow]
+        D[System Requirements Allocation]
+        E[System Architecture<br/>Selection of COTS Elements]
+    end
+
+    subgraph REL[Reliability Engineering]
+        F[System Reliability Analysis,<br/>Modeling, and Allocation]
+        G[Reliability Prediction]
+        H[FMECA]
+        I[Fault Tree Analysis]
+    end
+
+    subgraph MAIN[Maintainability and Maintenance Planning]
+        J[Maintainability Analysis]
+        K[Level of Repair Analysis]
+        L[Maintainability Prediction]
+        M[Reliability Centered Maintenance]
+        N[Maintenance Task Analysis]
+    end
+
+    subgraph DECISION[Design Review Decision]
+        O[Design Reviews and Evaluation]
+        P{Have Requirements<br/>Been Met?}
+    end
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+
+    E --> J
+    J --> K
+    K --> L
+    L --> M
+    M --> N
+
+    H --> N
+    I --> N
+
+    N --> O
+    O --> P
+
+    P -- No --> Q[Redesign / Improve<br/>then return to architecture]
+    Q --> E
+
+    P -- Yes --> R[Continue to<br/>Support Product Development]

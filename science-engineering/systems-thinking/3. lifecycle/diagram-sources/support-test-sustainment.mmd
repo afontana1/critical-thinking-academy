@@ -1,0 +1,36 @@
+flowchart TB
+    A[From Design Review:<br/>Requirements Met]
+
+    subgraph SUPPORT[Support Product Development]
+        B[Detailed Support Product]
+    end
+
+    subgraph TEST[Test and Evaluation]
+        C[System Test and Evaluation]
+    end
+
+    subgraph SUSTAIN[Sustaining Support]
+        D[Sustaining System Support]
+        E[Evaluation, Technical Refreshment,<br/>and Field Feedback]
+        F[Lifetime Support]
+    end
+
+    subgraph EXT[External Lifecycle Drivers]
+        G[Technology Refreshment]
+        H[Cost as an Independent Variable<br/>Design to Affordability]
+        I[Technology / Standards Evolution<br/>and COTS Market Surveillance]
+    end
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+
+    E -- Design / Support<br/>Improvement Needed --> J[Return to Architecture<br/>or Support Product Update]
+
+    G --> J
+    H --> B
+    H --> J
+    I --> E
+    I --> J

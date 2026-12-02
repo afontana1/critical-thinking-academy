@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="339pt" height="238pt" viewBox="0.00 0.00 339.18 237.94" role="img" aria-labelledby="diagram-title diagram-desc" class="lifecycle-diagram" preserveAspectRatio="xMidYMid meet">
+<title id="diagram-title">AND gate — total power loss</title><desc id="diagram-desc">Total Power Loss → AND; AND → Primary Power Fails; AND → Backup Power Fails</desc><style>
+svg {color-scheme:light dark; font-family: Arial, sans-serif; --ink:#223347; --muted:#51647b; --line:#637b91; --paper:#f8fafc; --node:#ffffff; --blue:#e8f0f8; --blue-line:#6485a6; --green:#e8f3ee; --green-line:#648f7b; --amber:#fbf2e1; --amber-line:#ad874d; --rose:#f8ecea; --rose-line:#b78178; --cluster:#eff3f7; --cluster-line:#bccbd8; }
+@media(prefers-color-scheme:dark){svg{--ink:#e5edf6;--muted:#b3c2d2;--line:#9eafc0;--paper:#182230;--node:#243346;--blue:#263d53;--blue-line:#88abcb;--green:#253e38;--green-line:#85b29c;--amber:#433a2c;--amber-line:#c8a46c;--rose:#462e34;--rose-line:#c68e8e;--cluster:#202d3b;--cluster-line:#526477;}}
+.diagram-bg {fill:var(--paper)} text{fill:var(--ink);font-family:Arial,sans-serif;}
+.node polygon,.node path,.node rect,.node ellipse{fill:var(--node);stroke:var(--line);stroke-width:1.4}
+.node.blue polygon,.node.blue path,.node.blue rect,.node.blue ellipse{fill:var(--blue);stroke:var(--blue-line)}
+.node.green polygon,.node.green path,.node.green rect,.node.green ellipse{fill:var(--green);stroke:var(--green-line)}
+.node.amber polygon,.node.amber path,.node.amber rect,.node.amber ellipse{fill:var(--amber);stroke:var(--amber-line)}
+.node.rose polygon,.node.rose path,.node.rose rect,.node.rose ellipse{fill:var(--rose);stroke:var(--rose-line)}
+.node.gate text,.node.decision text,.node.green text {font-weight:600}
+.cluster polygon,.cluster path,.cluster rect{fill:var(--cluster);stroke:var(--cluster-line);stroke-width:1.15}
+.cluster text{font-weight:600;fill:var(--muted)}
+.edge path,.edge polyline{stroke:var(--line);stroke-width:1.5;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.edge polygon{fill:var(--line);stroke:var(--line)}
+.edge text{fill:var(--muted);font-weight:600;paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}
+.edge.feedback path,.edge.feedback polyline{stroke:var(--rose-line);stroke-dasharray:5 4}
+.edge.feedback polygon{fill:var(--rose-line);stroke:var(--rose-line)}
+.edge.feedback text{fill:var(--rose-line)}
+</style><rect x="0.00" y="0.00" width="339.18" height="237.94" rx="10" class="diagram-bg" fill="#f8fafc"/><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.84 222.1)">
+<title>G</title>
+<!-- A&#45;&gt;B -->
+<g id="edge-A-B" class="edge">
+<title>A-&gt;B</title>
+<path fill="none" stroke="#637b91" stroke-width="1.35" d="M153.5,-166.03C153.5,-157.29 153.5,-146.71 153.5,-136.78"/>
+<polygon fill="#637b91" stroke="#637b91" stroke-width="1.35" points="156.02,-136.56 153.5,-129.36 150.98,-136.56 156.02,-136.56"/>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="edge-B-C" class="edge">
+<title>B-&gt;C</title>
+<path fill="none" stroke="#637b91" stroke-width="1.35" d="M128.32,-76.9C118.28,-66.86 106.78,-55.34 96.84,-45.38"/>
+<polygon fill="#637b91" stroke="#637b91" stroke-width="1.35" points="98.36,-43.34 91.49,-40.02 94.79,-46.9 98.36,-43.34"/>
+</g>
+<!-- B&#45;&gt;D -->
+<g id="edge-B-D" class="edge">
+<title>B-&gt;D</title>
+<path fill="none" stroke="#637b91" stroke-width="1.35" d="M179,-76.9C189.24,-66.76 201.01,-55.12 211.14,-45.1"/>
+<polygon fill="#637b91" stroke="#637b91" stroke-width="1.35" points="212.93,-46.88 216.27,-40.02 209.38,-43.29 212.93,-46.88"/>
+</g>
+<!-- A -->
+<g id="node-A" class="node node green">
+<title>A</title>
+<path fill="#ffffff" stroke="#637b91" d="M205,-206.26C205,-206.26 102,-206.26 102,-206.26 96,-206.26 90,-200.26 90,-194.26 90,-194.26 90,-178.26 90,-178.26 90,-172.26 96,-166.26 102,-166.26 102,-166.26 205,-166.26 205,-166.26 211,-166.26 217,-172.26 217,-178.26 217,-178.26 217,-194.26 217,-194.26 217,-200.26 211,-206.26 205,-206.26"/>
+<text text-anchor="middle" x="153.5" y="-182.86" font-family="Arial" font-size="13.00" fill="#223347">Total Power Loss</text>
+</g>
+<!-- B -->
+<g id="node-B" class="node gate amber">
+<title>B</title>
+<polygon fill="#ffffff" stroke="#637b91" points="213,-103.13 183.25,-129.38 123.75,-129.38 94,-103.13 123.75,-76.87 183.25,-76.87 213,-103.13"/>
+<text text-anchor="middle" x="153.5" y="-99.73" font-family="Arial" font-size="13.00" fill="#223347">AND</text>
+</g>
+<!-- C -->
+<g id="node-C" class="node node">
+<title>C</title>
+<path fill="#ffffff" stroke="#637b91" d="M133,-40C133,-40 12,-40 12,-40 6,-40 0,-34 0,-28 0,-28 0,-12 0,-12 0,-6 6,0 12,0 12,0 133,0 133,0 139,0 145,-6 145,-12 145,-12 145,-28 145,-28 145,-34 139,-40 133,-40"/>
+<text text-anchor="middle" x="72.5" y="-16.6" font-family="Arial" font-size="13.00" fill="#223347">Primary Power Fails</text>
+</g>
+<!-- D -->
+<g id="node-D" class="node node">
+<title>D</title>
+<path fill="#ffffff" stroke="#637b91" d="M295.5,-40C295.5,-40 175.5,-40 175.5,-40 169.5,-40 163.5,-34 163.5,-28 163.5,-28 163.5,-12 163.5,-12 163.5,-6 169.5,0 175.5,0 175.5,0 295.5,0 295.5,0 301.5,0 307.5,-6 307.5,-12 307.5,-12 307.5,-28 307.5,-28 307.5,-34 301.5,-40 295.5,-40"/>
+<text text-anchor="middle" x="235.5" y="-16.6" font-family="Arial" font-size="13.00" fill="#223347">Backup Power Fails</text>
+</g>
+</g>
+</svg>

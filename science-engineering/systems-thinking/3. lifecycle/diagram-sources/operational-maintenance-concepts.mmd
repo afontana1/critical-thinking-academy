@@ -1,0 +1,26 @@
+flowchart LR
+    A[Operational Concept] --> B[Maintenance Concept]
+
+    subgraph OC[Operational Concept Inputs]
+        C[Mission / Business Process Definition]
+        D[Performance and Physical Parameters]
+        E[Operational Deployment and Distribution]
+        F[Operational Lifecycle]
+        G[Effectiveness Factors]
+    end
+
+    subgraph MC[Maintenance Concept Outputs]
+        H[Levels of Maintenance]
+        I[Basic Repair Policies]
+        J[Logistic Support Requirements]
+        K[Effectiveness Requirements]
+        L[Maintenance Responsibilities]
+        M[Environmental Factors]
+    end
+
+    C --> H
+    D --> I
+    E --> J
+    F --> L
+    G --> K
+    D --> M
