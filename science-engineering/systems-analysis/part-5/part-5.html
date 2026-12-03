@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Part V — Systems engineering as the outer frame for systems analysis | What Does a Systems Analyst Actually Do?</title>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<style>
+      /* Scoped styles for Blogger dark themes. No white table backgrounds. */
+      .ep-post {
+        color: inherit;
+        background: transparent;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        line-height: 1.65;
+        font-size: 1rem;
+        max-width: 980px;
+        margin: 0 auto;
+      }
+
+      .ep-post * {
+        box-sizing: border-box;
+      }
+
+
+      .ep-post {
+        box-sizing: border-box;
+        width: min(100%, 980px);
+        padding-left: 1rem;
+        padding-right: 1rem;
+        overflow-wrap: break-word;
+      }
+
+      .ep-post img,
+      .ep-post video,
+      .ep-post canvas,
+      .ep-post svg {
+        max-width: 100%;
+        height: auto;
+      }
+
+      .ep-post figure {
+        margin: 1.15em 0;
+        max-width: 100%;
+      }
+
+      .ep-post .mermaid {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+
+      .ep-post .mermaid svg {
+        max-width: 100%;
+        height: auto;
+      }
+
+.ep-post h1,
+      .ep-post h2,
+      .ep-post h3,
+      .ep-post h4 {
+        line-height: 1.25;
+        margin: 1.8em 0 0.65em;
+        color: inherit;
+      }
+
+      .ep-post h1 {
+        font-size: 2rem;
+        border-bottom: 1px solid
+          color-mix(in srgb, currentColor 24%, transparent);
+        padding-bottom: 0.35em;
+      }
+
+      .ep-post h2 {
+        font-size: 1.45rem;
+        border-bottom: 1px solid
+          color-mix(in srgb, currentColor 16%, transparent);
+        padding-bottom: 0.25em;
+      }
+
+      .ep-post h3 {
+        font-size: 1.15rem;
+      }
+
+      .ep-post p {
+        margin: 0.75em 0;
+      }
+
+      .ep-post ul,
+      .ep-post ol {
+        margin: 0.65em 0 0.9em 1.35em;
+        padding: 0;
+      }
+
+      .ep-post li {
+        margin: 0.22em 0;
+      }
+
+      .ep-post a {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 0.16em;
+      }
+
+      .ep-post strong {
+        font-weight: 700;
+      }
+
+      .ep-post code {
+        background: color-mix(in srgb, currentColor 10%, transparent);
+        color: inherit;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.25rem;
+        padding: 0.08em 0.28em;
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono",
+          monospace;
+        font-size: 0.92em;
+      }
+
+      .ep-post pre {
+        background: color-mix(in srgb, currentColor 7%, transparent);
+        color: inherit;
+        border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        border-radius: 0.6rem;
+        padding: 1rem;
+        overflow-x: auto;
+      }
+
+      .ep-post pre code {
+        background: transparent;
+        border: 0;
+        padding: 0;
+      }
+
+      .ep-post blockquote {
+        margin: 1em 0;
+        padding: 0.2em 0 0.2em 1em;
+        border-left: 3px solid color-mix(in srgb, currentColor 32%, transparent);
+        color: color-mix(in srgb, currentColor 88%, transparent);
+      }
+
+      /* =========================================================
+   Readable Blogger tables
+   ========================================================= */
+
+      .ep-post .table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        margin: 1.15em 0;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.65rem;
+        background: transparent !important;
+      }
+
+      .ep-post table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        margin: 1.15em 0;
+        font-size: 0.9em;
+        line-height: 1.45;
+        color: inherit;
+        background: transparent !important;
+      }
+
+      .ep-post .table-wrap table {
+        margin: 0;
+      }
+
+      /* Wider tables can scroll, but text still wraps instead of becoming giant. */
+      .ep-post table.wide-table {
+        min-width: 760px;
+      }
+
+      .ep-post table.extra-wide-table {
+        min-width: 920px;
+      }
+
+      /* Long tables should feel more like a reference sheet. */
+      .ep-post table.long-table {
+        font-size: 0.86em;
+      }
+
+      .ep-post thead,
+      .ep-post tbody,
+      .ep-post tr,
+      .ep-post th,
+      .ep-post td {
+        background: transparent !important;
+        color: inherit;
+      }
+
+      .ep-post th,
+      .ep-post td {
+        border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+        padding: 0.48em 0.6em;
+        vertical-align: top;
+        white-space: normal;
+        overflow-wrap: break-word;
+        word-break: normal;
+        hyphens: auto;
+      }
+
+      .ep-post th {
+        font-weight: 700;
+        text-align: left;
+        background: color-mix(in srgb, currentColor 9%, transparent) !important;
+      }
+
+      .ep-post tr:nth-child(even) td {
+        background: color-mix(in srgb, currentColor 4%, transparent) !important;
+      }
+
+      /* First columns are usually labels/terms. Keep them compact but readable. */
+      .ep-post table:not(.extra-wide-table) th:first-child,
+      .ep-post table:not(.extra-wide-table) td:first-child {
+        width: 22%;
+      }
+
+      /* Two-column explanatory tables: give the explanation more room. */
+      .ep-post table.two-col th:first-child,
+      .ep-post table.two-col td:first-child {
+        width: 28%;
+      }
+
+      .ep-post table.two-col th:nth-child(2),
+      .ep-post table.two-col td:nth-child(2) {
+        width: 72%;
+      }
+
+      /* Three-column reference tables. */
+      .ep-post table.three-col th:first-child,
+      .ep-post table.three-col td:first-child {
+        width: 22%;
+      }
+
+      .ep-post table.three-col th:nth-child(2),
+      .ep-post table.three-col td:nth-child(2) {
+        width: 43%;
+      }
+
+      .ep-post table.three-col th:nth-child(3),
+      .ep-post table.three-col td:nth-child(3) {
+        width: 35%;
+      }
+
+      /* Keep short utility columns compact when manually applied. */
+      .ep-post th.short,
+      .ep-post td.short,
+      .ep-post th.date,
+      .ep-post td.date,
+      .ep-post th.number,
+      .ep-post td.number {
+        width: 1%;
+        white-space: nowrap;
+      }
+
+      /* Use on text-heavy columns when editing by hand later. */
+      .ep-post th.long,
+      .ep-post td.long,
+      .ep-post th.description,
+      .ep-post td.description,
+      .ep-post th.notes,
+      .ep-post td.notes {
+        min-width: 14rem;
+        line-height: 1.5;
+        white-space: normal;
+        overflow-wrap: break-word;
+      }
+
+      /* Dense option for especially long tables. */
+      .ep-post table.dense th,
+      .ep-post table.dense td {
+        padding: 0.38em 0.5em;
+        font-size: 0.96em;
+        line-height: 1.42;
+      }
+
+      /* Math support */
+      .ep-post .mjx-container {
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-width: 100%;
+      }
+
+      .ep-post .math-block {
+        margin: 1em 0;
+        overflow-x: auto;
+      }
+
+      @supports not (color: color-mix(in srgb, white 50%, black)) {
+        .ep-post h1,
+        .ep-post h2 {
+          border-bottom-color: rgba(128, 128, 128, 0.35);
+        }
+
+        .ep-post th,
+        .ep-post td {
+          border-color: rgba(128, 128, 128, 0.35);
+        }
+
+        .ep-post th {
+          background: rgba(128, 128, 128, 0.12) !important;
+        }
+
+        .ep-post tr:nth-child(even) td {
+          background: rgba(128, 128, 128, 0.06) !important;
+        }
+
+        .ep-post code,
+        .ep-post pre {
+          background: rgba(128, 128, 128, 0.12);
+          border-color: rgba(128, 128, 128, 0.25);
+        }
+
+        .ep-post .table-wrap {
+          border-color: rgba(128, 128, 128, 0.25);
+        }
+      }
+
+      /* Mobile: convert tables into readable cards instead of squeezed grids. */
+      @media (max-width: 720px) {
+        .ep-post {
+          font-size: 0.98rem;
+        }
+
+        .ep-post h1 {
+          font-size: 1.65rem;
+        }
+
+        .ep-post h2 {
+          font-size: 1.28rem;
+        }
+
+        .ep-post .table-wrap {
+          overflow-x: visible;
+          border: 0;
+          border-radius: 0;
+          margin: 1.1em 0;
+        }
+
+        .ep-post table,
+        .ep-post table.wide-table,
+        .ep-post table.extra-wide-table,
+        .ep-post table.long-table {
+          display: block;
+          width: 100%;
+          min-width: 0;
+          max-width: 100%;
+          font-size: 0.92em;
+          border: 0;
+        }
+
+        .ep-post thead {
+          display: none;
+        }
+
+        .ep-post tbody,
+        .ep-post tr,
+        .ep-post td {
+          display: block;
+          width: 100% !important;
+        }
+
+        .ep-post tr {
+          margin: 0 0 0.9em;
+          border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+          border-radius: 0.65rem;
+          overflow: hidden;
+          background: color-mix(
+            in srgb,
+            currentColor 3%,
+            transparent
+          ) !important;
+        }
+
+        .ep-post td {
+          border: 0;
+          border-bottom: 1px solid
+            color-mix(in srgb, currentColor 14%, transparent);
+          padding: 0.55em 0.7em;
+          line-height: 1.5;
+        }
+
+        .ep-post td:last-child {
+          border-bottom: 0;
+        }
+
+        .ep-post td::before {
+          content: attr(data-label);
+          display: block;
+          margin-bottom: 0.18em;
+          font-size: 0.78em;
+          line-height: 1.25;
+          font-weight: 700;
+          letter-spacing: 0.02em;
+          text-transform: uppercase;
+          color: color-mix(in srgb, currentColor 72%, transparent);
+        }
+      }
+
+
+      /* Phase 2 structural hierarchy */
+      .ep-post .ep-part-banner {
+        margin: 3.2em 0 1.1em;
+        padding: 0.9em 1em;
+        border-top: 2px solid color-mix(in srgb, currentColor 34%, transparent);
+        border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        background: color-mix(in srgb, currentColor 4%, transparent);
+      }
+      .ep-post .ep-part-banner .ep-part-kicker {
+        display: block;
+        font-size: 0.78em;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.72;
+        margin-bottom: 0.18em;
+      }
+      .ep-post .ep-part-banner .ep-part-title {
+        display: block;
+        margin: 0.08em 0 0.24em;
+        padding: 0;
+        border: 0;
+        font-size: 1.72rem;
+        line-height: 1.2;
+        font-weight: 750;
+      }
+      .ep-post h2.ep-source-section {
+        margin-top: 2.2em;
+        padding-top: 0.35em;
+        border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+      }
+      .ep-post .ep-toc {
+        margin: 0.8em 0 2.2em;
+      }
+      .ep-post .ep-toc-part {
+        margin: 1.15em 0;
+      }
+      .ep-post .ep-toc-part > p {
+        margin-bottom: 0.25em;
+        font-weight: 700;
+      }
+      .ep-post .ep-toc-part ul ul {
+        margin-top: 0.25em;
+        margin-bottom: 0.4em;
+      }
+
+
+      /* =========================================================
+         Phase 4: editorial presentation system
+         ========================================================= */
+      .ep-post .chapter-lead {
+        font-size: 1.04em;
+        line-height: 1.68;
+        margin: 0.9em 0 1.2em;
+      }
+
+      .ep-post .concept-callout,
+      .ep-post .formula-callout,
+      .ep-post .core-claim {
+        margin: 1.05em 0;
+        padding: 0.78em 0.95em;
+        border-left: 4px solid color-mix(in srgb, currentColor 34%, transparent);
+        background: color-mix(in srgb, currentColor 5%, transparent);
+        border-radius: 0.35rem;
+      }
+
+      .ep-post .formula-callout {
+        text-align: center;
+        font-weight: 650;
+        letter-spacing: 0.01em;
+      }
+
+      .ep-post ul.compact-grid,
+      .ep-post ul.question-grid {
+        list-style-position: outside;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.28em 1.6em;
+        margin: 0.8em 0 1.05em 1.25em;
+      }
+
+      .ep-post ul.compact-grid li,
+      .ep-post ul.question-grid li {
+        break-inside: avoid;
+        padding-right: 0.4em;
+      }
+
+      .ep-post .checkpoint-block,
+      .ep-post .learning-insight-block {
+        margin: 1.6em 0;
+        padding: 0.35em 1em 0.85em;
+        border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        border-radius: 0.7rem;
+        background: color-mix(in srgb, currentColor 3%, transparent);
+      }
+
+      .ep-post .checkpoint-block > h2,
+      .ep-post .checkpoint-block > h3,
+      .ep-post .learning-insight-block > h3 {
+        margin-top: 0.65em;
+      }
+
+      .ep-post table.comparison-table th:first-child,
+      .ep-post table.comparison-table td:first-child {
+        width: 32%;
+      }
+
+      .ep-post table.worksheet-table th:first-child,
+      .ep-post table.worksheet-table td:first-child {
+        width: 24%;
+      }
+
+      .ep-post table.glossary-table th:first-child,
+      .ep-post table.glossary-table td:first-child {
+        width: 18%;
+      }
+
+      .ep-post table.lens-table th:first-child,
+      .ep-post table.lens-table td:first-child {
+        width: 24%;
+      }
+
+      @media (max-width: 720px) {
+        .ep-post ul.compact-grid,
+        .ep-post ul.question-grid {
+          grid-template-columns: 1fr;
+          gap: 0.2em;
+        }
+
+        .ep-post .concept-callout,
+        .ep-post .formula-callout,
+        .ep-post .core-claim {
+          padding: 0.7em 0.8em;
+        }
+      }
+
+
+      /* =========================================================
+         Phase 6: section-level coherence and navigation
+         ========================================================= */
+      .ep-post .chapter-guide {
+        margin: 0.8em 0 1.25em;
+        padding: 0.72em 0.9em;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.55rem;
+        background: color-mix(in srgb, currentColor 2.5%, transparent);
+      }
+      .ep-post .chapter-guide p {
+        margin: 0.18em 0;
+      }
+      .ep-post .chapter-guide .chapter-path {
+        font-size: 0.94em;
+        opacity: 0.88;
+      }
+      .ep-post .chapter-transition {
+        margin: 1.45em 0 0.4em;
+        padding-top: 0.85em;
+        border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        font-style: italic;
+      }
+      .ep-post .ep-part-banner .ep-part-summary {
+        display: block;
+        margin-top: 0.42em;
+        max-width: 72rem;
+        font-size: 0.92em;
+        line-height: 1.5;
+        font-weight: 400;
+        opacity: 0.82;
+      }
+
+      .ep-post header.ep-part-banner {
+        clear: both;
+        position: relative;
+      }
+      .ep-post .checkpoint-block + header.ep-part-banner {
+        margin-top: 3.8em;
+      }
+</style>
+<script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [
+            ["\\(", "\\)"],
+          ],
+          displayMath: [
+            ["\\[", "\\]"],
+            ["$$", "$$"],
+          ],
+          processEscapes: true,
+        },
+        options: {
+          skipHtmlTags: [
+            "script",
+            "noscript",
+            "style",
+            "textarea",
+            "pre",
+            "code",
+          ],
+        },
+      };
+    </script>
+<script async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style id="ep-phase-6-styles">
+/* Phase 6: consistent navigation, contextual links, readable technical material. */
+.ep-post .ep-chapter-path { max-width:100%; margin:0 auto 1.45em; padding:.7em 0; border-bottom:1px solid color-mix(in srgb,currentColor 19%,transparent); }
+.ep-post .ep-chapter-path ul { display:flex; flex-wrap:wrap; gap:.28em 1.1em; list-style:none; padding:0; margin:.25em 0; font-size:.89em; }
+.ep-post .ep-chapter-path li { margin:0; }
+.ep-post .ep-related,.ep-post .ep-clarification { max-width:100%; margin:.4em auto 1.25em; font-size:.89em; line-height:1.55; }
+.ep-post .ep-clarification { border-left:2px solid color-mix(in srgb,currentColor 26%,transparent); padding-left:.75em; }
+.ep-post .ep-reference-index { margin:1.2em 0; padding:.65em .8em; border:1px solid color-mix(in srgb,currentColor 18%,transparent); border-radius:.45rem; }
+.ep-post .ep-reference-index summary { cursor:pointer; font-weight:650; }
+.ep-post .ep-reference-index .ep-reference-part { border-top:1px solid color-mix(in srgb,currentColor 15%,transparent); padding:.45em 0; }
+.ep-post .ep-reference-index li { font-size:.89em; }
+.ep-post .ep-synthesis { max-width:100%; margin:1.7em auto; }
+.ep-post .ep-synthesis li { margin:.45em 0; }
+.ep-post .ep-formal,.ep-post .ep-case .math-block { min-width:0; }
+.ep-post .math-block mjx-container[display="true"] { margin:.5em 0; }
+.ep-post .ep-structural-figure figcaption { opacity:1; color:color-mix(in srgb,currentColor 85%,transparent); }
+.ep-post .ep-augment-kicker { opacity:1; color:color-mix(in srgb,currentColor 82%,transparent); }
+.ep-post .ep-demo-note { opacity:1; color:color-mix(in srgb,currentColor 85%,transparent); }
+.ep-post :is(a,summary,button,input,select):focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+@media(max-width:720px) {
+  .ep-post table thead { display:table-header-group; position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .ep-post .ep-chapter-path ul { gap:.45em .9em; }
+  .ep-post .ep-chapter-path li { min-height:1.5em; }
+  .ep-post .ep-case-table td { overflow-wrap:anywhere; }
+}
+@media print {
+ .ep-post .ep-chapter-path,.ep-post .ep-reference-index,.ep-post .ep-case-nav,.ep-post .ep-figure-open,.ep-post .ep-demo-reset { display:none; }
+ .ep-post .ep-formal,.ep-post .ep-worked-example { break-inside:avoid; }
+ .ep-post a { text-decoration:none; }
+}
+</style><!-- FINAL TECHNICAL VERIFICATION
+All 51 SVGs parsed as XML and rendered with CairoSVG. All assets and internal anchor targets exist; no duplicate IDs or inline SVG/canvas drawings.
+Local Chromium in-memory test at viewport widths 1366, 390, and 360 pixels using MathJax 3.2.1 and its local font resources: 191 math expressions, 48 display equations, no detected typesetting errors; currency strings intact. All 51 images loaded. All five interactive controls and resets, collapsible reference index, light/dark theme toggle and page width checks passed. No JavaScript errors detected. The public CDN and direct navigation were not tested; normal use still requires access to the configured MathJax CDN. No local font or third-party library files are included.
+Case Python assertions executed, 15 trade-study scenario calculations checked, 1280 additional deterministic windows tested for conservation and nonnegative queues; 7.5% break-even and equal-mean/95th-percentile example checked. These checks do not validate the hypothetical model against operational data.
+-->
+<style id="ep-series-styles">
+.ep-post .ep-series-nav { margin: 1.4rem auto; max-width: var(--ep-prose, 76ch); padding: .6rem 0; border-block: 1px solid color-mix(in srgb,currentColor 20%,transparent); }
+.ep-post .ep-series-nav p { margin: .3em 0; }
+.ep-post .ep-series-nav ul { display:flex; justify-content:space-between; gap:.7rem 1.25rem; flex-wrap:wrap; list-style:none; padding:0; margin:.5em 0; }
+.ep-post .ep-series-nav li { margin:0; }
+.ep-post .ep-series-nav li:last-child:not(:first-child) { margin-left:auto; }
+.ep-post.ep-series-page > .ep-chapter { margin-top: 1.4rem; }
+.ep-post.ep-series-page .ep-part-title { border:0; }
+.ep-post .ep-series-part-link { margin:1.1em 0 .15em; font-weight:700; }
+.ep-post .ep-series-local-toc { margin:1em auto 1.8em; max-width:var(--ep-prose,76ch); }
+.ep-post .ep-series-local-toc summary { cursor:pointer; font-weight:650; }
+@media print { .ep-post .ep-series-nav {display:none;} .ep-post.ep-series-page > .ep-chapter {break-before:auto;} }
+</style></head>
+<!-- PHASES 1–2 CONTENT MAP / PRESERVATION AUDIT
+Original source: blog.html. Source blocks are zero-based direct article child indices in the original.
+Original table of contents (block 3) replaced with generated hierarchical navigation. Original ontology (block 15) regrouped; each item retains data-source-ontology (zero-based original index). All other original blocks have data-source-block and preserve their text, links and markup except heading levels, added IDs, and styling classes.
+Prologue: 0–2. Part I: 4–42 (ontology grouped). Part II: 43–132 (six reasoning groups).
+Part III: 133–285; 272–282 moved after 138–141; procedure 160–204 grouped in four phases; 205–263 separated into model selection and evidence groups.
+Part IV: 286–331; 326–328 moved before 291–325; 329–331 retained as synthesis.
+Part V: 332–362; 346–350 moved before 340–345 to group requirements and architecture.
+Part VI: 363–412; 378–381 separated as decision problem and moved before 374–377. Epilogue: 413–414.
+Added: title/subtitle, prologue heading, chapter framing, group headings, figure captions, reading roadmap, ontology roadmap, procedure roadmap, transitions, navigation. No new mathematical formalizations, substantive worked examples, or full visual augmentation (later phases).
+-->
+<body><!-- PHASES 6–7 EDITORIAL AND PRESERVATION AUDIT
+{
+  "source_blocks": 413,
+  "ontology_entries": 16,
+  "original_anchors": 51,
+  "formalizations": 34,
+  "math_blocks": 48,
+  "figures": 51,
+  "interactive_demos": 5,
+  "case_studies": 6,
+  "worked_examples": 10,
+  "prior_augmentation_blocks": 81
+}
+Source prose and link targets preserved; original table of contents replaced in phase 2, ontology regrouped. Phase 1–5 augmentation text preserved except for the reading-order correction to formalization labels 31 and 32. All 51 previous SVGs unchanged. Added chapter paths, reference index, notation context, related links, selected clarifications, conclusion synthesis, and accessible table semantics. Single-dollar inline math delimiters disabled to protect monetary examples. No inline drawing assets. --><style id="ep-augmentation-styles">
+.ep-post .ep-augmentation { margin: 1.4em 0 1.8em; }
+.ep-post .ep-formal,.ep-post .ep-demo { box-sizing:border-box; padding:1em 1.15em; margin:1.35em auto; max-width: 100%; border:1px solid color-mix(in srgb,currentColor 19%,transparent); border-radius:.6rem; background:color-mix(in srgb,currentColor 3%,transparent); }
+.ep-post .ep-augment-kicker { font-size:.76em; font-weight:700; letter-spacing:.075em; text-transform:uppercase; margin:0 0 .25em; opacity:.72; }
+.ep-post .ep-augment-title { font-size:1.12em; line-height:1.35; font-weight:700; margin:.2em 0 .55em; }
+.ep-post .ep-formal .math-block { margin:.75em 0; max-width:100%; padding:.35em 0; }
+.ep-post .ep-implication { margin-bottom:0; }
+.ep-post .ep-technical-figure { max-width:760px; }
+.ep-post .ep-demo-controls { display:grid; gap:.25em; margin:1em 0; }
+.ep-post .ep-demo-controls label { display:flex; justify-content:space-between; align-items:baseline; gap:.7em; font-size:.92em; font-weight:600; }
+.ep-post .ep-demo input[type=range] { width:100%; margin:.15em 0 .8em; accent-color:#527fa3; min-height:28px; }
+.ep-post .ep-demo output { font-variant-numeric:tabular-nums; font-weight:700; }
+.ep-post .ep-demo-results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55em; margin:1em 0; }
+.ep-post .ep-demo-results div { border:1px solid color-mix(in srgb,currentColor 15%,transparent); padding:.6em .7em; border-radius:.35rem; }
+.ep-post .ep-demo-results dt { font-size:.82em; opacity:.8; }
+.ep-post .ep-demo-results dd { margin:.25em 0 0; font-size:1.04em; font-weight:650; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+.ep-post .ep-demo button,.ep-post .ep-demo select { font:inherit; color:inherit; background:transparent; border:1px solid currentColor; border-radius:.35rem; padding:.45em .7em; min-height:44px; }
+.ep-post .ep-demo select { max-width:100%; width:100%; margin:.5em 0; }
+.ep-post .ep-demo select option { background:Canvas; color:CanvasText; }
+.ep-post .ep-demo button { cursor:pointer; }
+.ep-post .ep-demo :focus-visible { outline:3px solid #60a5fa; outline-offset:3px; }
+.ep-post .ep-demo-note { font-size:.86em; opacity:.84; margin:.8em 0 0; }
+@media(max-width:600px) { .ep-post .ep-formal,.ep-post .ep-demo { padding:.8em .75em; } .ep-post .ep-demo-results { grid-template-columns:1fr; } }
+
+.ep-post .ep-figure-open { display:inline-block; margin-left:.35em; font-weight:650; }
+.ep-post .ep-structural-figure > a { display:block; }
+.ep-post .ep-structural-figure > a:focus-visible { outline:3px solid #60a5fa; outline-offset:4px; }
+</style>
+<!-- CTA dark-mode toggle -->
+<style id="cta-theme-toggle-styles">
+  :root { color-scheme: light dark; }
+  .cta-theme-toggle-wrap {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-end;
+    width: min(100%, 980px);
+    margin: 0 auto;
+    padding: 0.75rem 1rem 0.25rem;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .cta-theme-toggle {
+    appearance: none;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 650;
+    line-height: 1;
+    padding: 0.6rem 0.85rem;
+  }
+  .cta-theme-toggle:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+  .cta-theme-toggle:focus-visible { outline: 3px solid #60a5fa; outline-offset: 3px; }
+  html[data-cta-theme="light"] { color-scheme: light; background: #ffffff; }
+  html[data-cta-theme="light"] body,
+  html[data-cta-theme="light"] .ep-post,
+  html[data-cta-theme="light"] article { background-color: #ffffff; color: #1f2937; }
+  html[data-cta-theme="dark"] { color-scheme: dark; background: #111827; }
+  html[data-cta-theme="dark"] body,
+  html[data-cta-theme="dark"] .ep-post,
+  html[data-cta-theme="dark"] article { background-color: #111827; color: #e5e7eb; }
+  html[data-cta-theme="dark"] a { color: #93c5fd; }
+  html[data-cta-theme="dark"] :where(table, th, td, pre, code, blockquote) {
+    border-color: #4b5563;
+  }
+  html[data-cta-theme="dark"] :where(th, td, pre, blockquote) { background-color: #1f2937; }
+  @media (max-width: 720px) {
+    .cta-theme-toggle-wrap { width: 100%; padding: 0.6rem 0.85rem 0.15rem; }
+    .cta-theme-toggle { min-height: 44px; }
+  }
+</style>
+<div class="cta-theme-toggle-wrap" data-cta-theme-toggle="">
+<button aria-label="Switch color theme" aria-pressed="false" class="cta-theme-toggle" type="button">Dark mode</button>
+</div>
+<script data-cta-theme-toggle-script="">
+  (() => {
+    const root = document.documentElement;
+    const key = "cta-color-theme";
+    let saved = null;
+    try { saved = localStorage.getItem(key); } catch (_) {}
+    const preferred = saved === "dark" || saved === "light"
+      ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    root.dataset.ctaTheme = preferred;
+
+    const updateButtons = () => {
+      const dark = root.dataset.ctaTheme === "dark";
+      document.querySelectorAll(".cta-theme-toggle").forEach((button) => {
+        button.textContent = dark ? "Light mode" : "Dark mode";
+        button.setAttribute("aria-pressed", String(dark));
+      });
+    };
+
+    document.querySelectorAll(".cta-theme-toggle").forEach((button) => {
+      button.addEventListener("click", () => {
+        const next = root.dataset.ctaTheme === "dark" ? "light" : "dark";
+        root.dataset.ctaTheme = next;
+        try { localStorage.setItem(key, next); } catch (_) {}
+        updateButtons();
+      });
+    });
+    updateButtons();
+  })();
+</script>
+<style id="ep-phase-1-2-styles">
+/* Phase 1–2: structural hierarchy and full-width reading layout. */
+.ep-post { --ep-prose: 100%; max-width: 980px; padding-bottom: 3rem; text-align: left; }
+.ep-post .ep-main-title { font-size: clamp(1.9rem, 4vw, 2.75rem); margin: 0.65em auto 0.2em; max-width: var(--ep-prose); border: 0; line-height: 1.12; letter-spacing: -.025em; }
+.ep-post .ep-subtitle { font-size: 1.08em; opacity: .78; margin: 0 auto 2em; max-width: var(--ep-prose); }
+.ep-post :is(.ep-chapter,.ep-group,.ep-subsection,.ep-prologue) > :is(p,ul,ol,blockquote,h2,h3,h4,h5) { max-width: var(--ep-prose); margin-left: auto; margin-right: auto; }
+.ep-post :is(.ep-chapter,.ep-group,.ep-subsection,.ep-prologue) > :is(ul,ol) { padding-left: 1.5rem; }
+.ep-post .ep-chapter { margin-top: 3.5rem; scroll-margin-top: 1rem; }
+.ep-post .ep-part-banner { margin: 0 auto 1.6em; padding: 1.2em 1.3em; border-radius: .25rem; }
+.ep-post .ep-part-banner .ep-part-title { font-size: clamp(1.55rem,3vw,2rem); margin: .15em 0 .3em; }
+.ep-post .ep-part-banner .ep-part-summary { margin: 0; }
+.ep-post .ep-group { margin: 2.2em 0 1.4em; }
+.ep-post .ep-group-heading { font-size: 1.25rem; border-bottom: 1px solid color-mix(in srgb,currentColor 22%,transparent); padding-bottom: .4em; margin-top: 1.8em; }
+.ep-post .ep-subsection { margin: 1.3em 0 1.75em; }
+.ep-post .ep-subsection > h4 { font-size: 1.08rem; margin-top: 1.5em; margin-bottom: .55em; }
+.ep-post .ep-subsection > h5 { font-size: 1rem; margin: 1.3em auto .5em; font-weight: 700; line-height: 1.35; }
+.ep-post .ep-ontology-heading { font-size: 1.08rem; margin-top: 1.5em; }
+.ep-post .ep-ontology-list > li { margin-bottom: .8em; }
+.ep-post .ep-structural-figure { margin: 1.65em auto; max-width: 760px; }
+.ep-post .ep-structural-figure img { display: block; width: 100%; height: auto; border-radius: .6rem; border: 1px solid color-mix(in srgb,currentColor 19%,transparent); }
+.ep-post .ep-structural-figure figcaption { font-size: .88em; opacity: .78; margin: .55em 0 0; line-height: 1.45; }
+.ep-post .ep-toc { max-width: 100%; margin: 2em auto 3em; }
+.ep-post .ep-toc-intro { font-size: .95em; }
+.ep-post .ep-toc-detail { border-top: 1px solid color-mix(in srgb,currentColor 18%,transparent); padding: .65em 0; }
+.ep-post .ep-toc-detail summary { cursor: pointer; font-weight: 650; line-height: 1.4; padding: .25em .1em; }
+.ep-post .ep-toc-detail > ul { margin: .4em 0 .8em 1.5em; }
+.ep-post .ep-toc-detail ul ul { margin-top: .3em; margin-bottom: .5em; }
+.ep-post .ep-toc-detail > p { margin: .45em 0 .6em 1.2em; font-size: .9em; }
+.ep-post .ep-back { text-align: right; font-size: .88em; margin-top: 1.8em; }
+.ep-post [id] { scroll-margin-top: 1.1rem; }
+.ep-post .ep-added-transition { margin-top: 2em; }
+.ep-post a:focus-visible,.ep-post summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (max-width:720px) { .ep-post .ep-part-banner { padding: .9em .8em; } .ep-post .ep-group-heading { font-size: 1.15rem; } .ep-post .ep-chapter { margin-top: 2.6rem; } .ep-post .ep-toc-detail ul { margin-left: 1.1em; } }
+@media print { .ep-post .ep-back,.cta-theme-toggle-wrap { display:none; } .ep-post .ep-chapter { break-before: page; } .ep-post figure { break-inside:avoid; } }
+</style><style id="ep-phase-5-styles">
+.ep-post .ep-case { margin: 2.5em auto 1.5em; padding: 1.1em 1.25em; border-top: 3px solid #527fa3; border-bottom: 1px solid color-mix(in srgb,currentColor 20%,transparent); background: color-mix(in srgb,currentColor 2.5%,transparent); border-radius:.4rem; }
+.ep-post .ep-case > :is(p,h3,h4,ul,ol,pre,.math-block), .ep-post .ep-worked-example { max-width:100%; margin-left:auto; margin-right:auto; }
+.ep-post .ep-case > h3 { margin-top:.2em; font-size:1.32em; line-height:1.3; }
+.ep-post .ep-case > h4 { margin-top:1.45em; }
+.ep-post .ep-case .ep-case-table { table-layout:auto; font-variant-numeric:tabular-nums; }
+.ep-post .ep-case .ep-case-table th:first-child,.ep-post .ep-case .ep-case-table td:first-child { width:auto; }
+.ep-post .ep-case .ep-case-table th,.ep-post .ep-case .ep-case-table td { hyphens:none; }
+.ep-post .ep-case .table-wrap:has(th:nth-child(7)) { overflow-x:auto; }
+@media(min-width:721px) { .ep-post .ep-case .ep-case-table:has(th:nth-child(7)) { min-width:850px; } }
+.ep-post .ep-case-insight { border-left:3px solid #527fa3; padding:.3em .8em; }
+.ep-post .ep-case-nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1em; font-size:.86em; border-top:1px solid color-mix(in srgb,currentColor 18%,transparent); padding-top:.85em; }
+.ep-post .ep-worked-example { box-sizing:border-box; border-left:3px solid #527fa3; margin:1.4em auto; padding:.7em .95em; background:color-mix(in srgb,currentColor 3%,transparent); }
+.ep-post .ep-worked-example h5 { font-size:1.06em; margin:.3em 0 .5em; }
+.ep-post .ep-worked-example > :last-child { margin-bottom:.25em; }
+.ep-post .ep-case-toc { margin-top:.65em; font-weight:650; }
+@media(max-width:720px) { .ep-post .ep-case { padding:.8em .6em; } .ep-post .ep-worked-example { padding:.65em .7em; } .ep-post .ep-case .ep-case-table { min-width:0; } .ep-post .ep-case .table-wrap:has(th:nth-child(7)) { overflow-x:visible; } }
+.ep-post .ep-case > :is(ul,ol) { max-width:none; margin-left:1.35em; margin-right:0; }
+</style><article class="ep-post ep-series-page"><nav aria-label="Blog series navigation" class="ep-series-nav"><p><a href="../blog.html#table-of-contents-title">← Series home &amp; table of contents</a></p><ul><li><a href="../part-4/part-4.html#engineering-concepts">← Part IV — Engineering concepts</a></li><li><a href="../part-6/part-6.html#decision-science-and-risk-analysis">Part VI — Decision Science and Risk Analysis →</a></li></ul></nav><section aria-labelledby="systems-engineering-as-the-outer-frame-for-systems-analysis" class="ep-chapter"><header class="ep-part-banner"><span class="ep-part-kicker">Part V</span><h1 class="ep-part-title" data-source-block="332" id="systems-engineering-as-the-outer-frame-for-systems-analysis">
+ Systems engineering as the outer frame for systems analysis
+</h1><p class="ep-part-summary">Systems engineering as the outer frame — Situating analytical work within the engineering enterprise.</p></header><nav aria-label="Contents of this part" class="ep-series-local-toc"><details class="ep-toc-detail"><summary>On this page</summary><ul><li><a href="#group-requirements-and-architecture">Requirements and architecture</a><ul><li><a href="#requirements-decomposition-and-the-shaping-of-analyzable-questions">Requirements, decomposition, and the shaping of analyzable questions</a></li><li><a href="#architecture-interfaces-and-the-structure-that-analysis-depends-on">Architecture, interfaces, and the structure that analysis depends on</a></li></ul></li><li><a href="#group-lifecycle-and-assurance">Lifecycle and assurance</a><ul><li><a href="#verification-validation-and-lifecycle-position">Verification, validation, and lifecycle position</a></li></ul></li><li><a href="#group-integration-and-trade-studies">Integration and trade studies</a><ul><li><a href="#system-of-systems-mbse-and-consistency-across-models">System of systems, MBSE, and consistency across models</a></li><li><a href="#measures-trade-studies-and-the-broader-view-of-uncertainty">Measures, trade studies, and the broader view of uncertainty</a></li></ul></li><li><a href="#the-analyst-s-role-and-a-broader-definition-of-strength">The analyst’s role and a broader definition of strength</a></li><li class="ep-case-toc"><a href="#case-study-5">Case study 5: Tracing stakeholder needs to requirements and evidence</a></li></ul></details></nav><nav aria-label="Part 5 reading path" class="ep-chapter-path"><p class="ep-augment-kicker">In this part</p><ul><li><a href="#group-requirements-and-architecture">Requirements and architecture</a></li><li><a href="#group-lifecycle-and-assurance">Lifecycle and assurance</a></li><li><a href="#group-integration-and-trade-studies">Integration and trade studies</a></li><li><a href="#the-analyst-s-role-and-a-broader-definition-of-strength">Analyst’s role</a></li><li><a href="#case-study-5">Apply the concepts</a></li></ul></nav><p data-source-block="333">
+ For a systems analyst, systems engineering provides the surrounding frame within which analysis actually makes sense. Without that frame, analysis can be technically sharp but misplaced. A model may be mathematically elegant and still be irrelevant to the lifecycle stage, disconnected from requirements, misaligned with architecture, or blind to system-of-systems constraints. That is why there is a broader foundation sitting above algorithmic, statistical, and software concepts: systems thinking, the systems engineering lifecycle, architecture and requirements, and then analysis methods within that context. Analysts rarely work in isolation. They work inside programs, design reviews, verification plans, requirement hierarchies, architectural trade studies, interface definitions, and stakeholder constraints. Systems engineering is what makes those surrounding structures legible.
+</p><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-38"><a aria-label="Open full-size SVG: Systems engineering as the outer frame. Systems analysis is situated within a broader systems-engineering context in the framing of this post. This is not a universal organizational hierarchy." href="../img/38-systems-engineering-outer-frame.svg" rel="noopener" target="_blank"><img alt="Systems engineering as the outer frame. Systems analysis is situated within a broader systems-engineering context in the framing of this post. This is not a universal organizational hierarchy." decoding="async" height="330" loading="lazy" src="../img/38-systems-engineering-outer-frame.svg" width="760"/></a><figcaption>Figure 38. Systems analysis is situated within a broader systems-engineering context in the framing of this post. This is not a universal organizational hierarchy. <a aria-label="Open full-size SVG: Figure 38" class="ep-figure-open" href="../img/38-systems-engineering-outer-frame.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div><p data-source-block="334">
+ A systems analyst is therefore not just asking how a component behaves, what the expected latency is, or what distribution best fits a workload. The analyst is also implicitly asking what system is actually under discussion, what is in scope and out of scope, what operational mission or stakeholder need drives the question, what requirements constrain acceptable behavior, where in the lifecycle the system currently sits, and what kind of evidence is needed at that stage. Those are systems engineering questions. They provide the context for choosing abstractions, the lifecycle meaning of a model, the traceability from stakeholder need to metric, and the discipline for dealing with requirements, interfaces, and validation. They also provide the shared language used by architects, integrators, testers, and program managers.
+</p><p data-source-block="335">
+ At a high level, systems engineering is concerned with defining stakeholder needs, translating them into requirements, developing system concepts and architectures, allocating functions across components, managing interfaces, and verifying and validating that the system satisfies its intended purpose over time. For the analyst, this means a model is not just a technical object. It may serve as a requirements-support artifact, an architecture trade-study artifact, a design decision aid, a verification-support artifact, a validation-support artifact, a risk-assessment artifact, or an operational performance artifact. Once analysis is understood in that way, the framing changes. The question is no longer simply whether a model is internally correct, but whether it is useful evidence in the broader engineering process.
+</p><section aria-labelledby="group-requirements-and-architecture" class="ep-group"><h3 class="ep-group-heading" id="group-requirements-and-architecture">Requirements and architecture</h3><section aria-labelledby="requirements-decomposition-and-the-shaping-of-analyzable-questions" class="ep-subsection"><h4 data-source-block="336" id="requirements-decomposition-and-the-shaping-of-analyzable-questions">
+ Requirements, decomposition, and the shaping of analyzable questions
+</h4><p data-source-block="337">
+ Requirements are one of the most important bridges between systems engineering and systems analysis because they connect stakeholder intent to analyzable quantities. Analysts need to understand that stakeholder needs are not the same thing as formal requirements, that requirements exist at multiple levels, and that they must often be decomposed and allocated. Requirements may be functional, performance-related, interface-driven, safety-related, reliability-based, maintainability-oriented, operational, or environmental. Very often they define the metrics the analyst must compute.
+</p><p data-source-block="338">
+ A vague stakeholder need such as “the system should respond quickly and reliably in operational conditions” is not directly analyzable. It becomes analyzable only when translated into more operational terms, such as an end-to-end response time threshold under a specified condition, an availability target over a mission interval, a bound on false alarm probability, or a throughput requirement at a given load. At that point, the analyst has something that can be modeled, measured, tested, or simulated. Requirements matter because they define what outputs matter, under what conditions they matter, with what thresholds, for which scenarios, and sometimes with what confidence. In that sense, requirements often define the actual question the analysis must answer.
+</p><p data-source-block="339">
+ An equally important systems-engineering idea is that requirements do not remain only at the top level. They are decomposed, refined, and allocated to subsystems, components, interfaces, software, hardware, operators, or procedures. This matters because analysis usually operates at a lower level than the original requirement statement. A top-level requirement about total event throughput with bounded latency and error, for example, naturally generates lower-level questions about ingest throughput, acceptable compute demand per event, required interface bandwidth, buffer sizing, or scheduling policy. In practice, analysts often work on derived requirements, allocated requirements, or design constraints rather than the original top-level requirement itself. That is a very systems-engineering way of thinking, and it is central to making analytical work useful.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: Requirement as a testable predicate" class="ep-formal" id="formalization-25"><p class="ep-augment-kicker">Formalization 25</p><p class="ep-augment-title">Requirement as a testable predicate</p><p>Consider a candidate service requirement stating that at least 95% of requests complete within 200 ms in every specified workload condition.</p><div class="math-block">\[\forall w\in\mathcal W:\quad P(T\le200\,\mathrm{ms}\mid W=w)\ge0.95\]</div><p>\(\mathcal W\) defines the operating envelope, \(W\) the workload condition and \(T\) the end-to-end duration. A verification plan must define the population, measurement window, treatment of failures, sampling, and evidence needed to establish compliance.</p><p class="ep-implication"><strong>Analytical implication.</strong> The number alone is insufficient. A requirement becomes analyzable when its conditions, metric, and acceptance criterion are explicit.</p></aside></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-39"><a aria-label="Open full-size SVG: From stakeholder need to evidence. A traceability chain links stakeholder need, quantified requirement, analytical question, model/evidence, and assurance. Compliance alone does not establish that the service is useful." href="../img/39-requirements-traceability.svg" rel="noopener" target="_blank"><img alt="From stakeholder need to evidence. A traceability chain links stakeholder need, quantified requirement, analytical question, model/evidence, and assurance. Compliance alone does not establish that the service is useful." decoding="async" height="495" loading="lazy" src="../img/39-requirements-traceability.svg" width="760"/></a><figcaption>Figure 39. A traceability chain links stakeholder need, quantified requirement, analytical question, model/evidence, and assurance. Compliance alone does not establish that the service is useful. <a aria-label="Open full-size SVG: Figure 39" class="ep-figure-open" href="../img/39-requirements-traceability.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div></section><section aria-labelledby="architecture-interfaces-and-the-structure-that-analysis-depends-on" class="ep-subsection"><h4 data-source-block="346" id="architecture-interfaces-and-the-structure-that-analysis-depends-on">
+ Architecture, interfaces, and the structure that analysis depends on
+</h4><p data-source-block="347">
+ Systems analysts need the language of design and architecture because analysis often depends directly on architectural structure. Architecture tells you what the major elements are, what responsibilities they carry, how they interact, where the interfaces lie, how control and data move, how functions are allocated, where coupling exists, and how failures may propagate. Without that architectural understanding, it is difficult to choose a meaningful system boundary, identify the right decomposition, understand bottlenecks, reason about interface effects, attribute performance or reliability problems, or build abstractions that other engineers will accept as defensible.
+</p><p data-source-block="348">
+ This becomes especially important in trade studies. Choices such as centralized versus distributed control, tightly coupled versus loosely coupled subsystems, push versus pull coordination, static versus adaptive control, shared versus isolated resources, or redundant versus minimal configurations are not just design choices in the abstract. They create different analyzable behaviors. A black-box analysis that ignores architecture may therefore miss what architects and integrators actually care about.
+</p><p data-source-block="349">
+ A useful distinction here is between functional architecture and physical architecture. Functional architecture describes what functions the system performs, what transformations it applies, what control logic exists, and what information exchanges occur. Physical architecture describes which components implement those functions, how hardware and software are partitioned, what physical resources exist, and how the system is actually deployed. Analysts need both views because some questions are functional and others are implementation-bound. A functional view may be sufficient for analyzing logical sequencing or mission flow. A physical view may be necessary for understanding latency, resource contention, deployment effects, reliability, or interface constraints. Much analytical work is really about mapping between these two views, translating functional needs into physical load, timing, interfaces, and resource demand.
+</p><p data-source-block="350">
+ Interfaces deserve special attention because many system problems live at boundaries rather than inside components. Timing mismatches, schema mismatches, inconsistent semantics, protocol assumptions, bandwidth limits, handoff delays, and ambiguity in authority or control often emerge at interfaces. A systems analyst therefore has to think not only in terms of components, but in terms of interface definitions, interface loads, interface assumptions, interface failure modes, and interface-induced coupling. This is especially important in distributed systems and in more complex federated settings.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: End-to-end budgets and composition" class="ep-formal" id="formalization-26"><p class="ep-augment-kicker">Formalization 26</p><p class="ep-augment-title">End-to-end budgets and composition</p><p>For a sequential path with nonoverlapping activities, elapsed time can be decomposed into processing and waiting at each stage.</p><div class="math-block">\[T_{\mathrm{end}}=\sum_{i=1}^{k}(S_i+W_i)\]</div><p>\(S_i\) is service time and \(W_i\) waiting time at stage \(i\). Parallel paths, retries, and synchronization require a different composition rule. A quantile of a sum generally is not the sum of the individual quantiles.</p><p class="ep-implication"><strong>Analytical implication.</strong> Requirements allocated to components must be checked for their collective effect on the end-to-end system, especially when variability and dependence matter.</p></aside></div></section></section><section aria-labelledby="group-lifecycle-and-assurance" class="ep-group"><h3 class="ep-group-heading" id="group-lifecycle-and-assurance">Lifecycle and assurance</h3><section aria-labelledby="verification-validation-and-lifecycle-position" class="ep-subsection"><h4 data-source-block="340" id="verification-validation-and-lifecycle-position">
+ Verification, validation, and lifecycle position
+</h4><p data-source-block="341">
+ One of the most important distinctions analysts need to understand is the distinction between verification and validation. Verification asks whether the system was built right. Validation asks whether the right system was built. This distinction matters because not all models answer the same kind of question, and not all evidence plays the same role. Verification-oriented analysis supports requirement compliance, threshold checking, proof that a design meets specification, model-based test-case derivation, and margin analysis. It helps answer questions such as whether a subsystem meets its timing requirement, whether a protocol satisfies a safety property, or whether throughput stays above a required minimum. Validation-oriented analysis, by contrast, supports mission effectiveness, operational suitability, stakeholder usefulness, and realistic scenario performance. It helps answer questions about whether the system actually helps users accomplish the mission, whether it remains effective under uncertainty and disturbance, and whether the requirements themselves were sufficient or appropriate.
+</p><p data-source-block="342">
+ A system can verify well and still validate poorly. That is why analysts need to keep the distinction in mind. Excellent technical analysis often addresses verification very well, while stakeholders may actually care more about validation.
+</p><p data-source-block="343">
+ This connects directly to the lifecycle perspective. The meaning of an analysis depends heavily on when in the lifecycle it is being used. Early in the concept phase, questions are broad, uncertain, and trade-oriented: what problem is being solved, what concepts are feasible, what performance ranges seem plausible, and what uncertainties dominate. In that phase, analysis is usually exploratory, lower fidelity, scenario-based, and uncertainty-heavy. During architecture and design, the questions become more structured: how functions should be allocated, which architecture is preferable, what interfaces imply, and whether allocated requirements appear satisfiable. At that stage, analysis becomes more comparative, more structured, and more traceable to architectural choices.
+</p><p data-source-block="344">
+ During integration and verification, the questions become concrete and implementation-grounded. The analyst is now asking whether the implemented system meets specifications, where integration failures occur, whether interfaces behave correctly, and how measured behavior compares with expected behavior. Analysis here is tightly linked to testing and evidence. In operations and sustainment, the questions shift again toward real-world behavior, degradation, failures, bottlenecks, upgrades, and changes in the operational environment. Analysis becomes more empirical, more monitoring-heavy, and more tied to reliability and maintenance. Systems engineering matters because it teaches that analysis is always lifecycle-positioned. It is never just floating free as an abstract exercise.
+</p><p data-source-block="345">
+ The V-model is useful here because it captures an important truth even when organizations do not follow it literally. Development and decomposition on one side are matched by integration and verification or validation on the other. On the left side, analysts support concept exploration, requirements analysis, trade studies, architecture evaluation, allocation decisions, interface reasoning, and early risk discovery. On the right side, they support test planning, requirement verification, discrepancy diagnosis, performance assessment, operational validation, and root-cause investigation. The V-model also reinforces the importance of traceability: stakeholder needs connect to requirements, which connect to design choices, which connect to implementation, verification evidence, and validation evidence. That traceability mindset is extremely important for analytical work.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: Traceability of requirements and evidence" class="ep-formal" id="formalization-27"><p class="ep-augment-kicker">Formalization 27</p><p class="ep-augment-title">Traceability of requirements and evidence</p><p>A verification evidence relation can connect requirements to evidence items.</p><div class="math-block">\[\mathcal T\subseteq R\times E,\qquad \forall r\in R_{\mathrm{required}}:\ \exists e\in E:(r,e)\in\mathcal T\]</div><p>\(R\) is the requirement set and \(E\) the evidence set. This expression is a minimal coverage condition, not proof of compliance: each link must be assessed for relevance, adequacy, status, and validity.</p><p class="ep-implication"><strong>Analytical implication.</strong> Coverage can expose missing verification work. Validation additionally asks whether satisfying those requirements supports intended operational outcomes.</p></aside><p class="ep-related"><strong>Related: </strong><a href="#case-study-5">Case study 5: requirement trace</a> · <a href="#ep-figure-40">Lifecycle assurance</a></p></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-40"><a aria-label="Open full-size SVG: The V-model as a lifecycle lens. A simplified V-model relates definition and decomposition to integration, verification and operational validation. The horizontal links illustrate traceability." href="../img/40-v-model.svg" rel="noopener" target="_blank"><img alt="The V-model as a lifecycle lens. A simplified V-model relates definition and decomposition to integration, verification and operational validation. The horizontal links illustrate traceability." decoding="async" height="345" loading="lazy" src="../img/40-v-model.svg" width="760"/></a><figcaption>Figure 40. A simplified V-model relates definition and decomposition to integration, verification and operational validation. The horizontal links illustrate traceability. <a aria-label="Open full-size SVG: Figure 40" class="ep-figure-open" href="../img/40-v-model.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div><aside aria-labelledby="example-vv" class="ep-worked-example" data-augmentation="5"><p class="ep-augment-kicker">Worked example</p><h5 id="example-vv">Verify the implementation; validate its intended use</h5><p>A model test can establish that an order is never counted twice in a given implementation under tested retry conditions. A separate operational study must establish whether the measured outcome actually captures what the organization values. If the requirement says that 95% of requests finish within 200 ms, the test must define the workload and measurement boundaries; validation asks whether 200 ms is an appropriate threshold in the first place. A verified model is not automatically a validated decision-support model.</p></aside></section></section><section aria-labelledby="group-integration-and-trade-studies" class="ep-group"><h3 class="ep-group-heading" id="group-integration-and-trade-studies">Integration and trade studies</h3><section aria-labelledby="system-of-systems-mbse-and-consistency-across-models" class="ep-subsection"><h4 data-source-block="351" id="system-of-systems-mbse-and-consistency-across-models">
+ System of systems, MBSE, and consistency across models
+</h4><p data-source-block="352">
+ The system-of-systems perspective adds another important conceptual layer. A system of systems is not just a large system. It usually consists of constituent systems that retain some operational and managerial independence while interacting to produce broader behavior. This makes analysis substantially harder. There may be no single owner controlling everything, interfaces may be negotiated rather than centrally designed, data access may be partial, objectives may not fully align, upgrades may happen asynchronously, and assumptions may differ across constituent systems. In that setting, many simplifying assumptions break down: complete observability, centralized optimization, stable interfaces, a unified requirements hierarchy, and the sufficiency of a single model.
+</p><p data-source-block="353">
+ For analysts, this means that system-of-systems work often requires interface-centric analysis, federated abstractions, scenario reasoning, resilience analysis, partial-information modeling, and sensitivity to coordination failure. Many modern analytical problems are not really single-system problems at all, and systems engineering helps analysts recognize that.
+</p><p data-source-block="354">
+ Model-Based Systems Engineering is relevant for a similar reason. Its importance is not merely that analysts should learn a particular toolset, but that it reinforces a principle analysts already need: models are not just isolated analytical tools. They are central artifacts in system definition, design, communication, and traceability. MBSE emphasizes interconnected models representing requirements, structure, behavior, interfaces, allocations, constraints, and verification relationships. For analysts, the conceptual value of MBSE is that it encourages thinking in terms of multiple levels of abstraction, multiple model types for different purposes, relationships among models, traceability between requirements and analysis artifacts, and consistency across views.
+</p><p data-source-block="355">
+ That fits naturally with analytical work, because analysts often deal with requirements models, behavioral models, architecture models, performance models, reliability models, simulation models, and verification models. MBSE thinking encourages the analyst to ask whether those models are consistent, whether they refer to the same decomposition, whether the interfaces line up, whether the parameters are traceable to architectural elements, and which requirement a particular result actually supports. Without that discipline, analyses can be mathematically coherent but organizationally disconnected.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: Consistency across views" class="ep-formal" id="formalization-28"><p class="ep-augment-kicker">Formalization 28</p><p class="ep-augment-title">Consistency across views</p><p>For two views of a system that purport to describe the same quantity, their predictions can be compared after aligning their representations.</p><div class="math-block">\[\pi_1(M_1)\approx\pi_2(M_2)\]</div><p>\(M_1,M_2\) are models or views, and \(\pi_i\) maps each to the common quantity, scope, units and conditions. The meaning of approximate agreement must be defined in context.</p><p class="ep-implication"><strong>Analytical implication.</strong> Without alignment of definitions and assumptions, apparent agreement or disagreement may be meaningless. This is one reason model integration is an analytical problem, not merely a file-format problem.</p></aside></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-41"><a aria-label="Open full-size SVG: System of systems and model consistency. Constituent systems may retain independent ownership and models while interacting. Model consistency requires explicit shared definitions and negotiated assumptions." href="../img/41-system-of-systems.svg" rel="noopener" target="_blank"><img alt="System of systems and model consistency. Constituent systems may retain independent ownership and models while interacting. Model consistency requires explicit shared definitions and negotiated assumptions." decoding="async" height="325" loading="lazy" src="../img/41-system-of-systems.svg" width="760"/></a><figcaption>Figure 41. Constituent systems may retain independent ownership and models while interacting. Model consistency requires explicit shared definitions and negotiated assumptions. <a aria-label="Open full-size SVG: Figure 41" class="ep-figure-open" href="../img/41-system-of-systems.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div></section><section aria-labelledby="measures-trade-studies-and-the-broader-view-of-uncertainty" class="ep-subsection"><h4 data-source-block="356" id="measures-trade-studies-and-the-broader-view-of-uncertainty">
+ Measures, trade studies, and the broader view of uncertainty
+</h4><p data-source-block="357">
+ Another important systems-engineering distinction is the one between measures of performance and measures of effectiveness. Measures of performance describe how the system performs technically: latency, throughput, accuracy, availability, or detection probability. Measures of effectiveness describe how well the system supports mission or stakeholder outcomes: mission success rate, operator workload reduction, time to accomplish a task, or coverage of an operational objective. Analysts naturally gravitate toward performance measures because they are often easier to define and model. But systems engineering reminds us that performance is not the whole story. A system can improve an internal metric and still fail to improve operational effectiveness. That is why the higher-level question is often not just whether the system is fast or accurate, but whether it helps achieve the mission under realistic conditions.
+</p><p data-source-block="358">
+ This perspective is especially important in trade studies, which are one of the most common ways analysts contribute in engineering settings. Systems engineering is deeply concerned with tradeoffs: cost versus performance, flexibility versus simplicity, redundancy versus weight, latency versus power, autonomy versus control, precision versus speed, robustness versus efficiency. The analyst’s role is often not just to compute one number, but to support a decision under competing objectives. That may involve defining evaluation criteria, building comparable scenarios, quantifying trade spaces, surfacing sensitivities and uncertainties, and identifying the assumptions that actually drive the decision.
+</p><p data-source-block="359">
+ This broader view also changes how uncertainty is understood. Systems engineering does not treat uncertainty only as statistical variation around known parameters. It also treats uncertainty as something that may exist in the requirements, in the concept itself, in the architecture, at interfaces, in integration, in the operational environment, or even in stakeholder intent. A statistical model may quantify variability in workload or latency, but a systems-engineering perspective also asks whether the operational scenario is correct, whether the requirements are stable, whether interface definitions could change, or whether hidden dependencies exist across teams. That broader framing matters in real engineering work because many analytical failures come not from poor statistics, but from unrecognized uncertainty about the system context.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: Feasible designs and Pareto dominance" class="ep-formal" id="formalization-29"><p class="ep-augment-kicker">Formalization 29</p><p class="ep-augment-title">Feasible designs and Pareto dominance</p><p>For designs \(a\in A\), consider a vector of minimized criteria such as cost, latency, and failure probability.</p><div class="math-block">\[A_F=\{a\in A:g_j(a)\le0\ \text{for every }j\}\]</div><div class="math-block">\[a\prec b\iff\big[\forall i:f_i(a)\le f_i(b)\big]\land\big[\exists i:f_i(a)&lt;f_i(b)\big]\]</div><p>\(A_F\) is the feasible set, \(g_j\) constraints, and \(f_i\) criteria. A feasible alternative is Pareto-nondominated if no other feasible alternative dominates it. Criteria must be oriented consistently; maximizing criteria can be transformed.</p><p class="ep-implication"><strong>Analytical implication.</strong> Removing dominated designs can clarify a trade space, but choosing among nondominated alternatives still requires preferences, mission context, and uncertainty assessment.</p></aside><p class="ep-related"><strong>Related: </strong><a href="../part-6/part-6.html#case-study-6">Case study 6: feasible alternatives</a> · <a href="#ep-figure-42">Pareto trade space</a></p></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-42"><a aria-label="Open full-size SVG: Trade space and Pareto dominance. Illustrative designs A, B and C are nondominated on the two minimized criteria; D and E are dominated. Feasibility and uncertain outcomes require separate evaluation." href="../img/42-pareto-trade-space.svg" rel="noopener" target="_blank"><img alt="Trade space and Pareto dominance. Illustrative designs A, B and C are nondominated on the two minimized criteria; D and E are dominated. Feasibility and uncertain outcomes require separate evaluation." decoding="async" height="310" loading="lazy" src="../img/42-pareto-trade-space.svg" width="760"/></a><figcaption>Figure 42. Illustrative designs A, B and C are nondominated on the two minimized criteria; D and E are dominated. Feasibility and uncertain outcomes require separate evaluation. <a aria-label="Open full-size SVG: Figure 42" class="ep-figure-open" href="../img/42-pareto-trade-space.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div></section></section><section aria-labelledby="the-analyst-s-role-and-a-broader-definition-of-strength" class="ep-subsection"><h3 data-source-block="360" id="the-analyst-s-role-and-a-broader-definition-of-strength">
+ The analyst’s role and a broader definition of strength
+</h3><p data-source-block="361">
+ Even when analysts are not practicing full systems engineering day to day, they benefit from understanding its concepts because they constantly interact with people who think in those terms: systems engineers, architects, requirements engineers, verification teams, integration teams, program managers, and operations staff. Without fluency in this language, analysts can misunderstand what the real question is. Questions about whether something is verifiable, how it traces to a requirement, what the allocation basis is, what assumption in the concept of operations is being used, whether an issue is at system or subsystem level, what interfaces are implicated, or whether the problem is one of validation rather than verification are all systems-engineering questions that frame the analysis.
+</p><p data-source-block="362">
+ For that reason, a strong systems analyst is not only someone who can model behavior, estimate parameters, simulate scenarios, analyze distributions, and write code. A strong systems analyst is also someone who can frame analysis in terms of requirements and lifecycle stage, align models with architecture and interfaces, understand where evidence fits in the V-model, support trade studies and verification or validation, communicate effectively across systems-engineering communities, and preserve traceability from assumptions to decisions. That broader competence is what makes analysis genuinely useful in engineering practice, rather than merely technically impressive.
+</p></section><section aria-labelledby="case-study-5" class="ep-case" data-augmentation="5"><p class="ep-augment-kicker">Applying the concepts · Case study 5 of 6</p><h3 id="case-study-5">Tracing stakeholder needs to requirements and evidence</h3><p>At this point we have a model and an implementation, but we still have not established what performance is acceptable. That is not a purely mathematical question. It depends on stakeholder needs, the operating context, and the consequences of unfinished orders.</p><p>For the purposes of this case, suppose stakeholders agree on the following <em>candidate</em> requirements. These are illustrative targets, not requirements from an actual enterprise. The operating window is four hours, initially empty, with no losses; completed means released to delivery, not delivered to a customer.</p><div class="table-wrap"><table class="ep-case-table" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">ID</th><th role="columnheader" scope="col">Candidate requirement</th><th role="columnheader" scope="col">Verification evidence needed</th></tr></thead><tbody role="rowgroup"><tr role="row"><td data-label="ID" role="cell">R1</td><td data-label="Candidate requirement" role="cell">Complete at least 95% of the 360 eligible orders arriving during a normal 90 orders/hour window.</td><td data-label="Verification evidence needed" role="cell">At least 342 unique completions by hour 4, with reconciled events.</td></tr><tr role="row"><td data-label="ID" role="cell">R2</td><td data-label="Candidate requirement" role="cell">Across the specified scenario distribution, probability of more than 40 unfinished orders at hour 4 is at most 10%.</td><td data-label="Verification evidence needed" role="cell">Scenario model, justified scenario probabilities, validated capacity under degraded conditions.</td></tr><tr role="row"><td data-label="ID" role="cell">R3</td><td data-label="Candidate requirement" role="cell">An eligible order cannot be counted as completed more than once; replaying a completion event must not increment logical completions.</td><td data-label="Verification evidence needed" role="cell">Contract tests, replay and recovery tests, reconciliation against order identifiers.</td></tr></tbody></table></div><p>R1 corresponds to \(B_4\le18\) under the specified normal workload. R2 is a chance constraint \(P(B_4&gt;40)\le0.10\). The metrics are related, but not interchangeable. R1 describes nominal operation; R2 describes exposure to unfinished work under uncertainty. Neither establishes that individual orders meet a delivery deadline.</p><h4>Allocate and trace</h4><p>Architecture and requirements must remain consistent. An intake-only improvement cannot satisfy R1 if fulfillment remains limited to 60 orders/hour. Under the simplifying assumptions, both stages must sustain at least 85.5 orders/hour (342 orders over four hours) to meet the nominal count. In the integer hourly model the minimum constant capacity is therefore 86 at each stage. Real allocations would also need headroom for timing variation, downtime, dependencies, and any additional requirements.</p><figure class="ep-structural-figure ep-technical-figure" id="case-figure-5"><a aria-label="Open full-size SVG: Stakeholder need for timely completion traces to R1 nominal throughput, R2 backlog risk and R3 unique completion; verification evidence differs for each." href="../img/50-case-requirement-trace.svg" rel="noopener" target="_blank"><img alt="Stakeholder need for timely completion traces to R1 nominal throughput, R2 backlog risk and R3 unique completion; verification evidence differs for each." decoding="async" height="397" loading="lazy" src="../img/50-case-requirement-trace.svg" width="760"/></a><figcaption>Case figure 5. A trace connects a need, its requirements, the model or test used to assess them, and the evidence still needed. Traceability does not establish compliance. <a aria-label="Open full-size SVG: Case figure 5" class="ep-figure-open" href="../img/50-case-requirement-trace.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure><p>In a lifecycle context, the model can support early trade studies, then inform load-test conditions during integration. Operational validation would ask whether these requirements actually represent customer and business needs. A four-hour completion count, for example, might obscure the experience of a customer whose order waits for three hours while newer orders are completed first.</p><p class="ep-case-insight"><strong>Analytical implication.</strong> The capacity analysis is useful because it can be related to explicit requirements. The analyst cannot infer from a successful model run that the requirements themselves are adequate or that a deployed system has satisfied them.</p><p class="ep-case-nav"><a href="../part-4/part-4.html#case-study-4">← Case study 4</a><a href="../part-6/part-6.html#case-study-6">Case study 6 →</a></p></section><p class="chapter-transition ep-added-transition">Within that broader engineering frame, analysis often serves a choice. Decision science and risk analysis provide a way to reason about those choices and their consequences.</p><p class="ep-back"><a href="../blog.html#table-of-contents-title">Back to contents ↑</a></p></section><nav aria-label="Blog series navigation" class="ep-series-nav"><p><a href="../blog.html#table-of-contents-title">← Series home &amp; table of contents</a></p><ul><li><a href="../part-4/part-4.html#engineering-concepts">← Part IV — Engineering concepts</a></li><li><a href="../part-6/part-6.html#decision-science-and-risk-analysis">Part VI — Decision Science and Risk Analysis →</a></li></ul></nav></article>
+<script id="ep-interactive-illustrations">
+(()=>{
+ const money=v=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(v);
+ const pct=v=>v.toFixed(1)+'%'; const f=v=>Number(v.toFixed(2)).toString();
+ const scopes={application:['Ordering application: UI, services, database.','Payment and inventory services, network, users.'],fulfillment:['Order intake, payment, inventory, warehouse and delivery.','Supplier conditions, customer demand, weather, external regulation.'],ecosystem:['Fulfillment system, suppliers, customers and commercial relationships.','Broader market and regulatory conditions, regional infrastructure.']};
+ document.querySelectorAll('.ep-post [data-demo]').forEach(el=>{
+  const inputs=[...el.querySelectorAll('[data-param]')], defaults=inputs.map(i=>i.value);
+  const update=()=>{
+   const p={}; inputs.forEach(i=>{p[i.dataset.param]=i.type==='range'?Number(i.value):i.value; const o=el.querySelector('[data-value="'+i.dataset.param+'"]');if(o)o.textContent=i.value;});
+   let r={}; switch(el.dataset.demo){
+    case 'capacity': {const released=Math.min(90,p.intake), throughput=Math.min(released,p.fulfill);r={throughput,first:90-released,second:released-throughput,total:90-throughput};break;}
+    case 'queue': {const stable=p.arrival<p.service;const W=stable?60/(p.service-p.arrival):null;r={util:pct(100*p.arrival/p.service),time:stable?W.toFixed(2)+' s':'No finite mean',wait:stable?(W-60/p.service).toFixed(2)+' s':'No finite mean',state:stable?'Stable':'No stationary mean'};break;}
+    case 'feedback': {const b=[20];for(let t=0;t<8;t++){const prior=b[Math.max(0,t-p.delay)],cap=Math.max(0,10+(p.gain/10)*(prior-10)),arr=(t===2||t===3)?25:10; b.push(b[t]+arr-Math.min(b[t]+arr,cap));}r={peak:f(Math.max(...b)),end:f(b[8]),series:b.map(f).join(' → ')};break;}
+    case 'risk': {const t=p.threshold*1000;r={expected:money(p.prob/100*1000000),a:pct(10000>t?100:0),b:pct(1000000>t?p.prob:0)};break;}
+    case 'scope': {const sc=scopes[p.question];r={inside:sc[0],outside:sc[1]};break;}
+   } Object.entries(r).forEach(([k,v])=>{const dest=el.querySelector('[data-result="'+k+'"]');if(dest)dest.textContent=v;});
+  };inputs.forEach(i=>i.addEventListener('input',update));el.querySelector('.ep-demo-reset').addEventListener('click',()=>{inputs.forEach((i,n)=>i.value=defaults[n]);update();});update();
+ });
+})();</script></body>
+</html>

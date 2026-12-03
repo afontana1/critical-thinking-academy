@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Epilogue — Conclusions | What Does a Systems Analyst Actually Do?</title>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<style>
+      /* Scoped styles for Blogger dark themes. No white table backgrounds. */
+      .ep-post {
+        color: inherit;
+        background: transparent;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        line-height: 1.65;
+        font-size: 1rem;
+        max-width: 980px;
+        margin: 0 auto;
+      }
+
+      .ep-post * {
+        box-sizing: border-box;
+      }
+
+
+      .ep-post {
+        box-sizing: border-box;
+        width: min(100%, 980px);
+        padding-left: 1rem;
+        padding-right: 1rem;
+        overflow-wrap: break-word;
+      }
+
+      .ep-post img,
+      .ep-post video,
+      .ep-post canvas,
+      .ep-post svg {
+        max-width: 100%;
+        height: auto;
+      }
+
+      .ep-post figure {
+        margin: 1.15em 0;
+        max-width: 100%;
+      }
+
+      .ep-post .mermaid {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+
+      .ep-post .mermaid svg {
+        max-width: 100%;
+        height: auto;
+      }
+
+.ep-post h1,
+      .ep-post h2,
+      .ep-post h3,
+      .ep-post h4 {
+        line-height: 1.25;
+        margin: 1.8em 0 0.65em;
+        color: inherit;
+      }
+
+      .ep-post h1 {
+        font-size: 2rem;
+        border-bottom: 1px solid
+          color-mix(in srgb, currentColor 24%, transparent);
+        padding-bottom: 0.35em;
+      }
+
+      .ep-post h2 {
+        font-size: 1.45rem;
+        border-bottom: 1px solid
+          color-mix(in srgb, currentColor 16%, transparent);
+        padding-bottom: 0.25em;
+      }
+
+      .ep-post h3 {
+        font-size: 1.15rem;
+      }
+
+      .ep-post p {
+        margin: 0.75em 0;
+      }
+
+      .ep-post ul,
+      .ep-post ol {
+        margin: 0.65em 0 0.9em 1.35em;
+        padding: 0;
+      }
+
+      .ep-post li {
+        margin: 0.22em 0;
+      }
+
+      .ep-post a {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 0.16em;
+      }
+
+      .ep-post strong {
+        font-weight: 700;
+      }
+
+      .ep-post code {
+        background: color-mix(in srgb, currentColor 10%, transparent);
+        color: inherit;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.25rem;
+        padding: 0.08em 0.28em;
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono",
+          monospace;
+        font-size: 0.92em;
+      }
+
+      .ep-post pre {
+        background: color-mix(in srgb, currentColor 7%, transparent);
+        color: inherit;
+        border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        border-radius: 0.6rem;
+        padding: 1rem;
+        overflow-x: auto;
+      }
+
+      .ep-post pre code {
+        background: transparent;
+        border: 0;
+        padding: 0;
+      }
+
+      .ep-post blockquote {
+        margin: 1em 0;
+        padding: 0.2em 0 0.2em 1em;
+        border-left: 3px solid color-mix(in srgb, currentColor 32%, transparent);
+        color: color-mix(in srgb, currentColor 88%, transparent);
+      }
+
+      /* =========================================================
+   Readable Blogger tables
+   ========================================================= */
+
+      .ep-post .table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        margin: 1.15em 0;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.65rem;
+        background: transparent !important;
+      }
+
+      .ep-post table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        margin: 1.15em 0;
+        font-size: 0.9em;
+        line-height: 1.45;
+        color: inherit;
+        background: transparent !important;
+      }
+
+      .ep-post .table-wrap table {
+        margin: 0;
+      }
+
+      /* Wider tables can scroll, but text still wraps instead of becoming giant. */
+      .ep-post table.wide-table {
+        min-width: 760px;
+      }
+
+      .ep-post table.extra-wide-table {
+        min-width: 920px;
+      }
+
+      /* Long tables should feel more like a reference sheet. */
+      .ep-post table.long-table {
+        font-size: 0.86em;
+      }
+
+      .ep-post thead,
+      .ep-post tbody,
+      .ep-post tr,
+      .ep-post th,
+      .ep-post td {
+        background: transparent !important;
+        color: inherit;
+      }
+
+      .ep-post th,
+      .ep-post td {
+        border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+        padding: 0.48em 0.6em;
+        vertical-align: top;
+        white-space: normal;
+        overflow-wrap: break-word;
+        word-break: normal;
+        hyphens: auto;
+      }
+
+      .ep-post th {
+        font-weight: 700;
+        text-align: left;
+        background: color-mix(in srgb, currentColor 9%, transparent) !important;
+      }
+
+      .ep-post tr:nth-child(even) td {
+        background: color-mix(in srgb, currentColor 4%, transparent) !important;
+      }
+
+      /* First columns are usually labels/terms. Keep them compact but readable. */
+      .ep-post table:not(.extra-wide-table) th:first-child,
+      .ep-post table:not(.extra-wide-table) td:first-child {
+        width: 22%;
+      }
+
+      /* Two-column explanatory tables: give the explanation more room. */
+      .ep-post table.two-col th:first-child,
+      .ep-post table.two-col td:first-child {
+        width: 28%;
+      }
+
+      .ep-post table.two-col th:nth-child(2),
+      .ep-post table.two-col td:nth-child(2) {
+        width: 72%;
+      }
+
+      /* Three-column reference tables. */
+      .ep-post table.three-col th:first-child,
+      .ep-post table.three-col td:first-child {
+        width: 22%;
+      }
+
+      .ep-post table.three-col th:nth-child(2),
+      .ep-post table.three-col td:nth-child(2) {
+        width: 43%;
+      }
+
+      .ep-post table.three-col th:nth-child(3),
+      .ep-post table.three-col td:nth-child(3) {
+        width: 35%;
+      }
+
+      /* Keep short utility columns compact when manually applied. */
+      .ep-post th.short,
+      .ep-post td.short,
+      .ep-post th.date,
+      .ep-post td.date,
+      .ep-post th.number,
+      .ep-post td.number {
+        width: 1%;
+        white-space: nowrap;
+      }
+
+      /* Use on text-heavy columns when editing by hand later. */
+      .ep-post th.long,
+      .ep-post td.long,
+      .ep-post th.description,
+      .ep-post td.description,
+      .ep-post th.notes,
+      .ep-post td.notes {
+        min-width: 14rem;
+        line-height: 1.5;
+        white-space: normal;
+        overflow-wrap: break-word;
+      }
+
+      /* Dense option for especially long tables. */
+      .ep-post table.dense th,
+      .ep-post table.dense td {
+        padding: 0.38em 0.5em;
+        font-size: 0.96em;
+        line-height: 1.42;
+      }
+
+      /* Math support */
+      .ep-post .mjx-container {
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-width: 100%;
+      }
+
+      .ep-post .math-block {
+        margin: 1em 0;
+        overflow-x: auto;
+      }
+
+      @supports not (color: color-mix(in srgb, white 50%, black)) {
+        .ep-post h1,
+        .ep-post h2 {
+          border-bottom-color: rgba(128, 128, 128, 0.35);
+        }
+
+        .ep-post th,
+        .ep-post td {
+          border-color: rgba(128, 128, 128, 0.35);
+        }
+
+        .ep-post th {
+          background: rgba(128, 128, 128, 0.12) !important;
+        }
+
+        .ep-post tr:nth-child(even) td {
+          background: rgba(128, 128, 128, 0.06) !important;
+        }
+
+        .ep-post code,
+        .ep-post pre {
+          background: rgba(128, 128, 128, 0.12);
+          border-color: rgba(128, 128, 128, 0.25);
+        }
+
+        .ep-post .table-wrap {
+          border-color: rgba(128, 128, 128, 0.25);
+        }
+      }
+
+      /* Mobile: convert tables into readable cards instead of squeezed grids. */
+      @media (max-width: 720px) {
+        .ep-post {
+          font-size: 0.98rem;
+        }
+
+        .ep-post h1 {
+          font-size: 1.65rem;
+        }
+
+        .ep-post h2 {
+          font-size: 1.28rem;
+        }
+
+        .ep-post .table-wrap {
+          overflow-x: visible;
+          border: 0;
+          border-radius: 0;
+          margin: 1.1em 0;
+        }
+
+        .ep-post table,
+        .ep-post table.wide-table,
+        .ep-post table.extra-wide-table,
+        .ep-post table.long-table {
+          display: block;
+          width: 100%;
+          min-width: 0;
+          max-width: 100%;
+          font-size: 0.92em;
+          border: 0;
+        }
+
+        .ep-post thead {
+          display: none;
+        }
+
+        .ep-post tbody,
+        .ep-post tr,
+        .ep-post td {
+          display: block;
+          width: 100% !important;
+        }
+
+        .ep-post tr {
+          margin: 0 0 0.9em;
+          border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+          border-radius: 0.65rem;
+          overflow: hidden;
+          background: color-mix(
+            in srgb,
+            currentColor 3%,
+            transparent
+          ) !important;
+        }
+
+        .ep-post td {
+          border: 0;
+          border-bottom: 1px solid
+            color-mix(in srgb, currentColor 14%, transparent);
+          padding: 0.55em 0.7em;
+          line-height: 1.5;
+        }
+
+        .ep-post td:last-child {
+          border-bottom: 0;
+        }
+
+        .ep-post td::before {
+          content: attr(data-label);
+          display: block;
+          margin-bottom: 0.18em;
+          font-size: 0.78em;
+          line-height: 1.25;
+          font-weight: 700;
+          letter-spacing: 0.02em;
+          text-transform: uppercase;
+          color: color-mix(in srgb, currentColor 72%, transparent);
+        }
+      }
+
+
+      /* Phase 2 structural hierarchy */
+      .ep-post .ep-part-banner {
+        margin: 3.2em 0 1.1em;
+        padding: 0.9em 1em;
+        border-top: 2px solid color-mix(in srgb, currentColor 34%, transparent);
+        border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        background: color-mix(in srgb, currentColor 4%, transparent);
+      }
+      .ep-post .ep-part-banner .ep-part-kicker {
+        display: block;
+        font-size: 0.78em;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.72;
+        margin-bottom: 0.18em;
+      }
+      .ep-post .ep-part-banner .ep-part-title {
+        display: block;
+        margin: 0.08em 0 0.24em;
+        padding: 0;
+        border: 0;
+        font-size: 1.72rem;
+        line-height: 1.2;
+        font-weight: 750;
+      }
+      .ep-post h2.ep-source-section {
+        margin-top: 2.2em;
+        padding-top: 0.35em;
+        border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+      }
+      .ep-post .ep-toc {
+        margin: 0.8em 0 2.2em;
+      }
+      .ep-post .ep-toc-part {
+        margin: 1.15em 0;
+      }
+      .ep-post .ep-toc-part > p {
+        margin-bottom: 0.25em;
+        font-weight: 700;
+      }
+      .ep-post .ep-toc-part ul ul {
+        margin-top: 0.25em;
+        margin-bottom: 0.4em;
+      }
+
+
+      /* =========================================================
+         Phase 4: editorial presentation system
+         ========================================================= */
+      .ep-post .chapter-lead {
+        font-size: 1.04em;
+        line-height: 1.68;
+        margin: 0.9em 0 1.2em;
+      }
+
+      .ep-post .concept-callout,
+      .ep-post .formula-callout,
+      .ep-post .core-claim {
+        margin: 1.05em 0;
+        padding: 0.78em 0.95em;
+        border-left: 4px solid color-mix(in srgb, currentColor 34%, transparent);
+        background: color-mix(in srgb, currentColor 5%, transparent);
+        border-radius: 0.35rem;
+      }
+
+      .ep-post .formula-callout {
+        text-align: center;
+        font-weight: 650;
+        letter-spacing: 0.01em;
+      }
+
+      .ep-post ul.compact-grid,
+      .ep-post ul.question-grid {
+        list-style-position: outside;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.28em 1.6em;
+        margin: 0.8em 0 1.05em 1.25em;
+      }
+
+      .ep-post ul.compact-grid li,
+      .ep-post ul.question-grid li {
+        break-inside: avoid;
+        padding-right: 0.4em;
+      }
+
+      .ep-post .checkpoint-block,
+      .ep-post .learning-insight-block {
+        margin: 1.6em 0;
+        padding: 0.35em 1em 0.85em;
+        border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        border-radius: 0.7rem;
+        background: color-mix(in srgb, currentColor 3%, transparent);
+      }
+
+      .ep-post .checkpoint-block > h2,
+      .ep-post .checkpoint-block > h3,
+      .ep-post .learning-insight-block > h3 {
+        margin-top: 0.65em;
+      }
+
+      .ep-post table.comparison-table th:first-child,
+      .ep-post table.comparison-table td:first-child {
+        width: 32%;
+      }
+
+      .ep-post table.worksheet-table th:first-child,
+      .ep-post table.worksheet-table td:first-child {
+        width: 24%;
+      }
+
+      .ep-post table.glossary-table th:first-child,
+      .ep-post table.glossary-table td:first-child {
+        width: 18%;
+      }
+
+      .ep-post table.lens-table th:first-child,
+      .ep-post table.lens-table td:first-child {
+        width: 24%;
+      }
+
+      @media (max-width: 720px) {
+        .ep-post ul.compact-grid,
+        .ep-post ul.question-grid {
+          grid-template-columns: 1fr;
+          gap: 0.2em;
+        }
+
+        .ep-post .concept-callout,
+        .ep-post .formula-callout,
+        .ep-post .core-claim {
+          padding: 0.7em 0.8em;
+        }
+      }
+
+
+      /* =========================================================
+         Phase 6: section-level coherence and navigation
+         ========================================================= */
+      .ep-post .chapter-guide {
+        margin: 0.8em 0 1.25em;
+        padding: 0.72em 0.9em;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.55rem;
+        background: color-mix(in srgb, currentColor 2.5%, transparent);
+      }
+      .ep-post .chapter-guide p {
+        margin: 0.18em 0;
+      }
+      .ep-post .chapter-guide .chapter-path {
+        font-size: 0.94em;
+        opacity: 0.88;
+      }
+      .ep-post .chapter-transition {
+        margin: 1.45em 0 0.4em;
+        padding-top: 0.85em;
+        border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        font-style: italic;
+      }
+      .ep-post .ep-part-banner .ep-part-summary {
+        display: block;
+        margin-top: 0.42em;
+        max-width: 72rem;
+        font-size: 0.92em;
+        line-height: 1.5;
+        font-weight: 400;
+        opacity: 0.82;
+      }
+
+      .ep-post header.ep-part-banner {
+        clear: both;
+        position: relative;
+      }
+      .ep-post .checkpoint-block + header.ep-part-banner {
+        margin-top: 3.8em;
+      }
+</style>
+<script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [
+            ["\\(", "\\)"],
+          ],
+          displayMath: [
+            ["\\[", "\\]"],
+            ["$$", "$$"],
+          ],
+          processEscapes: true,
+        },
+        options: {
+          skipHtmlTags: [
+            "script",
+            "noscript",
+            "style",
+            "textarea",
+            "pre",
+            "code",
+          ],
+        },
+      };
+    </script>
+<script async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style id="ep-phase-6-styles">
+/* Phase 6: consistent navigation, contextual links, readable technical material. */
+.ep-post .ep-chapter-path { max-width:100%; margin:0 auto 1.45em; padding:.7em 0; border-bottom:1px solid color-mix(in srgb,currentColor 19%,transparent); }
+.ep-post .ep-chapter-path ul { display:flex; flex-wrap:wrap; gap:.28em 1.1em; list-style:none; padding:0; margin:.25em 0; font-size:.89em; }
+.ep-post .ep-chapter-path li { margin:0; }
+.ep-post .ep-related,.ep-post .ep-clarification { max-width:100%; margin:.4em auto 1.25em; font-size:.89em; line-height:1.55; }
+.ep-post .ep-clarification { border-left:2px solid color-mix(in srgb,currentColor 26%,transparent); padding-left:.75em; }
+.ep-post .ep-reference-index { margin:1.2em 0; padding:.65em .8em; border:1px solid color-mix(in srgb,currentColor 18%,transparent); border-radius:.45rem; }
+.ep-post .ep-reference-index summary { cursor:pointer; font-weight:650; }
+.ep-post .ep-reference-index .ep-reference-part { border-top:1px solid color-mix(in srgb,currentColor 15%,transparent); padding:.45em 0; }
+.ep-post .ep-reference-index li { font-size:.89em; }
+.ep-post .ep-synthesis { max-width:100%; margin:1.7em auto; }
+.ep-post .ep-synthesis li { margin:.45em 0; }
+.ep-post .ep-formal,.ep-post .ep-case .math-block { min-width:0; }
+.ep-post .math-block mjx-container[display="true"] { margin:.5em 0; }
+.ep-post .ep-structural-figure figcaption { opacity:1; color:color-mix(in srgb,currentColor 85%,transparent); }
+.ep-post .ep-augment-kicker { opacity:1; color:color-mix(in srgb,currentColor 82%,transparent); }
+.ep-post .ep-demo-note { opacity:1; color:color-mix(in srgb,currentColor 85%,transparent); }
+.ep-post :is(a,summary,button,input,select):focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+@media(max-width:720px) {
+  .ep-post table thead { display:table-header-group; position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .ep-post .ep-chapter-path ul { gap:.45em .9em; }
+  .ep-post .ep-chapter-path li { min-height:1.5em; }
+  .ep-post .ep-case-table td { overflow-wrap:anywhere; }
+}
+@media print {
+ .ep-post .ep-chapter-path,.ep-post .ep-reference-index,.ep-post .ep-case-nav,.ep-post .ep-figure-open,.ep-post .ep-demo-reset { display:none; }
+ .ep-post .ep-formal,.ep-post .ep-worked-example { break-inside:avoid; }
+ .ep-post a { text-decoration:none; }
+}
+</style><!-- FINAL TECHNICAL VERIFICATION
+All 51 SVGs parsed as XML and rendered with CairoSVG. All assets and internal anchor targets exist; no duplicate IDs or inline SVG/canvas drawings.
+Local Chromium in-memory test at viewport widths 1366, 390, and 360 pixels using MathJax 3.2.1 and its local font resources: 191 math expressions, 48 display equations, no detected typesetting errors; currency strings intact. All 51 images loaded. All five interactive controls and resets, collapsible reference index, light/dark theme toggle and page width checks passed. No JavaScript errors detected. The public CDN and direct navigation were not tested; normal use still requires access to the configured MathJax CDN. No local font or third-party library files are included.
+Case Python assertions executed, 15 trade-study scenario calculations checked, 1280 additional deterministic windows tested for conservation and nonnegative queues; 7.5% break-even and equal-mean/95th-percentile example checked. These checks do not validate the hypothetical model against operational data.
+-->
+<style id="ep-series-styles">
+.ep-post .ep-series-nav { margin: 1.4rem auto; max-width: var(--ep-prose, 76ch); padding: .6rem 0; border-block: 1px solid color-mix(in srgb,currentColor 20%,transparent); }
+.ep-post .ep-series-nav p { margin: .3em 0; }
+.ep-post .ep-series-nav ul { display:flex; justify-content:space-between; gap:.7rem 1.25rem; flex-wrap:wrap; list-style:none; padding:0; margin:.5em 0; }
+.ep-post .ep-series-nav li { margin:0; }
+.ep-post .ep-series-nav li:last-child:not(:first-child) { margin-left:auto; }
+.ep-post.ep-series-page > .ep-chapter { margin-top: 1.4rem; }
+.ep-post.ep-series-page .ep-part-title { border:0; }
+.ep-post .ep-series-part-link { margin:1.1em 0 .15em; font-weight:700; }
+.ep-post .ep-series-local-toc { margin:1em auto 1.8em; max-width:var(--ep-prose,76ch); }
+.ep-post .ep-series-local-toc summary { cursor:pointer; font-weight:650; }
+@media print { .ep-post .ep-series-nav {display:none;} .ep-post.ep-series-page > .ep-chapter {break-before:auto;} }
+</style></head>
+<!-- PHASES 1–2 CONTENT MAP / PRESERVATION AUDIT
+Original source: blog.html. Source blocks are zero-based direct article child indices in the original.
+Original table of contents (block 3) replaced with generated hierarchical navigation. Original ontology (block 15) regrouped; each item retains data-source-ontology (zero-based original index). All other original blocks have data-source-block and preserve their text, links and markup except heading levels, added IDs, and styling classes.
+Prologue: 0–2. Part I: 4–42 (ontology grouped). Part II: 43–132 (six reasoning groups).
+Part III: 133–285; 272–282 moved after 138–141; procedure 160–204 grouped in four phases; 205–263 separated into model selection and evidence groups.
+Part IV: 286–331; 326–328 moved before 291–325; 329–331 retained as synthesis.
+Part V: 332–362; 346–350 moved before 340–345 to group requirements and architecture.
+Part VI: 363–412; 378–381 separated as decision problem and moved before 374–377. Epilogue: 413–414.
+Added: title/subtitle, prologue heading, chapter framing, group headings, figure captions, reading roadmap, ontology roadmap, procedure roadmap, transitions, navigation. No new mathematical formalizations, substantive worked examples, or full visual augmentation (later phases).
+-->
+<body><!-- PHASES 6–7 EDITORIAL AND PRESERVATION AUDIT
+{
+  "source_blocks": 413,
+  "ontology_entries": 16,
+  "original_anchors": 51,
+  "formalizations": 34,
+  "math_blocks": 48,
+  "figures": 51,
+  "interactive_demos": 5,
+  "case_studies": 6,
+  "worked_examples": 10,
+  "prior_augmentation_blocks": 81
+}
+Source prose and link targets preserved; original table of contents replaced in phase 2, ontology regrouped. Phase 1–5 augmentation text preserved except for the reading-order correction to formalization labels 31 and 32. All 51 previous SVGs unchanged. Added chapter paths, reference index, notation context, related links, selected clarifications, conclusion synthesis, and accessible table semantics. Single-dollar inline math delimiters disabled to protect monetary examples. No inline drawing assets. --><style id="ep-augmentation-styles">
+.ep-post .ep-augmentation { margin: 1.4em 0 1.8em; }
+.ep-post .ep-formal,.ep-post .ep-demo { box-sizing:border-box; padding:1em 1.15em; margin:1.35em auto; max-width: 100%; border:1px solid color-mix(in srgb,currentColor 19%,transparent); border-radius:.6rem; background:color-mix(in srgb,currentColor 3%,transparent); }
+.ep-post .ep-augment-kicker { font-size:.76em; font-weight:700; letter-spacing:.075em; text-transform:uppercase; margin:0 0 .25em; opacity:.72; }
+.ep-post .ep-augment-title { font-size:1.12em; line-height:1.35; font-weight:700; margin:.2em 0 .55em; }
+.ep-post .ep-formal .math-block { margin:.75em 0; max-width:100%; padding:.35em 0; }
+.ep-post .ep-implication { margin-bottom:0; }
+.ep-post .ep-technical-figure { max-width:760px; }
+.ep-post .ep-demo-controls { display:grid; gap:.25em; margin:1em 0; }
+.ep-post .ep-demo-controls label { display:flex; justify-content:space-between; align-items:baseline; gap:.7em; font-size:.92em; font-weight:600; }
+.ep-post .ep-demo input[type=range] { width:100%; margin:.15em 0 .8em; accent-color:#527fa3; min-height:28px; }
+.ep-post .ep-demo output { font-variant-numeric:tabular-nums; font-weight:700; }
+.ep-post .ep-demo-results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55em; margin:1em 0; }
+.ep-post .ep-demo-results div { border:1px solid color-mix(in srgb,currentColor 15%,transparent); padding:.6em .7em; border-radius:.35rem; }
+.ep-post .ep-demo-results dt { font-size:.82em; opacity:.8; }
+.ep-post .ep-demo-results dd { margin:.25em 0 0; font-size:1.04em; font-weight:650; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+.ep-post .ep-demo button,.ep-post .ep-demo select { font:inherit; color:inherit; background:transparent; border:1px solid currentColor; border-radius:.35rem; padding:.45em .7em; min-height:44px; }
+.ep-post .ep-demo select { max-width:100%; width:100%; margin:.5em 0; }
+.ep-post .ep-demo select option { background:Canvas; color:CanvasText; }
+.ep-post .ep-demo button { cursor:pointer; }
+.ep-post .ep-demo :focus-visible { outline:3px solid #60a5fa; outline-offset:3px; }
+.ep-post .ep-demo-note { font-size:.86em; opacity:.84; margin:.8em 0 0; }
+@media(max-width:600px) { .ep-post .ep-formal,.ep-post .ep-demo { padding:.8em .75em; } .ep-post .ep-demo-results { grid-template-columns:1fr; } }
+
+.ep-post .ep-figure-open { display:inline-block; margin-left:.35em; font-weight:650; }
+.ep-post .ep-structural-figure > a { display:block; }
+.ep-post .ep-structural-figure > a:focus-visible { outline:3px solid #60a5fa; outline-offset:4px; }
+</style>
+<!-- CTA dark-mode toggle -->
+<style id="cta-theme-toggle-styles">
+  :root { color-scheme: light dark; }
+  .cta-theme-toggle-wrap {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-end;
+    width: min(100%, 980px);
+    margin: 0 auto;
+    padding: 0.75rem 1rem 0.25rem;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .cta-theme-toggle {
+    appearance: none;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 650;
+    line-height: 1;
+    padding: 0.6rem 0.85rem;
+  }
+  .cta-theme-toggle:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+  .cta-theme-toggle:focus-visible { outline: 3px solid #60a5fa; outline-offset: 3px; }
+  html[data-cta-theme="light"] { color-scheme: light; background: #ffffff; }
+  html[data-cta-theme="light"] body,
+  html[data-cta-theme="light"] .ep-post,
+  html[data-cta-theme="light"] article { background-color: #ffffff; color: #1f2937; }
+  html[data-cta-theme="dark"] { color-scheme: dark; background: #111827; }
+  html[data-cta-theme="dark"] body,
+  html[data-cta-theme="dark"] .ep-post,
+  html[data-cta-theme="dark"] article { background-color: #111827; color: #e5e7eb; }
+  html[data-cta-theme="dark"] a { color: #93c5fd; }
+  html[data-cta-theme="dark"] :where(table, th, td, pre, code, blockquote) {
+    border-color: #4b5563;
+  }
+  html[data-cta-theme="dark"] :where(th, td, pre, blockquote) { background-color: #1f2937; }
+  @media (max-width: 720px) {
+    .cta-theme-toggle-wrap { width: 100%; padding: 0.6rem 0.85rem 0.15rem; }
+    .cta-theme-toggle { min-height: 44px; }
+  }
+</style>
+<div class="cta-theme-toggle-wrap" data-cta-theme-toggle="">
+<button aria-label="Switch color theme" aria-pressed="false" class="cta-theme-toggle" type="button">Dark mode</button>
+</div>
+<script data-cta-theme-toggle-script="">
+  (() => {
+    const root = document.documentElement;
+    const key = "cta-color-theme";
+    let saved = null;
+    try { saved = localStorage.getItem(key); } catch (_) {}
+    const preferred = saved === "dark" || saved === "light"
+      ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    root.dataset.ctaTheme = preferred;
+
+    const updateButtons = () => {
+      const dark = root.dataset.ctaTheme === "dark";
+      document.querySelectorAll(".cta-theme-toggle").forEach((button) => {
+        button.textContent = dark ? "Light mode" : "Dark mode";
+        button.setAttribute("aria-pressed", String(dark));
+      });
+    };
+
+    document.querySelectorAll(".cta-theme-toggle").forEach((button) => {
+      button.addEventListener("click", () => {
+        const next = root.dataset.ctaTheme === "dark" ? "light" : "dark";
+        root.dataset.ctaTheme = next;
+        try { localStorage.setItem(key, next); } catch (_) {}
+        updateButtons();
+      });
+    });
+    updateButtons();
+  })();
+</script>
+<style id="ep-phase-1-2-styles">
+/* Phase 1–2: structural hierarchy and full-width reading layout. */
+.ep-post { --ep-prose: 100%; max-width: 980px; padding-bottom: 3rem; text-align: left; }
+.ep-post .ep-main-title { font-size: clamp(1.9rem, 4vw, 2.75rem); margin: 0.65em auto 0.2em; max-width: var(--ep-prose); border: 0; line-height: 1.12; letter-spacing: -.025em; }
+.ep-post .ep-subtitle { font-size: 1.08em; opacity: .78; margin: 0 auto 2em; max-width: var(--ep-prose); }
+.ep-post :is(.ep-chapter,.ep-group,.ep-subsection,.ep-prologue) > :is(p,ul,ol,blockquote,h2,h3,h4,h5) { max-width: var(--ep-prose); margin-left: auto; margin-right: auto; }
+.ep-post :is(.ep-chapter,.ep-group,.ep-subsection,.ep-prologue) > :is(ul,ol) { padding-left: 1.5rem; }
+.ep-post .ep-chapter { margin-top: 3.5rem; scroll-margin-top: 1rem; }
+.ep-post .ep-part-banner { margin: 0 auto 1.6em; padding: 1.2em 1.3em; border-radius: .25rem; }
+.ep-post .ep-part-banner .ep-part-title { font-size: clamp(1.55rem,3vw,2rem); margin: .15em 0 .3em; }
+.ep-post .ep-part-banner .ep-part-summary { margin: 0; }
+.ep-post .ep-group { margin: 2.2em 0 1.4em; }
+.ep-post .ep-group-heading { font-size: 1.25rem; border-bottom: 1px solid color-mix(in srgb,currentColor 22%,transparent); padding-bottom: .4em; margin-top: 1.8em; }
+.ep-post .ep-subsection { margin: 1.3em 0 1.75em; }
+.ep-post .ep-subsection > h4 { font-size: 1.08rem; margin-top: 1.5em; margin-bottom: .55em; }
+.ep-post .ep-subsection > h5 { font-size: 1rem; margin: 1.3em auto .5em; font-weight: 700; line-height: 1.35; }
+.ep-post .ep-ontology-heading { font-size: 1.08rem; margin-top: 1.5em; }
+.ep-post .ep-ontology-list > li { margin-bottom: .8em; }
+.ep-post .ep-structural-figure { margin: 1.65em auto; max-width: 760px; }
+.ep-post .ep-structural-figure img { display: block; width: 100%; height: auto; border-radius: .6rem; border: 1px solid color-mix(in srgb,currentColor 19%,transparent); }
+.ep-post .ep-structural-figure figcaption { font-size: .88em; opacity: .78; margin: .55em 0 0; line-height: 1.45; }
+.ep-post .ep-toc { max-width: 100%; margin: 2em auto 3em; }
+.ep-post .ep-toc-intro { font-size: .95em; }
+.ep-post .ep-toc-detail { border-top: 1px solid color-mix(in srgb,currentColor 18%,transparent); padding: .65em 0; }
+.ep-post .ep-toc-detail summary { cursor: pointer; font-weight: 650; line-height: 1.4; padding: .25em .1em; }
+.ep-post .ep-toc-detail > ul { margin: .4em 0 .8em 1.5em; }
+.ep-post .ep-toc-detail ul ul { margin-top: .3em; margin-bottom: .5em; }
+.ep-post .ep-toc-detail > p { margin: .45em 0 .6em 1.2em; font-size: .9em; }
+.ep-post .ep-back { text-align: right; font-size: .88em; margin-top: 1.8em; }
+.ep-post [id] { scroll-margin-top: 1.1rem; }
+.ep-post .ep-added-transition { margin-top: 2em; }
+.ep-post a:focus-visible,.ep-post summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (max-width:720px) { .ep-post .ep-part-banner { padding: .9em .8em; } .ep-post .ep-group-heading { font-size: 1.15rem; } .ep-post .ep-chapter { margin-top: 2.6rem; } .ep-post .ep-toc-detail ul { margin-left: 1.1em; } }
+@media print { .ep-post .ep-back,.cta-theme-toggle-wrap { display:none; } .ep-post .ep-chapter { break-before: page; } .ep-post figure { break-inside:avoid; } }
+</style><style id="ep-phase-5-styles">
+.ep-post .ep-case { margin: 2.5em auto 1.5em; padding: 1.1em 1.25em; border-top: 3px solid #527fa3; border-bottom: 1px solid color-mix(in srgb,currentColor 20%,transparent); background: color-mix(in srgb,currentColor 2.5%,transparent); border-radius:.4rem; }
+.ep-post .ep-case > :is(p,h3,h4,ul,ol,pre,.math-block), .ep-post .ep-worked-example { max-width:100%; margin-left:auto; margin-right:auto; }
+.ep-post .ep-case > h3 { margin-top:.2em; font-size:1.32em; line-height:1.3; }
+.ep-post .ep-case > h4 { margin-top:1.45em; }
+.ep-post .ep-case .ep-case-table { table-layout:auto; font-variant-numeric:tabular-nums; }
+.ep-post .ep-case .ep-case-table th:first-child,.ep-post .ep-case .ep-case-table td:first-child { width:auto; }
+.ep-post .ep-case .ep-case-table th,.ep-post .ep-case .ep-case-table td { hyphens:none; }
+.ep-post .ep-case .table-wrap:has(th:nth-child(7)) { overflow-x:auto; }
+@media(min-width:721px) { .ep-post .ep-case .ep-case-table:has(th:nth-child(7)) { min-width:850px; } }
+.ep-post .ep-case-insight { border-left:3px solid #527fa3; padding:.3em .8em; }
+.ep-post .ep-case-nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1em; font-size:.86em; border-top:1px solid color-mix(in srgb,currentColor 18%,transparent); padding-top:.85em; }
+.ep-post .ep-worked-example { box-sizing:border-box; border-left:3px solid #527fa3; margin:1.4em auto; padding:.7em .95em; background:color-mix(in srgb,currentColor 3%,transparent); }
+.ep-post .ep-worked-example h5 { font-size:1.06em; margin:.3em 0 .5em; }
+.ep-post .ep-worked-example > :last-child { margin-bottom:.25em; }
+.ep-post .ep-case-toc { margin-top:.65em; font-weight:650; }
+@media(max-width:720px) { .ep-post .ep-case { padding:.8em .6em; } .ep-post .ep-worked-example { padding:.65em .7em; } .ep-post .ep-case .ep-case-table { min-width:0; } .ep-post .ep-case .table-wrap:has(th:nth-child(7)) { overflow-x:visible; } }
+.ep-post .ep-case > :is(ul,ol) { max-width:none; margin-left:1.35em; margin-right:0; }
+</style><article class="ep-post ep-series-page"><nav aria-label="Blog series navigation" class="ep-series-nav"><p><a href="../blog.html#table-of-contents-title">← Series home &amp; table of contents</a></p><ul><li><a href="../part-6/part-6.html#decision-science-and-risk-analysis">← Part VI — Decision Science and Risk Analysis</a></li></ul></nav><section aria-labelledby="conclusions" class="ep-chapter"><header class="ep-part-banner"><span class="ep-part-kicker">Epilogue</span><h1 class="ep-part-title" data-source-block="413" id="conclusions">
+ Conclusions
+</h1><p class="ep-part-summary">What it actually takes to be a systems analyst — Returning to the motivation for this post.</p></header><p data-source-block="414">
+ So can someone from real estate become a systems analyst? Sure, there is nothing in principle that can prevent someone from understanding and applying these concepts. Can you make a career transition that quickly without coming from an adjacent field or without the relevant education? That is highly unlikely. My graduate training is in applied econometrics. I also worked as a data engineer for about 6 years prior to my current role. The job is still a challenge. The challenge grows exponentially in conjunction with the complexity of the enterprise you're embedded and the scope of your work. Learning all the technical and conceptual skills while also trying to learn the domain knowledge is an extremely steep challenge. But this post should give a broad overview of what a system analyst "does". They potentially have their hands in everything, straddling the technical implementation heavy world and the project management world.
+</p><section aria-labelledby="competency-synthesis" class="ep-synthesis"><h3 id="competency-synthesis">What these competencies add up to</h3><p>The point of the order-processing example is not that every analyst needs to build that particular model. It is that the work can require several different kinds of reasoning in the same investigation. A complaint becomes a question, a question becomes a representation, the representation is confronted with evidence, and the results must be connected to an actual decision. The difficulty lies in knowing what each step requires and where the limits are.</p><ul><li><a href="../part-1/part-1.html#what-is-a-system">Conceptual</a> — Distinguish the system, its context, and its relevant properties.</li><li><a href="../part-2/part-2.html#systems-and-computational-thinking">Representational and computational</a> — Choose abstractions and express behavior in a precise, testable form.</li><li><a href="../part-3/part-3.html#modeling-and-analysis">Analytical</a> — Establish what the available evidence and model can actually support.</li><li><a href="../part-4/part-4.html#engineering-concepts">Engineering</a> — Implement and reproduce the work without hiding assumptions in the implementation.</li><li><a href="../part-5/part-5.html#systems-engineering-as-the-outer-frame-for-systems-analysis">Contextual</a> — Relate the analysis to requirements, architecture, lifecycle, and stakeholders.</li><li><a href="../part-6/part-6.html#decision-science-and-risk-analysis">Decision and risk</a> — Compare consequences and communicate the uncertainty that could reverse a decision.</li></ul><p>These competencies reinforce one another. The ability to implement a model does not establish that it answers the question, just as a useful conceptual model does not establish that it has been implemented correctly. This is why I would describe systems analysis in terms of cross-cutting capabilities rather than a single tool or methodology.</p></section><p class="ep-back"><a href="../blog.html#table-of-contents-title">Back to contents ↑</a></p></section><nav aria-label="Blog series navigation" class="ep-series-nav"><p><a href="../blog.html#table-of-contents-title">← Series home &amp; table of contents</a></p><ul><li><a href="../part-6/part-6.html#decision-science-and-risk-analysis">← Part VI — Decision Science and Risk Analysis</a></li></ul></nav></article>
+<script id="ep-interactive-illustrations">
+(()=>{
+ const money=v=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(v);
+ const pct=v=>v.toFixed(1)+'%'; const f=v=>Number(v.toFixed(2)).toString();
+ const scopes={application:['Ordering application: UI, services, database.','Payment and inventory services, network, users.'],fulfillment:['Order intake, payment, inventory, warehouse and delivery.','Supplier conditions, customer demand, weather, external regulation.'],ecosystem:['Fulfillment system, suppliers, customers and commercial relationships.','Broader market and regulatory conditions, regional infrastructure.']};
+ document.querySelectorAll('.ep-post [data-demo]').forEach(el=>{
+  const inputs=[...el.querySelectorAll('[data-param]')], defaults=inputs.map(i=>i.value);
+  const update=()=>{
+   const p={}; inputs.forEach(i=>{p[i.dataset.param]=i.type==='range'?Number(i.value):i.value; const o=el.querySelector('[data-value="'+i.dataset.param+'"]');if(o)o.textContent=i.value;});
+   let r={}; switch(el.dataset.demo){
+    case 'capacity': {const released=Math.min(90,p.intake), throughput=Math.min(released,p.fulfill);r={throughput,first:90-released,second:released-throughput,total:90-throughput};break;}
+    case 'queue': {const stable=p.arrival<p.service;const W=stable?60/(p.service-p.arrival):null;r={util:pct(100*p.arrival/p.service),time:stable?W.toFixed(2)+' s':'No finite mean',wait:stable?(W-60/p.service).toFixed(2)+' s':'No finite mean',state:stable?'Stable':'No stationary mean'};break;}
+    case 'feedback': {const b=[20];for(let t=0;t<8;t++){const prior=b[Math.max(0,t-p.delay)],cap=Math.max(0,10+(p.gain/10)*(prior-10)),arr=(t===2||t===3)?25:10; b.push(b[t]+arr-Math.min(b[t]+arr,cap));}r={peak:f(Math.max(...b)),end:f(b[8]),series:b.map(f).join(' → ')};break;}
+    case 'risk': {const t=p.threshold*1000;r={expected:money(p.prob/100*1000000),a:pct(10000>t?100:0),b:pct(1000000>t?p.prob:0)};break;}
+    case 'scope': {const sc=scopes[p.question];r={inside:sc[0],outside:sc[1]};break;}
+   } Object.entries(r).forEach(([k,v])=>{const dest=el.querySelector('[data-result="'+k+'"]');if(dest)dest.textContent=v;});
+  };inputs.forEach(i=>i.addEventListener('input',update));el.querySelector('.ep-demo-reset').addEventListener('click',()=>{inputs.forEach((i,n)=>i.value=defaults[n]);update();});update();
+ });
+})();</script></body>
+</html>

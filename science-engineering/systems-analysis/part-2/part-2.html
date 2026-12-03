@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Part II — Systems and Computational Thinking | What Does a Systems Analyst Actually Do?</title>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<style>
+      /* Scoped styles for Blogger dark themes. No white table backgrounds. */
+      .ep-post {
+        color: inherit;
+        background: transparent;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        line-height: 1.65;
+        font-size: 1rem;
+        max-width: 980px;
+        margin: 0 auto;
+      }
+
+      .ep-post * {
+        box-sizing: border-box;
+      }
+
+
+      .ep-post {
+        box-sizing: border-box;
+        width: min(100%, 980px);
+        padding-left: 1rem;
+        padding-right: 1rem;
+        overflow-wrap: break-word;
+      }
+
+      .ep-post img,
+      .ep-post video,
+      .ep-post canvas,
+      .ep-post svg {
+        max-width: 100%;
+        height: auto;
+      }
+
+      .ep-post figure {
+        margin: 1.15em 0;
+        max-width: 100%;
+      }
+
+      .ep-post .mermaid {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+
+      .ep-post .mermaid svg {
+        max-width: 100%;
+        height: auto;
+      }
+
+.ep-post h1,
+      .ep-post h2,
+      .ep-post h3,
+      .ep-post h4 {
+        line-height: 1.25;
+        margin: 1.8em 0 0.65em;
+        color: inherit;
+      }
+
+      .ep-post h1 {
+        font-size: 2rem;
+        border-bottom: 1px solid
+          color-mix(in srgb, currentColor 24%, transparent);
+        padding-bottom: 0.35em;
+      }
+
+      .ep-post h2 {
+        font-size: 1.45rem;
+        border-bottom: 1px solid
+          color-mix(in srgb, currentColor 16%, transparent);
+        padding-bottom: 0.25em;
+      }
+
+      .ep-post h3 {
+        font-size: 1.15rem;
+      }
+
+      .ep-post p {
+        margin: 0.75em 0;
+      }
+
+      .ep-post ul,
+      .ep-post ol {
+        margin: 0.65em 0 0.9em 1.35em;
+        padding: 0;
+      }
+
+      .ep-post li {
+        margin: 0.22em 0;
+      }
+
+      .ep-post a {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 0.16em;
+      }
+
+      .ep-post strong {
+        font-weight: 700;
+      }
+
+      .ep-post code {
+        background: color-mix(in srgb, currentColor 10%, transparent);
+        color: inherit;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.25rem;
+        padding: 0.08em 0.28em;
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono",
+          monospace;
+        font-size: 0.92em;
+      }
+
+      .ep-post pre {
+        background: color-mix(in srgb, currentColor 7%, transparent);
+        color: inherit;
+        border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        border-radius: 0.6rem;
+        padding: 1rem;
+        overflow-x: auto;
+      }
+
+      .ep-post pre code {
+        background: transparent;
+        border: 0;
+        padding: 0;
+      }
+
+      .ep-post blockquote {
+        margin: 1em 0;
+        padding: 0.2em 0 0.2em 1em;
+        border-left: 3px solid color-mix(in srgb, currentColor 32%, transparent);
+        color: color-mix(in srgb, currentColor 88%, transparent);
+      }
+
+      /* =========================================================
+   Readable Blogger tables
+   ========================================================= */
+
+      .ep-post .table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        margin: 1.15em 0;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.65rem;
+        background: transparent !important;
+      }
+
+      .ep-post table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        margin: 1.15em 0;
+        font-size: 0.9em;
+        line-height: 1.45;
+        color: inherit;
+        background: transparent !important;
+      }
+
+      .ep-post .table-wrap table {
+        margin: 0;
+      }
+
+      /* Wider tables can scroll, but text still wraps instead of becoming giant. */
+      .ep-post table.wide-table {
+        min-width: 760px;
+      }
+
+      .ep-post table.extra-wide-table {
+        min-width: 920px;
+      }
+
+      /* Long tables should feel more like a reference sheet. */
+      .ep-post table.long-table {
+        font-size: 0.86em;
+      }
+
+      .ep-post thead,
+      .ep-post tbody,
+      .ep-post tr,
+      .ep-post th,
+      .ep-post td {
+        background: transparent !important;
+        color: inherit;
+      }
+
+      .ep-post th,
+      .ep-post td {
+        border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+        padding: 0.48em 0.6em;
+        vertical-align: top;
+        white-space: normal;
+        overflow-wrap: break-word;
+        word-break: normal;
+        hyphens: auto;
+      }
+
+      .ep-post th {
+        font-weight: 700;
+        text-align: left;
+        background: color-mix(in srgb, currentColor 9%, transparent) !important;
+      }
+
+      .ep-post tr:nth-child(even) td {
+        background: color-mix(in srgb, currentColor 4%, transparent) !important;
+      }
+
+      /* First columns are usually labels/terms. Keep them compact but readable. */
+      .ep-post table:not(.extra-wide-table) th:first-child,
+      .ep-post table:not(.extra-wide-table) td:first-child {
+        width: 22%;
+      }
+
+      /* Two-column explanatory tables: give the explanation more room. */
+      .ep-post table.two-col th:first-child,
+      .ep-post table.two-col td:first-child {
+        width: 28%;
+      }
+
+      .ep-post table.two-col th:nth-child(2),
+      .ep-post table.two-col td:nth-child(2) {
+        width: 72%;
+      }
+
+      /* Three-column reference tables. */
+      .ep-post table.three-col th:first-child,
+      .ep-post table.three-col td:first-child {
+        width: 22%;
+      }
+
+      .ep-post table.three-col th:nth-child(2),
+      .ep-post table.three-col td:nth-child(2) {
+        width: 43%;
+      }
+
+      .ep-post table.three-col th:nth-child(3),
+      .ep-post table.three-col td:nth-child(3) {
+        width: 35%;
+      }
+
+      /* Keep short utility columns compact when manually applied. */
+      .ep-post th.short,
+      .ep-post td.short,
+      .ep-post th.date,
+      .ep-post td.date,
+      .ep-post th.number,
+      .ep-post td.number {
+        width: 1%;
+        white-space: nowrap;
+      }
+
+      /* Use on text-heavy columns when editing by hand later. */
+      .ep-post th.long,
+      .ep-post td.long,
+      .ep-post th.description,
+      .ep-post td.description,
+      .ep-post th.notes,
+      .ep-post td.notes {
+        min-width: 14rem;
+        line-height: 1.5;
+        white-space: normal;
+        overflow-wrap: break-word;
+      }
+
+      /* Dense option for especially long tables. */
+      .ep-post table.dense th,
+      .ep-post table.dense td {
+        padding: 0.38em 0.5em;
+        font-size: 0.96em;
+        line-height: 1.42;
+      }
+
+      /* Math support */
+      .ep-post .mjx-container {
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-width: 100%;
+      }
+
+      .ep-post .math-block {
+        margin: 1em 0;
+        overflow-x: auto;
+      }
+
+      @supports not (color: color-mix(in srgb, white 50%, black)) {
+        .ep-post h1,
+        .ep-post h2 {
+          border-bottom-color: rgba(128, 128, 128, 0.35);
+        }
+
+        .ep-post th,
+        .ep-post td {
+          border-color: rgba(128, 128, 128, 0.35);
+        }
+
+        .ep-post th {
+          background: rgba(128, 128, 128, 0.12) !important;
+        }
+
+        .ep-post tr:nth-child(even) td {
+          background: rgba(128, 128, 128, 0.06) !important;
+        }
+
+        .ep-post code,
+        .ep-post pre {
+          background: rgba(128, 128, 128, 0.12);
+          border-color: rgba(128, 128, 128, 0.25);
+        }
+
+        .ep-post .table-wrap {
+          border-color: rgba(128, 128, 128, 0.25);
+        }
+      }
+
+      /* Mobile: convert tables into readable cards instead of squeezed grids. */
+      @media (max-width: 720px) {
+        .ep-post {
+          font-size: 0.98rem;
+        }
+
+        .ep-post h1 {
+          font-size: 1.65rem;
+        }
+
+        .ep-post h2 {
+          font-size: 1.28rem;
+        }
+
+        .ep-post .table-wrap {
+          overflow-x: visible;
+          border: 0;
+          border-radius: 0;
+          margin: 1.1em 0;
+        }
+
+        .ep-post table,
+        .ep-post table.wide-table,
+        .ep-post table.extra-wide-table,
+        .ep-post table.long-table {
+          display: block;
+          width: 100%;
+          min-width: 0;
+          max-width: 100%;
+          font-size: 0.92em;
+          border: 0;
+        }
+
+        .ep-post thead {
+          display: none;
+        }
+
+        .ep-post tbody,
+        .ep-post tr,
+        .ep-post td {
+          display: block;
+          width: 100% !important;
+        }
+
+        .ep-post tr {
+          margin: 0 0 0.9em;
+          border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+          border-radius: 0.65rem;
+          overflow: hidden;
+          background: color-mix(
+            in srgb,
+            currentColor 3%,
+            transparent
+          ) !important;
+        }
+
+        .ep-post td {
+          border: 0;
+          border-bottom: 1px solid
+            color-mix(in srgb, currentColor 14%, transparent);
+          padding: 0.55em 0.7em;
+          line-height: 1.5;
+        }
+
+        .ep-post td:last-child {
+          border-bottom: 0;
+        }
+
+        .ep-post td::before {
+          content: attr(data-label);
+          display: block;
+          margin-bottom: 0.18em;
+          font-size: 0.78em;
+          line-height: 1.25;
+          font-weight: 700;
+          letter-spacing: 0.02em;
+          text-transform: uppercase;
+          color: color-mix(in srgb, currentColor 72%, transparent);
+        }
+      }
+
+
+      /* Phase 2 structural hierarchy */
+      .ep-post .ep-part-banner {
+        margin: 3.2em 0 1.1em;
+        padding: 0.9em 1em;
+        border-top: 2px solid color-mix(in srgb, currentColor 34%, transparent);
+        border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        background: color-mix(in srgb, currentColor 4%, transparent);
+      }
+      .ep-post .ep-part-banner .ep-part-kicker {
+        display: block;
+        font-size: 0.78em;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.72;
+        margin-bottom: 0.18em;
+      }
+      .ep-post .ep-part-banner .ep-part-title {
+        display: block;
+        margin: 0.08em 0 0.24em;
+        padding: 0;
+        border: 0;
+        font-size: 1.72rem;
+        line-height: 1.2;
+        font-weight: 750;
+      }
+      .ep-post h2.ep-source-section {
+        margin-top: 2.2em;
+        padding-top: 0.35em;
+        border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+      }
+      .ep-post .ep-toc {
+        margin: 0.8em 0 2.2em;
+      }
+      .ep-post .ep-toc-part {
+        margin: 1.15em 0;
+      }
+      .ep-post .ep-toc-part > p {
+        margin-bottom: 0.25em;
+        font-weight: 700;
+      }
+      .ep-post .ep-toc-part ul ul {
+        margin-top: 0.25em;
+        margin-bottom: 0.4em;
+      }
+
+
+      /* =========================================================
+         Phase 4: editorial presentation system
+         ========================================================= */
+      .ep-post .chapter-lead {
+        font-size: 1.04em;
+        line-height: 1.68;
+        margin: 0.9em 0 1.2em;
+      }
+
+      .ep-post .concept-callout,
+      .ep-post .formula-callout,
+      .ep-post .core-claim {
+        margin: 1.05em 0;
+        padding: 0.78em 0.95em;
+        border-left: 4px solid color-mix(in srgb, currentColor 34%, transparent);
+        background: color-mix(in srgb, currentColor 5%, transparent);
+        border-radius: 0.35rem;
+      }
+
+      .ep-post .formula-callout {
+        text-align: center;
+        font-weight: 650;
+        letter-spacing: 0.01em;
+      }
+
+      .ep-post ul.compact-grid,
+      .ep-post ul.question-grid {
+        list-style-position: outside;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.28em 1.6em;
+        margin: 0.8em 0 1.05em 1.25em;
+      }
+
+      .ep-post ul.compact-grid li,
+      .ep-post ul.question-grid li {
+        break-inside: avoid;
+        padding-right: 0.4em;
+      }
+
+      .ep-post .checkpoint-block,
+      .ep-post .learning-insight-block {
+        margin: 1.6em 0;
+        padding: 0.35em 1em 0.85em;
+        border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        border-radius: 0.7rem;
+        background: color-mix(in srgb, currentColor 3%, transparent);
+      }
+
+      .ep-post .checkpoint-block > h2,
+      .ep-post .checkpoint-block > h3,
+      .ep-post .learning-insight-block > h3 {
+        margin-top: 0.65em;
+      }
+
+      .ep-post table.comparison-table th:first-child,
+      .ep-post table.comparison-table td:first-child {
+        width: 32%;
+      }
+
+      .ep-post table.worksheet-table th:first-child,
+      .ep-post table.worksheet-table td:first-child {
+        width: 24%;
+      }
+
+      .ep-post table.glossary-table th:first-child,
+      .ep-post table.glossary-table td:first-child {
+        width: 18%;
+      }
+
+      .ep-post table.lens-table th:first-child,
+      .ep-post table.lens-table td:first-child {
+        width: 24%;
+      }
+
+      @media (max-width: 720px) {
+        .ep-post ul.compact-grid,
+        .ep-post ul.question-grid {
+          grid-template-columns: 1fr;
+          gap: 0.2em;
+        }
+
+        .ep-post .concept-callout,
+        .ep-post .formula-callout,
+        .ep-post .core-claim {
+          padding: 0.7em 0.8em;
+        }
+      }
+
+
+      /* =========================================================
+         Phase 6: section-level coherence and navigation
+         ========================================================= */
+      .ep-post .chapter-guide {
+        margin: 0.8em 0 1.25em;
+        padding: 0.72em 0.9em;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.55rem;
+        background: color-mix(in srgb, currentColor 2.5%, transparent);
+      }
+      .ep-post .chapter-guide p {
+        margin: 0.18em 0;
+      }
+      .ep-post .chapter-guide .chapter-path {
+        font-size: 0.94em;
+        opacity: 0.88;
+      }
+      .ep-post .chapter-transition {
+        margin: 1.45em 0 0.4em;
+        padding-top: 0.85em;
+        border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        font-style: italic;
+      }
+      .ep-post .ep-part-banner .ep-part-summary {
+        display: block;
+        margin-top: 0.42em;
+        max-width: 72rem;
+        font-size: 0.92em;
+        line-height: 1.5;
+        font-weight: 400;
+        opacity: 0.82;
+      }
+
+      .ep-post header.ep-part-banner {
+        clear: both;
+        position: relative;
+      }
+      .ep-post .checkpoint-block + header.ep-part-banner {
+        margin-top: 3.8em;
+      }
+</style>
+<script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [
+            ["\\(", "\\)"],
+          ],
+          displayMath: [
+            ["\\[", "\\]"],
+            ["$$", "$$"],
+          ],
+          processEscapes: true,
+        },
+        options: {
+          skipHtmlTags: [
+            "script",
+            "noscript",
+            "style",
+            "textarea",
+            "pre",
+            "code",
+          ],
+        },
+      };
+    </script>
+<script async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style id="ep-phase-6-styles">
+/* Phase 6: consistent navigation, contextual links, readable technical material. */
+.ep-post .ep-chapter-path { max-width:100%; margin:0 auto 1.45em; padding:.7em 0; border-bottom:1px solid color-mix(in srgb,currentColor 19%,transparent); }
+.ep-post .ep-chapter-path ul { display:flex; flex-wrap:wrap; gap:.28em 1.1em; list-style:none; padding:0; margin:.25em 0; font-size:.89em; }
+.ep-post .ep-chapter-path li { margin:0; }
+.ep-post .ep-related,.ep-post .ep-clarification { max-width:100%; margin:.4em auto 1.25em; font-size:.89em; line-height:1.55; }
+.ep-post .ep-clarification { border-left:2px solid color-mix(in srgb,currentColor 26%,transparent); padding-left:.75em; }
+.ep-post .ep-reference-index { margin:1.2em 0; padding:.65em .8em; border:1px solid color-mix(in srgb,currentColor 18%,transparent); border-radius:.45rem; }
+.ep-post .ep-reference-index summary { cursor:pointer; font-weight:650; }
+.ep-post .ep-reference-index .ep-reference-part { border-top:1px solid color-mix(in srgb,currentColor 15%,transparent); padding:.45em 0; }
+.ep-post .ep-reference-index li { font-size:.89em; }
+.ep-post .ep-synthesis { max-width:100%; margin:1.7em auto; }
+.ep-post .ep-synthesis li { margin:.45em 0; }
+.ep-post .ep-formal,.ep-post .ep-case .math-block { min-width:0; }
+.ep-post .math-block mjx-container[display="true"] { margin:.5em 0; }
+.ep-post .ep-structural-figure figcaption { opacity:1; color:color-mix(in srgb,currentColor 85%,transparent); }
+.ep-post .ep-augment-kicker { opacity:1; color:color-mix(in srgb,currentColor 82%,transparent); }
+.ep-post .ep-demo-note { opacity:1; color:color-mix(in srgb,currentColor 85%,transparent); }
+.ep-post :is(a,summary,button,input,select):focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+@media(max-width:720px) {
+  .ep-post table thead { display:table-header-group; position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .ep-post .ep-chapter-path ul { gap:.45em .9em; }
+  .ep-post .ep-chapter-path li { min-height:1.5em; }
+  .ep-post .ep-case-table td { overflow-wrap:anywhere; }
+}
+@media print {
+ .ep-post .ep-chapter-path,.ep-post .ep-reference-index,.ep-post .ep-case-nav,.ep-post .ep-figure-open,.ep-post .ep-demo-reset { display:none; }
+ .ep-post .ep-formal,.ep-post .ep-worked-example { break-inside:avoid; }
+ .ep-post a { text-decoration:none; }
+}
+</style><!-- FINAL TECHNICAL VERIFICATION
+All 51 SVGs parsed as XML and rendered with CairoSVG. All assets and internal anchor targets exist; no duplicate IDs or inline SVG/canvas drawings.
+Local Chromium in-memory test at viewport widths 1366, 390, and 360 pixels using MathJax 3.2.1 and its local font resources: 191 math expressions, 48 display equations, no detected typesetting errors; currency strings intact. All 51 images loaded. All five interactive controls and resets, collapsible reference index, light/dark theme toggle and page width checks passed. No JavaScript errors detected. The public CDN and direct navigation were not tested; normal use still requires access to the configured MathJax CDN. No local font or third-party library files are included.
+Case Python assertions executed, 15 trade-study scenario calculations checked, 1280 additional deterministic windows tested for conservation and nonnegative queues; 7.5% break-even and equal-mean/95th-percentile example checked. These checks do not validate the hypothetical model against operational data.
+-->
+<style id="ep-series-styles">
+.ep-post .ep-series-nav { margin: 1.4rem auto; max-width: var(--ep-prose, 76ch); padding: .6rem 0; border-block: 1px solid color-mix(in srgb,currentColor 20%,transparent); }
+.ep-post .ep-series-nav p { margin: .3em 0; }
+.ep-post .ep-series-nav ul { display:flex; justify-content:space-between; gap:.7rem 1.25rem; flex-wrap:wrap; list-style:none; padding:0; margin:.5em 0; }
+.ep-post .ep-series-nav li { margin:0; }
+.ep-post .ep-series-nav li:last-child:not(:first-child) { margin-left:auto; }
+.ep-post.ep-series-page > .ep-chapter { margin-top: 1.4rem; }
+.ep-post.ep-series-page .ep-part-title { border:0; }
+.ep-post .ep-series-part-link { margin:1.1em 0 .15em; font-weight:700; }
+.ep-post .ep-series-local-toc { margin:1em auto 1.8em; max-width:var(--ep-prose,76ch); }
+.ep-post .ep-series-local-toc summary { cursor:pointer; font-weight:650; }
+@media print { .ep-post .ep-series-nav {display:none;} .ep-post.ep-series-page > .ep-chapter {break-before:auto;} }
+</style></head>
+<!-- PHASES 1–2 CONTENT MAP / PRESERVATION AUDIT
+Original source: blog.html. Source blocks are zero-based direct article child indices in the original.
+Original table of contents (block 3) replaced with generated hierarchical navigation. Original ontology (block 15) regrouped; each item retains data-source-ontology (zero-based original index). All other original blocks have data-source-block and preserve their text, links and markup except heading levels, added IDs, and styling classes.
+Prologue: 0–2. Part I: 4–42 (ontology grouped). Part II: 43–132 (six reasoning groups).
+Part III: 133–285; 272–282 moved after 138–141; procedure 160–204 grouped in four phases; 205–263 separated into model selection and evidence groups.
+Part IV: 286–331; 326–328 moved before 291–325; 329–331 retained as synthesis.
+Part V: 332–362; 346–350 moved before 340–345 to group requirements and architecture.
+Part VI: 363–412; 378–381 separated as decision problem and moved before 374–377. Epilogue: 413–414.
+Added: title/subtitle, prologue heading, chapter framing, group headings, figure captions, reading roadmap, ontology roadmap, procedure roadmap, transitions, navigation. No new mathematical formalizations, substantive worked examples, or full visual augmentation (later phases).
+-->
+<body><!-- PHASES 6–7 EDITORIAL AND PRESERVATION AUDIT
+{
+  "source_blocks": 413,
+  "ontology_entries": 16,
+  "original_anchors": 51,
+  "formalizations": 34,
+  "math_blocks": 48,
+  "figures": 51,
+  "interactive_demos": 5,
+  "case_studies": 6,
+  "worked_examples": 10,
+  "prior_augmentation_blocks": 81
+}
+Source prose and link targets preserved; original table of contents replaced in phase 2, ontology regrouped. Phase 1–5 augmentation text preserved except for the reading-order correction to formalization labels 31 and 32. All 51 previous SVGs unchanged. Added chapter paths, reference index, notation context, related links, selected clarifications, conclusion synthesis, and accessible table semantics. Single-dollar inline math delimiters disabled to protect monetary examples. No inline drawing assets. --><style id="ep-augmentation-styles">
+.ep-post .ep-augmentation { margin: 1.4em 0 1.8em; }
+.ep-post .ep-formal,.ep-post .ep-demo { box-sizing:border-box; padding:1em 1.15em; margin:1.35em auto; max-width: 100%; border:1px solid color-mix(in srgb,currentColor 19%,transparent); border-radius:.6rem; background:color-mix(in srgb,currentColor 3%,transparent); }
+.ep-post .ep-augment-kicker { font-size:.76em; font-weight:700; letter-spacing:.075em; text-transform:uppercase; margin:0 0 .25em; opacity:.72; }
+.ep-post .ep-augment-title { font-size:1.12em; line-height:1.35; font-weight:700; margin:.2em 0 .55em; }
+.ep-post .ep-formal .math-block { margin:.75em 0; max-width:100%; padding:.35em 0; }
+.ep-post .ep-implication { margin-bottom:0; }
+.ep-post .ep-technical-figure { max-width:760px; }
+.ep-post .ep-demo-controls { display:grid; gap:.25em; margin:1em 0; }
+.ep-post .ep-demo-controls label { display:flex; justify-content:space-between; align-items:baseline; gap:.7em; font-size:.92em; font-weight:600; }
+.ep-post .ep-demo input[type=range] { width:100%; margin:.15em 0 .8em; accent-color:#527fa3; min-height:28px; }
+.ep-post .ep-demo output { font-variant-numeric:tabular-nums; font-weight:700; }
+.ep-post .ep-demo-results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55em; margin:1em 0; }
+.ep-post .ep-demo-results div { border:1px solid color-mix(in srgb,currentColor 15%,transparent); padding:.6em .7em; border-radius:.35rem; }
+.ep-post .ep-demo-results dt { font-size:.82em; opacity:.8; }
+.ep-post .ep-demo-results dd { margin:.25em 0 0; font-size:1.04em; font-weight:650; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+.ep-post .ep-demo button,.ep-post .ep-demo select { font:inherit; color:inherit; background:transparent; border:1px solid currentColor; border-radius:.35rem; padding:.45em .7em; min-height:44px; }
+.ep-post .ep-demo select { max-width:100%; width:100%; margin:.5em 0; }
+.ep-post .ep-demo select option { background:Canvas; color:CanvasText; }
+.ep-post .ep-demo button { cursor:pointer; }
+.ep-post .ep-demo :focus-visible { outline:3px solid #60a5fa; outline-offset:3px; }
+.ep-post .ep-demo-note { font-size:.86em; opacity:.84; margin:.8em 0 0; }
+@media(max-width:600px) { .ep-post .ep-formal,.ep-post .ep-demo { padding:.8em .75em; } .ep-post .ep-demo-results { grid-template-columns:1fr; } }
+
+.ep-post .ep-figure-open { display:inline-block; margin-left:.35em; font-weight:650; }
+.ep-post .ep-structural-figure > a { display:block; }
+.ep-post .ep-structural-figure > a:focus-visible { outline:3px solid #60a5fa; outline-offset:4px; }
+</style>
+<!-- CTA dark-mode toggle -->
+<style id="cta-theme-toggle-styles">
+  :root { color-scheme: light dark; }
+  .cta-theme-toggle-wrap {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-end;
+    width: min(100%, 980px);
+    margin: 0 auto;
+    padding: 0.75rem 1rem 0.25rem;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .cta-theme-toggle {
+    appearance: none;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 650;
+    line-height: 1;
+    padding: 0.6rem 0.85rem;
+  }
+  .cta-theme-toggle:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+  .cta-theme-toggle:focus-visible { outline: 3px solid #60a5fa; outline-offset: 3px; }
+  html[data-cta-theme="light"] { color-scheme: light; background: #ffffff; }
+  html[data-cta-theme="light"] body,
+  html[data-cta-theme="light"] .ep-post,
+  html[data-cta-theme="light"] article { background-color: #ffffff; color: #1f2937; }
+  html[data-cta-theme="dark"] { color-scheme: dark; background: #111827; }
+  html[data-cta-theme="dark"] body,
+  html[data-cta-theme="dark"] .ep-post,
+  html[data-cta-theme="dark"] article { background-color: #111827; color: #e5e7eb; }
+  html[data-cta-theme="dark"] a { color: #93c5fd; }
+  html[data-cta-theme="dark"] :where(table, th, td, pre, code, blockquote) {
+    border-color: #4b5563;
+  }
+  html[data-cta-theme="dark"] :where(th, td, pre, blockquote) { background-color: #1f2937; }
+  @media (max-width: 720px) {
+    .cta-theme-toggle-wrap { width: 100%; padding: 0.6rem 0.85rem 0.15rem; }
+    .cta-theme-toggle { min-height: 44px; }
+  }
+</style>
+<div class="cta-theme-toggle-wrap" data-cta-theme-toggle="">
+<button aria-label="Switch color theme" aria-pressed="false" class="cta-theme-toggle" type="button">Dark mode</button>
+</div>
+<script data-cta-theme-toggle-script="">
+  (() => {
+    const root = document.documentElement;
+    const key = "cta-color-theme";
+    let saved = null;
+    try { saved = localStorage.getItem(key); } catch (_) {}
+    const preferred = saved === "dark" || saved === "light"
+      ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    root.dataset.ctaTheme = preferred;
+
+    const updateButtons = () => {
+      const dark = root.dataset.ctaTheme === "dark";
+      document.querySelectorAll(".cta-theme-toggle").forEach((button) => {
+        button.textContent = dark ? "Light mode" : "Dark mode";
+        button.setAttribute("aria-pressed", String(dark));
+      });
+    };
+
+    document.querySelectorAll(".cta-theme-toggle").forEach((button) => {
+      button.addEventListener("click", () => {
+        const next = root.dataset.ctaTheme === "dark" ? "light" : "dark";
+        root.dataset.ctaTheme = next;
+        try { localStorage.setItem(key, next); } catch (_) {}
+        updateButtons();
+      });
+    });
+    updateButtons();
+  })();
+</script>
+<style id="ep-phase-1-2-styles">
+/* Phase 1–2: structural hierarchy and full-width reading layout. */
+.ep-post { --ep-prose: 100%; max-width: 980px; padding-bottom: 3rem; text-align: left; }
+.ep-post .ep-main-title { font-size: clamp(1.9rem, 4vw, 2.75rem); margin: 0.65em auto 0.2em; max-width: var(--ep-prose); border: 0; line-height: 1.12; letter-spacing: -.025em; }
+.ep-post .ep-subtitle { font-size: 1.08em; opacity: .78; margin: 0 auto 2em; max-width: var(--ep-prose); }
+.ep-post :is(.ep-chapter,.ep-group,.ep-subsection,.ep-prologue) > :is(p,ul,ol,blockquote,h2,h3,h4,h5) { max-width: var(--ep-prose); margin-left: auto; margin-right: auto; }
+.ep-post :is(.ep-chapter,.ep-group,.ep-subsection,.ep-prologue) > :is(ul,ol) { padding-left: 1.5rem; }
+.ep-post .ep-chapter { margin-top: 3.5rem; scroll-margin-top: 1rem; }
+.ep-post .ep-part-banner { margin: 0 auto 1.6em; padding: 1.2em 1.3em; border-radius: .25rem; }
+.ep-post .ep-part-banner .ep-part-title { font-size: clamp(1.55rem,3vw,2rem); margin: .15em 0 .3em; }
+.ep-post .ep-part-banner .ep-part-summary { margin: 0; }
+.ep-post .ep-group { margin: 2.2em 0 1.4em; }
+.ep-post .ep-group-heading { font-size: 1.25rem; border-bottom: 1px solid color-mix(in srgb,currentColor 22%,transparent); padding-bottom: .4em; margin-top: 1.8em; }
+.ep-post .ep-subsection { margin: 1.3em 0 1.75em; }
+.ep-post .ep-subsection > h4 { font-size: 1.08rem; margin-top: 1.5em; margin-bottom: .55em; }
+.ep-post .ep-subsection > h5 { font-size: 1rem; margin: 1.3em auto .5em; font-weight: 700; line-height: 1.35; }
+.ep-post .ep-ontology-heading { font-size: 1.08rem; margin-top: 1.5em; }
+.ep-post .ep-ontology-list > li { margin-bottom: .8em; }
+.ep-post .ep-structural-figure { margin: 1.65em auto; max-width: 760px; }
+.ep-post .ep-structural-figure img { display: block; width: 100%; height: auto; border-radius: .6rem; border: 1px solid color-mix(in srgb,currentColor 19%,transparent); }
+.ep-post .ep-structural-figure figcaption { font-size: .88em; opacity: .78; margin: .55em 0 0; line-height: 1.45; }
+.ep-post .ep-toc { max-width: 100%; margin: 2em auto 3em; }
+.ep-post .ep-toc-intro { font-size: .95em; }
+.ep-post .ep-toc-detail { border-top: 1px solid color-mix(in srgb,currentColor 18%,transparent); padding: .65em 0; }
+.ep-post .ep-toc-detail summary { cursor: pointer; font-weight: 650; line-height: 1.4; padding: .25em .1em; }
+.ep-post .ep-toc-detail > ul { margin: .4em 0 .8em 1.5em; }
+.ep-post .ep-toc-detail ul ul { margin-top: .3em; margin-bottom: .5em; }
+.ep-post .ep-toc-detail > p { margin: .45em 0 .6em 1.2em; font-size: .9em; }
+.ep-post .ep-back { text-align: right; font-size: .88em; margin-top: 1.8em; }
+.ep-post [id] { scroll-margin-top: 1.1rem; }
+.ep-post .ep-added-transition { margin-top: 2em; }
+.ep-post a:focus-visible,.ep-post summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (max-width:720px) { .ep-post .ep-part-banner { padding: .9em .8em; } .ep-post .ep-group-heading { font-size: 1.15rem; } .ep-post .ep-chapter { margin-top: 2.6rem; } .ep-post .ep-toc-detail ul { margin-left: 1.1em; } }
+@media print { .ep-post .ep-back,.cta-theme-toggle-wrap { display:none; } .ep-post .ep-chapter { break-before: page; } .ep-post figure { break-inside:avoid; } }
+</style><style id="ep-phase-5-styles">
+.ep-post .ep-case { margin: 2.5em auto 1.5em; padding: 1.1em 1.25em; border-top: 3px solid #527fa3; border-bottom: 1px solid color-mix(in srgb,currentColor 20%,transparent); background: color-mix(in srgb,currentColor 2.5%,transparent); border-radius:.4rem; }
+.ep-post .ep-case > :is(p,h3,h4,ul,ol,pre,.math-block), .ep-post .ep-worked-example { max-width:100%; margin-left:auto; margin-right:auto; }
+.ep-post .ep-case > h3 { margin-top:.2em; font-size:1.32em; line-height:1.3; }
+.ep-post .ep-case > h4 { margin-top:1.45em; }
+.ep-post .ep-case .ep-case-table { table-layout:auto; font-variant-numeric:tabular-nums; }
+.ep-post .ep-case .ep-case-table th:first-child,.ep-post .ep-case .ep-case-table td:first-child { width:auto; }
+.ep-post .ep-case .ep-case-table th,.ep-post .ep-case .ep-case-table td { hyphens:none; }
+.ep-post .ep-case .table-wrap:has(th:nth-child(7)) { overflow-x:auto; }
+@media(min-width:721px) { .ep-post .ep-case .ep-case-table:has(th:nth-child(7)) { min-width:850px; } }
+.ep-post .ep-case-insight { border-left:3px solid #527fa3; padding:.3em .8em; }
+.ep-post .ep-case-nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1em; font-size:.86em; border-top:1px solid color-mix(in srgb,currentColor 18%,transparent); padding-top:.85em; }
+.ep-post .ep-worked-example { box-sizing:border-box; border-left:3px solid #527fa3; margin:1.4em auto; padding:.7em .95em; background:color-mix(in srgb,currentColor 3%,transparent); }
+.ep-post .ep-worked-example h5 { font-size:1.06em; margin:.3em 0 .5em; }
+.ep-post .ep-worked-example > :last-child { margin-bottom:.25em; }
+.ep-post .ep-case-toc { margin-top:.65em; font-weight:650; }
+@media(max-width:720px) { .ep-post .ep-case { padding:.8em .6em; } .ep-post .ep-worked-example { padding:.65em .7em; } .ep-post .ep-case .ep-case-table { min-width:0; } .ep-post .ep-case .table-wrap:has(th:nth-child(7)) { overflow-x:visible; } }
+.ep-post .ep-case > :is(ul,ol) { max-width:none; margin-left:1.35em; margin-right:0; }
+</style><article class="ep-post ep-series-page"><nav aria-label="Blog series navigation" class="ep-series-nav"><p><a href="../blog.html#table-of-contents-title">← Series home &amp; table of contents</a></p><ul><li><a href="../part-1/part-1.html#what-is-a-system">← Part I — What Is a System?</a></li><li><a href="../part-3/part-3.html#modeling-and-analysis">Part III — Modeling and Analysis →</a></li></ul></nav><section aria-labelledby="systems-and-computational-thinking" class="ep-chapter"><header class="ep-part-banner"><span class="ep-part-kicker">Part II</span><h1 class="ep-part-title" data-source-block="43" id="systems-and-computational-thinking">
+ Systems and Computational Thinking
+</h1><p class="ep-part-summary">How systems analysts think — Reasoning about structure, representation, procedure, dynamics, and context.</p></header><nav aria-label="Contents of this part" class="ep-series-local-toc"><details class="ep-toc-detail"><summary>On this page</summary><ul><li><a href="#group-structural-reasoning">Structural reasoning</a><ul><li><a href="#moving-between-parts-and-wholes">Moving Between Parts and Wholes</a></li><li><a href="#decomposition">Decomposition</a></li></ul></li><li><a href="#group-representational-reasoning">Representational reasoning</a><ul><li><a href="#abstraction">Abstraction</a></li><li><a href="#translating-problems-into-computational-representations">Translating Problems Into Computational Representations</a></li></ul></li><li><a href="#group-procedural-and-computational-reasoning">Procedural and computational reasoning</a><ul><li><a href="#procedural-and-algorithmic-thinking">Procedural and Algorithmic Thinking</a></li><li><a href="#inputs-outputs-state-and-transformation-as-thinking-lenses">Inputs, Outputs, State, and Transformation as Thinking Lenses</a></li></ul></li><li><a href="#group-dynamic-and-relational-reasoning">Dynamic and relational reasoning</a><ul><li><a href="#interfaces-and-dependencies">Interfaces and Dependencies</a></li><li><a href="#feedback-and-system-dynamics">Feedback and System Dynamics</a></li></ul></li><li><a href="#group-system-level-reasoning">System-level reasoning</a><ul><li><a href="#side-effects-and-unintended-consequences">Side Effects and Unintended Consequences</a></li><li><a href="#local-optimization-and-system-level-performance">Local Optimization and System-Level Performance</a></li></ul></li><li><a href="#group-critical-and-contextual-reasoning">Critical and contextual reasoning</a><ul><li><a href="#exceptions-edge-cases-and-failure-paths">Exceptions, Edge Cases, and Failure Paths</a></li><li><a href="#patterns-generalization-and-reuse">Patterns, Generalization, and Reuse</a></li><li><a href="#human-and-organizational-context">Human and Organizational Context</a></li></ul></li><li class="ep-case-toc"><a href="#case-study-2">Case study 2: Turning the problem into a computational representation</a></li></ul></details></nav><nav aria-label="Part 2 reading path" class="ep-chapter-path"><p class="ep-augment-kicker">In this part</p><ul><li><a href="#group-structural-reasoning">Structure</a></li><li><a href="#group-representational-reasoning">Representation</a></li><li><a href="#group-procedural-and-computational-reasoning">Procedure</a></li><li><a href="#group-dynamic-and-relational-reasoning">Dynamics</a></li><li><a href="#group-system-level-reasoning">System-level effects</a></li><li><a href="#group-critical-and-contextual-reasoning">Critical context</a></li><li><a href="#case-study-2">Apply the concepts</a></li></ul></nav><p data-source-block="44">
+ Systems analysts need more than familiarity with a particular technology, industry, or analytical method. They need ways of thinking that allow them to move between messy real-world situations and clear, useful representations. Two of the most important are systems thinking and computational thinking.
+</p><p data-source-block="45">
+ Systems thinking focuses on wholes, relationships, context, interactions, dynamics, and consequences. Computational thinking focuses on abstraction, decomposition, representation, procedure, logic, and the formulation of problems in forms that can be examined systematically or carried out by people or machines.
+</p><p data-source-block="46">
+ The two overlap, but they are not identical.
+</p><div class="table-wrap" data-source-block="47">
+<table class="two-col" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">
+     Systems thinking emphasizes
+    </th>
+<th role="columnheader" scope="col">
+     Computational thinking emphasizes
+    </th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Systems thinking emphasizes" role="cell">
+     Parts in relation to the whole
+    </td>
+<td data-label="Computational thinking emphasizes" role="cell">
+     Explicit representations of problems
+    </td>
+</tr>
+<tr role="row">
+<td data-label="Systems thinking emphasizes" role="cell">
+     Boundaries and environments
+    </td>
+<td data-label="Computational thinking emphasizes" role="cell">
+     Abstraction and decomposition
+    </td>
+</tr>
+<tr role="row">
+<td data-label="Systems thinking emphasizes" role="cell">
+     Interfaces and dependencies
+    </td>
+<td data-label="Computational thinking emphasizes" role="cell">
+     Rules, procedures, and algorithms
+    </td>
+</tr>
+<tr role="row">
+<td data-label="Systems thinking emphasizes" role="cell">
+     Feedback and change over time
+    </td>
+<td data-label="Computational thinking emphasizes" role="cell">
+     State, data, and transformations
+    </td>
+</tr>
+<tr role="row">
+<td data-label="Systems thinking emphasizes" role="cell">
+     Side effects and unintended consequences
+    </td>
+<td data-label="Computational thinking emphasizes" role="cell">
+     Exceptions, edge cases, and repeatability
+    </td>
+</tr>
+<tr role="row">
+<td data-label="Systems thinking emphasizes" role="cell">
+     Multiple perspectives and objectives
+    </td>
+<td data-label="Computational thinking emphasizes" role="cell">
+     Precision, testability, and automation
+    </td>
+</tr>
+</tbody>
+</table>
+</div><p data-source-block="48">
+ Computational thinking helps the analyst describe how information, decisions, or work can be represented and processed. Systems thinking helps the analyst understand the wider arrangement within which that processing occurs, and what that processing is supposed to represent in the real world.
+</p><p data-source-block="49">
+ A well-specified process can still perform poorly if it interacts badly with the surrounding system. A broad understanding of the system can still be too vague to implement or test. Systems analysts need both perspectives.
+</p><section aria-labelledby="group-structural-reasoning" class="ep-group"><h3 class="ep-group-heading" id="group-structural-reasoning">Structural reasoning</h3><section aria-labelledby="moving-between-parts-and-wholes" class="ep-subsection"><h4 data-source-block="50" id="moving-between-parts-and-wholes">
+ Moving Between Parts and Wholes
+</h4><p data-source-block="51">
+ One of the central habits of systems thinking is the ability to move between the parts of a system and the whole they form.
+</p><p data-source-block="52">
+ Analysts often begin by separating a system into components, processes, responsibilities, interfaces, or stages. This makes a difficult problem more manageable. A large organization might be divided into functions and departments. A software system might be divided into services, databases, interfaces, and user-facing applications. A physical process might be divided into stages of transformation and control.
+</p><p data-source-block="53">
+ This decomposition is necessary, but it is not sufficient. A system may behave poorly even when every component appears to perform its assigned task. Problems may arise from timing, coordination, incentives, inconsistent assumptions, or competition for shared resources. The explanation may exist not inside a component but in the way components interact. Systems thinking therefore requires reintegration. After examining the parts, the analyst asks how they operate together.
+</p><p data-source-block="54">
+ Where does the output of one process become the input of another? Which components depend on the same information or resource? What behavior emerges from their interaction? What disappears from view when the parts are considered separately? Does an explanation at one level remain valid when the wider system is considered? This repeated movement between decomposition and reintegration helps prevent two common errors: treating the whole as an undifferentiated mass and assuming that understanding each part independently is enough to understand the system.
+</p><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-08"><a aria-label="Open full-size SVG: Decomposition and reintegration. Decompose to study individual parts, retain their interactions, then reintegrate to reason about system-level behavior." href="../img/09-decomposition-reintegration.svg" rel="noopener" target="_blank"><img alt="Decomposition and reintegration. Decompose to study individual parts, retain their interactions, then reintegrate to reason about system-level behavior." decoding="async" height="315" loading="lazy" src="../img/09-decomposition-reintegration.svg" width="760"/></a><figcaption>Figure 8. Decompose to study individual parts, retain their interactions, then reintegrate to reason about system-level behavior. <a aria-label="Open full-size SVG: Figure 8" class="ep-figure-open" href="../img/09-decomposition-reintegration.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div></section><section aria-labelledby="decomposition" class="ep-subsection"><h4 data-source-block="55" id="decomposition">
+ Decomposition
+</h4><p data-source-block="56">
+ Decomposition is the practice of breaking a system or problem into smaller units that can be described and investigated more clearly.
+</p><p data-source-block="57">
+ A system may be decomposed by physical component, organizational responsibility, function, process stage, data domain, decision, state, user group, location, or time period. Different decompositions reveal different things.
+</p><p data-source-block="58">
+ A functional decomposition asks what the system must do. A process decomposition asks how work moves from one activity to another. An organizational decomposition asks who is responsible. A technical decomposition asks which applications, services, or devices perform the work. A state-based decomposition asks which conditions the system may enter and what causes transitions among them.
+</p><p data-source-block="59">
+ No decomposition is neutral. Each emphasizes certain relationships and suppresses others. Dividing a process by department may be useful for assigning responsibility, but it may hide the delays created when work crosses departmental boundaries. Dividing a software system into independently deployable services may clarify ownership while concealing shared infrastructure or data dependencies. Treating each transaction separately may hide cumulative effects such as backlogs, fatigue, or resource depletion.
+</p><p data-source-block="60">
+ The purpose of decomposition is therefore not merely to make the system smaller. It is to create a division that supports the question without destroying the relationships that matter.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: Partitions and interfaces" class="ep-formal" id="formalization-04"><p class="ep-augment-kicker">Formalization 04</p><p class="ep-augment-title">Partitions and interfaces</p><p>A disjoint decomposition of an entity set provides a particularly simple mathematical case.</p><div class="math-block">\[V=\bigcup_{k=1}^{m}V_k,\qquad V_i\cap V_j=\varnothing\quad(i\ne j)\]</div><div class="math-block">\[E_{\mathrm{cross}}=\{(u,v)\in E:u\in V_i,\ v\in V_j,\ i\ne j\}\]</div><p>\(V_k\) denotes a part of the decomposition. \(E_{\mathrm{cross}}\) records interactions among parts rather than those internal to a part. A partition is only one possible decomposition; other views may overlap.</p><p class="ep-implication"><strong>Analytical implication.</strong> If cross-part relationships disappear from the representation, the decomposition may hide coordination costs, resource contention, or failure propagation.</p></aside></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-09"><a aria-label="Open full-size SVG: Different decompositions of one process. Different decompositions reveal different responsibilities, capabilities, and technical mechanisms. One view is not a substitute for another." href="../img/10-decomposition-views.svg" rel="noopener" target="_blank"><img alt="Different decompositions of one process. Different decompositions reveal different responsibilities, capabilities, and technical mechanisms. One view is not a substitute for another." decoding="async" height="303" loading="lazy" src="../img/10-decomposition-views.svg" width="760"/></a><figcaption>Figure 9. Different decompositions reveal different responsibilities, capabilities, and technical mechanisms. One view is not a substitute for another. <a aria-label="Open full-size SVG: Figure 9" class="ep-figure-open" href="../img/10-decomposition-views.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div><aside aria-labelledby="example-decomposition" class="ep-worked-example" data-augmentation="5"><p class="ep-augment-kicker">Worked example</p><h5 id="example-decomposition">Three decompositions of the same hospital</h5><p>The hospital example illustrates why no single decomposition is sufficient. A functional view separates diagnosis, treatment, and discharge. An organizational view separates clinical departments, administration, and support. A process view follows the patient from admission through discharge. A delay in discharge can appear in the process view even if every department meets its own target. To explain it, the analyst may need to map the handoffs among all three views.</p></aside></section></section><section aria-labelledby="group-representational-reasoning" class="ep-group"><h3 class="ep-group-heading" id="group-representational-reasoning">Representational reasoning</h3><section aria-labelledby="abstraction" class="ep-subsection"><h4 data-source-block="61" id="abstraction">
+ Abstraction
+</h4><p data-source-block="62">
+ Abstraction is the practice of preserving relevant distinctions while suppressing unnecessary detail.
+</p><p data-source-block="63">
+ Every system description is an abstraction. A process map may show major activities but omit keystrokes and informal conversations. An architecture diagram may show services and interfaces without showing every class or function. An organizational model may represent authority and responsibility without showing every interpersonal relationship.
+</p><p data-source-block="64">
+ The difficulty is deciding what counts as relevant. An abstraction that is too broad may hide the source of the problem. An abstraction that is too detailed may overwhelm the analyst and audience with information that does not affect the decision. The same system may need to be represented at several levels.
+</p><p data-source-block="65">
+ An enterprise analyst may begin with business capabilities, move to an end-to-end process, then examine the applications and data that support one stage. A systems engineer may move from overall mission behavior to subsystems, interfaces, and component requirements. A business analyst may move from stakeholder goals to workflow steps and then to individual rules.
+</p><p data-source-block="66">
+ Computational thinking makes these levels explicit. It asks what can be treated as one unit, which distinctions must remain visible, and how a complex reality can be represented without losing the features that matter. Systems thinking adds a warning: every abstraction excludes something. The analyst must consider whether omitted relationships, actors, or effects could change the conclusion.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: Abstraction as a mapping" class="ep-formal" id="formalization-05"><p class="ep-augment-kicker">Formalization 05</p><p class="ep-augment-title">Abstraction as a mapping</p><p>Suppose the detailed representation of a system has a state space \(X\), and we introduce a coarser state space \(Z\).</p><div class="math-block">\[\phi:X\rightarrow Z,\qquad x_1\sim x_2\iff\phi(x_1)=\phi(x_2)\]</div><p>\(\phi\) is a mapping that preserves selected distinctions and may merge others. For example, multiple error codes might map to a single status called failed.</p><p class="ep-implication"><strong>Analytical implication.</strong> If two states mapped to the same abstract state lead to different answers to the analytical question, the abstraction may be too coarse. What matters is not information loss in itself but the relevance of the information lost.</p></aside><p class="ep-related"><strong>Related: </strong><a href="#example-decomposition">Worked example: multiple views</a> · <a href="#case-study-2">Case study 2: aggregate abstraction</a></p></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-10"><a aria-label="Open full-size SVG: Abstraction as a many-to-one mapping. A mapping from detailed error and success states to two categories suppresses distinctions. Whether that is acceptable depends on the analytical question." href="../img/11-abstraction-mapping.svg" rel="noopener" target="_blank"><img alt="Abstraction as a many-to-one mapping. A mapping from detailed error and success states to two categories suppresses distinctions. Whether that is acceptable depends on the analytical question." decoding="async" height="280" loading="lazy" src="../img/11-abstraction-mapping.svg" width="760"/></a><figcaption>Figure 10. A mapping from detailed error and success states to two categories suppresses distinctions. Whether that is acceptable depends on the analytical question. <a aria-label="Open full-size SVG: Figure 10" class="ep-figure-open" href="../img/11-abstraction-mapping.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div></section><section aria-labelledby="translating-problems-into-computational-representations" class="ep-subsection"><h4 data-source-block="67" id="translating-problems-into-computational-representations">
+ Translating Problems Into Computational Representations
+</h4><p data-source-block="68">
+ Real-world problems rarely arrive in a form that can be analyzed directly. They are usually described through informal language, incomplete requirements, tacit knowledge, inconsistent terminology, and assumptions that different participants may not share. Before a problem can be analyzed, tested, simulated, optimized, or implemented, it often has to be specified more precisely.
+</p><p data-source-block="69">
+ Computational thinking supports this translation. The analyst converts an ambiguous situation into a representation that identifies the relevant entities, variables, relationships, states, events, rules, constraints, objectives, and possible outcomes. This does not necessarily mean reducing the problem to software or mathematics. It means expressing it in a form precise enough that its structure and consequences can be examined systematically.
+</p><p data-source-block="70">
+ A problem specification may clarify:
+</p><ul data-source-block="71">
+<li>
+  what the system is expected to accomplish;
+ </li>
+<li>
+  which inputs and conditions are relevant;
+ </li>
+<li>
+  which outputs or outcomes matter;
+ </li>
+<li>
+  which constraints must be satisfied;
+ </li>
+<li>
+  which quantities may vary;
+ </li>
+<li>
+  which decisions can be controlled;
+ </li>
+<li>
+  which assumptions are being made;
+ </li>
+<li>
+  what constitutes success, failure, or an acceptable result.
+ </li>
+</ul><p data-source-block="72">
+ An informal statement such as “priority requests should usually be processed first” is not yet a complete specification. It raises questions that must be resolved before the rule can be analyzed or implemented. What makes a request a priority? Who assigns that status? Does priority override safety requirements or regulatory deadlines? What happens when several requests have the same priority? Can priority change while the request is being processed? Does the rule apply at every stage or only when work first enters the system?
+</p><p data-source-block="73">
+ These questions expose the structure hidden inside ordinary language. They also reveal which parts of the problem remain underspecified.
+</p><p data-source-block="74">
+ The resulting specification may take many forms. It might be a process diagram, decision table, data model, state-transition model, rule set, mathematical formulation, scenario description, prototype, pseudocode, or structured narrative. The appropriate form depends on what kind of analysis is needed.
+</p><p data-source-block="75">
+ A scheduling problem, for example, might be represented in terms of tasks, durations, dependencies, available resources, deadlines, and an objective such as minimizing total delay. A service process might be represented through arrival conditions, process stages, capacities, queues, exceptions, and completion criteria. A requirements problem might be expressed as observable system behaviors, preconditions, postconditions, constraints, and acceptance tests.
+</p><p data-source-block="76">
+ Once a problem has been specified in this way, it becomes more amenable to analysis. The analyst may compare alternatives, test consistency, search for missing cases, calculate bounds, estimate performance, explore scenarios, simulate behavior, optimize decisions, or determine whether the available information is sufficient to support a conclusion.
+</p><p data-source-block="77">
+ Specification also helps distinguish the real-world problem from the analytical problem being solved. The real situation may contain far more detail than any one analysis can represent. The analyst must decide which features are relevant, which can be treated as fixed, which must remain variable, and which uncertainties must be preserved.
+</p><p data-source-block="78">
+ This is an important judgment. A specification that is too vague cannot support meaningful analysis. A specification that is too narrow may exclude the mechanism that determines the result. A specification that is unnecessarily detailed may make the problem difficult to analyze without improving the decision.
+</p><p data-source-block="79">
+ Translating a problem into a computational representation is therefore not a clerical step. It is part of the analysis itself. The specification determines what questions can be asked, which methods can be applied, and what conclusions the resulting analysis can legitimately support.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: A precise priority rule" class="ep-formal" id="formalization-06"><p class="ep-augment-kicker">Formalization 06</p><p class="ep-augment-title">A precise priority rule</p><p>One possible interpretation of the earlier priority-request statement is to choose the highest-priority eligible request, using earliest arrival and then a unique request identifier to break ties.</p><div class="math-block">\[I=\{i:e_i=1\},\qquad i^*=\operatorname*{arg\,min}_{i\in I}(-p_i,a_i,i)\]</div><p>\(e_i\) is an eligibility indicator, \(p_i\) is numerical priority (larger means more urgent), \(a_i\) is arrival time, and tuples are ordered lexicographically. If \(I\) is empty, no request is selected. The identifier is assumed unique and ordered.</p><pre><code class="language-python">eligible = [r for r in requests if r.is_eligible]
+next_request = min(
+    eligible,
+    key=lambda r: (-r.priority, r.arrival_time, r.id),
+    default=None,
+)</code></pre><p class="ep-implication"><strong>Analytical implication.</strong> This is a candidate specification, not a resolution of the business problem. It still needs to address deadlines, starvation, regulatory constraints, and whether processing can be interrupted.</p></aside><p class="ep-related"><strong>Related: </strong><a href="#example-priority">Worked example: executable priority rule</a> · <a href="#ep-figure-12">Priority procedure</a></p></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-11"><a aria-label="Open full-size SVG: From informal statement to specification. An informal priority rule becomes a candidate formal specification by identifying entities, variables, constraints, and an explicit decision procedure." href="../img/12-specification-translation.svg" rel="noopener" target="_blank"><img alt="From informal statement to specification. An informal priority rule becomes a candidate formal specification by identifying entities, variables, constraints, and an explicit decision procedure." decoding="async" height="245" loading="lazy" src="../img/12-specification-translation.svg" width="760"/></a><figcaption>Figure 11. An informal priority rule becomes a candidate formal specification by identifying entities, variables, constraints, and an explicit decision procedure. <a aria-label="Open full-size SVG: Figure 11" class="ep-figure-open" href="../img/12-specification-translation.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div><aside aria-labelledby="example-priority" class="ep-worked-example" data-augmentation="5"><p class="ep-augment-kicker">Worked example</p><h5 id="example-priority">Make the priority rule executable</h5><p>Assume the larger priority number means more urgent and arrival time is minutes from the start of the window. Apply the lexicographic priority rule above.</p><div class="table-wrap"><table class="ep-case-table" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Request ID</th><th role="columnheader" scope="col">Priority</th><th role="columnheader" scope="col">Arrival minute</th><th role="columnheader" scope="col">Eligible?</th></tr></thead><tbody role="rowgroup"><tr role="row"><td data-label="Request ID" role="cell">101</td><td data-label="Priority" role="cell">3</td><td data-label="Arrival minute" role="cell">2</td><td data-label="Eligible?" role="cell">Yes</td></tr><tr role="row"><td data-label="Request ID" role="cell">102</td><td data-label="Priority" role="cell">3</td><td data-label="Arrival minute" role="cell">1</td><td data-label="Eligible?" role="cell">Yes</td></tr><tr role="row"><td data-label="Request ID" role="cell">103</td><td data-label="Priority" role="cell">5</td><td data-label="Arrival minute" role="cell">0</td><td data-label="Eligible?" role="cell">No</td></tr><tr role="row"><td data-label="Request ID" role="cell">104</td><td data-label="Priority" role="cell">1</td><td data-label="Arrival minute" role="cell">0</td><td data-label="Eligible?" role="cell">Yes</td></tr><tr role="row"><td data-label="Request ID" role="cell">105</td><td data-label="Priority" role="cell">3</td><td data-label="Arrival minute" role="cell">1</td><td data-label="Eligible?" role="cell">Yes</td></tr></tbody></table></div><p>Request 102 is selected: 103 is excluded as ineligible; 102 and 105 tie on priority and arrival time, so the lower unique ID wins. If all requests are ineligible, no request is selected. This is an explicit candidate policy, not necessarily what the stakeholder meant by “usually.” A maximum-wait or deadline rule may be needed to prevent starvation.</p><pre><code class="language-python">eligible = [r for r in requests if r["eligible"]]
+next_request = min(eligible, key=lambda r: (
+    -r["priority"], r["arrival"], r["id"]
+), default=None)</code></pre></aside></section></section><section aria-labelledby="group-procedural-and-computational-reasoning" class="ep-group"><h3 class="ep-group-heading" id="group-procedural-and-computational-reasoning">Procedural and computational reasoning</h3><section aria-labelledby="procedural-and-algorithmic-thinking" class="ep-subsection"><h4 data-source-block="80" id="procedural-and-algorithmic-thinking">
+ Procedural and Algorithmic Thinking
+</h4><p data-source-block="81">
+ Procedural thinking describes how something happens as a sequence of actions, decisions, transitions, or rules. Algorithmic thinking makes that description more explicit by defining a repeatable method for transforming inputs into outputs or moving from an initial condition toward a result.
+</p><p data-source-block="82">
+ Algorithms are not confined to software. A business rule, diagnostic procedure, scheduling method, approval sequence, routing policy, manufacturing instruction, or emergency response protocol may all be described algorithmically. In each case, the analyst is concerned with the logic of the procedure: what starts it, what information it requires, which actions occur, how decisions are made, how state changes, what exceptions can arise, and what causes the procedure to finish.
+</p><p data-source-block="83">
+ This way of thinking often exposes ambiguities that ordinary descriptions conceal. A stakeholder may describe a process as “review the application, obtain approval, and notify the applicant.” A procedural representation forces more precise questions. What makes the application complete? Can review and approval occur in parallel? Who is authorized to approve it? What happens when information is missing? Can the application return to an earlier stage? What happens when the approver is unavailable? Is notification retried after failure?
+</p><p data-source-block="84">
+ Once a procedure has been made explicit, it can be represented in forms such as flowcharts, process models, decision tables, pseudocode, state-transition diagrams, rule sets, or executable workflows. These representations make the procedure easier to inspect because they expose its branches, dependencies, loops, transitions, and exceptional paths.
+</p><p data-source-block="85">
+ They may also allow the procedure to be studied computationally. An analyst can use a formal or executable representation to ask whether every case eventually terminates, whether some states are unreachable, whether conflicting rules can apply at the same time, whether a process can become stuck, or whether two concurrent activities can interfere with one another. The representation may be simulated against different inputs, tested with generated cases, checked for invalid transitions, or instrumented to estimate processing time, resource use, queue growth, and failure frequency.
+</p><p data-source-block="86">
+ Computational study is especially useful when the number of possible paths is too large to examine informally. A procedure with many decisions, retries, exceptions, and interacting states may appear understandable in prose while containing combinations that no stakeholder has considered. Executable models, automated testing, simulation, and formal verification can help reveal these hidden behaviors.
+</p><p data-source-block="87">
+ Not every procedure should be completely automated or reduced to rigid rules. Some work depends on judgment, negotiation, interpretation, or contextual knowledge that cannot be captured adequately in a fixed algorithm. Procedural analysis can make this visible as well. It helps distinguish between steps that can be standardized, steps that can be computationally supported, and decisions where human discretion remains essential.
+</p><p data-source-block="88">
+ Algorithmic thinking is therefore not only about efficiency. It is also about making behavior explicit enough to evaluate its completeness, consistency, repeatability, correctness, and suitability for automation or computational support.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: Preconditions, postconditions, and invariants" class="ep-formal" id="formalization-07"><p class="ep-augment-kicker">Formalization 07</p><p class="ep-augment-title">Preconditions, postconditions, and invariants</p><p>An algorithm can be described partly by a contract rather than only by the steps it performs.</p><div class="math-block">\[\{P\}\;C\;\{Q\}\]</div><p>This notation expresses partial correctness: if precondition \(P\) holds and command or procedure \(C\) terminates normally, postcondition \(Q\) holds. An invariant is a property preserved across specified steps or iterations; termination is a separate obligation.</p><p class="ep-implication"><strong>Analytical implication.</strong> An explicit contract makes it possible to distinguish a correct output from an apparently plausible one, and to identify which exceptional cases the procedure has not specified.</p></aside></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-12"><a aria-label="Open full-size SVG: A scheduling decision procedure. A decision procedure includes the empty-set case and a deterministic tie-breaker. The policy still needs requirements and failure analysis." href="../img/13-priority-procedure.svg" rel="noopener" target="_blank"><img alt="A scheduling decision procedure. A decision procedure includes the empty-set case and a deterministic tie-breaker. The policy still needs requirements and failure analysis." decoding="async" height="345" loading="lazy" src="../img/13-priority-procedure.svg" width="760"/></a><figcaption>Figure 12. A decision procedure includes the empty-set case and a deterministic tie-breaker. The policy still needs requirements and failure analysis. <a aria-label="Open full-size SVG: Figure 12" class="ep-figure-open" href="../img/13-priority-procedure.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div></section><section aria-labelledby="inputs-outputs-state-and-transformation-as-thinking-lenses" class="ep-subsection"><h4 data-source-block="89" id="inputs-outputs-state-and-transformation-as-thinking-lenses">
+ Inputs, Outputs, State, and Transformation as Thinking Lenses
+</h4><p data-source-block="90">
+ The concepts introduced in the definition of a system become practical questions when analysts use them to interrogate a problem:
+</p><ul data-source-block="91">
+<li>
+<p>
+<strong>
+    Inputs:
+   </strong>
+   What enters the system, and in what forms? Which inputs vary from one case to another? Which are controlled, and which are imposed by the environment? What assumptions are made about their completeness, quality, or timing?
+  </p>
+</li>
+<li>
+<p>
+<strong>
+    Transformations:
+   </strong>
+   What happens to the inputs? Which rules, processes, or decisions act on them? What resources are consumed? Which activities occur in sequence, and which may occur concurrently?
+  </p>
+</li>
+<li>
+<p>
+<strong>
+    State:
+   </strong>
+   What information or conditions persist over time? Which past events affect future behavior? Can different parts of the system hold inconsistent views of the same state? What happens after interruption or partial completion?
+  </p>
+</li>
+<li>
+<p>
+<strong>
+    Outputs:
+   </strong>
+   What does the system produce, and who receives it? What criteria must the outputs satisfy? What side effects accompany them? Does the same input always produce the same result, or does the outcome depend on state, context, or uncertainty?
+  </p>
+</li>
+</ul><p data-source-block="92">
+ These questions help transform a vague description of activity into a clearer account of system behavior.
+</p><p data-source-block="93">
+ The input–transformation–output view is useful, but it should not be treated as a complete picture. Real systems may contain continuous flows, concurrent processes, feedback, adaptation, and multiple stakeholders who interpret the same output differently. An output may become a later input, and a transformation may alter the environment in ways that affect future behavior.
+</p><p data-source-block="94">
+ The value of this lens is that it organizes inquiry, not that every system can be reduced to a simple linear pipeline.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: State and output equations" class="ep-formal" id="formalization-08"><p class="ep-augment-kicker">Formalization 08</p><p class="ep-augment-title">State and output equations</p><p>For a discrete-time deterministic representation, the current state and input can be used to describe future state and observed output.</p><div class="math-block">\[x_{t+1}=F(x_t,u_t),\qquad y_t=H(x_t,u_t)\]</div><p>\(x_t\in X\) is state, \(u_t\in U\) input, and \(y_t\in Y\) output at time \(t\); \(F:X\times U\to X\) is the transition function and \(H:X\times U\to Y\) the output function. A stochastic model could introduce disturbances or transition probabilities.</p><p class="ep-implication"><strong>Analytical implication.</strong> The state must preserve enough history for the specified transition model to be useful. If the same modeled state and input lead to systematically different behavior, relevant history or conditions may be missing.</p></aside><p class="ep-related"><strong>Related: </strong><a href="../part-3/part-3.html#case-study-3">Case study 3: queue-state recurrence</a> · <a href="#ep-figure-13">State and transformation</a></p></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-13"><a aria-label="Open full-size SVG: State, input, transformation, output. A state transition uses current state and input to produce the next state; an output function may depend on those same conditions. This is an illustrative discrete-time lens." href="../img/14-state-transformation.svg" rel="noopener" target="_blank"><img alt="State, input, transformation, output. A state transition uses current state and input to produce the next state; an output function may depend on those same conditions. This is an illustrative discrete-time lens." decoding="async" height="286" loading="lazy" src="../img/14-state-transformation.svg" width="760"/></a><figcaption>Figure 13. A state transition uses current state and input to produce the next state; an output function may depend on those same conditions. This is an illustrative discrete-time lens. <a aria-label="Open full-size SVG: Figure 13" class="ep-figure-open" href="../img/14-state-transformation.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div></section></section><section aria-labelledby="group-dynamic-and-relational-reasoning" class="ep-group"><h3 class="ep-group-heading" id="group-dynamic-and-relational-reasoning">Dynamic and relational reasoning</h3><section aria-labelledby="interfaces-and-dependencies" class="ep-subsection"><h4 data-source-block="95" id="interfaces-and-dependencies">
+ Interfaces and Dependencies
+</h4><p data-source-block="96">
+ Systems thinking directs attention toward what happens between components.
+</p><p data-source-block="97">
+ An interface is not only a technical connection. It is any point where information, material, authority, responsibility, work, or expectations pass from one part of the system to another. At an interface, the analyst asks what is exchanged, in what form, under what conditions, and with what assumptions. Who initiates the interaction? Who is responsible when it fails? What information is lost or transformed? How are errors detected? What does each side expect the other to guarantee?
+</p><p data-source-block="98">
+ Many failures occur because two functioning components make incompatible assumptions about the other. One department expects complete information before accepting work, while another assumes missing details can be supplied later. One application treats an empty field as unknown, while another treats it as zero. One team considers a handoff complete when a message is sent, while the receiving team considers it complete only after the message is reviewed and accepted.
+</p><p data-source-block="99">
+ Dependencies extend beyond direct interfaces. A service may rely on a library that relies on an external provider. A business process may depend on a specialist whose availability depends on a separate staffing process. A production operation may depend on a supplier affected by transportation, regulation, or weather. The visible point of failure may therefore be far removed from the original cause.
+</p><p data-source-block="100">
+ Systems thinking encourages analysts to trace these dependencies across boundaries and levels. Computational thinking helps represent them precisely enough to test what happens when one of them changes or fails.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: Interface contracts" class="ep-formal" id="formalization-09"><p class="ep-augment-kicker">Formalization 09</p><p class="ep-augment-title">Interface contracts</p><p>For a component receiving data from another component, the output must satisfy assumptions required by its consumer.</p><div class="math-block">\[\forall z\in Z_{\mathrm{produced}},\quad P_{\mathrm{consumer}}(z)=\mathrm{true}\]</div><p>\(Z_{\mathrm{produced}}\) denotes possible values produced at the interface, and \(P_{\mathrm{consumer}}\) is a predicate for the receiving component’s input contract. Timing, ordering, units, access permissions, and failure behavior may require further predicates.</p><p class="ep-implication"><strong>Analytical implication.</strong> Passing a schema check does not establish that every semantic or temporal assumption is satisfied. The mismatch may exist at the interface rather than inside either component.</p></aside><p class="ep-related"><strong>Related: </strong><a href="#example-units">Worked example: interface units</a> · <a href="#example-retry">Worked example: retry semantics</a></p></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-14"><a aria-label="Open full-size SVG: An interface contract is more than connectivity. A shared contract connects components. A schema may accept a message even when its units or meaning violate a consuming component’s assumptions." href="../img/15-interface-contract.svg" rel="noopener" target="_blank"><img alt="An interface contract is more than connectivity. A shared contract connects components. A schema may accept a message even when its units or meaning violate a consuming component’s assumptions." decoding="async" height="250" loading="lazy" src="../img/15-interface-contract.svg" width="760"/></a><figcaption>Figure 14. A shared contract connects components. A schema may accept a message even when its units or meaning violate a consuming component’s assumptions. <a aria-label="Open full-size SVG: Figure 14" class="ep-figure-open" href="../img/15-interface-contract.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div><aside aria-labelledby="example-units" class="ep-worked-example" data-augmentation="5"><p class="ep-augment-kicker">Worked example</p><h5 id="example-units">An interface can be syntactically correct and semantically wrong</h5><p>Suppose a producer sends a duration of <code>120</code> meaning milliseconds, while the consumer interprets the value as seconds. Both may validate the field as numeric and still disagree by a factor of 1,000. A contract must specify units and meaning, not just type. A boundary test can send a known duration of 120 ms and verify the receiving component converts it to 0.12 s where seconds are required. A contract test is only one part of validating the whole interaction.</p></aside></section><section aria-labelledby="feedback-and-system-dynamics" class="ep-subsection"><h4 data-source-block="101" id="feedback-and-system-dynamics">
+ Feedback and System Dynamics
+</h4><p data-source-block="102">
+ Systems do not merely transform inputs once. Their behavior often develops over time, and the consequences of past actions may influence future conditions. This is feedback, and it is often a central concern in many types of systems analyses.
+</p><p data-source-block="103">
+ Some feedback reinforces change. More users may produce more data, which improves a service, which attracts additional users (a network effect). Increased demand may justify greater investment, which expands capacity and produces still more demand. A delayed process may create complaints and escalations, which consume additional staff time and make the delay worse. Other feedback counteracts change. Rising inventory may cause production to slow. Increased temperature may activate cooling. A growing backlog may trigger additional staffing or a reduction in incoming work.
+</p><p data-source-block="104">
+ Feedback can stabilize a system, accelerate change, or create unexpected behavior. Its effects are often shaped by delays. A policy intervention may take months to change behavior. An autoscaling mechanism may add capacity only after demand has already risen. Hiring may increase long-term capacity while initially reducing it because experienced staff must train new employees. Delays can cause overshooting, oscillation, or repeated overcorrection. By the time an action produces visible results, the system may already have changed again.
+</p><p data-source-block="105">
+ Systems thinking therefore asks how behavior develops rather than examining only isolated events. What reinforces the current trend? What limits it? Where do effects accumulate? How long do responses take? Could corrective action arrive too late? Could local reactions amplify the original problem? These questions apply across technical, organizational, social, and physical systems.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: Accumulation and feedback" class="ep-formal" id="formalization-10"><p class="ep-augment-kicker">Formalization 10</p><p class="ep-augment-title">Accumulation and feedback</p><p>Backlog is a stock that changes as work arrives and is completed. For discrete intervals with no abandonment or other losses:</p><div class="math-block">\[B_{t+1}=B_t+A_t-C_t,\qquad 0\le C_t\le B_t+A_t\]</div><p>\(B_t\) is backlog at the beginning of interval \(t\), \(A_t\) is new work and \(C_t\) is completed work in that interval. A staffing policy could make capacity depend on earlier backlog, for example \(\mu_t=\mu_0+kB_{t-d}\), with delay \(d\), gain \(k\), and base capacity \(\mu_0\). Actual completions remain limited by available work and capacity.</p><p class="ep-implication"><strong>Analytical implication.</strong> A delayed response can cause capacity to arrive after demand has changed. This is a dynamic relationship, not merely a comparison of two static totals.</p></aside><p class="ep-clarification">The staffing policy here is a generic proportional response to backlog. The interactive illustration below uses a target backlog and a nonnegative capacity floor; it is a related, but more specific, policy. Both represent counts or capacity per chosen interval.</p><p class="ep-related"><strong>Related: </strong><a href="#demo-feedback">Interactive delayed response</a> · <a href="../part-3/part-3.html#case-study-3">Case study 3: conservation of orders</a></p></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-15"><a aria-label="Open full-size SVG: Reinforcing and balancing feedback. A reinforcing loop has an overall positive polarity; a balancing loop has an overall negative polarity. The sign denotes local causal direction, not value judgment." href="../img/16-feedback-loops.svg" rel="noopener" target="_blank"><img alt="Reinforcing and balancing feedback. A reinforcing loop has an overall positive polarity; a balancing loop has an overall negative polarity. The sign denotes local causal direction, not value judgment." decoding="async" height="340" loading="lazy" src="../img/16-feedback-loops.svg" width="760"/></a><figcaption>Figure 15. A reinforcing loop has an overall positive polarity; a balancing loop has an overall negative polarity. The sign denotes local causal direction, not value judgment. <a aria-label="Open full-size SVG: Figure 15" class="ep-figure-open" href="../img/16-feedback-loops.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-16"><a aria-label="Open full-size SVG: Stock and flow: work accumulation. An accumulation model separates a stock (backlog) from the flows that increase and decrease it. Completion cannot exceed available work." href="../img/17-stock-and-flow.svg" rel="noopener" target="_blank"><img alt="Stock and flow: work accumulation. An accumulation model separates a stock (backlog) from the flows that increase and decrease it. Completion cannot exceed available work." decoding="async" height="245" loading="lazy" src="../img/17-stock-and-flow.svg" width="760"/></a><figcaption>Figure 16. An accumulation model separates a stock (backlog) from the flows that increase and decrease it. Completion cannot exceed available work. <a aria-label="Open full-size SVG: Figure 16" class="ep-figure-open" href="../img/17-stock-and-flow.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-17"><a aria-label="Open full-size SVG: A delayed correction can overshoot. Schematic trajectories illustrate how delayed corrective action can allow backlog to overshoot and then overcorrect. Curves are illustrative, not simulation outputs." href="../img/18-delayed-feedback.svg" rel="noopener" target="_blank"><img alt="A delayed correction can overshoot. Schematic trajectories illustrate how delayed corrective action can allow backlog to overshoot and then overcorrect. Curves are illustrative, not simulation outputs." decoding="async" height="300" loading="lazy" src="../img/18-delayed-feedback.svg" width="760"/></a><figcaption>Figure 17. Schematic trajectories illustrate how delayed corrective action can allow backlog to overshoot and then overcorrect. Curves are illustrative, not simulation outputs. <a aria-label="Open full-size SVG: Figure 17" class="ep-figure-open" href="../img/18-delayed-feedback.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div><div class="ep-augmentation" data-augmentation="3-4"><section aria-label="A delayed backlog response" class="ep-demo" data-demo="feedback" id="demo-feedback"><p class="ep-augment-kicker">Interactive illustration</p><p class="ep-augment-title">A delayed backlog response</p><p>Explore a simplified eight-interval staffing policy. Backlog begins at 20, target is 10, arrivals are 10 per interval except intervals 2–3 (25). Capacity = max(0, 10 + gain × (observed backlog − target)); completions cannot exceed available work.</p><div class="ep-demo-controls"><label for="feedback-gain">Response gain (×10; 5 means 0.5) <output data-value="gain" for="feedback-gain">5</output></label><input data-param="gain" id="feedback-gain" max="15" min="0" step="1" type="range" value="5"/><label for="feedback-delay">Observation delay (intervals) <output data-value="delay" for="feedback-delay">2</output></label><input data-param="delay" id="feedback-delay" max="4" min="0" step="1" type="range" value="2"/></div><dl aria-live="polite" class="ep-demo-results"><div><dt>Peak backlog</dt><dd data-result="peak">32.5</dd></div><div><dt>Final backlog</dt><dd data-result="end">5</dd></div><div><dt>Backlog sequence (start → end)</dt><dd data-result="series">20 → 15 → 10 → 20 → 32.5 → 32.5 → 27.5 → 16.25 → 5</dd></div></dl><button class="ep-demo-reset" type="button">Reset illustration</button><p class="ep-demo-note">A deterministic demonstration of delay and control, not a calibrated staffing model. Initial unobserved backlog history is assumed to equal 20.</p></section></div></section></section><section aria-labelledby="group-system-level-reasoning" class="ep-group"><h3 class="ep-group-heading" id="group-system-level-reasoning">System-level reasoning</h3><section aria-labelledby="side-effects-and-unintended-consequences" class="ep-subsection"><h4 data-source-block="106" id="side-effects-and-unintended-consequences">
+ Side Effects and Unintended Consequences
+</h4><p data-source-block="107">
+ Changes to systems rarely affect only their intended target.
+</p><p data-source-block="108">
+ Increasing the speed of one process may overload the next stage. Automating routine work may reduce processing time while making exceptional cases more difficult to resolve. Tightening a control may reduce one form of risk while encouraging workarounds. A policy intended to improve one metric may cause people to change their behavior in ways that make the metric less meaningful.
+</p><p data-source-block="109">
+ Systems thinking asks what else changes when an intervention is made. This includes direct effects, indirect effects, delayed effects, and effects outside the selected boundary. A change may alter incentives, information quality, workload distribution, resource use, trust, or responsibility. It may create new dependencies or remove informal practices that had been compensating for weaknesses elsewhere. Unintended consequences are not necessarily unpredictable in principle. They are often missed because the analysis stops at the immediate component or the first-order result.
+</p><p data-source-block="110">
+ A systems analyst therefore traces consequences through connected processes and stakeholder groups. The goal is not to predict every possible outcome, but to identify plausible pathways through which an apparently beneficial change could create new problems.
+</p></section><section aria-labelledby="local-optimization-and-system-level-performance" class="ep-subsection"><h4 data-source-block="111" id="local-optimization-and-system-level-performance">
+ Local Optimization and System-Level Performance
+</h4><p data-source-block="112">
+ A change that improves one component does not necessarily improve the system.
+</p><p data-source-block="113">
+ A department may reduce its own costs by transferring work to another department. A software service may process requests faster while overwhelming a shared database. A hospital unit may maximize its utilization while increasing delays elsewhere in patient care. A call center may reduce average handling time by shortening difficult calls, thereby increasing repeat contacts and reducing customer satisfaction. This is the problem of local optimization.
+</p><p data-source-block="114">
+ Local measures are often easier to observe and control than system-wide outcomes. As a result, organizations may optimize what is visible rather than what ultimately matters. Components may be evaluated according to goals that conflict with one another or with the purpose of the larger system.
+</p><p data-source-block="115">
+ Systems thinking asks whether a local improvement changes the performance of the whole, merely moves the problem, or creates a new constraint elsewhere. It also asks whose definition of performance is being used. Customers, managers, employees, regulators, operators, and communities may value different outcomes. Speed, cost, reliability, safety, autonomy, fairness, and maintainability may not all improve together.
+</p><p data-source-block="116">
+ The analyst must make these tradeoffs and perspectives visible. Otherwise, a system can be described as successful only because important costs or stakeholders were excluded from the evaluation.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: A two-stage throughput bound" class="ep-formal" id="formalization-11"><p class="ep-augment-kicker">Formalization 11</p><p class="ep-augment-title">A two-stage throughput bound</p><p>For a lossless two-stage fluid approximation with constant demand and processing capacity, initially empty queues and no blocking or other shared constraints:</p><div class="math-block">\[T=\min(\lambda,\mu_1,\mu_2)\]</div><div class="math-block">\[\Delta B_1=\lambda-\min(\lambda,\mu_1)\]</div><div class="math-block">\[\Delta B_2=\min(\lambda,\mu_1)-T\]</div><p>\(\lambda\) is the arrival rate, \(\mu_1,\mu_2\) the capacities, \(T\) the completed rate, and \(\Delta B_i\) the backlog growth rate at stage \(i\). All rates use the same units. The model assumes immediate flow between stages.</p><p class="ep-implication"><strong>Analytical implication.</strong> With demand 90, intake 80, and fulfillment 60 orders per hour, the total output is 60. Raising intake to 120 still leaves output at 60; it relocates the backlog. Real queues may add variability, finite buffers, and blocking.</p></aside><p class="ep-related"><strong>Related: </strong><a href="#demo-capacity">Interactive capacity model</a> · <a href="#case-study-2">Case study 2: local optimization</a></p></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-18"><a aria-label="Open full-size SVG: Local improvement, same system throughput. Increasing upstream capacity from 80 to 120 orders/hour leaves overall throughput at 60, but shifts all backlog growth to fulfillment. The illustration assumes lossless immediate flow." href="../img/19-bottleneck-throughput.svg" rel="noopener" target="_blank"><img alt="Local improvement, same system throughput. Increasing upstream capacity from 80 to 120 orders/hour leaves overall throughput at 60, but shifts all backlog growth to fulfillment. The illustration assumes lossless immediate flow." decoding="async" height="307" loading="lazy" src="../img/19-bottleneck-throughput.svg" width="760"/></a><figcaption>Figure 18. Increasing upstream capacity from 80 to 120 orders/hour leaves overall throughput at 60, but shifts all backlog growth to fulfillment. The illustration assumes lossless immediate flow. <a aria-label="Open full-size SVG: Figure 18" class="ep-figure-open" href="../img/19-bottleneck-throughput.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div><div class="ep-augmentation" data-augmentation="3-4"><section aria-label="Two-stage capacity and backlog" class="ep-demo" data-demo="capacity" id="demo-capacity"><p class="ep-augment-kicker">Interactive illustration</p><p class="ep-augment-title">Two-stage capacity and backlog</p><p>Change the stage capacities. Demand is fixed at 90 orders/hour.</p><div class="ep-demo-controls"><label for="capacity-intake">Intake capacity (orders/h) <output data-value="intake" for="capacity-intake">80</output></label><input data-param="intake" id="capacity-intake" max="140" min="40" step="10" type="range" value="80"/><label for="capacity-fulfill">Fulfillment capacity (orders/h) <output data-value="fulfill" for="capacity-fulfill">60</output></label><input data-param="fulfill" id="capacity-fulfill" max="140" min="40" step="10" type="range" value="60"/></div><dl aria-live="polite" class="ep-demo-results"><div><dt>Completed orders/h</dt><dd data-result="throughput">60</dd></div><div><dt>Intake backlog growth/h</dt><dd data-result="first">10</dd></div><div><dt>Fulfillment backlog growth/h</dt><dd data-result="second">20</dd></div><div><dt>Total backlog growth/h</dt><dd data-result="total">30</dd></div></dl><button class="ep-demo-reset" type="button">Reset illustration</button><p class="ep-demo-note">Assumes initially empty queues, lossless immediate flow, constant rates, and no blocking. The values are rates, not predictions of actual queue lengths.</p></section></div></section></section><section aria-labelledby="group-critical-and-contextual-reasoning" class="ep-group"><h3 class="ep-group-heading" id="group-critical-and-contextual-reasoning">Critical and contextual reasoning</h3><section aria-labelledby="exceptions-edge-cases-and-failure-paths" class="ep-subsection"><h4 data-source-block="117" id="exceptions-edge-cases-and-failure-paths">
+ Exceptions, Edge Cases, and Failure Paths
+</h4><p data-source-block="118">
+ Computational thinking encourages the analyst to move beyond the normal path.
+</p><p data-source-block="119">
+ A process may work when all information is present, every dependency is available, and participants behave as expected. Real systems must also handle incomplete data, conflicting inputs, unusual sequences, component failures, duplicate requests, delays, unauthorized actions, and partial completion.
+</p><p data-source-block="120">
+ The analyst asks what happens when assumptions are violated. Can a process become stuck? Can the same action occur twice? Can required work be skipped? Can two components disagree about whether something has completed? What happens if a message is received late or out of order? How does the system recover after interruption? Who is alerted? What information remains uncertain after recovery?
+</p><p data-source-block="121">
+ Failure paths matter because exceptional behavior often determines whether a system is trustworthy. A system that performs well under normal conditions but fails unpredictably when something goes wrong may be unsuitable for important work. Failure-path reasoning also includes human and organizational responses. People may improvise when formal processes fail. They may create spreadsheets, side channels, manual checks, or unofficial approval routes. These workarounds may keep the system functioning while also introducing hidden risk.
+</p><p data-source-block="122">
+ A complete understanding of the system therefore includes not only the designed procedure but also how participants respond when the procedure proves inadequate.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: A state machine and its invariants" class="ep-formal" id="formalization-12"><p class="ep-augment-kicker">Formalization 12</p><p class="ep-augment-title">A state machine and its invariants</p><p>A finite-state model makes the legal transitions of a workflow explicit.</p><div class="math-block">\[\delta:X\times A\rightharpoonup X\]</div><div class="math-block">\[\forall x\in\operatorname{Reach}(x_0),\quad I(x)=\mathrm{true}\]</div><p>\(X\) is the state set, \(A\) the event set, \(\delta\) a possibly partial deterministic transition function, \(x_0\) the initial state, and \(I\) a required invariant. The reachable set contains states obtained through defined transitions starting at \(x_0\).</p><p class="ep-implication"><strong>Analytical implication.</strong> Undefined events require specified handling; reachability and invariants can expose states the ordinary workflow description overlooks. A state graph does not by itself establish eventual completion.</p></aside><p class="ep-related"><strong>Related: </strong><a href="#case-study-2">Case study 2: individual order states</a> · <a href="#example-retry">Worked example: failure paths</a></p></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-19"><a aria-label="Open full-size SVG: Normal, exceptional and recovery paths. An explicit state machine reveals rejection, missing information, retry, failure and completion paths. A full specification would label every triggering event and guard." href="../img/20-request-state-machine.svg" rel="noopener" target="_blank"><img alt="Normal, exceptional and recovery paths. An explicit state machine reveals rejection, missing information, retry, failure and completion paths. A full specification would label every triggering event and guard." decoding="async" height="335" loading="lazy" src="../img/20-request-state-machine.svg" width="760"/></a><figcaption>Figure 19. An explicit state machine reveals rejection, missing information, retry, failure and completion paths. A full specification would label every triggering event and guard. <a aria-label="Open full-size SVG: Figure 19" class="ep-figure-open" href="../img/20-request-state-machine.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div><aside aria-labelledby="example-retry" class="ep-worked-example" data-augmentation="5"><p class="ep-augment-kicker">Worked example</p><h5 id="example-retry">A retry can be correct locally and harmful globally</h5><p>Consider a payment request that times out after the provider has processed it. A retry may be appropriate from the perspective of the client, but a second payment is not. The request needs a stable logical transaction identifier and a provider contract that handles repeated attempts safely, or a reconciliation mechanism when completion is uncertain. A timeout should not automatically be interpreted as failure. The corresponding tests include lost acknowledgments, duplicate requests, and delayed responses.</p></aside></section><section aria-labelledby="patterns-generalization-and-reuse" class="ep-subsection"><h4 data-source-block="123" id="patterns-generalization-and-reuse">
+ Patterns, Generalization, and Reuse
+</h4><p data-source-block="124">
+ Computational thinking also involves recognizing recurring structures. Analysts often encounter similar problems in different forms: ambiguous ownership, inconsistent data definitions, duplicated work, uncontrolled state transitions, brittle interfaces, missing exception handling, or incentives that encourage undesirable behavior.
+</p><p data-source-block="125">
+ Recognizing these patterns allows the analyst to reuse concepts, representations, and solutions. A general workflow pattern may apply across several departments. A common interface contract may eliminate repeated translation. A reusable decision rule may standardize work that was previously inconsistent.
+</p><p data-source-block="126">
+ Generalization can also reveal opportunities for automation. When a process is repeatable, its inputs and rules are explicit, and its exceptions are understood, parts of it may be performed or supported computationally.
+</p><p data-source-block="127">
+ However, superficial similarities can be misleading. Two processes may appear identical while operating under different risks, regulations, stakeholder expectations, or workload patterns. Reuse should preserve the distinctions that matter rather than forcing every situation into the same template.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: A parameterized representation" class="ep-formal" id="formalization-13"><p class="ep-augment-kicker">Formalization 13</p><p class="ep-augment-title">A parameterized representation</p><p>A recurring pattern can be made explicit as a model family instead of a collection of copied implementations.</p><div class="math-block">\[\mathcal M=\{M(\theta):\theta\in\Theta\}\]</div><p>\(\theta\) represents configurable assumptions or parameters; \(\Theta\) is the admissible parameter space. A queueing model, for instance, might vary demand and capacity but retain its structural assumptions.</p><p class="ep-implication"><strong>Analytical implication.</strong> Generalization is useful only across situations for which the retained structure is adequate. Changing a parameter does not repair an invalid model family.</p></aside></div></section><section aria-labelledby="human-and-organizational-context" class="ep-subsection"><h4 data-source-block="128" id="human-and-organizational-context">
+ Human and Organizational Context
+</h4><p data-source-block="129">
+ Systems and computational thinking are not limited to technical artifacts. Many systems are socio-technical. Their behavior depends on interactions among people, procedures, incentives, information, and technology. A technically correct design may fail because it conflicts with actual work practices, removes necessary discretion, imposes hidden burdens, or assumes authority that participants do not possess.
+</p><p data-source-block="130">
+ Analysts must therefore consider formal and informal behavior. Formal processes describe what is supposed to happen. Informal practices reveal what people actually do to complete the work. Tacit knowledge may compensate for incomplete rules. Experienced staff may recognize conditions that the official procedure does not represent. Users may avoid a system because it does not fit the way responsibilities are distributed.
+</p><p data-source-block="131">
+ People also adapt to measurement and control. When performance metrics become targets, behavior may shift toward satisfying the metric rather than the underlying goal. When a new system changes responsibilities, stakeholders may resist, reinterpret, or work around it.
+</p><p data-source-block="132">
+ Systems thinking places these reactions within the system rather than treating them as external noise. Computational thinking then asks which aspects can be represented explicitly and which require judgment, participation, or continuing observation.
+</p></section></section><section aria-labelledby="case-study-2" class="ep-case" data-augmentation="5"><p class="ep-augment-kicker">Applying the concepts · Case study 2 of 6</p><h3 id="case-study-2">Turning the problem into a computational representation</h3><p>Using the system established in <a href="../part-1/part-1.html#case-study-1">Case study 1</a>, we can distinguish the workflow of an individual order from the aggregate flow of orders through the organization. The former helps us reason about correctness; the latter helps us reason about capacity. We need both perspectives, but they need not be the same model.</p><h4>Individual orders and interface behavior</h4><p>Consider the nominal sequence received → accepted → fulfilling → completed. Rejection is permitted before acceptance when an order is ineligible. If fulfillment fails temporarily, an accepted order returns to the fulfillment queue; retrying must not create a second logical order. A completed order is terminal in this simplified workflow. The capacity model counts only eligible, unique orders, and does not separately simulate retries, rejection, or inventory failures.</p><div class="table-wrap"><table class="ep-case-table" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Current state</th><th role="columnheader" scope="col">Event</th><th role="columnheader" scope="col">Next state</th></tr></thead><tbody role="rowgroup"><tr role="row"><td data-label="Current state" role="cell">Received</td><td data-label="Event" role="cell">Eligibility confirmed</td><td data-label="Next state" role="cell">Accepted</td></tr><tr role="row"><td data-label="Current state" role="cell">Received</td><td data-label="Event" role="cell">Eligibility rejected</td><td data-label="Next state" role="cell">Rejected</td></tr><tr role="row"><td data-label="Current state" role="cell">Accepted</td><td data-label="Event" role="cell">Fulfillment begins</td><td data-label="Next state" role="cell">Fulfilling</td></tr><tr role="row"><td data-label="Current state" role="cell">Fulfilling</td><td data-label="Event" role="cell">Successful release</td><td data-label="Next state" role="cell">Completed</td></tr><tr role="row"><td data-label="Current state" role="cell">Fulfilling</td><td data-label="Event" role="cell">Retryable failure</td><td data-label="Next state" role="cell">Accepted</td></tr><tr role="row"><td data-label="Current state" role="cell">Completed</td><td data-label="Event" role="cell">Repeated completion message</td><td data-label="Next state" role="cell">Completed (no second logical completion)</td></tr></tbody></table></div><p>Now consider the aggregate problem. Instead of tracking every order, we can preserve just the number of orders waiting at intake and the number waiting at fulfillment. This is an abstraction: it discards identities, priorities, deadlines, and individual waiting times. It may be adequate for estimating outstanding work, but not for predicting how long a particular customer waits.</p>
+<h4>Why local optimization is not enough</h4><p>Under the assumptions in Case study 1, intake admits 80 of 90 arrivals in the first hour. Fulfillment completes 60 of those 80. There are 10 orders waiting at intake and another 20 waiting at fulfillment. Now suppose we improve intake capacity to 120 orders/hour while leaving fulfillment at 60.</p><div class="table-wrap"><table class="ep-case-table" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">One-hour outcome</th><th role="columnheader" scope="col">Baseline: 80 / 60</th><th role="columnheader" scope="col">Intake upgrade: 120 / 60</th></tr></thead><tbody role="rowgroup"><tr role="row"><td data-label="One-hour outcome" role="cell">New eligible orders</td><td data-label="Baseline: 80 / 60" role="cell">90</td><td data-label="Intake upgrade: 120 / 60" role="cell">90</td></tr><tr role="row"><td data-label="One-hour outcome" role="cell">Admitted to fulfillment</td><td data-label="Baseline: 80 / 60" role="cell">80</td><td data-label="Intake upgrade: 120 / 60" role="cell">90</td></tr><tr role="row"><td data-label="One-hour outcome" role="cell">Completed</td><td data-label="Baseline: 80 / 60" role="cell">60</td><td data-label="Intake upgrade: 120 / 60" role="cell">60</td></tr><tr role="row"><td data-label="One-hour outcome" role="cell">Waiting at intake</td><td data-label="Baseline: 80 / 60" role="cell">10</td><td data-label="Intake upgrade: 120 / 60" role="cell">0</td></tr><tr role="row"><td data-label="One-hour outcome" role="cell">Waiting at fulfillment</td><td data-label="Baseline: 80 / 60" role="cell">20</td><td data-label="Intake upgrade: 120 / 60" role="cell">30</td></tr><tr role="row"><td data-label="One-hour outcome" role="cell">Total unfinished</td><td data-label="Baseline: 80 / 60" role="cell">30</td><td data-label="Intake upgrade: 120 / 60" role="cell">30</td></tr></tbody></table></div><p>Both designs complete 60 orders in the first hour. The intake upgrade improves a local measure and redistributes the backlog. It does not improve overall completion. After four identical hours the baseline has 40 orders waiting at intake and 80 at fulfillment; the upgraded intake has 0 and 120, respectively.</p><figure class="ep-structural-figure ep-technical-figure" id="case-figure-2"><a aria-label="Open full-size SVG: At four hours, baseline queues contain 40 and 80 orders; intake-only upgrade queues contain 0 and 120. Both have 120 outstanding." href="../img/47-case-backlog-location.svg" rel="noopener" target="_blank"><img alt="At four hours, baseline queues contain 40 and 80 orders; intake-only upgrade queues contain 0 and 120. Both have 120 outstanding." decoding="async" height="376" loading="lazy" src="../img/47-case-backlog-location.svg" width="760"/></a><figcaption>Case figure 2. Improving a local metric can change the location of unfinished work without changing the system-level outcome. <a aria-label="Open full-size SVG: Case figure 2" class="ep-figure-open" href="../img/47-case-backlog-location.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure><p>There is also a potentially important organizational consequence. If intake is judged solely by the number of orders it accepts, its team may regard the upgrade as successful even while the fulfillment team experiences more congestion. A broader performance measure is necessary to distinguish improvement from redistribution.</p><p class="ep-case-insight"><strong>Analytical implication.</strong> Before optimizing a component, understand how its output affects downstream capacity, interfaces, and the objective of the whole. The next part will turn this reasoning into a model that can be inspected and evaluated.</p><p class="ep-case-nav"><a href="../part-1/part-1.html#case-study-1">← Case study 1</a><a href="../part-3/part-3.html#case-study-3">Case study 3 →</a></p></section><p class="chapter-transition ep-added-transition">These thinking patterns establish the basis for representing a system. The next part concerns what can be learned from those representations and the evidence that supports them.</p><p class="ep-back"><a href="../blog.html#table-of-contents-title">Back to contents ↑</a></p></section><nav aria-label="Blog series navigation" class="ep-series-nav"><p><a href="../blog.html#table-of-contents-title">← Series home &amp; table of contents</a></p><ul><li><a href="../part-1/part-1.html#what-is-a-system">← Part I — What Is a System?</a></li><li><a href="../part-3/part-3.html#modeling-and-analysis">Part III — Modeling and Analysis →</a></li></ul></nav></article>
+<script id="ep-interactive-illustrations">
+(()=>{
+ const money=v=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(v);
+ const pct=v=>v.toFixed(1)+'%'; const f=v=>Number(v.toFixed(2)).toString();
+ const scopes={application:['Ordering application: UI, services, database.','Payment and inventory services, network, users.'],fulfillment:['Order intake, payment, inventory, warehouse and delivery.','Supplier conditions, customer demand, weather, external regulation.'],ecosystem:['Fulfillment system, suppliers, customers and commercial relationships.','Broader market and regulatory conditions, regional infrastructure.']};
+ document.querySelectorAll('.ep-post [data-demo]').forEach(el=>{
+  const inputs=[...el.querySelectorAll('[data-param]')], defaults=inputs.map(i=>i.value);
+  const update=()=>{
+   const p={}; inputs.forEach(i=>{p[i.dataset.param]=i.type==='range'?Number(i.value):i.value; const o=el.querySelector('[data-value="'+i.dataset.param+'"]');if(o)o.textContent=i.value;});
+   let r={}; switch(el.dataset.demo){
+    case 'capacity': {const released=Math.min(90,p.intake), throughput=Math.min(released,p.fulfill);r={throughput,first:90-released,second:released-throughput,total:90-throughput};break;}
+    case 'queue': {const stable=p.arrival<p.service;const W=stable?60/(p.service-p.arrival):null;r={util:pct(100*p.arrival/p.service),time:stable?W.toFixed(2)+' s':'No finite mean',wait:stable?(W-60/p.service).toFixed(2)+' s':'No finite mean',state:stable?'Stable':'No stationary mean'};break;}
+    case 'feedback': {const b=[20];for(let t=0;t<8;t++){const prior=b[Math.max(0,t-p.delay)],cap=Math.max(0,10+(p.gain/10)*(prior-10)),arr=(t===2||t===3)?25:10; b.push(b[t]+arr-Math.min(b[t]+arr,cap));}r={peak:f(Math.max(...b)),end:f(b[8]),series:b.map(f).join(' → ')};break;}
+    case 'risk': {const t=p.threshold*1000;r={expected:money(p.prob/100*1000000),a:pct(10000>t?100:0),b:pct(1000000>t?p.prob:0)};break;}
+    case 'scope': {const sc=scopes[p.question];r={inside:sc[0],outside:sc[1]};break;}
+   } Object.entries(r).forEach(([k,v])=>{const dest=el.querySelector('[data-result="'+k+'"]');if(dest)dest.textContent=v;});
+  };inputs.forEach(i=>i.addEventListener('input',update));el.querySelector('.ep-demo-reset').addEventListener('click',()=>{inputs.forEach((i,n)=>i.value=defaults[n]);update();});update();
+ });
+})();</script></body>
+</html>

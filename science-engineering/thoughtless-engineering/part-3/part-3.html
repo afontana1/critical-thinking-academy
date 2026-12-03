@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+
+<html class="ep-standalone" lang="en">
+<head><meta charset="utf-8"/><title>Part III — From Local Failures to Systemic Risk | Thoughtless Engineering</title><meta content="width=device-width, initial-scale=1" name="viewport"/><style>
+      /* Scoped styles for Blogger dark themes. No white table backgrounds. */
+      .ep-post {
+        color: inherit;
+        background: transparent;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        line-height: 1.65;
+        font-size: 1.0625rem;
+        max-width: 980px;
+        margin: 0 auto;
+      }
+
+      .ep-post * {
+        box-sizing: border-box;
+      }
+
+
+      .ep-post {
+        box-sizing: border-box;
+        width: min(100%, 980px);
+        padding-left: 1rem;
+        padding-right: 1rem;
+        overflow-wrap: break-word;
+      }
+
+      .ep-post img,
+      .ep-post video,
+      .ep-post canvas,
+      .ep-post svg {
+        max-width: 100%;
+        height: auto;
+      }
+
+      .ep-post figure {
+        margin: 1.15em 0;
+        max-width: 100%;
+      }
+
+      .ep-post .mermaid {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+
+      .ep-post .mermaid svg {
+        max-width: 100%;
+        height: auto;
+      }
+
+.ep-post h1,
+      .ep-post h2,
+      .ep-post h3,
+      .ep-post h4 {
+        line-height: 1.25;
+        margin: 1.8em 0 0.65em;
+        color: inherit;
+      }
+
+      .ep-post h1 {
+        font-size: 2rem;
+        border-bottom: 1px solid
+          color-mix(in srgb, currentColor 24%, transparent);
+        padding-bottom: 0.35em;
+      }
+
+      .ep-post h2 {
+        font-size: 1.45rem;
+        border-bottom: 1px solid
+          color-mix(in srgb, currentColor 16%, transparent);
+        padding-bottom: 0.25em;
+      }
+
+      .ep-post h3 {
+        font-size: 1.15rem;
+      }
+
+      .ep-post p {
+        margin: 0.75em 0;
+      }
+
+      .ep-post ul,
+      .ep-post ol {
+        margin: 0.65em 0 0.9em 1.35em;
+        padding: 0;
+      }
+
+      .ep-post li {
+        margin: 0.22em 0;
+      }
+
+      .ep-post a {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 0.16em;
+      }
+
+      .ep-post strong {
+        font-weight: 700;
+      }
+
+      .ep-post code {
+        background: color-mix(in srgb, currentColor 10%, transparent);
+        color: inherit;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.25rem;
+        padding: 0.08em 0.28em;
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono",
+          monospace;
+        font-size: 0.92em;
+      }
+
+      .ep-post pre {
+        background: color-mix(in srgb, currentColor 7%, transparent);
+        color: inherit;
+        border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        border-radius: 0.6rem;
+        padding: 1rem;
+        overflow-x: auto;
+      }
+
+      .ep-post pre code {
+        background: transparent;
+        border: 0;
+        padding: 0;
+      }
+
+      .ep-post blockquote {
+        margin: 1em 0;
+        padding: 0.2em 0 0.2em 1em;
+        border-left: 3px solid color-mix(in srgb, currentColor 32%, transparent);
+        color: color-mix(in srgb, currentColor 88%, transparent);
+      }
+
+      /* =========================================================
+   Readable Blogger tables
+   ========================================================= */
+
+      .ep-post .table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        margin: 1.15em 0;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.65rem;
+        background: transparent !important;
+      }
+
+      .ep-post table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        margin: 1.15em 0;
+        font-size: 0.9em;
+        line-height: 1.45;
+        color: inherit;
+        background: transparent !important;
+      }
+
+      .ep-post .table-wrap table {
+        margin: 0;
+      }
+
+      /* Wider tables can scroll, but text still wraps instead of becoming giant. */
+      .ep-post table.wide-table {
+        min-width: 760px;
+      }
+
+      .ep-post table.extra-wide-table {
+        min-width: 920px;
+      }
+
+      /* Long tables should feel more like a reference sheet. */
+      .ep-post table.long-table {
+        font-size: 0.86em;
+      }
+
+      .ep-post thead,
+      .ep-post tbody,
+      .ep-post tr,
+      .ep-post th,
+      .ep-post td {
+        background: transparent !important;
+        color: inherit;
+      }
+
+      .ep-post th,
+      .ep-post td {
+        border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+        padding: 0.48em 0.6em;
+        vertical-align: top;
+        white-space: normal;
+        overflow-wrap: break-word;
+        word-break: normal;
+        hyphens: auto;
+      }
+
+      .ep-post th {
+        font-weight: 700;
+        text-align: left;
+        background: color-mix(in srgb, currentColor 9%, transparent) !important;
+      }
+
+      .ep-post tr:nth-child(even) td {
+        background: color-mix(in srgb, currentColor 4%, transparent) !important;
+      }
+
+      /* First columns are usually labels/terms. Keep them compact but readable. */
+      .ep-post table:not(.extra-wide-table) th:first-child,
+      .ep-post table:not(.extra-wide-table) td:first-child {
+        width: 22%;
+      }
+
+      /* Two-column explanatory tables: give the explanation more room. */
+      .ep-post table.two-col th:first-child,
+      .ep-post table.two-col td:first-child {
+        width: 28%;
+      }
+
+      .ep-post table.two-col th:nth-child(2),
+      .ep-post table.two-col td:nth-child(2) {
+        width: 72%;
+      }
+
+      /* Three-column reference tables. */
+      .ep-post table.three-col th:first-child,
+      .ep-post table.three-col td:first-child {
+        width: 22%;
+      }
+
+      .ep-post table.three-col th:nth-child(2),
+      .ep-post table.three-col td:nth-child(2) {
+        width: 43%;
+      }
+
+      .ep-post table.three-col th:nth-child(3),
+      .ep-post table.three-col td:nth-child(3) {
+        width: 35%;
+      }
+
+      /* Keep short utility columns compact when manually applied. */
+      .ep-post th.short,
+      .ep-post td.short,
+      .ep-post th.date,
+      .ep-post td.date,
+      .ep-post th.number,
+      .ep-post td.number {
+        width: 1%;
+        white-space: nowrap;
+      }
+
+      /* Use on text-heavy columns when editing by hand later. */
+      .ep-post th.long,
+      .ep-post td.long,
+      .ep-post th.description,
+      .ep-post td.description,
+      .ep-post th.notes,
+      .ep-post td.notes {
+        min-width: 14rem;
+        line-height: 1.5;
+        white-space: normal;
+        overflow-wrap: break-word;
+      }
+
+      /* Dense option for especially long tables. */
+      .ep-post table.dense th,
+      .ep-post table.dense td {
+        padding: 0.38em 0.5em;
+        font-size: 0.96em;
+        line-height: 1.42;
+      }
+
+      /* Math support */
+      .ep-post .mjx-container {
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-width: 100%;
+      }
+
+      .ep-post .math-block {
+        margin: 1em 0;
+        overflow-x: auto;
+      }
+
+      @supports not (color: color-mix(in srgb, white 50%, black)) {
+        .ep-post h1,
+        .ep-post h2 {
+          border-bottom-color: rgba(128, 128, 128, 0.35);
+        }
+
+        .ep-post th,
+        .ep-post td {
+          border-color: rgba(128, 128, 128, 0.35);
+        }
+
+        .ep-post th {
+          background: rgba(128, 128, 128, 0.12) !important;
+        }
+
+        .ep-post tr:nth-child(even) td {
+          background: rgba(128, 128, 128, 0.06) !important;
+        }
+
+        .ep-post code,
+        .ep-post pre {
+          background: rgba(128, 128, 128, 0.12);
+          border-color: rgba(128, 128, 128, 0.25);
+        }
+
+        .ep-post .table-wrap {
+          border-color: rgba(128, 128, 128, 0.25);
+        }
+      }
+
+      /* Mobile: convert tables into readable cards instead of squeezed grids. */
+      @media (max-width: 720px) {
+        .ep-post {
+          font-size: 1rem;
+        }
+
+        .ep-post h1 {
+          font-size: 1.65rem;
+        }
+
+        .ep-post h2 {
+          font-size: 1.28rem;
+        }
+
+        .ep-post .table-wrap {
+          overflow-x: visible;
+          border: 0;
+          border-radius: 0;
+          margin: 1.1em 0;
+        }
+
+        .ep-post table,
+        .ep-post table.wide-table,
+        .ep-post table.extra-wide-table,
+        .ep-post table.long-table {
+          display: block;
+          width: 100%;
+          min-width: 0;
+          max-width: 100%;
+          font-size: 0.92em;
+          border: 0;
+        }
+
+        .ep-post thead {
+          display: none;
+        }
+
+        .ep-post tbody,
+        .ep-post tr,
+        .ep-post td {
+          display: block;
+          width: 100% !important;
+        }
+
+        .ep-post tr {
+          margin: 0 0 0.9em;
+          border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+          border-radius: 0.65rem;
+          overflow: hidden;
+          background: color-mix(
+            in srgb,
+            currentColor 3%,
+            transparent
+          ) !important;
+        }
+
+        .ep-post td {
+          border: 0;
+          border-bottom: 1px solid
+            color-mix(in srgb, currentColor 14%, transparent);
+          padding: 0.55em 0.7em;
+          line-height: 1.5;
+        }
+
+        .ep-post td:last-child {
+          border-bottom: 0;
+        }
+
+        .ep-post td::before {
+          content: attr(data-label);
+          display: block;
+          margin-bottom: 0.18em;
+          font-size: 0.78em;
+          line-height: 1.25;
+          font-weight: 700;
+          letter-spacing: 0.02em;
+          text-transform: uppercase;
+          color: color-mix(in srgb, currentColor 72%, transparent);
+        }
+      }
+
+
+      /* Phase 2 structural hierarchy */
+      .ep-post .ep-part-banner {
+        margin: 3.2em 0 1.1em;
+        padding: 0.9em 1em;
+        border-top: 2px solid color-mix(in srgb, currentColor 34%, transparent);
+        border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        background: color-mix(in srgb, currentColor 4%, transparent);
+      }
+      .ep-post .ep-part-banner .ep-part-kicker {
+        display: block;
+        font-size: 0.78em;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.72;
+        margin-bottom: 0.18em;
+      }
+      .ep-post .ep-part-banner .ep-part-title {
+        display: block;
+        margin: 0.08em 0 0.24em;
+        padding: 0;
+        border: 0;
+        font-size: 1.72rem;
+        line-height: 1.2;
+        font-weight: 750;
+      }
+      .ep-post .ep-source-section {
+        margin-top: 2.2em;
+        padding-top: 0.35em;
+        border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+      }
+      .ep-post .ep-toc {
+        margin: 0.8em 0 2.2em;
+      }
+      .ep-post .ep-toc-part {
+        margin: 1.15em 0;
+      }
+      .ep-post .ep-toc-part > p {
+        margin-bottom: 0.25em;
+        font-weight: 700;
+      }
+      .ep-post .ep-toc-part ul ul {
+        margin-top: 0.25em;
+        margin-bottom: 0.4em;
+      }
+
+
+      /* =========================================================
+         Phase 4: editorial presentation system
+         ========================================================= */
+      .ep-post .chapter-lead {
+        font-size: 1.04em;
+        line-height: 1.68;
+        margin: 0.9em 0 1.2em;
+      }
+
+      .ep-post .concept-callout,
+      .ep-post .formula-callout,
+      .ep-post .core-claim {
+        margin: 1.05em 0;
+        padding: 0.78em 0.95em;
+        border-left: 4px solid color-mix(in srgb, currentColor 34%, transparent);
+        background: color-mix(in srgb, currentColor 5%, transparent);
+        border-radius: 0.35rem;
+      }
+
+      .ep-post .formula-callout {
+        text-align: center;
+        font-weight: 650;
+        letter-spacing: 0.01em;
+      }
+
+      .ep-post ul.compact-grid,
+      .ep-post ul.question-grid {
+        list-style-position: outside;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.28em 1.6em;
+        margin: 0.8em 0 1.05em 1.25em;
+      }
+
+      .ep-post ul.compact-grid li,
+      .ep-post ul.question-grid li {
+        break-inside: avoid;
+        padding-right: 0.4em;
+      }
+
+      .ep-post .checkpoint-block,
+      .ep-post .learning-insight-block {
+        margin: 1.6em 0;
+        padding: 0.35em 1em 0.85em;
+        border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        border-radius: 0.7rem;
+        background: color-mix(in srgb, currentColor 3%, transparent);
+      }
+
+      .ep-post .checkpoint-block > h2,
+      .ep-post .checkpoint-block > h3,
+      .ep-post .learning-insight-block > h3 {
+        margin-top: 0.65em;
+      }
+
+      .ep-post table.comparison-table th:first-child,
+      .ep-post table.comparison-table td:first-child {
+        width: 32%;
+      }
+
+      .ep-post table.worksheet-table th:first-child,
+      .ep-post table.worksheet-table td:first-child {
+        width: 24%;
+      }
+
+      .ep-post table.glossary-table th:first-child,
+      .ep-post table.glossary-table td:first-child {
+        width: 18%;
+      }
+
+      .ep-post table.lens-table th:first-child,
+      .ep-post table.lens-table td:first-child {
+        width: 24%;
+      }
+
+      @media (max-width: 720px) {
+        .ep-post ul.compact-grid,
+        .ep-post ul.question-grid {
+          grid-template-columns: 1fr;
+          gap: 0.2em;
+        }
+
+        .ep-post .concept-callout,
+        .ep-post .formula-callout,
+        .ep-post .core-claim {
+          padding: 0.7em 0.8em;
+        }
+      }
+
+
+      /* =========================================================
+         Phase 6: section-level coherence and navigation
+         ========================================================= */
+      .ep-post .chapter-guide {
+        margin: 0.8em 0 1.25em;
+        padding: 0.72em 0.9em;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.55rem;
+        background: color-mix(in srgb, currentColor 2.5%, transparent);
+      }
+      .ep-post .chapter-guide p {
+        margin: 0.18em 0;
+      }
+      .ep-post .chapter-guide .chapter-path {
+        font-size: 0.94em;
+        opacity: 0.88;
+      }
+      .ep-post .chapter-transition {
+        margin: 1.45em 0 0.4em;
+        padding-top: 0.85em;
+        border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        font-style: italic;
+      }
+      .ep-post .ep-part-banner .ep-part-summary {
+        display: block;
+        margin-top: 0.42em;
+        max-width: none;
+        font-size: 0.92em;
+        line-height: 1.5;
+        font-weight: 400;
+        opacity: 0.82;
+      }
+
+      .ep-post header.ep-part-banner {
+        clear: both;
+        position: relative;
+      }
+      .ep-post .checkpoint-block + header.ep-part-banner {
+        margin-top: 3.8em;
+      }
+</style><style id="cta-theme-toggle-styles">
+  html.ep-standalone { color-scheme: light dark; }
+  .cta-theme-toggle-wrap {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-end;
+    width: min(100%, 980px);
+    margin: 0 auto;
+    padding: 0.75rem 1rem 0.25rem;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .cta-theme-toggle {
+    appearance: none;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 650;
+    line-height: 1;
+    padding: 0.6rem 0.85rem;
+  }
+  .cta-theme-toggle:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+  .cta-theme-toggle:focus-visible { outline: 3px solid #60a5fa; outline-offset: 3px; }
+  html.ep-standalone[data-cta-theme="light"],
+  html.ep-standalone[data-cta-theme="light"] > body.ep-standalone-body,
+  .ep-post[data-cta-theme="light"], .cta-theme-toggle-wrap[data-cta-theme="light"] { color-scheme: light; background-color:#fff; color:#1f2937; }
+  html.ep-standalone[data-cta-theme="dark"],
+  html.ep-standalone[data-cta-theme="dark"] > body.ep-standalone-body,
+  .ep-post[data-cta-theme="dark"], .cta-theme-toggle-wrap[data-cta-theme="dark"] { color-scheme: dark; background-color:#111827; color:#e5e7eb; }
+  .ep-post[data-cta-theme="dark"] a { color:#93c5fd; }
+  .ep-post[data-cta-theme="dark"] :where(table,th,td,pre,code,blockquote) { border-color:#4b5563; }
+  .ep-post[data-cta-theme="dark"] :where(th,td,pre,blockquote) { background-color:#1f2937; }
+  .cta-theme-toggle-wrap[hidden] { display:none!important; }
+  html.ep-standalone:not([data-cta-theme]) { background:#fff; color:#1f2937; color-scheme:light; }
+  @media (prefers-color-scheme:dark) {
+    html.ep-standalone:not([data-cta-theme]) { background:#111827; color:#e5e7eb; color-scheme:dark; }
+    html.ep-standalone:not([data-cta-theme]) .ep-post a { color:#93c5fd; }
+  }
+  @media (max-width: 720px) {
+    .cta-theme-toggle-wrap { width: 100%; padding: 0.6rem 0.85rem 0.15rem; }
+    .cta-theme-toggle { min-height: 44px; }
+  }
+</style><style id="ep-augmentation-styles">
+.ep-post { --ep-accent:#2464a0; }
+.ep-post > p:not(.chapter-transition), .ep-post > blockquote, .ep-post > ul, .ep-post > ol { max-width: none; }
+.ep-post > p, .ep-post > blockquote { margin-left:0; margin-right:0; }
+.ep-post .ep-source-section { scroll-margin-top: 1.5rem; }
+.ep-post h3 { margin-top:1.8em; }
+.ep-post .ep-augmentation { margin:1.6rem 0 2rem; padding:1rem 1.15rem; border:1px solid rgba(128,128,128,.30); border-left:3px solid var(--ep-accent); border-radius:.45rem; }
+.ep-post .ep-augmentation :is(h4,h5) { font-size:1.1rem; margin:0 0 .8rem; }
+.ep-post .ep-augmentation :is(h5,h6) { font-size:1rem; margin:1.4rem 0 .45rem; }
+.ep-post .ep-kind { display:block; text-transform:uppercase; letter-spacing:.075em; font-size:.68em; opacity:.8; margin-bottom:.22rem; }
+.ep-post .ep-augmentation p { max-width:none; }
+.ep-post .ep-figure { margin:1.65rem auto; max-width:760px; }
+.ep-post .ep-figure img { display:block; width:100%; height:auto; border:1px solid rgba(128,128,128,.35); border-radius:.6rem; }
+.ep-post .ep-figure figcaption { font-size:.86em; line-height:1.5; margin:.5rem .1rem; opacity:.87; }
+.ep-post .ep-bridge { max-width:none; margin-left:0; margin-right:0; }
+.ep-post .math-block { overflow-x:auto; padding:.25em 0; }
+.ep-post .ep-augmentation pre { white-space:pre; overflow-x:auto; }
+.ep-post .ep-augmentation table { table-layout:auto; }
+.ep-post .ep-augmentation table th:first-child,.ep-post .ep-augmentation table td:first-child { width:auto; }
+@media(max-width:720px){.ep-post .ep-augmentation{padding:.75rem .7rem}.ep-post .ep-figure figcaption{font-size:.83em}.ep-post .ep-figure{margin:1.25rem 0}}
+
+.ep-post .ep-source-note{font-size:.86em;opacity:.85;margin-top:1rem;}
+.ep-post .ep-figure{overflow-x:auto;}
+.ep-post .ep-figure-open{display:inline-block;margin-left:.35em;font-size:.95em;text-decoration:underline;text-underline-offset:.15em;}
+.ep-post .ep-figure:focus-visible{outline:2px solid currentColor;outline-offset:3px;}
+@media(max-width:540px){.ep-post .ep-figure figcaption{max-width:100%;}}
+</style><style id="ep-final-presentation-styles">
+/* Phase 15: readable article, accessible native tables, responsive figures. */
+body.ep-standalone-body {margin:0;}
+.ep-post {--ep-accent:#2464a0; padding-inline:clamp(.85rem,3vw,1.6rem); overflow-wrap:anywhere;}
+.ep-post[data-cta-theme="dark"] {--ep-accent:#93c5fd;}
+.ep-post .ep-subtitle {font-size:clamp(1.03rem,2.2vw,1.24rem); line-height:1.45; max-width:none; margin:0 0 1.8rem;}
+.ep-post :is(p,blockquote,ul,ol,dl) {line-height:1.68;}
+.ep-post > :is(p,blockquote,ul,ol) {max-width:none;}
+.ep-post > :is(p,blockquote) {margin-inline:0;}
+.ep-post .ep-part-title {border:0; padding:0; margin:0;}
+.ep-post .ep-source-section {font-size:1.45rem; line-height:1.27; margin:2.2em 0 .65em; border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent); padding-bottom:.25em;}
+.ep-post > h4,.ep-post .checkpoint-block > h4,.ep-post .learning-insight-block > h4 {font-size:1.15rem; line-height:1.35; margin:1.8em 0 .55em;}
+.ep-post .checkpoint-block > h5 {font-size:1rem; margin:1.35em 0 .5em;}
+.ep-post .ep-augmentation > :is(h4,h5):first-child {font-size:1.1rem; margin:0 0 .8rem;}
+.ep-post .ep-augmentation > :is(h5,h6):not(:first-child) {font-size:1rem; margin:1.4rem 0 .45rem;}
+.ep-post .ep-reading-guide,.ep-post .ep-glossary {border:1px solid color-mix(in srgb,currentColor 23%,transparent); border-radius:.5rem; padding:.65rem 1rem; max-width:none; margin:1.2rem 0;}
+.ep-post .ep-glossary summary {cursor:pointer; font-weight:650; padding:.45rem 0;}
+.ep-post .ep-glossary dt {font-weight:650; margin-top:.7rem;}
+.ep-post .ep-glossary dd {margin:.15rem 0 .6rem;}
+.ep-post .ep-part-question {font-size:.95rem; margin:.7rem 0 1.6rem; max-width:none;}
+.ep-post .ep-reader-note {font-size:1em; border-left:2px solid var(--ep-accent); padding:.12em 0 .12em .8em; margin:1.05em 0;}
+.ep-post .ep-return {font-size:.86em; margin:1.6rem 0 0;}
+.ep-post .ep-skip {position:absolute; left:1rem; top:-10rem; background:Canvas; color:CanvasText; padding:.6rem; z-index:1000;}
+.ep-post .ep-skip:focus {top:1rem;}
+.ep-post :is(a,summary,[tabindex]):focus-visible {outline:2px solid var(--ep-accent); outline-offset:3px;}
+.ep-post [id] {scroll-margin-top:1.25rem;}
+.ep-post .table-wrap {max-width:100%; overflow-x:auto;}
+.ep-post table {table-layout:auto;}
+.ep-post .ep-figure {overflow:visible; width:100%;}
+.ep-post .ep-figure img {width:100%; min-width:0; max-width:100%; height:auto;}
+.ep-post .ep-figure-open {min-height:24px;}
+.ep-post mjx-container[display="true"] {max-width:100%; overflow-x:auto; overflow-y:hidden; padding-block:.25em;}
+.ep-post .math-block {max-width:100%; overflow-x:auto;}
+.ep-post pre {max-width:100%; white-space:pre; overflow-x:auto;}
+.ep-post .ep-augmentation {min-width:0;}
+.ep-post .ep-toc a {display:inline-block; padding:.16rem 0;}
+@media(max-width:720px){
+ .ep-post .ep-source-section{font-size:1.28rem;}
+ .ep-post .table-wrap {overflow-x:auto; border:1px solid color-mix(in srgb,currentColor 20%,transparent); border-radius:.45rem;}
+ .ep-post .table-wrap table,.ep-post .table-wrap table.wide-table,.ep-post .table-wrap table.extra-wide-table,.ep-post .table-wrap table.long-table {display:table; width:100%; min-width:0; table-layout:auto; margin:0; border-collapse:collapse; font-size:.88em;}
+ .ep-post .table-wrap table:has(th:nth-child(3)) {min-width:460px;}
+ .ep-post .table-wrap thead {display:table-header-group;}
+ .ep-post .table-wrap tbody {display:table-row-group;}
+ .ep-post .table-wrap tr {display:table-row; border:0; border-radius:0;}
+ .ep-post .table-wrap :is(th,td) {display:table-cell; width:auto!important; border:1px solid color-mix(in srgb,currentColor 20%,transparent); padding:.5em .6em; vertical-align:top;}
+ .ep-post .table-wrap td:last-child {border-bottom:1px solid color-mix(in srgb,currentColor 20%,transparent);}
+ .ep-post .table-wrap td::before {content:none; display:none;}
+ .ep-post .ep-figure img {min-width:0;}
+ .ep-post .ep-figure-open {display:block; margin:.35rem 0; min-height:44px; padding:.55rem 0;}
+ .ep-post .ep-toc a {padding:.35rem 0;}
+ .ep-post .ep-reading-guide,.ep-post .ep-glossary {padding:.6rem .75rem;}
+}
+@media print {
+ .cta-theme-toggle-wrap,.ep-post .ep-skip,.ep-post .ep-return,.ep-post .ep-figure-open {display:none!important;}
+ .ep-post {max-width:none; padding:0;}
+ .ep-post .ep-figure {break-inside:avoid;}
+ .ep-post :is(h1,h2,h3,h4,h5,h6) {break-after:avoid;}
+ .ep-post .ep-augmentation {border-color:#999;}
+ .ep-post pre {white-space:pre-wrap; overflow:visible;}
+}
+
+/* Offline mathematical presentation and final acceptance hardening. */
+.ep-post .ep-math-native { max-width:100%; }
+.ep-post .ep-math-native math { font-family:math, "STIX Two Math", "Cambria Math", serif; color:inherit; }
+.ep-post .ep-math-display { display:block; }
+.ep-post .math-block { padding-block:.3em; }
+.ep-post .math-block math[display="block"] { margin-inline:auto; }
+.ep-post .ep-tex-fallback { display:none; }
+@supports not (math-style: normal) {
+ .ep-post .ep-math-native math { display:none; }
+ .ep-post .ep-tex-fallback { display:inline; font-family:monospace; font-size:.9em; white-space:normal; overflow-wrap:anywhere; }
+}
+.ep-post :is(.math-block,pre):focus-visible {outline:2px solid var(--ep-accent); outline-offset:3px;}
+@media(prefers-color-scheme:dark) {
+ html.ep-standalone:not([data-cta-theme]) .ep-post {--ep-accent:#93c5fd;}
+}
+@media print {
+ html.ep-standalone, html.ep-standalone > body.ep-standalone-body, .ep-post[data-cta-theme] { color:#111!important; background:#fff!important; color-scheme:light; }
+ .ep-post[data-cta-theme] a { color:#111!important; }
+ .ep-post[data-cta-theme] :where(th,td,pre,blockquote) { background-color:transparent!important; }
+}
+</style><meta content="A long-form engineering essay about testing, semantic correctness, systemic risk, scalability, architecture, observability, and the reasoning behind technical decisions." name="description"/><style id="ep-series-navigation-styles">
+/* Multi-page navigation: keep existing article margins and full-width prose. */
+.ep-post .ep-series-nav {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.65rem 1.2rem; margin:1rem 0 1.7rem; padding:.8rem 0; border-block:1px solid color-mix(in srgb,currentColor 20%,transparent);}
+.ep-post .ep-series-nav a {display:inline-block; padding:.25rem 0; text-underline-offset:.2em;}
+.ep-post .ep-series-nav .ep-next {margin-inline-start:auto; text-align:end;}
+.ep-post .ep-series-nav .ep-position {font-size:.9em; opacity:.8;}
+.ep-post .ep-series-footer {margin:2.5rem 0 2rem; padding-block:1rem;}
+.ep-post .ep-series-footer a {max-width:100%;}
+.ep-post .ep-series-home-title {margin-top:.6em;}
+.ep-post .ep-series-home-title a {text-decoration:none;}
+.ep-post .ep-series-home-title a:hover {text-decoration:underline;}
+.ep-post .ep-series-nav + .ep-part-banner {margin-top:1.5rem;}
+.ep-post .ep-local-toc {margin:1.1rem 0 1.8rem; padding:.7rem 1rem; border:1px solid color-mix(in srgb,currentColor 20%,transparent); border-radius:.5rem;}
+.ep-post .ep-local-toc > p {font-weight:650; margin:.2em 0;}
+.ep-post .ep-local-toc ul {margin:.35em 0 .35em 1.25em;}
+.ep-post .ep-local-toc a {display:inline-block; padding:.2rem 0;}
+.ep-post .ep-part-directory {margin-top:2.5rem;}
+.ep-post .ep-part-directory .ep-toc-part {padding:.8rem 0; border-top:1px solid color-mix(in srgb,currentColor 15%,transparent);}
+.ep-post .ep-part-directory .ep-toc-part > p {margin:0 0 .3rem;}
+.ep-post .ep-part-directory .ep-toc-part > .ep-directory-summary {font-size:.95em; font-weight:400; margin:.35rem 0 .5rem;}
+@media(max-width:720px){.ep-post .ep-series-nav a {padding:.45rem 0;} .ep-post .ep-series-nav .ep-next {margin-inline-start:0;text-align:start;} .ep-post .ep-series-footer a {flex-basis:100%;}}
+@media print {.ep-post .ep-series-nav,.ep-post .ep-local-toc {display:none!important;}}
+</style></head><body class="ep-standalone-body">
+<!-- Revised for structure, readability, prose flow, and presentation. -->
+<!-- CTA dark-mode toggle -->
+<div class="cta-theme-toggle-wrap" data-cta-theme-toggle="" hidden="">
+<button aria-label="Switch to dark mode" class="cta-theme-toggle" type="button">Dark mode</button>
+</div>
+<article class="ep-post" id="main-content"><a class="ep-skip" href="#part-contents">Skip to part contents</a><h1 class="ep-series-home-title"><a href="../blog.html">Thoughtless Engineering</a></h1><nav aria-label="Series navigation" class="ep-series-nav"><a href="../blog.html#contents">← All parts</a><a href="../part-2/part-2.html" rel="prev">← Part 2</a><a class="ep-next" href="../part-4/part-4.html" rel="next">Next: Part 4 →</a></nav><header class="ep-part-banner" id="part-ii-edge-cases-system-risk"><span class="ep-part-kicker">Part III</span><h2 class="ep-part-title">From Local Failures to Systemic Risk</h2><span class="ep-part-summary">Move from input selection and frequency to tail behavior, exposure, nonlinear harm, and the containment of failure.</span></header><nav aria-label="Contents of this part" class="ep-local-toc" id="part-contents" tabindex="-1"><p>In this part</p><ul><li><a href="#ch-11-beyond-the-common-case">11. Beyond the Common Case</a></li><li><a href="#from-edge-cases-to-tail-risk">12. From Edge Cases to Tail Risk</a></li><li><a href="#systems-risk-convexity-and-nonlinear-failure">13. Systems Risk, Convexity, and Nonlinear Failure</a></li><li><a href="#ch-14-engineering-for-bounded-failure">14. Engineering for Bounded Failure</a></li></ul></nav><p class="ep-part-question"><strong>Question for this part:</strong> How can a locally rare event become a common or severe system-level failure? Distinguish probability, consequence, dependence between events, and the architecture’s response.</p><h3 class="ep-source-section" id="ch-11-beyond-the-common-case">Beyond the Common Case</h3><p>The candidate’s answer also revealed a narrow view of input variation. He said that if there are normally four input variations, he tests those and does not worry about the others. Again, common variants matter. No serious test strategy ignores the common case. But an engineer should be able to explain why those four variants are representative. Are they equivalence classes? Are they derived from domain analysis? Are they based on production telemetry? Are they the result of schema constraints? Are they the only valid inputs? Are other inputs impossible by construction? Are they rare but harmless? Rare but catastrophic? Invalid but likely? Valid but unusual? Without that reasoning, “four normal inputs” is not a testing strategy. It is an anecdote.</p><p>A mature engineer does not need to test every possible input. But they do need to reason about the input space. They should understand equivalence classes, boundary conditions, invalid inputs, malformed inputs, missing values, nulls, empty collections, duplicates, maximum sizes, encoding issues, timing conditions, and dependency failures. They should be able to distinguish between cases that are unimportant because they are truly outside the system’s contract and cases that are uncommon but still valid. This matters because uncommon does not mean irrelevant.</p><p>Some cases are rare because they are impossible under the system’s design. Those may not need direct testing. Some cases are rare because they are prevented by upstream validation. Those may need contract tests or boundary tests. Some cases are rare because they occur only under load, dependency failure, or unusual user behavior. Those may be exactly the cases that cause production incidents. Some cases are rare but high-impact. Those may deserve more attention than common low-impact cases. This is the difference between frequency and risk.</p><p>The candidate spoke as if the normality of an input determined its importance. But importance is not just a function of frequency. It is also a function of consequence. A rare case that causes silent data corruption, authorization bypass, duplicate side effects, downstream failure, or cascading retries may matter far more than a common case whose behavior is simple and harmless.</p><p>That is why “we test the usual four” is not enough. The engineer must explain what the unusual cases mean. Are they outside the contract? Are they rejected? Are they normalized? Are they handled as degraded behavior? Are they logged and surfaced? Are they retried? Are they impossible by type, schema, or validation? Are they pushed into integration tests? Are they monitored in production? These are the questions that separate thoughtful testing from casual sampling.</p><section class="ep-augmentation ep-formalization"><h4><span class="ep-kind">Formalization</span> Frequency is not expected loss</h4><p>For mutually exclusive scenarios with probabilities <span class="ep-math-native" data-tex-source="\(p_i\)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">p_i</annotation></semantics></math><span class="ep-tex-fallback">\(p_i\)</span></span> and loss amounts <span class="ep-math-native" data-tex-source="\(L_i\)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">L_i</annotation></semantics></math><span class="ep-tex-fallback">\(L_i\)</span></span> on a common scale, a simplified expected-loss calculation is:</p><div aria-label="Displayed equation (scroll horizontally if needed)" class="math-block" role="region" tabindex="0"><span class="ep-math-native ep-math-display" data-tex-source="\[\mathbb E[L]=\sum_i p_iL_i\]"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi>𝔼</mi></mrow><mo stretchy="false">[</mo><mi>L</mi><mo stretchy="false">]</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>p</mi><mi>i</mi></msub><msub><mi>L</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\mathbb E[L]=\sum_i p_iL_i</annotation></semantics></math><span class="ep-tex-fallback">\[\mathbb E[L]=\sum_i p_iL_i\]</span></span></div><figure aria-label="Hypothetical per-operation expected-loss contributions in US dollars: minor inconvenience (10% × 1 = 0.10), recoverable failure (1% × 100 = 1), serious corruption (0.01% × 100,000 = 10), catastrophic failure (0.0001% × 100 million = 100)." class="ep-figure" id="fig-08-frequency-risk" tabindex="0"><img alt="Hypothetical per-operation expected-loss contributions in US dollars: minor inconvenience (10% × 1 = 0.10), recoverable failure (1% × 100 = 1), serious corruption (0.01% × 100,000 = 10), catastrophic failure (0.0001% × 100 million = 100)." decoding="async" height="325" loading="lazy" src="../img/08-frequency-risk.svg" width="760"/><figcaption><strong>Figure 9.</strong> Hypothetical per-operation expected-loss contributions in US dollars: minor inconvenience (10% × 1 = 0.10), recoverable failure (1% × 100 = 1), serious corruption (0.01% × 100,000 = 10), catastrophic failure (0.0001% × 100 million = 100). <a aria-label="Open 08 frequency risk as a full-size SVG" class="ep-figure-open" href="../img/08-frequency-risk.svg" rel="noopener" target="_blank">Open full-size figure</a></figcaption></figure><p>All four rows are hypothetical per-operation values; the remaining probability can be assigned zero loss. Notice how the rarest failure has the largest contribution to expected loss. The total expected loss across the mutually exclusive scenarios is 111.10 US dollars per operation. Expected loss is nevertheless not a complete risk model: estimates can be uncertain, losses correlated or irreversible, and some outcomes unacceptable regardless of the mean. That is why we need to understand exposure and not merely rank inputs by frequency.</p><p class="ep-reader-note"><strong>Reading the example.</strong> Convert each percentage to a probability before multiplying. For serious corruption, 0.01% is 0.0001; multiplying by 100,000 gives 10 dollars of expected loss per operation. This is not a claim that any one operation incurs exactly 10 dollars.</p></section><h4 class="ep-subsection" id="ch-11-why-rarity-changes-meaning-in-a-larger-system">Why rarity changes meaning in a larger system</h4><p class="chapter-lead">The practical instinct behind testing the most frequent cases is understandable. Engineering effort is finite, and it would be absurd to spend equal time on every conceivable input or failure. The problem is not prioritizing the common case; it is treating progressively less common cases as progressively less important. The preceding expected-loss example shows why that average-case conception of reliability is incomplete. Once the architecture can amplify an event, even the probability and consequence attached to an isolated input may no longer describe the system-level risk.</p><p>That assumption becomes increasingly dangerous as software moves from isolated programs into distributed systems. In a small application, an unusual event may genuinely remain unusual in every meaningful sense. In a system composed of many services, databases, queues, caches, external APIs, and network calls, however, rare component-level behavior is repeatedly sampled across a very large number of interactions. Each request may pass through several components, and each component creates another opportunity for delay, partial failure, malformed data, contention, or unexpected state. What looks negligible when one function is examined in isolation may become routine when the whole system executes millions of requests across hundreds of dependencies.</p><p class="chapter-transition ep-bridge">A rare event becomes an architectural concern when the way we compose components changes its consequence.</p><h3 class="ep-source-section" id="from-edge-cases-to-tail-risk">From Edge Cases to Tail Risk</h3><p>Jeffrey Dean and Luiz André Barroso describe this phenomenon in their 2013 paper <em>The Tail at Scale</em>. Their argument is that large distributed services cannot be understood adequately through averages because end-to-end performance is frequently determined by the slowest participating component. A service may have excellent median latency and apparently acceptable behavior at the ninety-ninth percentile when considered alone. Yet when a user request fans out across tens or hundreds of machines, the chance that at least one subrequest falls into the slow tail rises sharply. The user does not experience the average machine. The user experiences the completion time of the composed request, which may be governed by whichever dependency responds last.</p><p>The importance of this observation goes beyond latency. The paper is specifically concerned with responsiveness in large-scale systems, but its broader lesson applies to reliability, correctness, and operational risk. Composition changes the meaning of rarity. If a single component misbehaves one time in a thousand, that may seem insignificant. If one system-level operation depends on a hundred such components, and the platform executes millions of those operations, the supposedly unusual behavior becomes an ordinary operational concern. A local outlier can become a recurring system-level condition, not because the probability of the local event changed, but because the architecture creates so many opportunities for the event to occur.</p><h4 class="ep-subsection" id="ch-12-from-local-rarity-to-architectural-leverage">From local rarity to architectural leverage</h4><p>This is the point the candidate’s common-input reasoning failed to address. He treated uncommon cases as though their low frequency made them marginal. In distributed systems, however, the significance of a case depends on more than its frequency within a single function. It also depends on how often the function is invoked, how many other components participate in the same workflow, whether the condition propagates, and what the system does in response. A malformed response that appears once in one hundred thousand calls may still occur several times a day at scale. A rare timeout may become common from the perspective of an endpoint that fans out across many downstream services. An unusual duplicate message may be operationally harmless if the consumer is idempotent, or it may create repeated side effects and inconsistent state if the system was designed only for the nominal path.</p><p>This is why the term “edge case” can be misleading. It encourages engineers to place a wide range of behaviors into a single conceptual category defined primarily by rarity. Yet uncommon cases are not all alike. Some are impossible because the system’s types, schemas, or boundaries rule them out. Some are invalid inputs that can be rejected cheaply and safely. Some are valid but infrequent domain conditions. Some arise only under load or partial dependency failure. Others may be statistically rare but capable of causing severe or cascading damage. Grouping all of these together as edge cases conceals the very distinctions that should determine testing priority.</p><p>A thoughtful engineer should therefore ask not only whether a condition is common, but also how it interacts with the surrounding system. Does it violate an invariant? Does it cause a retry? Can that retry increase load on an already degraded dependency? Can it produce duplicate side effects? Does it leave partial state behind? Can it block unrelated work by consuming a shared thread pool, connection pool, queue, or concurrency limit? Can a local failure spread across service boundaries? These questions turn test selection from a simple exercise in sampling common inputs into a risk analysis grounded in architecture.</p><h4 class="ep-subsection" id="ch-12-a-downstream-latency-example">A downstream latency example</h4><p>Consider a Lambda function that calls a downstream service. Most requests complete quickly, but a very small percentage experience high latency. If the function simply fails one isolated request and returns a controlled error, the tail event may have a limited impact. If the caller retries immediately, however, the behavior changes. The retry creates more traffic for the same dependency that is already responding slowly. As more requests time out and retry, concurrency increases, queues grow, and downstream capacity is consumed more rapidly. What began as a rare latency outlier may become a feedback loop. The importance of the original event lies not in its frequency but in the way the system amplifies it.</p><p>This is also why Dean and Barroso emphasize tail-tolerant design rather than relying solely on efforts to eliminate all variation. In large systems, some degree of latency variability is unavoidable. Hardware pauses, resource contention, background activity, scheduling delays, queueing, and network behavior all introduce outliers. The engineering objective is therefore not merely to optimize the average path. It is to build mechanisms that prevent individual slow components from dominating the entire operation. Techniques such as hedged requests, redundant execution, cancellation of unnecessary work, careful queue management, and latency-aware routing are examples of designs that modify the system’s response to the tail.</p><p>The broader principle is that rare events deserve attention when the architecture gives them leverage. An uncommon input that is rejected cleanly at the system boundary may require little additional concern. An equally uncommon input that reaches a critical state transition, triggers an expensive operation, or interacts with several dependencies may deserve extensive testing. The relevant unit of analysis is not the input in isolation but the path it activates through the system. Testing priorities should reflect that path, the consequences of failure, and the extent to which the resulting behavior can spread.</p><section class="ep-augmentation ep-worked-example"><h5><span class="ep-kind">Worked Example</span> A small per-call tail becomes a common request-level event</h5><p>Suppose a request must wait for all <span class="ep-math-native" data-tex-source="\(n\)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math><span class="ep-tex-fallback">\(n\)</span></span> parallel downstream calls. If each call independently exceeds the same latency threshold <span class="ep-math-native" data-tex-source="\(\tau\)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi></mrow><annotation encoding="application/x-tex">\tau</annotation></semantics></math><span class="ep-tex-fallback">\(\tau\)</span></span> with probability <span class="ep-math-native" data-tex-source="\(p\)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math><span class="ep-tex-fallback">\(p\)</span></span>, the probability of at least one slow call is the complement of all calls being fast:</p><div aria-label="Displayed equation (scroll horizontally if needed)" class="math-block" role="region" tabindex="0"><span class="ep-math-native ep-math-display" data-tex-source="\[P(\max_i T_i&gt;\tau)=1-(1-p)^n\]"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><munder><mo movablelimits="true">max</mo><mi>i</mi></munder><msub><mi>T</mi><mi>i</mi></msub><mo>&gt;</mo><mi>τ</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">P(\max_i T_i&gt;\tau)=1-(1-p)^n</annotation></semantics></math><span class="ep-tex-fallback">\[P(\max_i T_i&gt;\tau)=1-(1-p)^n\]</span></span></div><figure aria-label="When each call has a 1% slow probability, the probability at least one call is slow rises to 63.4% for 100 calls." class="ep-figure" id="fig-09-tail-at-scale" tabindex="0"><img alt="When each call has a 1% slow probability, the probability at least one call is slow rises to 63.4% for 100 calls." decoding="async" height="375" loading="lazy" src="../img/09-tail-at-scale.svg" width="760"/><figcaption><strong>Figure 10.</strong> When each call has a 1% slow probability, the probability at least one call is slow rises to 63.4% for 100 calls. <a aria-label="Open 09 tail at scale as a full-size SVG" class="ep-figure-open" href="../img/09-tail-at-scale.svg" rel="noopener" target="_blank">Open full-size figure</a></figcaption></figure><p>With <span class="ep-math-native" data-tex-source="\(p=0.01\)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">p=0.01</annotation></semantics></math><span class="ep-tex-fallback">\(p=0.01\)</span></span> and <span class="ep-math-native" data-tex-source="\(n=100\)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">n=100</annotation></semantics></math><span class="ep-tex-fallback">\(n=100\)</span></span>, the probability is <span class="ep-math-native" data-tex-source="\(1-0.99^{100}\approx0.634\)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mn>0.99</mn><mrow><mn>100</mn></mrow></msup><mo>≈</mo><mn>0.634</mn></mrow><annotation encoding="application/x-tex">1-0.99^{100}\approx0.634</annotation></semantics></math><span class="ep-tex-fallback">\(1-0.99^{100}\approx0.634\)</span></span>, or 63.4%. This is not an estimate of the interview system. It isolates the effect of independent fan-out. Shared resources and correlated latency invalidate the independence assumption; the probability of at least one slow call may be higher or lower than the independent estimate. With identical marginal probabilities of 1%, perfectly coincident slow events would yield only 1% probability of at least one slow call, while mutually exclusive events across 100 calls would yield 100%. Correlation can nevertheless make simultaneous delays much more damaging. A request that does not need all results has a different composition rule. The lesson is architectural: the meaning of a local tail depends on how the system waits for and combines its components.</p><p class="ep-reader-note"><strong>Reading the example.</strong> The complement is easier to calculate: one call is fast with probability 0.99, two independent calls are both fast with probability 0.99 × 0.99, and all 100 are fast with probability 0.99 raised to the 100th power. Subtracting from one gives the chance of at least one slow call.</p><p class="ep-source-note"><strong>Further reading:</strong> Jeffrey Dean and Luiz André Barroso, <a href="https://research.google/pubs/the-tail-at-scale/">The Tail at Scale</a> (2013).</p></section><h4 class="ep-subsection" id="ch-12-prioritizing-cases-according-to-risk">Prioritizing cases according to risk</h4><p>None of this implies that every theoretical edge case should be tested. Such a standard would be impossible to satisfy and would waste enormous amounts of engineering effort. The lesson of <em>The Tail at Scale</em> is not that rare events are automatically more important than common ones. It is that average-case reasoning is insufficient in composed systems. Engineers must identify which tails can dominate end-to-end behavior and which uncommon events can acquire significance through repetition, fan-out, dependency chains, or feedback loops. The goal is not exhaustive testing but deliberate testing informed by system structure.</p><p>This distinction is particularly important when an engineer claims to have improved reliability. Reliability is not established merely by showing that the system handles its four most common inputs. A credible reliability argument should address the conditions under which the system is most likely to fail or degrade. It should consider timeouts, malformed responses, partial failures, retries, duplicate invocation, resource exhaustion, inconsistent state, and degraded dependencies. It should explain which of these conditions are relevant to the architecture, how they are contained, and which tests provide confidence that the containment mechanisms work.</p><p>This is the systems-thinking question left unanswered by the common-input strategy. Fan-out, dependency behavior, and propagation determine whether a locally unusual event remains unusual at the request level. The prioritization rule must therefore account for the architecture, not merely the input distribution.</p><p>That distinction is central to the larger argument of this essay. Thoughtless Engineering tends to optimize what is immediately visible: the average request, the common input, the individual function, or the local metric. Thoughtful engineering asks how local behavior composes. It recognizes that users experience the whole system, not the median performance of its parts, and that system-level behavior can be determined by the interactions among individually rare events.</p><p>The four-input example is useful precisely because it exposes a boundary between ordinary test selection and systems reasoning. Test effort has to be prioritized, but architecture, amplification, and consequence must shape that prioritization. Rarity may be a reason to look more carefully—not in every case, but wherever the structure of the system allows a rare event to dominate the whole.</p><ul>
+<li>Dean, Jeffrey, and Luiz André Barroso. “The Tail at Scale.” <em>Communications of the ACM</em>, vol. 56, no. 2, 2013, pp. 74–80.</li>
+</ul><p class="chapter-transition ep-bridge">The tail calculation illustrates one composition effect. The broader question is how a system transforms a disturbance into harm.</p><h3 class="ep-source-section" id="systems-risk-convexity-and-nonlinear-failure">Systems Risk, Convexity, and Nonlinear Failure</h3><p class="chapter-lead">The discussion of tail risk leads to a more general question about engineering judgment: when an uncommon event occurs, how does the system respond? Frequency matters, but frequency alone is not a sufficient measure of risk. An event that happens regularly but causes negligible disruption may deserve less attention than an event that occurs once in a million operations but corrupts data, disables a critical service, or initiates a cascading failure across dependent systems. The candidate’s answer about testing four common input variations never reached this distinction. His reasoning implicitly equated uncommon behavior with low-priority behavior, without considering whether the consequences of those uncommon cases might be disproportionate to their frequency.</p><h4 class="ep-subsection" id="ch-13-disturbance-exposure-and-convexity">Disturbance, exposure, and convexity</h4><p>This is where Nassim Nicholas Taleb’s work on fragility and convexity provides a useful theoretical framework. Taleb’s central distinction is between an uncertain event and a system’s exposure to that event. We may describe the disturbance as (x) and the system’s response as (f(x)). In practical terms, (x) might be the duration of a dependency outage, the intensity of a traffic spike, the number of duplicated messages, the latency of a downstream request, or the size of a malformed payload. The function (f(x)) describes what those disturbances do to the system: how much downtime they cause, how much state they corrupt, how many dependent services they affect, or how much recovery work they generate. Taleb’s important observation is that it is often more productive to modify the response function than to believe we can accurately predict every disturbance. We may not know exactly when or how a shock will occur, but we can design the system so that its response is bounded rather than catastrophic.</p><p>This framework translates naturally into software engineering because software systems are full of uncertain events whose consequences are shaped by architecture. A dependency will eventually slow down. A message will eventually be delivered twice. A process will eventually crash after completing only part of an operation. A deployment will eventually introduce an incompatible assumption. A queue will eventually receive traffic faster than its consumers can process it. The engineer may not be able to predict the exact occurrence, timing, or combination of these events, but the engineer can influence whether the system absorbs them, contains them, or amplifies them.</p><p>The mathematical language requires some care because “convexity” and “concavity” depend on what is being measured. If the vertical axis represents system health, utility, or service quality, a fragile system often has a concave response to increasing stress: each additional unit of disturbance causes a larger reduction in system value. If the vertical axis instead represents damage or loss, the same system has a convex harm function: damage accelerates as the disturbance grows. Throughout this discussion, I am using “downside convexity” to mean that the harm grows more than proportionally to the initiating event. A dependency that is unavailable for two seconds causes four seconds of disruption; an outage twice as long causes ten times the operational damage; a small rise in latency pushes queues past a threshold and produces a much larger collapse in throughput. The precise terminology matters less than the structural fact: the relationship between disturbance and harm is nonlinear.</p><p>This is the kind of fragility I am concerned with here. A fragile system does not merely suffer when stressed; it may amplify stress. Small disruptions remain manageable until they cross a threshold, after which damage accelerates. Local failures interact with retry logic, queueing, shared resources, synchronous dependencies, and operational procedures in ways that make the resulting harm much larger than the initiating event. The system may appear reliable during ordinary operation because the relevant nonlinearities are invisible at low stress. Once the wrong combination of conditions occurs, however, the architecture reveals that it was relying on stability rather than creating resilience.</p><section class="ep-augmentation ep-formalization"><h5><span class="ep-kind">Formalization</span> Convex harm and the cost of variability</h5><p>Let <span class="ep-math-native" data-tex-source="\(L(x)\)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">L(x)</annotation></semantics></math><span class="ep-tex-fallback">\(L(x)\)</span></span> be a nonnegative loss function of a disturbance <span class="ep-math-native" data-tex-source="\(x\)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math><span class="ep-tex-fallback">\(x\)</span></span>. For a twice-differentiable loss on an interval, convexity is characterized by <span class="ep-math-native" data-tex-source="\(L^{\prime\prime}(x)\geq 0\)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>L</mi><mrow><mi>′</mi><mi>′</mi></mrow></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">L^{\prime\prime}(x)\geq 0</annotation></semantics></math><span class="ep-tex-fallback">\(L^{\prime\prime}(x)\geq 0\)</span></span>. If the disturbance random variable <span class="ep-math-native" data-tex-source="\(X\)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math><span class="ep-tex-fallback">\(X\)</span></span> takes values in that interval and the relevant expectations are finite, Jensen’s inequality gives:</p><div aria-label="Displayed equation (scroll horizontally if needed)" class="math-block" role="region" tabindex="0"><span class="ep-math-native ep-math-display" data-tex-source="\[\mathbb E[L(X)]\geq L(\mathbb E[X])\]"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi>𝔼</mi></mrow><mo stretchy="false">[</mo><mi>L</mi><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mo>≥</mo><mi>L</mi><mo stretchy="false">(</mo><mrow><mi>𝔼</mi></mrow><mo stretchy="false">[</mo><mi>X</mi><mo stretchy="false">]</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbb E[L(X)]\geq L(\mathbb E[X])</annotation></semantics></math><span class="ep-tex-fallback">\[\mathbb E[L(X)]\geq L(\mathbb E[X])\]</span></span></div><figure aria-label="Illustrative convex, linear and saturating loss responses, normalized to arbitrary loss units." class="ep-figure" id="fig-10-convex-loss" tabindex="0"><img alt="Illustrative convex, linear and saturating loss responses, normalized to arbitrary loss units." decoding="async" height="375" loading="lazy" src="../img/10-convex-loss.svg" width="760"/><figcaption><strong>Figure 11.</strong> Illustrative convex, linear and saturating loss responses, normalized to arbitrary loss units. <a aria-label="Open 10 convex loss as a full-size SVG" class="ep-figure-open" href="../img/10-convex-loss.svg" rel="noopener" target="_blank">Open full-size figure</a></figcaption></figure><p>For <span class="ep-math-native" data-tex-source="\(L(x)=x^2\)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">L(x)=x^2</annotation></semantics></math><span class="ep-tex-fallback">\(L(x)=x^2\)</span></span>, a simple numerical comparison illustrates the distinction between average disturbance and average harm:</p><div aria-label="Table 4: Disturbances, Mean disturbance, Mean harm (scrollable if needed)" class="table-wrap" role="region" tabindex="0"><table aria-label="Table 4: Disturbances, Mean disturbance, Mean harm"><thead><tr><th scope="col">Disturbances</th><th scope="col">Mean disturbance</th><th scope="col">Mean harm</th></tr></thead><tbody><tr><td data-label="Disturbances">5, 5</td><td data-label="Mean disturbance">5</td><td data-label="Mean harm">25</td></tr><tr><td data-label="Disturbances">0, 10</td><td data-label="Mean disturbance">5</td><td data-label="Mean harm">50</td></tr><tr><td data-label="Disturbances">Nine zeros and one 50</td><td data-label="Mean disturbance">5</td><td data-label="Mean harm">250</td></tr></tbody></table></div><p>The mean disturbance is unchanged, yet the mean harm increases tenfold in the third case relative to the first. The curves and numbers are examples, not fitted production data. Not all losses are convex over all operating regimes; the engineer’s task is to determine where amplification, thresholds, saturation, or containment actually occur.</p><p class="ep-reader-note"><strong>Reading the example.</strong> Squaring before averaging is not the same as averaging before squaring. For the variable case, (0² + 10²)/2 = 50, whereas the square of the mean is 5² = 25. That difference is what the inequality captures.</p><p class="ep-source-note"><strong>Further reading:</strong> Nassim Nicholas Taleb and Raphael Douady, <a href="https://doi.org/10.1080/14697688.2013.800219">Mathematical definition, mapping, and detection of (anti)fragility</a> (2013).</p></section><h4 class="ep-subsection" id="ch-13-retry-amplification-and-local-correctness">Retry amplification and local correctness</h4><p>Consider a collection of AWS Lambda functions that jointly implement a service. One Lambda calls another service and receives an unusually slow response. The first invocation times out, so the caller retries. The retry appears reasonable when viewed locally because transient failures often disappear on a second attempt. But the dependency is already under strain, and the retry creates additional work at exactly the wrong moment. More callers begin timing out, and each initiates its own retry. The increased request volume consumes more connections, execution slots, memory, and downstream capacity. Latency rises further, producing additional timeouts and therefore additional retries. A rare slow response has now become a feedback loop.</p><p>The original event may have been statistically insignificant. Perhaps one request in tens of thousands entered the slow tail. But once retry behavior and resource contention interacted, the system transformed a small disturbance into a much larger operational event. Queue depth increased, concurrent executions expanded, downstream throttling began, and dependent services experienced degraded performance. What began as one local timeout could ultimately create a service-wide outage. The important engineering fact is not merely that the original event was rare. It is that the system amplified the disturbance through a reinforcing loop. Such a mechanism can produce a convex harm response over some operating range, but establishing convexity requires specifying the disturbance, loss measure, and range, then examining the resulting response.</p><p>This example also shows why local correctness is insufficient. Each component may appear to behave reasonably in isolation. The caller correctly retries a failed request. The Lambda platform correctly launches additional invocations. The downstream service correctly throttles traffic that exceeds its limits. The queue correctly preserves work that has not yet completed. No individual component necessarily contains an obvious defect. The failure emerges from the interaction among locally sensible mechanisms. That is precisely why systems risk cannot be evaluated only by examining individual functions or counting their covered lines.</p><figure aria-label="Slow dependency leads to more timeouts, more retries, more resource pressure and further slowdowns; retry budgets and admission controls can interrupt the loop." class="ep-figure" id="fig-11-retry-loop" tabindex="0"><img alt="Slow dependency leads to more timeouts, more retries, more resource pressure and further slowdowns; retry budgets and admission controls can interrupt the loop." decoding="async" height="325" loading="lazy" src="../img/11-retry-loop.svg" width="760"/><figcaption><strong>Figure 12.</strong> Slow dependency leads to more timeouts, more retries, more resource pressure and further slowdowns; retry budgets and admission controls can interrupt the loop. <a aria-label="Open 11 retry loop as a full-size SVG" class="ep-figure-open" href="../img/11-retry-loop.svg" rel="noopener" target="_blank">Open full-size figure</a></figcaption></figure><section class="ep-augmentation ep-worked-example"><h5><span class="ep-kind">Worked Example</span> The work generated by a retry policy</h5><p>Assume 100 original requests and a policy allowing two additional attempts per request. In the worst case the dependency sees 300 attempts, before considering upstream or nested retries. If three layers each permit three attempts, a single original request can generate as many as <span class="ep-math-native" data-tex-source="\(3^3=27\)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>3</mn><mn>3</mn></msup><mo>=</mo><mn>27</mn></mrow><annotation encoding="application/x-tex">3^3=27</annotation></semantics></math><span class="ep-tex-fallback">\(3^3=27\)</span></span> leaf attempts under that particular nested retry design. These are upper bounds on attempts under the stated nesting and retry limits, not predictions of concurrent work or a universal bound on all traffic. A timeout may leave the original attempt running. Retry budgets and deadlines limit attempts and elapsed time, backoff and jitter spread retries, admission control constrains offered work, and idempotency protects logical effects rather than eliminating repeated computation. Retrying can be locally sensible and globally destructive.</p><p class="ep-reader-note"><strong>Reading the example.</strong> “Two retries” means the original attempt plus up to two more. At three nested layers with up to three attempts each, the bound is multiplicative, not additive: 3 × 3 × 3 leaf attempts. The bound does not tell us how many are running simultaneously.</p><p class="ep-reference">Further reading: AWS Well-Architected Framework, <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp03.html">Control and limit retry calls</a>.</p></section><p class="chapter-transition ep-bridge">If architecture shapes the response to uncertainty, it can also shape the limits of failure.</p><h3 class="ep-source-section" id="ch-14-engineering-for-bounded-failure">Engineering for Bounded Failure</h3><p>The concept of blast radius becomes useful here. Blast radius describes how far the consequences of a local failure can propagate. A low-frequency event with a tightly bounded blast radius may be an acceptable risk. A function fails, one request returns an error, the operation is safely retried later, and no persistent state is damaged. The same frequency becomes much more concerning when the failure can exhaust shared resources, trigger duplicate side effects, corrupt downstream state, or prevent unrelated workloads from making progress. The probability of the initiating event may be identical in both systems, but the risk is not, because the architectures transform the event differently.</p><p>This is one reason I wanted the candidate to go beyond statements about “normal” inputs. Input frequency says very little about blast radius. A malformed request may be common and harmless because it is rejected immediately at the boundary. A rare combination of otherwise valid inputs may be much more dangerous if it bypasses validation, enters a costly execution path, and triggers an inconsistent update across several services. The correct priority cannot be inferred simply by counting how often each case appears. It requires understanding where the case enters the system, which invariants it can violate, which components depend on the resulting behavior, and whether the architecture contains or amplifies the consequences.</p><h4 class="ep-subsection" id="ch-14-probability-versus-exposure">Probability versus exposure</h4><p>The distinction between probability and exposure is therefore essential. Engineers often devote enormous effort to estimating how likely an event is while paying less attention to the shape of the system’s response. Taleb’s framework suggests reversing some of that emphasis. Rather than assuming we can assign reliable probabilities to every complex failure mode, we should ask how to make the system less sensitive to errors in those probability estimates. If an event is more common than expected, does the system degrade gradually, or does it collapse? If a dependency remains unavailable longer than anticipated, are losses bounded? If retries arrive simultaneously, does backpressure slow the system in a controlled way, or does the additional work accelerate the outage? The objective is not perfect prediction. The objective is to reduce dependence on perfect prediction.</p><p>This perspective connects directly to <em>The Tail at Scale</em>. Dean and Barroso argue that large online systems must create a predictably responsive whole from less predictable parts, because temporary high-latency episodes that appear unimportant in smaller systems can dominate performance at scale. Their proposed tail-tolerant techniques do not rely on eliminating every source of variability. Instead, they alter how the larger system responds to variability through mechanisms such as redundancy, hedging, cancellation, and latency-aware coordination. The architecture is designed to prevent one slow component from determining the outcome of the entire request.</p><h4 class="ep-subsection" id="ch-14-resilience-and-testing-the-response">Resilience and testing the response</h4><p>The broader systems lesson is that resilience does not mean preventing every local failure. That is impossible in any sufficiently complex system. Resilience means controlling how local failures affect the whole. Timeouts place limits on how long one component may hold another hostage. Circuit breakers prevent repeated calls to an already failing dependency. Backpressure keeps producers from overwhelming consumers. Idempotency limits the damage caused by retries and duplicate delivery. Bulkheads prevent one workload from exhausting resources needed by unrelated workloads. Queues absorb temporary variation, provided they are bounded and monitored. Graceful degradation allows the system to preserve its essential function when auxiliary capabilities are unavailable. Each of these mechanisms modifies the response function by reducing amplification and bounding loss.</p><p>Testing should reflect the same objective. A risk-based test strategy should not merely sample inputs according to their observed frequency. It should deliberately probe the places where the response may become nonlinear. What happens when three retries occur instead of one? What happens when the downstream service is slow rather than completely unavailable? What happens when a timeout occurs after a remote side effect has succeeded but before the caller receives confirmation? What happens when a queue is nearly full? What happens when several individually tolerable failures occur together? These tests are valuable because they examine the structure of the damage function, not merely the frequency distribution of ordinary requests.</p><p>Architecture and testing therefore play complementary roles. Testing discovers and verifies how the system responds under stress. Architecture changes the response so that stress produces bounded, predictable consequences. A test may reveal that retry behavior causes request amplification; the architectural response may be exponential backoff, jitter, retry budgets, idempotency keys, circuit breaking, or a redesign that removes the synchronous dependency entirely. Writing a larger number of retry tests without changing the amplifying design would provide information but not resilience. Conversely, adding resilience mechanisms without testing their interaction may simply introduce new failure paths. Thoughtful engineering requires both.</p><h4 class="ep-subsection" id="ch-14-boundaries-containment-and-distributed-monoliths">Boundaries, containment, and distributed monoliths</h4><p>This is also where a distributed collection of services can reveal itself as a distributed monolith. A system may be divided into many Lambdas, containers, or independently deployed services while remaining tightly coupled in behavior. If one component’s failure immediately prevents all others from making progress, if every request traverses a long synchronous chain, or if retries and resource exhaustion propagate across nominal boundaries, then physical decomposition has not produced meaningful failure isolation. The architecture has separated deployment units without reducing systemic exposure. From a fragility perspective, the important question is not how many services exist, but whether the boundaries interrupt or transmit shocks.</p><p>A robust service boundary should reduce blast radius. It should make failure semantics explicit, constrain resource use, and prevent one service’s internal instability from becoming another service’s uncontrolled instability. If a boundary merely adds a network call while preserving synchronous assumptions and shared failure modes, it may increase fragility rather than reduce it. More components create more opportunities for delay, partial failure, version disagreement, and operational uncertainty. Decomposition is valuable only when the resulting architecture manages those new risks deliberately.</p><p>A risk-based testing strategy must therefore do more than reflect ordinary usage. It must probe cases that can violate critical invariants, initiate retries, overload dependencies, corrupt shared state, or create outages far larger than the original disturbance. Otherwise it can appear efficient while systematically ignoring the cases that matter most.</p><p>The proper lesson is not that every rare event deserves exhaustive testing or that engineers should design for every scenario they can imagine. Such a standard would be impossible and wasteful. The lesson is that rarity does not settle priority. Priority emerges from the interaction of probability, consequence, and system structure. An event deserves attention when the system is highly exposed to it, particularly when the resulting harm grows nonlinearly or propagates across boundaries.</p><p>A thoughtful engineer therefore asks more than “How often does this happen?” They ask what the event touches, what assumptions it violates, how far it can propagate, what feedback loops it can activate, how recovery behaves, and whether the architecture bounds the resulting loss. They look for thresholds, shared resources, synchronous chains, retry amplification, inconsistent state transitions, and other places where a small disturbance can produce a large outcome. They do not assume that the common case defines the risk profile.</p><p>This is the distinction between testing a representative input and engineering for exposure. The same event can be harmless in one architecture and catastrophic in another. Local reliability does not guarantee system reliability. Good design changes not only whether failures occur but also what failures are allowed to become.</p><figure aria-label="A saturated workload can exhaust a shared pool; isolated pools contain resource exhaustion at the cost of potential unused capacity." class="ep-figure" id="fig-12-failure-containment" tabindex="0"><img alt="A saturated workload can exhaust a shared pool; isolated pools contain resource exhaustion at the cost of potential unused capacity." decoding="async" height="300" loading="lazy" src="../img/12-failure-containment.svg" width="760"/><figcaption><strong>Figure 13.</strong> A saturated workload can exhaust a shared pool; isolated pools contain resource exhaustion at the cost of potential unused capacity. <a aria-label="Open 12 failure containment as a full-size SVG" class="ep-figure-open" href="../img/12-failure-containment.svg" rel="noopener" target="_blank">Open full-size figure</a></figcaption></figure><p>Resource isolation is not free: dedicated pools can reduce utilization and create capacity-management work. But if one workload’s saturation must not consume another workload’s capacity, the isolation has a concrete purpose. That is a defensible boundary.</p><p class="chapter-transition">The analysis of risk and exposure now gives us a foundation for examining another failure of reasoning: a familiar technical heuristic can become an answer before the workload has been characterized.</p><p class="ep-return"><a href="../blog.html#contents">Back to table of contents ↑</a></p><nav aria-label="End of page navigation" class="ep-series-nav ep-series-footer"><a href="../blog.html#contents">← All parts</a><a href="../part-2/part-2.html" rel="prev">← Part II — Correctness, Testing, and Evidence</a><a class="ep-next" href="../part-4/part-4.html" rel="next">Continue to Part IV — Scalability and the Engineering Trade Space →</a></nav></article>
+<script data-cta-theme-toggle-script="">
+(() => {
+ const article = document.querySelector('article.ep-post#main-content');
+ const wrap = document.querySelector('[data-cta-theme-toggle]');
+ const button = wrap && wrap.querySelector('.cta-theme-toggle');
+ if (!article || !wrap || !button) return;
+ const root = document.documentElement;
+ const standalone = root.classList.contains('ep-standalone');
+ const key = 'cta-color-theme';
+ let saved = null;
+ try { saved = localStorage.getItem(key); } catch (_) {}
+ let theme = saved === 'dark' || saved === 'light' ? saved :
+   (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+ function applyTheme() {
+   article.dataset.ctaTheme = theme;
+   wrap.dataset.ctaTheme = theme;
+   if (standalone) root.dataset.ctaTheme = theme;
+   button.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+   button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+ }
+ button.addEventListener('click', () => {
+   theme = theme === 'dark' ? 'light' : 'dark';
+   try { localStorage.setItem(key, theme); } catch (_) {}
+   applyTheme();
+ });
+ applyTheme();
+ wrap.hidden = false;
+})();
+</script></body></html>

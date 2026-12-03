@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Part III — Modeling and Analysis | What Does a Systems Analyst Actually Do?</title>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<style>
+      /* Scoped styles for Blogger dark themes. No white table backgrounds. */
+      .ep-post {
+        color: inherit;
+        background: transparent;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        line-height: 1.65;
+        font-size: 1rem;
+        max-width: 980px;
+        margin: 0 auto;
+      }
+
+      .ep-post * {
+        box-sizing: border-box;
+      }
+
+
+      .ep-post {
+        box-sizing: border-box;
+        width: min(100%, 980px);
+        padding-left: 1rem;
+        padding-right: 1rem;
+        overflow-wrap: break-word;
+      }
+
+      .ep-post img,
+      .ep-post video,
+      .ep-post canvas,
+      .ep-post svg {
+        max-width: 100%;
+        height: auto;
+      }
+
+      .ep-post figure {
+        margin: 1.15em 0;
+        max-width: 100%;
+      }
+
+      .ep-post .mermaid {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+
+      .ep-post .mermaid svg {
+        max-width: 100%;
+        height: auto;
+      }
+
+.ep-post h1,
+      .ep-post h2,
+      .ep-post h3,
+      .ep-post h4 {
+        line-height: 1.25;
+        margin: 1.8em 0 0.65em;
+        color: inherit;
+      }
+
+      .ep-post h1 {
+        font-size: 2rem;
+        border-bottom: 1px solid
+          color-mix(in srgb, currentColor 24%, transparent);
+        padding-bottom: 0.35em;
+      }
+
+      .ep-post h2 {
+        font-size: 1.45rem;
+        border-bottom: 1px solid
+          color-mix(in srgb, currentColor 16%, transparent);
+        padding-bottom: 0.25em;
+      }
+
+      .ep-post h3 {
+        font-size: 1.15rem;
+      }
+
+      .ep-post p {
+        margin: 0.75em 0;
+      }
+
+      .ep-post ul,
+      .ep-post ol {
+        margin: 0.65em 0 0.9em 1.35em;
+        padding: 0;
+      }
+
+      .ep-post li {
+        margin: 0.22em 0;
+      }
+
+      .ep-post a {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 0.16em;
+      }
+
+      .ep-post strong {
+        font-weight: 700;
+      }
+
+      .ep-post code {
+        background: color-mix(in srgb, currentColor 10%, transparent);
+        color: inherit;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.25rem;
+        padding: 0.08em 0.28em;
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono",
+          monospace;
+        font-size: 0.92em;
+      }
+
+      .ep-post pre {
+        background: color-mix(in srgb, currentColor 7%, transparent);
+        color: inherit;
+        border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        border-radius: 0.6rem;
+        padding: 1rem;
+        overflow-x: auto;
+      }
+
+      .ep-post pre code {
+        background: transparent;
+        border: 0;
+        padding: 0;
+      }
+
+      .ep-post blockquote {
+        margin: 1em 0;
+        padding: 0.2em 0 0.2em 1em;
+        border-left: 3px solid color-mix(in srgb, currentColor 32%, transparent);
+        color: color-mix(in srgb, currentColor 88%, transparent);
+      }
+
+      /* =========================================================
+   Readable Blogger tables
+   ========================================================= */
+
+      .ep-post .table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        margin: 1.15em 0;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.65rem;
+        background: transparent !important;
+      }
+
+      .ep-post table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        margin: 1.15em 0;
+        font-size: 0.9em;
+        line-height: 1.45;
+        color: inherit;
+        background: transparent !important;
+      }
+
+      .ep-post .table-wrap table {
+        margin: 0;
+      }
+
+      /* Wider tables can scroll, but text still wraps instead of becoming giant. */
+      .ep-post table.wide-table {
+        min-width: 760px;
+      }
+
+      .ep-post table.extra-wide-table {
+        min-width: 920px;
+      }
+
+      /* Long tables should feel more like a reference sheet. */
+      .ep-post table.long-table {
+        font-size: 0.86em;
+      }
+
+      .ep-post thead,
+      .ep-post tbody,
+      .ep-post tr,
+      .ep-post th,
+      .ep-post td {
+        background: transparent !important;
+        color: inherit;
+      }
+
+      .ep-post th,
+      .ep-post td {
+        border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+        padding: 0.48em 0.6em;
+        vertical-align: top;
+        white-space: normal;
+        overflow-wrap: break-word;
+        word-break: normal;
+        hyphens: auto;
+      }
+
+      .ep-post th {
+        font-weight: 700;
+        text-align: left;
+        background: color-mix(in srgb, currentColor 9%, transparent) !important;
+      }
+
+      .ep-post tr:nth-child(even) td {
+        background: color-mix(in srgb, currentColor 4%, transparent) !important;
+      }
+
+      /* First columns are usually labels/terms. Keep them compact but readable. */
+      .ep-post table:not(.extra-wide-table) th:first-child,
+      .ep-post table:not(.extra-wide-table) td:first-child {
+        width: 22%;
+      }
+
+      /* Two-column explanatory tables: give the explanation more room. */
+      .ep-post table.two-col th:first-child,
+      .ep-post table.two-col td:first-child {
+        width: 28%;
+      }
+
+      .ep-post table.two-col th:nth-child(2),
+      .ep-post table.two-col td:nth-child(2) {
+        width: 72%;
+      }
+
+      /* Three-column reference tables. */
+      .ep-post table.three-col th:first-child,
+      .ep-post table.three-col td:first-child {
+        width: 22%;
+      }
+
+      .ep-post table.three-col th:nth-child(2),
+      .ep-post table.three-col td:nth-child(2) {
+        width: 43%;
+      }
+
+      .ep-post table.three-col th:nth-child(3),
+      .ep-post table.three-col td:nth-child(3) {
+        width: 35%;
+      }
+
+      /* Keep short utility columns compact when manually applied. */
+      .ep-post th.short,
+      .ep-post td.short,
+      .ep-post th.date,
+      .ep-post td.date,
+      .ep-post th.number,
+      .ep-post td.number {
+        width: 1%;
+        white-space: nowrap;
+      }
+
+      /* Use on text-heavy columns when editing by hand later. */
+      .ep-post th.long,
+      .ep-post td.long,
+      .ep-post th.description,
+      .ep-post td.description,
+      .ep-post th.notes,
+      .ep-post td.notes {
+        min-width: 14rem;
+        line-height: 1.5;
+        white-space: normal;
+        overflow-wrap: break-word;
+      }
+
+      /* Dense option for especially long tables. */
+      .ep-post table.dense th,
+      .ep-post table.dense td {
+        padding: 0.38em 0.5em;
+        font-size: 0.96em;
+        line-height: 1.42;
+      }
+
+      /* Math support */
+      .ep-post .mjx-container {
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-width: 100%;
+      }
+
+      .ep-post .math-block {
+        margin: 1em 0;
+        overflow-x: auto;
+      }
+
+      @supports not (color: color-mix(in srgb, white 50%, black)) {
+        .ep-post h1,
+        .ep-post h2 {
+          border-bottom-color: rgba(128, 128, 128, 0.35);
+        }
+
+        .ep-post th,
+        .ep-post td {
+          border-color: rgba(128, 128, 128, 0.35);
+        }
+
+        .ep-post th {
+          background: rgba(128, 128, 128, 0.12) !important;
+        }
+
+        .ep-post tr:nth-child(even) td {
+          background: rgba(128, 128, 128, 0.06) !important;
+        }
+
+        .ep-post code,
+        .ep-post pre {
+          background: rgba(128, 128, 128, 0.12);
+          border-color: rgba(128, 128, 128, 0.25);
+        }
+
+        .ep-post .table-wrap {
+          border-color: rgba(128, 128, 128, 0.25);
+        }
+      }
+
+      /* Mobile: convert tables into readable cards instead of squeezed grids. */
+      @media (max-width: 720px) {
+        .ep-post {
+          font-size: 0.98rem;
+        }
+
+        .ep-post h1 {
+          font-size: 1.65rem;
+        }
+
+        .ep-post h2 {
+          font-size: 1.28rem;
+        }
+
+        .ep-post .table-wrap {
+          overflow-x: visible;
+          border: 0;
+          border-radius: 0;
+          margin: 1.1em 0;
+        }
+
+        .ep-post table,
+        .ep-post table.wide-table,
+        .ep-post table.extra-wide-table,
+        .ep-post table.long-table {
+          display: block;
+          width: 100%;
+          min-width: 0;
+          max-width: 100%;
+          font-size: 0.92em;
+          border: 0;
+        }
+
+        .ep-post thead {
+          display: none;
+        }
+
+        .ep-post tbody,
+        .ep-post tr,
+        .ep-post td {
+          display: block;
+          width: 100% !important;
+        }
+
+        .ep-post tr {
+          margin: 0 0 0.9em;
+          border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+          border-radius: 0.65rem;
+          overflow: hidden;
+          background: color-mix(
+            in srgb,
+            currentColor 3%,
+            transparent
+          ) !important;
+        }
+
+        .ep-post td {
+          border: 0;
+          border-bottom: 1px solid
+            color-mix(in srgb, currentColor 14%, transparent);
+          padding: 0.55em 0.7em;
+          line-height: 1.5;
+        }
+
+        .ep-post td:last-child {
+          border-bottom: 0;
+        }
+
+        .ep-post td::before {
+          content: attr(data-label);
+          display: block;
+          margin-bottom: 0.18em;
+          font-size: 0.78em;
+          line-height: 1.25;
+          font-weight: 700;
+          letter-spacing: 0.02em;
+          text-transform: uppercase;
+          color: color-mix(in srgb, currentColor 72%, transparent);
+        }
+      }
+
+
+      /* Phase 2 structural hierarchy */
+      .ep-post .ep-part-banner {
+        margin: 3.2em 0 1.1em;
+        padding: 0.9em 1em;
+        border-top: 2px solid color-mix(in srgb, currentColor 34%, transparent);
+        border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        background: color-mix(in srgb, currentColor 4%, transparent);
+      }
+      .ep-post .ep-part-banner .ep-part-kicker {
+        display: block;
+        font-size: 0.78em;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.72;
+        margin-bottom: 0.18em;
+      }
+      .ep-post .ep-part-banner .ep-part-title {
+        display: block;
+        margin: 0.08em 0 0.24em;
+        padding: 0;
+        border: 0;
+        font-size: 1.72rem;
+        line-height: 1.2;
+        font-weight: 750;
+      }
+      .ep-post h2.ep-source-section {
+        margin-top: 2.2em;
+        padding-top: 0.35em;
+        border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+      }
+      .ep-post .ep-toc {
+        margin: 0.8em 0 2.2em;
+      }
+      .ep-post .ep-toc-part {
+        margin: 1.15em 0;
+      }
+      .ep-post .ep-toc-part > p {
+        margin-bottom: 0.25em;
+        font-weight: 700;
+      }
+      .ep-post .ep-toc-part ul ul {
+        margin-top: 0.25em;
+        margin-bottom: 0.4em;
+      }
+
+
+      /* =========================================================
+         Phase 4: editorial presentation system
+         ========================================================= */
+      .ep-post .chapter-lead {
+        font-size: 1.04em;
+        line-height: 1.68;
+        margin: 0.9em 0 1.2em;
+      }
+
+      .ep-post .concept-callout,
+      .ep-post .formula-callout,
+      .ep-post .core-claim {
+        margin: 1.05em 0;
+        padding: 0.78em 0.95em;
+        border-left: 4px solid color-mix(in srgb, currentColor 34%, transparent);
+        background: color-mix(in srgb, currentColor 5%, transparent);
+        border-radius: 0.35rem;
+      }
+
+      .ep-post .formula-callout {
+        text-align: center;
+        font-weight: 650;
+        letter-spacing: 0.01em;
+      }
+
+      .ep-post ul.compact-grid,
+      .ep-post ul.question-grid {
+        list-style-position: outside;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.28em 1.6em;
+        margin: 0.8em 0 1.05em 1.25em;
+      }
+
+      .ep-post ul.compact-grid li,
+      .ep-post ul.question-grid li {
+        break-inside: avoid;
+        padding-right: 0.4em;
+      }
+
+      .ep-post .checkpoint-block,
+      .ep-post .learning-insight-block {
+        margin: 1.6em 0;
+        padding: 0.35em 1em 0.85em;
+        border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        border-radius: 0.7rem;
+        background: color-mix(in srgb, currentColor 3%, transparent);
+      }
+
+      .ep-post .checkpoint-block > h2,
+      .ep-post .checkpoint-block > h3,
+      .ep-post .learning-insight-block > h3 {
+        margin-top: 0.65em;
+      }
+
+      .ep-post table.comparison-table th:first-child,
+      .ep-post table.comparison-table td:first-child {
+        width: 32%;
+      }
+
+      .ep-post table.worksheet-table th:first-child,
+      .ep-post table.worksheet-table td:first-child {
+        width: 24%;
+      }
+
+      .ep-post table.glossary-table th:first-child,
+      .ep-post table.glossary-table td:first-child {
+        width: 18%;
+      }
+
+      .ep-post table.lens-table th:first-child,
+      .ep-post table.lens-table td:first-child {
+        width: 24%;
+      }
+
+      @media (max-width: 720px) {
+        .ep-post ul.compact-grid,
+        .ep-post ul.question-grid {
+          grid-template-columns: 1fr;
+          gap: 0.2em;
+        }
+
+        .ep-post .concept-callout,
+        .ep-post .formula-callout,
+        .ep-post .core-claim {
+          padding: 0.7em 0.8em;
+        }
+      }
+
+
+      /* =========================================================
+         Phase 6: section-level coherence and navigation
+         ========================================================= */
+      .ep-post .chapter-guide {
+        margin: 0.8em 0 1.25em;
+        padding: 0.72em 0.9em;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.55rem;
+        background: color-mix(in srgb, currentColor 2.5%, transparent);
+      }
+      .ep-post .chapter-guide p {
+        margin: 0.18em 0;
+      }
+      .ep-post .chapter-guide .chapter-path {
+        font-size: 0.94em;
+        opacity: 0.88;
+      }
+      .ep-post .chapter-transition {
+        margin: 1.45em 0 0.4em;
+        padding-top: 0.85em;
+        border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        font-style: italic;
+      }
+      .ep-post .ep-part-banner .ep-part-summary {
+        display: block;
+        margin-top: 0.42em;
+        max-width: 72rem;
+        font-size: 0.92em;
+        line-height: 1.5;
+        font-weight: 400;
+        opacity: 0.82;
+      }
+
+      .ep-post header.ep-part-banner {
+        clear: both;
+        position: relative;
+      }
+      .ep-post .checkpoint-block + header.ep-part-banner {
+        margin-top: 3.8em;
+      }
+</style>
+<script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [
+            ["\\(", "\\)"],
+          ],
+          displayMath: [
+            ["\\[", "\\]"],
+            ["$$", "$$"],
+          ],
+          processEscapes: true,
+        },
+        options: {
+          skipHtmlTags: [
+            "script",
+            "noscript",
+            "style",
+            "textarea",
+            "pre",
+            "code",
+          ],
+        },
+      };
+    </script>
+<script async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style id="ep-phase-6-styles">
+/* Phase 6: consistent navigation, contextual links, readable technical material. */
+.ep-post .ep-chapter-path { max-width:100%; margin:0 auto 1.45em; padding:.7em 0; border-bottom:1px solid color-mix(in srgb,currentColor 19%,transparent); }
+.ep-post .ep-chapter-path ul { display:flex; flex-wrap:wrap; gap:.28em 1.1em; list-style:none; padding:0; margin:.25em 0; font-size:.89em; }
+.ep-post .ep-chapter-path li { margin:0; }
+.ep-post .ep-related,.ep-post .ep-clarification { max-width:100%; margin:.4em auto 1.25em; font-size:.89em; line-height:1.55; }
+.ep-post .ep-clarification { border-left:2px solid color-mix(in srgb,currentColor 26%,transparent); padding-left:.75em; }
+.ep-post .ep-reference-index { margin:1.2em 0; padding:.65em .8em; border:1px solid color-mix(in srgb,currentColor 18%,transparent); border-radius:.45rem; }
+.ep-post .ep-reference-index summary { cursor:pointer; font-weight:650; }
+.ep-post .ep-reference-index .ep-reference-part { border-top:1px solid color-mix(in srgb,currentColor 15%,transparent); padding:.45em 0; }
+.ep-post .ep-reference-index li { font-size:.89em; }
+.ep-post .ep-synthesis { max-width:100%; margin:1.7em auto; }
+.ep-post .ep-synthesis li { margin:.45em 0; }
+.ep-post .ep-formal,.ep-post .ep-case .math-block { min-width:0; }
+.ep-post .math-block mjx-container[display="true"] { margin:.5em 0; }
+.ep-post .ep-structural-figure figcaption { opacity:1; color:color-mix(in srgb,currentColor 85%,transparent); }
+.ep-post .ep-augment-kicker { opacity:1; color:color-mix(in srgb,currentColor 82%,transparent); }
+.ep-post .ep-demo-note { opacity:1; color:color-mix(in srgb,currentColor 85%,transparent); }
+.ep-post :is(a,summary,button,input,select):focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+@media(max-width:720px) {
+  .ep-post table thead { display:table-header-group; position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .ep-post .ep-chapter-path ul { gap:.45em .9em; }
+  .ep-post .ep-chapter-path li { min-height:1.5em; }
+  .ep-post .ep-case-table td { overflow-wrap:anywhere; }
+}
+@media print {
+ .ep-post .ep-chapter-path,.ep-post .ep-reference-index,.ep-post .ep-case-nav,.ep-post .ep-figure-open,.ep-post .ep-demo-reset { display:none; }
+ .ep-post .ep-formal,.ep-post .ep-worked-example { break-inside:avoid; }
+ .ep-post a { text-decoration:none; }
+}
+</style><!-- FINAL TECHNICAL VERIFICATION
+All 51 SVGs parsed as XML and rendered with CairoSVG. All assets and internal anchor targets exist; no duplicate IDs or inline SVG/canvas drawings.
+Local Chromium in-memory test at viewport widths 1366, 390, and 360 pixels using MathJax 3.2.1 and its local font resources: 191 math expressions, 48 display equations, no detected typesetting errors; currency strings intact. All 51 images loaded. All five interactive controls and resets, collapsible reference index, light/dark theme toggle and page width checks passed. No JavaScript errors detected. The public CDN and direct navigation were not tested; normal use still requires access to the configured MathJax CDN. No local font or third-party library files are included.
+Case Python assertions executed, 15 trade-study scenario calculations checked, 1280 additional deterministic windows tested for conservation and nonnegative queues; 7.5% break-even and equal-mean/95th-percentile example checked. These checks do not validate the hypothetical model against operational data.
+-->
+<style id="ep-series-styles">
+.ep-post .ep-series-nav { margin: 1.4rem auto; max-width: var(--ep-prose, 76ch); padding: .6rem 0; border-block: 1px solid color-mix(in srgb,currentColor 20%,transparent); }
+.ep-post .ep-series-nav p { margin: .3em 0; }
+.ep-post .ep-series-nav ul { display:flex; justify-content:space-between; gap:.7rem 1.25rem; flex-wrap:wrap; list-style:none; padding:0; margin:.5em 0; }
+.ep-post .ep-series-nav li { margin:0; }
+.ep-post .ep-series-nav li:last-child:not(:first-child) { margin-left:auto; }
+.ep-post.ep-series-page > .ep-chapter { margin-top: 1.4rem; }
+.ep-post.ep-series-page .ep-part-title { border:0; }
+.ep-post .ep-series-part-link { margin:1.1em 0 .15em; font-weight:700; }
+.ep-post .ep-series-local-toc { margin:1em auto 1.8em; max-width:var(--ep-prose,76ch); }
+.ep-post .ep-series-local-toc summary { cursor:pointer; font-weight:650; }
+@media print { .ep-post .ep-series-nav {display:none;} .ep-post.ep-series-page > .ep-chapter {break-before:auto;} }
+</style></head>
+<!-- PHASES 1–2 CONTENT MAP / PRESERVATION AUDIT
+Original source: blog.html. Source blocks are zero-based direct article child indices in the original.
+Original table of contents (block 3) replaced with generated hierarchical navigation. Original ontology (block 15) regrouped; each item retains data-source-ontology (zero-based original index). All other original blocks have data-source-block and preserve their text, links and markup except heading levels, added IDs, and styling classes.
+Prologue: 0–2. Part I: 4–42 (ontology grouped). Part II: 43–132 (six reasoning groups).
+Part III: 133–285; 272–282 moved after 138–141; procedure 160–204 grouped in four phases; 205–263 separated into model selection and evidence groups.
+Part IV: 286–331; 326–328 moved before 291–325; 329–331 retained as synthesis.
+Part V: 332–362; 346–350 moved before 340–345 to group requirements and architecture.
+Part VI: 363–412; 378–381 separated as decision problem and moved before 374–377. Epilogue: 413–414.
+Added: title/subtitle, prologue heading, chapter framing, group headings, figure captions, reading roadmap, ontology roadmap, procedure roadmap, transitions, navigation. No new mathematical formalizations, substantive worked examples, or full visual augmentation (later phases).
+-->
+<body><!-- PHASES 6–7 EDITORIAL AND PRESERVATION AUDIT
+{
+  "source_blocks": 413,
+  "ontology_entries": 16,
+  "original_anchors": 51,
+  "formalizations": 34,
+  "math_blocks": 48,
+  "figures": 51,
+  "interactive_demos": 5,
+  "case_studies": 6,
+  "worked_examples": 10,
+  "prior_augmentation_blocks": 81
+}
+Source prose and link targets preserved; original table of contents replaced in phase 2, ontology regrouped. Phase 1–5 augmentation text preserved except for the reading-order correction to formalization labels 31 and 32. All 51 previous SVGs unchanged. Added chapter paths, reference index, notation context, related links, selected clarifications, conclusion synthesis, and accessible table semantics. Single-dollar inline math delimiters disabled to protect monetary examples. No inline drawing assets. --><style id="ep-augmentation-styles">
+.ep-post .ep-augmentation { margin: 1.4em 0 1.8em; }
+.ep-post .ep-formal,.ep-post .ep-demo { box-sizing:border-box; padding:1em 1.15em; margin:1.35em auto; max-width: 100%; border:1px solid color-mix(in srgb,currentColor 19%,transparent); border-radius:.6rem; background:color-mix(in srgb,currentColor 3%,transparent); }
+.ep-post .ep-augment-kicker { font-size:.76em; font-weight:700; letter-spacing:.075em; text-transform:uppercase; margin:0 0 .25em; opacity:.72; }
+.ep-post .ep-augment-title { font-size:1.12em; line-height:1.35; font-weight:700; margin:.2em 0 .55em; }
+.ep-post .ep-formal .math-block { margin:.75em 0; max-width:100%; padding:.35em 0; }
+.ep-post .ep-implication { margin-bottom:0; }
+.ep-post .ep-technical-figure { max-width:760px; }
+.ep-post .ep-demo-controls { display:grid; gap:.25em; margin:1em 0; }
+.ep-post .ep-demo-controls label { display:flex; justify-content:space-between; align-items:baseline; gap:.7em; font-size:.92em; font-weight:600; }
+.ep-post .ep-demo input[type=range] { width:100%; margin:.15em 0 .8em; accent-color:#527fa3; min-height:28px; }
+.ep-post .ep-demo output { font-variant-numeric:tabular-nums; font-weight:700; }
+.ep-post .ep-demo-results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55em; margin:1em 0; }
+.ep-post .ep-demo-results div { border:1px solid color-mix(in srgb,currentColor 15%,transparent); padding:.6em .7em; border-radius:.35rem; }
+.ep-post .ep-demo-results dt { font-size:.82em; opacity:.8; }
+.ep-post .ep-demo-results dd { margin:.25em 0 0; font-size:1.04em; font-weight:650; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+.ep-post .ep-demo button,.ep-post .ep-demo select { font:inherit; color:inherit; background:transparent; border:1px solid currentColor; border-radius:.35rem; padding:.45em .7em; min-height:44px; }
+.ep-post .ep-demo select { max-width:100%; width:100%; margin:.5em 0; }
+.ep-post .ep-demo select option { background:Canvas; color:CanvasText; }
+.ep-post .ep-demo button { cursor:pointer; }
+.ep-post .ep-demo :focus-visible { outline:3px solid #60a5fa; outline-offset:3px; }
+.ep-post .ep-demo-note { font-size:.86em; opacity:.84; margin:.8em 0 0; }
+@media(max-width:600px) { .ep-post .ep-formal,.ep-post .ep-demo { padding:.8em .75em; } .ep-post .ep-demo-results { grid-template-columns:1fr; } }
+
+.ep-post .ep-figure-open { display:inline-block; margin-left:.35em; font-weight:650; }
+.ep-post .ep-structural-figure > a { display:block; }
+.ep-post .ep-structural-figure > a:focus-visible { outline:3px solid #60a5fa; outline-offset:4px; }
+</style>
+<!-- CTA dark-mode toggle -->
+<style id="cta-theme-toggle-styles">
+  :root { color-scheme: light dark; }
+  .cta-theme-toggle-wrap {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-end;
+    width: min(100%, 980px);
+    margin: 0 auto;
+    padding: 0.75rem 1rem 0.25rem;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .cta-theme-toggle {
+    appearance: none;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 650;
+    line-height: 1;
+    padding: 0.6rem 0.85rem;
+  }
+  .cta-theme-toggle:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+  .cta-theme-toggle:focus-visible { outline: 3px solid #60a5fa; outline-offset: 3px; }
+  html[data-cta-theme="light"] { color-scheme: light; background: #ffffff; }
+  html[data-cta-theme="light"] body,
+  html[data-cta-theme="light"] .ep-post,
+  html[data-cta-theme="light"] article { background-color: #ffffff; color: #1f2937; }
+  html[data-cta-theme="dark"] { color-scheme: dark; background: #111827; }
+  html[data-cta-theme="dark"] body,
+  html[data-cta-theme="dark"] .ep-post,
+  html[data-cta-theme="dark"] article { background-color: #111827; color: #e5e7eb; }
+  html[data-cta-theme="dark"] a { color: #93c5fd; }
+  html[data-cta-theme="dark"] :where(table, th, td, pre, code, blockquote) {
+    border-color: #4b5563;
+  }
+  html[data-cta-theme="dark"] :where(th, td, pre, blockquote) { background-color: #1f2937; }
+  @media (max-width: 720px) {
+    .cta-theme-toggle-wrap { width: 100%; padding: 0.6rem 0.85rem 0.15rem; }
+    .cta-theme-toggle { min-height: 44px; }
+  }
+</style>
+<div class="cta-theme-toggle-wrap" data-cta-theme-toggle="">
+<button aria-label="Switch color theme" aria-pressed="false" class="cta-theme-toggle" type="button">Dark mode</button>
+</div>
+<script data-cta-theme-toggle-script="">
+  (() => {
+    const root = document.documentElement;
+    const key = "cta-color-theme";
+    let saved = null;
+    try { saved = localStorage.getItem(key); } catch (_) {}
+    const preferred = saved === "dark" || saved === "light"
+      ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    root.dataset.ctaTheme = preferred;
+
+    const updateButtons = () => {
+      const dark = root.dataset.ctaTheme === "dark";
+      document.querySelectorAll(".cta-theme-toggle").forEach((button) => {
+        button.textContent = dark ? "Light mode" : "Dark mode";
+        button.setAttribute("aria-pressed", String(dark));
+      });
+    };
+
+    document.querySelectorAll(".cta-theme-toggle").forEach((button) => {
+      button.addEventListener("click", () => {
+        const next = root.dataset.ctaTheme === "dark" ? "light" : "dark";
+        root.dataset.ctaTheme = next;
+        try { localStorage.setItem(key, next); } catch (_) {}
+        updateButtons();
+      });
+    });
+    updateButtons();
+  })();
+</script>
+<style id="ep-phase-1-2-styles">
+/* Phase 1–2: structural hierarchy and full-width reading layout. */
+.ep-post { --ep-prose: 100%; max-width: 980px; padding-bottom: 3rem; text-align: left; }
+.ep-post .ep-main-title { font-size: clamp(1.9rem, 4vw, 2.75rem); margin: 0.65em auto 0.2em; max-width: var(--ep-prose); border: 0; line-height: 1.12; letter-spacing: -.025em; }
+.ep-post .ep-subtitle { font-size: 1.08em; opacity: .78; margin: 0 auto 2em; max-width: var(--ep-prose); }
+.ep-post :is(.ep-chapter,.ep-group,.ep-subsection,.ep-prologue) > :is(p,ul,ol,blockquote,h2,h3,h4,h5) { max-width: var(--ep-prose); margin-left: auto; margin-right: auto; }
+.ep-post :is(.ep-chapter,.ep-group,.ep-subsection,.ep-prologue) > :is(ul,ol) { padding-left: 1.5rem; }
+.ep-post .ep-chapter { margin-top: 3.5rem; scroll-margin-top: 1rem; }
+.ep-post .ep-part-banner { margin: 0 auto 1.6em; padding: 1.2em 1.3em; border-radius: .25rem; }
+.ep-post .ep-part-banner .ep-part-title { font-size: clamp(1.55rem,3vw,2rem); margin: .15em 0 .3em; }
+.ep-post .ep-part-banner .ep-part-summary { margin: 0; }
+.ep-post .ep-group { margin: 2.2em 0 1.4em; }
+.ep-post .ep-group-heading { font-size: 1.25rem; border-bottom: 1px solid color-mix(in srgb,currentColor 22%,transparent); padding-bottom: .4em; margin-top: 1.8em; }
+.ep-post .ep-subsection { margin: 1.3em 0 1.75em; }
+.ep-post .ep-subsection > h4 { font-size: 1.08rem; margin-top: 1.5em; margin-bottom: .55em; }
+.ep-post .ep-subsection > h5 { font-size: 1rem; margin: 1.3em auto .5em; font-weight: 700; line-height: 1.35; }
+.ep-post .ep-ontology-heading { font-size: 1.08rem; margin-top: 1.5em; }
+.ep-post .ep-ontology-list > li { margin-bottom: .8em; }
+.ep-post .ep-structural-figure { margin: 1.65em auto; max-width: 760px; }
+.ep-post .ep-structural-figure img { display: block; width: 100%; height: auto; border-radius: .6rem; border: 1px solid color-mix(in srgb,currentColor 19%,transparent); }
+.ep-post .ep-structural-figure figcaption { font-size: .88em; opacity: .78; margin: .55em 0 0; line-height: 1.45; }
+.ep-post .ep-toc { max-width: 100%; margin: 2em auto 3em; }
+.ep-post .ep-toc-intro { font-size: .95em; }
+.ep-post .ep-toc-detail { border-top: 1px solid color-mix(in srgb,currentColor 18%,transparent); padding: .65em 0; }
+.ep-post .ep-toc-detail summary { cursor: pointer; font-weight: 650; line-height: 1.4; padding: .25em .1em; }
+.ep-post .ep-toc-detail > ul { margin: .4em 0 .8em 1.5em; }
+.ep-post .ep-toc-detail ul ul { margin-top: .3em; margin-bottom: .5em; }
+.ep-post .ep-toc-detail > p { margin: .45em 0 .6em 1.2em; font-size: .9em; }
+.ep-post .ep-back { text-align: right; font-size: .88em; margin-top: 1.8em; }
+.ep-post [id] { scroll-margin-top: 1.1rem; }
+.ep-post .ep-added-transition { margin-top: 2em; }
+.ep-post a:focus-visible,.ep-post summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (max-width:720px) { .ep-post .ep-part-banner { padding: .9em .8em; } .ep-post .ep-group-heading { font-size: 1.15rem; } .ep-post .ep-chapter { margin-top: 2.6rem; } .ep-post .ep-toc-detail ul { margin-left: 1.1em; } }
+@media print { .ep-post .ep-back,.cta-theme-toggle-wrap { display:none; } .ep-post .ep-chapter { break-before: page; } .ep-post figure { break-inside:avoid; } }
+</style><style id="ep-phase-5-styles">
+.ep-post .ep-case { margin: 2.5em auto 1.5em; padding: 1.1em 1.25em; border-top: 3px solid #527fa3; border-bottom: 1px solid color-mix(in srgb,currentColor 20%,transparent); background: color-mix(in srgb,currentColor 2.5%,transparent); border-radius:.4rem; }
+.ep-post .ep-case > :is(p,h3,h4,ul,ol,pre,.math-block), .ep-post .ep-worked-example { max-width:100%; margin-left:auto; margin-right:auto; }
+.ep-post .ep-case > h3 { margin-top:.2em; font-size:1.32em; line-height:1.3; }
+.ep-post .ep-case > h4 { margin-top:1.45em; }
+.ep-post .ep-case .ep-case-table { table-layout:auto; font-variant-numeric:tabular-nums; }
+.ep-post .ep-case .ep-case-table th:first-child,.ep-post .ep-case .ep-case-table td:first-child { width:auto; }
+.ep-post .ep-case .ep-case-table th,.ep-post .ep-case .ep-case-table td { hyphens:none; }
+.ep-post .ep-case .table-wrap:has(th:nth-child(7)) { overflow-x:auto; }
+@media(min-width:721px) { .ep-post .ep-case .ep-case-table:has(th:nth-child(7)) { min-width:850px; } }
+.ep-post .ep-case-insight { border-left:3px solid #527fa3; padding:.3em .8em; }
+.ep-post .ep-case-nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1em; font-size:.86em; border-top:1px solid color-mix(in srgb,currentColor 18%,transparent); padding-top:.85em; }
+.ep-post .ep-worked-example { box-sizing:border-box; border-left:3px solid #527fa3; margin:1.4em auto; padding:.7em .95em; background:color-mix(in srgb,currentColor 3%,transparent); }
+.ep-post .ep-worked-example h5 { font-size:1.06em; margin:.3em 0 .5em; }
+.ep-post .ep-worked-example > :last-child { margin-bottom:.25em; }
+.ep-post .ep-case-toc { margin-top:.65em; font-weight:650; }
+@media(max-width:720px) { .ep-post .ep-case { padding:.8em .6em; } .ep-post .ep-worked-example { padding:.65em .7em; } .ep-post .ep-case .ep-case-table { min-width:0; } .ep-post .ep-case .table-wrap:has(th:nth-child(7)) { overflow-x:visible; } }
+.ep-post .ep-case > :is(ul,ol) { max-width:none; margin-left:1.35em; margin-right:0; }
+</style><article class="ep-post ep-series-page"><nav aria-label="Blog series navigation" class="ep-series-nav"><p><a href="../blog.html#table-of-contents-title">← Series home &amp; table of contents</a></p><ul><li><a href="../part-2/part-2.html#systems-and-computational-thinking">← Part II — Systems and Computational Thinking</a></li><li><a href="../part-4/part-4.html#engineering-concepts">Part IV — Engineering concepts →</a></li></ul></nav><section aria-labelledby="modeling-and-analysis" class="ep-chapter"><header class="ep-part-banner"><span class="ep-part-kicker">Part III</span><h1 class="ep-part-title" data-source-block="133" id="modeling-and-analysis">
+ Modeling and Analysis
+</h1><p class="ep-part-summary">The practice of modeling and analysis — From a question to a defensible conclusion.</p></header><nav aria-label="Contents of this part" class="ep-series-local-toc"><details class="ep-toc-detail"><summary>On this page</summary><ul><li><a href="#modeling-and-analysis-are-different">Modeling and Analysis Are Different</a></li><li><a href="#the-fit-among-question-evidence-and-abstraction">The Fit Among Question, Evidence, and Abstraction</a></li><li><a href="#analysis-begins-with-a-question">Analysis Begins With a Question</a></li><li><a href="#a-general-procedure-for-systems-analysis">A General Procedure for Systems Analysis</a><ul><li><a href="#group-phase-1-problem-formulation">Phase 1 — Problem formulation</a><ul><li><a href="#step-frame-the-problem">Frame the Problem</a></li><li><a href="#step-define-the-system-and-its-boundary">Define the System and Its Boundary</a></li><li><a href="#step-identify-relevant-structure-and-behavior">Identify Relevant Structure and Behavior</a></li><li><a href="#step-define-the-required-output">Define the Required Output</a></li></ul></li><li><a href="#group-phase-2-investigation-design">Phase 2 — Investigation design</a><ul><li><a href="#step-examine-the-available-evidence">Examine the Available Evidence</a></li><li><a href="#step-choose-a-representation-or-model">Choose a Representation or Model</a></li></ul></li><li><a href="#group-phase-3-analytical-execution">Phase 3 — Analytical execution</a><ul><li><a href="#step-perform-the-analysis">Perform the Analysis</a></li><li><a href="#step-challenge-the-model-and-conclusions">Challenge the Model and Conclusions</a></li></ul></li><li><a href="#group-phase-4-assurance-and-communication">Phase 4 — Assurance and communication</a><ul><li><a href="#step-validate-the-findings">Validate the Findings</a></li><li><a href="#step-communicate-conclusions-and-uncertainty">Communicate Conclusions and Uncertainty</a></li></ul></li></ul></li><li><a href="#group-model-selection-and-methodological-fit">Model selection and methodological fit</a><ul><li><a href="#step-the-question-guides-the-method">The Question Guides the Method</a></li><li><a href="#step-model-classes">Model Classes</a></li><li><a href="#step-model-fidelity">Model Fidelity</a></li></ul></li><li><a href="#group-evidence-measurement-and-uncertainty">Evidence, measurement, and uncertainty</a><ul><li><a href="#step-data-availability-and-observability">Data Availability and Observability</a></li><li><a href="#step-measurement-quality">Measurement Quality</a></li><li><a href="#step-assumptions-sensitivity-and-uncertainty">Assumptions, Sensitivity, and Uncertainty</a></li></ul></li><li><a href="#validation-is-relative-to-use">Validation Is Relative to Use</a></li><li><a href="#guiding-principles">Guiding Principles</a></li><li class="ep-case-toc"><a href="#case-study-3">Case study 3: From a complaint to a defensible capacity model</a></li></ul></details></nav><nav aria-label="Part 3 reading path" class="ep-chapter-path"><p class="ep-augment-kicker">In this part</p><ul><li><a href="#modeling-and-analysis-are-different">Model versus analysis</a></li><li><a href="#the-fit-among-question-evidence-and-abstraction">Analytical fit</a></li><li><a href="#a-general-procedure-for-systems-analysis">Procedure</a></li><li><a href="#group-model-selection-and-methodological-fit">Model choice</a></li><li><a href="#group-evidence-measurement-and-uncertainty">Evidence and uncertainty</a></li><li><a href="#validation-is-relative-to-use">Validation</a></li><li><a href="#case-study-3">Apply the concepts</a></li></ul></nav><p data-source-block="134">
+ Systems and computational thinking help analysts organize complexity. They provide ways to move between parts and wholes, decompose and reintegrate problems, choose useful abstractions, translate informal situations into explicit representations, describe procedures, trace dependencies, reason about feedback, anticipate side effects, examine failure paths, and account for human behavior.
+</p><p data-source-block="135">
+ These capabilities help the analyst identify what may matter and express the problem in a form that can be investigated. But organizing and representing a problem is only the beginning. A representation does not by itself explain why a process is failing, determine where a bottleneck lies, show how a proposed change will affect the wider system, or establish which design best satisfies the relevant objectives.
+</p><p data-source-block="136">
+ To answer questions like these, the analyst must connect the representation to evidence, select an appropriate method, examine assumptions, compare alternatives, and test whether the resulting conclusions hold. This broader activity is analysis.
+</p><p data-source-block="137">
+ Modeling often plays an important role in that work. A model can clarify structure, make relationships explicit, support calculation, or allow alternative scenarios to be explored. But modeling and analysis are not the same. Modeling produces or refines a purposeful representation of the system. Analysis uses representations, evidence, and reasoning to answer a question or support a decision.
+</p><section aria-labelledby="modeling-and-analysis-are-different" class="ep-subsection"><h3 data-source-block="138" id="modeling-and-analysis-are-different">
+ Modeling and Analysis Are Different
+</h3><p data-source-block="139">
+ A model is a purposeful representation of a system or some aspect of it. A model may represent structure, process, information, state, causality, performance, risk, cost, or interaction. It may be qualitative or quantitative, static or dynamic, conceptual or executable. A diagram, process map, decision table, statistical equation, simulation, and physical prototype are all models in this broad sense. Modeling is the activity of constructing, selecting, refining, or interpreting such a representation.
+</p><p data-source-block="140">
+ Analysis is the broader process of using evidence, reasoning, representations, and appropriate methods to answer a question or support a decision. Modeling may be central to an analysis, but not every analysis requires a formal model. Interviews may expose conflicting interpretations of a requirement. Direct observation may reveal that a process differs from its documented form. Logs may identify a failing interface. A controlled experiment may demonstrate the effect of a change more directly than an elaborate theoretical representation.
+</p><p data-source-block="141">
+ Likewise, constructing a model does not guarantee that useful analysis has occurred. A model can be detailed, internally consistent, and mathematically sophisticated while still being irrelevant to the question or unsupported by evidence. Modeling is therefore one of the analyst’s tools. Analysis is the larger activity of producing conclusions that are justified and useful.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: A model is not an inference" class="ep-formal" id="formalization-14"><p class="ep-augment-kicker">Formalization 14</p><p class="ep-augment-title">A model is not an inference</p><p>A representation can be written as a mapping from specified conditions to modeled outcomes; analysis adds an operation that uses it to answer a question.</p><div class="math-block">\[\hat y=M(u;\theta),\qquad r=\mathcal A_Q(M,D)\]</div><p>\(M\) is a model, \(u\) the conditions, \(\theta\) the parameters, \(D\) the evidence, \(Q\) the question, and \(r\) the analytical result. \(\mathcal A_Q\) could mean simulation, inference, comparison, or another procedure appropriate to the question.</p><p class="ep-implication"><strong>Analytical implication.</strong> The model’s existence does not establish that the analytical operation is justified, that the data support it, or that its output answers the question.</p></aside></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-20"><a aria-label="Open full-size SVG: Modeling is not the same as analysis. A model is a representation; analysis uses it and evidence to address a specified question. The output is not automatically a defensible claim." href="../img/22-model-vs-analysis.svg" rel="noopener" target="_blank"><img alt="Modeling is not the same as analysis. A model is a representation; analysis uses it and evidence to address a specified question. The output is not automatically a defensible claim." decoding="async" height="215" loading="lazy" src="../img/22-model-vs-analysis.svg" width="760"/></a><figcaption>Figure 20. A model is a representation; analysis uses it and evidence to address a specified question. The output is not automatically a defensible claim. <a aria-label="Open full-size SVG: Figure 20" class="ep-figure-open" href="../img/22-model-vs-analysis.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div></section><section aria-labelledby="the-fit-among-question-evidence-and-abstraction" class="ep-subsection"><h3 data-source-block="272" id="the-fit-among-question-evidence-and-abstraction">
+ The Fit Among Question, Evidence, and Abstraction
+</h3><p data-source-block="273">
+ Good systems analysis requires alignment between what the analyst is trying to determine, what can actually be learned from the available evidence, and how the system is represented. These three considerations cannot be handled independently.
+</p><p data-source-block="274">
+ The question establishes the purpose of the analysis. It determines what kind of claim is needed and which aspects of the system could matter. The evidence constrains how confidently that claim can be made. The abstraction connects the two by preserving the system features needed to answer the question while omitting details that do not contribute to the result.
+</p><p data-source-block="275">
+ Problems arise when these elements do not align. An analyst may construct a detailed model even though the available data cannot support its parameters. A broad system-wide metric may be used to answer a question about individual components or rare cases. A static snapshot may be used to explain behavior that depends on feedback and change over time. An observed association may be treated as evidence of causation even though several explanations remain possible.
+</p><p data-source-block="276">
+ These are not merely technical mistakes. They are mismatches between the claim being made and the evidence and representation used to support it.
+</p><p data-source-block="277">
+ Suppose the question concerns tail latency, but the only available measurement is average response time. The problem is not that the average was calculated incorrectly. It is that the evidence does not preserve the feature the question is about. Similarly, a component-level diagnosis cannot be justified from system-wide measurements alone unless additional assumptions or evidence connect the two. A more elaborate model does not solve this problem; it may only conceal the gap behind additional complexity.
+</p><p data-source-block="278">
+ The analyst must therefore work backward from the claim that needs to be supported. What exactly must be concluded? Which system features could change that conclusion? What observations would distinguish among the relevant possibilities? What level of abstraction preserves those features without introducing unsupported detail? Only after answering those questions does it make sense to select a method.
+</p><p data-source-block="279">
+ The reasoning can be expressed as:
+</p><blockquote data-source-block="280">
+<p>
+  question or decision
+→ claim to be supported
+→ relevant system features
+→ required and available evidence
+→ defensible abstraction
+→ analytical method
+→ validation
+ </p>
+</blockquote><p data-source-block="281">
+ This sequence is not always perfectly linear. Evidence may force the question to be narrowed. Early analysis may reveal that the boundary is wrong or that an important mechanism has been omitted. Validation may expose the need for a different abstraction. Systems analysis is therefore iterative, but the underlying discipline remains the same: the strength and specificity of the conclusion must be matched to the representation and evidence supporting it.
+</p><p data-source-block="282">
+ The analyst does not begin by constructing the most detailed possible model. The analyst begins by determining what must be learned and then builds only the analytical structure needed to learn it credibly.
+</p><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-21"><a aria-label="Open full-size SVG: Question, evidence and abstraction. The question defines the claim, evidence constrains what can be established, and abstraction preserves the relevant distinctions. All three must align." href="../img/21-question-evidence-abstraction.svg" rel="noopener" target="_blank"><img alt="Question, evidence and abstraction. The question defines the claim, evidence constrains what can be established, and abstraction preserves the relevant distinctions. All three must align." decoding="async" height="330" loading="lazy" src="../img/21-question-evidence-abstraction.svg" width="760"/></a><figcaption>Figure 21. The question defines the claim, evidence constrains what can be established, and abstraction preserves the relevant distinctions. All three must align. <a aria-label="Open full-size SVG: Figure 21" class="ep-figure-open" href="../img/21-question-evidence-abstraction.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div></section><section aria-labelledby="analysis-begins-with-a-question" class="ep-subsection"><h3 data-source-block="142" id="analysis-begins-with-a-question">
+ Analysis Begins With a Question
+</h3><p data-source-block="143">
+ The analyst should not begin by choosing a familiar method and forcing the problem into it. Analysis begins with a question, and the quality of that question often determines the quality of the conclusion.
+</p><p data-source-block="144">
+ Asking good questions is therefore not a preliminary formality. It is one of the analyst’s most important capabilities.
+</p><p data-source-block="145">
+ A question determines what evidence is sought, which parts of the system are examined, what distinctions are preserved, and what kind of conclusion can be produced. Even a technically rigorous analysis can be misleading if it answers the wrong question. The calculations may be correct, the model may be internally consistent, and the evidence may be accurately interpreted, yet the result may still fail to address the actual problem.
+</p><p data-source-block="146">
+ Suppose an organization asks, “Why are employees not following the process?” That wording already assumes that noncompliance is the central problem. A better inquiry might ask whether the documented process reflects how the work can realistically be performed, whether responsibilities are clear, whether the required information is available, or whether employees are compensating for defects elsewhere in the system. Reframing the question changes the range of explanations that can be considered.
+</p><p data-source-block="147">
+ Similarly, “How can we make this component faster?” may be the wrong question if the component is not limiting system performance. “How can we reduce customer wait time?” may reveal that the relevant issue is not processing speed but rework, prioritization, staffing, handoffs, or incomplete information. “Which technology should we buy?” may need to be reframed as “What capability is missing, and what combination of process, organizational, and technical changes would provide it?”
+</p><p data-source-block="148">
+ Good analysts do not simply accept the first formulation of a problem. They examine the assumptions embedded in it.
+</p><p data-source-block="149">
+ They ask whether the question:
+</p><ul data-source-block="150">
+<li>
+  describes the observable problem without prematurely assuming its cause;
+ </li>
+<li>
+  focuses on an outcome that actually matters;
+ </li>
+<li>
+  includes the relevant stakeholders and system boundary;
+ </li>
+<li>
+  distinguishes symptoms from underlying mechanisms;
+ </li>
+<li>
+  can be answered using evidence that can realistically be obtained;
+ </li>
+<li>
+  is specific enough to guide analysis without being so narrow that it excludes plausible explanations.
+ </li>
+</ul><p data-source-block="151">
+ Reframing is especially valuable when the original question is vague, solution-led, politically shaped, or expressed through a local perspective. A stakeholder may present a preferred solution as the problem itself: “We need a new dashboard,” “We need more staff,” or “We need to automate this process.” The analyst must uncover the need behind the proposed solution. The underlying question may concern visibility, delayed decisions, workload imbalance, inconsistent information, or unclear responsibility.
+</p><p data-source-block="152">
+ Questions also differ in what they ask the analysis to produce. A descriptive question asks what is happening. An explanatory question asks why it is happening. A diagnostic question asks what is causing a particular problem. A predictive question asks what is likely to happen. An evaluative question asks how well the system is performing. A design question asks what the system should do. A decision question asks which action should be taken.
+</p><p data-source-block="153">
+ These are related but not interchangeable. Evidence that shows a pattern exists may not explain its cause. A model that predicts an outcome accurately may not identify an effective intervention. An evaluation may establish that performance is inadequate without showing how the system should be redesigned.
+</p><p data-source-block="154">
+ Different questions also require different system features to remain visible. A question about organizational responsibility requires information about authority, roles, incentives, and handoffs. A performance question may require workload, latency, capacity, and resource measurements. A safety question may require hazards, failure paths, safeguards, and recovery mechanisms. A user-experience question may depend on behaviors and perceptions that technical logs do not capture.
+</p><p data-source-block="155">
+ The question also determines the required strength of the answer. A rough estimate may be sufficient for exploratory planning. A safety-critical decision may require conservative assumptions, formal evidence, and explicit margins. A preliminary diagnosis may tolerate uncertainty that would be unacceptable in a regulatory, contractual, or high-cost decision.
+</p><p data-source-block="156">
+ The analyst must therefore understand not only what has been asked, but why it is being asked, who will use the answer, what decision it will support, and what consequences follow if the conclusion is wrong.
+</p><p data-source-block="157">
+ Sometimes the most valuable contribution an analyst makes is not answering the original question. It is replacing it with a better one.
+</p><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-22"><a aria-label="Open full-size SVG: Questions determine the work. A method is selected after the desired claim, relevant evidence, and necessary distinctions are established. The sequence is iterative, not a rigid recipe." href="../img/23-question-to-method.svg" rel="noopener" target="_blank"><img alt="Questions determine the work. A method is selected after the desired claim, relevant evidence, and necessary distinctions are established. The sequence is iterative, not a rigid recipe." decoding="async" height="416" loading="lazy" src="../img/23-question-to-method.svg" width="760"/></a><figcaption>Figure 22. A method is selected after the desired claim, relevant evidence, and necessary distinctions are established. The sequence is iterative, not a rigid recipe. <a aria-label="Open full-size SVG: Figure 22" class="ep-figure-open" href="../img/23-question-to-method.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div></section><section aria-labelledby="a-general-procedure-for-systems-analysis" class="ep-subsection"><h3 data-source-block="158" id="a-general-procedure-for-systems-analysis">
+ A General Procedure for Systems Analysis
+</h3><p data-source-block="159">
+ The specific methods used by systems analysts vary greatly. A software systems analyst, operations researcher, business analyst, systems engineer, reliability analyst, policy analyst, and organizational analyst may use very different tools. Their work nevertheless follows a common reasoning pattern.
+</p><figure class="ep-structural-figure" id="ep-figure-23"><a aria-label="Open full-size SVG: Four phases of the ten-stage procedure: problem formulation (steps 1–4), investigation design (5–6), analytical execution (7–8), assurance and communication (9–10). Iteration may return to earlier phases." href="../img/03-analysis-procedure.svg" rel="noopener" target="_blank"><img alt="Four phases of the ten-stage procedure: problem formulation (steps 1–4), investigation design (5–6), analytical execution (7–8), assurance and communication (9–10). Iteration may return to earlier phases." decoding="async" height="644" loading="lazy" src="../img/03-analysis-procedure.svg" width="640"/></a><figcaption>Figure 23. A grouping of the ten existing analytical stages. The procedure remains iterative. <a aria-label="Open full-size SVG: Figure 23" class="ep-figure-open" href="../img/03-analysis-procedure.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure><section aria-labelledby="group-phase-1-problem-formulation" class="ep-group"><h4 class="ep-group-heading" id="group-phase-1-problem-formulation">Phase 1 — Problem formulation</h4><section aria-labelledby="step-frame-the-problem" class="ep-subsection"><h5 data-source-block="160" id="step-frame-the-problem">
+ Frame the Problem
+</h5><p data-source-block="161">
+ The first task is to clarify what needs to be explained, predicted, evaluated, designed, or decided. Questions such as “Why is the system slow?” or “How can this process be improved?” are usually too broad. Slow for whom, under what conditions, and according to which measure? Does improvement mean lower cost, faster completion, fewer errors, greater safety, better user experience, or some combination?
+</p><p data-source-block="162">
+ The analyst identifies the practical decision, the stakeholders involved, the outcomes that matter, the relevant time horizon, and the required level of confidence. This framing may reveal that the original question contains several distinct questions. A request to “improve the ordering system” may involve process design, software usability, inventory accuracy, supplier coordination, and customer communication. Treating them as one undifferentiated problem makes analysis difficult. A useful framing defines the scope without assuming the answer.
+</p></section><section aria-labelledby="step-define-the-system-and-its-boundary" class="ep-subsection"><h5 data-source-block="163" id="step-define-the-system-and-its-boundary">
+ Define the System and Its Boundary
+</h5><p data-source-block="164">
+ The analyst next decides what system is relevant to the question. This requires identifying what is inside the analysis, what is outside it, and which external conditions must still be represented. The boundary may include components, stakeholders, processes, locations, time periods, and dependencies.
+</p><p data-source-block="165">
+ A boundary that is too narrow may exclude the actual cause. A boundary that is too broad may make the analysis unmanageable. Suppose a service is experiencing long response times. A narrow analysis of the application code may miss database contention, network delays, upstream request patterns, or retries from clients. A broad analysis of the entire enterprise may include many factors that have no practical effect on the problem.
+</p><p data-source-block="166">
+ The appropriate boundary includes the mechanisms that can materially affect the answer while excluding detail that does not. The boundary may change as evidence is collected. Discovering an external dependency or a downstream consequence may require expanding the system. Finding that a suspected component has no meaningful effect may justify narrowing it.
+</p></section><section aria-labelledby="step-identify-relevant-structure-and-behavior" class="ep-subsection"><h5 data-source-block="167" id="step-identify-relevant-structure-and-behavior">
+ Identify Relevant Structure and Behavior
+</h5><p data-source-block="168">
+ Once the boundary is defined, the analyst identifies the parts of the system that could influence the outcome. This may include components, processes, actors, states, interfaces, information flows, resources, constraints, incentives, feedback loops, and failure paths. The purpose is not to document everything. It is to identify plausible mechanisms.
+</p><p data-source-block="169">
+ If the question concerns delay, relevant mechanisms may include workload, capacity, prioritization, rework, handoffs, and waiting. If the question concerns inconsistent decisions, relevant mechanisms may include ambiguous rules, missing information, local discretion, training, or conflicting objectives. If the question concerns reliability, relevant mechanisms may include shared dependencies, recovery procedures, correlated failures, and hidden state.
+</p><p data-source-block="170">
+ This stage connects systems thinking to analysis. The analyst uses an understanding of the whole to decide what must be preserved in the investigation.
+</p></section><section aria-labelledby="step-define-the-required-output" class="ep-subsection"><h5 data-source-block="171" id="step-define-the-required-output">
+ Define the Required Output
+</h5><p data-source-block="172">
+ The analyst must also specify what the analysis is expected to produce. A diagnosis is different from a forecast. A recommendation is different from an explanation. A rough capacity range is different from a formal performance guarantee. A measurement plan is different from a redesign.
+</p><p data-source-block="173">
+ The output might be a comparison of alternatives, a set of requirements, a risk estimate, a performance measure, a process change, a model of current behavior, or a statement that the available evidence cannot support the requested conclusion.
+</p><p data-source-block="174">
+ The criteria for evaluating that output must also be made explicit. Cost, speed, reliability, safety, usability, compliance, fairness, maintainability, and flexibility may all matter.
+</p><p data-source-block="175">
+ These criteria can conflict. A more reliable design may cost more. A faster process may reduce opportunities for review. A standardized procedure may improve consistency while reducing flexibility. Analysis should expose these tradeoffs rather than hide them behind a single measure.
+</p></section></section><section aria-labelledby="group-phase-2-investigation-design" class="ep-group"><h4 class="ep-group-heading" id="group-phase-2-investigation-design">Phase 2 — Investigation design</h4><section aria-labelledby="step-examine-the-available-evidence" class="ep-subsection"><h5 data-source-block="176" id="step-examine-the-available-evidence">
+ Examine the Available Evidence
+</h5><p data-source-block="177">
+ The question determines what the analyst would like to know. The evidence determines what can actually be concluded. Evidence may come from measurements, system logs, traces, documents, interviews, observations, experiments, historical records, benchmarks, prototypes, or expert judgment. Different forms of evidence answer different kinds of questions.
+</p><p data-source-block="178">
+ System metrics may show when a problem occurs but not why. Interviews may reveal hidden work practices but may not establish how often they occur. Historical records may describe past behavior while failing to represent current conditions. Controlled experiments may support causal conclusions but may be expensive or difficult to conduct.
+</p><p data-source-block="179">
+ The analyst must assess not merely how much information exists, but what that information can support. Is the evidence relevant to the question? Does it cover the important parts of the system? Is it representative of normal and abnormal conditions? Are definitions consistent? Are measurements timely? Could collection methods introduce bias?
+</p><p data-source-block="180">
+ A large amount of weakly related data may be less useful than a small amount of carefully targeted evidence.
+</p></section><section aria-labelledby="step-choose-a-representation-or-model" class="ep-subsection"><h5 data-source-block="181" id="step-choose-a-representation-or-model">
+ Choose a Representation or Model
+</h5><p data-source-block="182">
+ Once the question, boundary, mechanisms, outputs, and evidence are understood, the analyst can choose an appropriate representation. The model should preserve the features needed to answer the question while omitting detail that does not contribute to the decision.
+</p><p data-source-block="183">
+ A process map may be sufficient to expose a duplicated approval or responsibility gap. A state model may be needed to examine illegal transitions or recovery behavior. A statistical model may be appropriate for estimating relationships in historical data. A simulation may be useful when many interacting processes make direct calculation impractical. A prototype may be the clearest way to test whether a proposed interaction works for users.
+</p><p data-source-block="184">
+ Model selection is therefore not a search for the most sophisticated technique. It is a choice about what must remain visible. A representation can be formally correct and still be unsuitable. An organization chart may describe authority while saying little about actual workflow. An average response time may summarize performance while hiding unacceptable delays for a subset of users. A detailed simulation may appear realistic while relying on assumptions that cannot be validated. The analyst must choose a model that fits both the question and the evidence.
+</p></section></section><section aria-labelledby="group-phase-3-analytical-execution" class="ep-group"><h4 class="ep-group-heading" id="group-phase-3-analytical-execution">Phase 3 — Analytical execution</h4><section aria-labelledby="step-perform-the-analysis" class="ep-subsection"><h5 data-source-block="185" id="step-perform-the-analysis">
+ Perform the Analysis
+</h5><p data-source-block="186">
+ The analysis itself may involve comparison, measurement, calculation, experimentation, tracing, simulation, optimization, interpretation, or qualitative reasoning.
+</p><p data-source-block="187">
+ An analyst might compare the current and proposed process, trace a failure across interfaces, estimate demand under several scenarios, test whether requirements are satisfied, examine how outcomes vary across stakeholder groups, or calculate whether available capacity can meet expected load.
+</p><p data-source-block="188">
+ There is no universal technique that defines systems analysis.
+</p><p data-source-block="189">
+ What unifies these activities is the relationship between question, representation, evidence, and conclusion. The analyst applies a method because it can produce the kind of claim needed, not because the method is familiar or prestigious.
+</p><p data-source-block="190">
+ The output should be proportional to the strength of the method and evidence. An exploratory pattern should not be presented as a proven mechanism. A simulation result should not be described as a guarantee. A stakeholder belief should not be treated as a measured frequency.
+</p></section><section aria-labelledby="step-challenge-the-model-and-conclusions" class="ep-subsection"><h5 data-source-block="191" id="step-challenge-the-model-and-conclusions">
+ Challenge the Model and Conclusions
+</h5><p data-source-block="192">
+ Every analysis depends on assumptions. Some are stated explicitly. Others remain hidden unless the analyst deliberately searches for them.
+</p><p data-source-block="193">
+ What conditions are being treated as stable? Which dependencies are assumed to remain available? Are stakeholder behaviors expected to remain unchanged? Is the observed workload representative? Are events assumed to be independent when they may be related? The analyst examines which assumptions drive the conclusion and what happens when they change.
+</p><p data-source-block="194">
+ Alternative explanations should also be considered. A performance decline attributed to increased demand may instead involve a change in request composition, data volume, cache behavior, or an external service. A process failure attributed to employee noncompliance may reflect conflicting objectives, inadequate tools, or an unrealistic procedure.
+</p><p data-source-block="195">
+ A strong analysis does not merely produce one explanation. It asks whether the evidence distinguishes that explanation from plausible alternatives.
+</p></section></section><section aria-labelledby="group-phase-4-assurance-and-communication" class="ep-group"><h4 class="ep-group-heading" id="group-phase-4-assurance-and-communication">Phase 4 — Assurance and communication</h4><section aria-labelledby="step-validate-the-findings" class="ep-subsection"><h5 data-source-block="196" id="step-validate-the-findings">
+ Validate the Findings
+</h5><p data-source-block="197">
+ Validation asks whether the representation and conclusions are adequate for their intended use. This may involve comparing predictions with observed outcomes, reviewing the model with subject-matter experts, testing known cases, conducting controlled experiments, piloting a proposed change, or comparing several forms of evidence.
+</p><p data-source-block="198">
+ A process model can be reviewed by the people who perform the work. A performance model can be compared against measured results. A prototype can be tested with users. A simulation can be checked against historical behavior or simpler analytical results.
+</p><p data-source-block="199">
+ Validation is always purpose-specific. A model may be suitable for explaining responsibilities while being too coarse for estimating cycle time. A statistical model may predict common events while being unreliable for rare failures. A prototype may validate a user interaction while providing no evidence about production-scale reliability.
+</p><p data-source-block="200">
+ No model is simply valid or invalid in the abstract. It is adequate or inadequate for a particular use.
+</p></section><section aria-labelledby="step-communicate-conclusions-and-uncertainty" class="ep-subsection"><h5 data-source-block="201" id="step-communicate-conclusions-and-uncertainty">
+ Communicate Conclusions and Uncertainty
+</h5><p data-source-block="202">
+ Analysis is incomplete until its results can be understood and used. The analyst should communicate the question, system boundary, evidence, assumptions, method, conclusions, limitations, and implications. The audience should be able to understand not only what the analyst believes, but why the conclusion is justified and how strongly it should be trusted.
+</p><p data-source-block="203">
+ Uncertainty should not be hidden.Some conclusions are well supported. Others depend on assumptions or incomplete evidence. Several explanations may remain plausible. A recommendation may be robust under many scenarios or sensible only if a particular forecast proves accurate.
+</p><p data-source-block="204">
+ Communicating these distinctions allows decision-makers to match action to confidence. The analyst should also identify what additional evidence would most improve the analysis. In some cases, the most useful recommendation is not a system change but a better measurement, experiment, or instrumentation plan.
+</p></section></section></section><section aria-labelledby="group-model-selection-and-methodological-fit" class="ep-group"><h3 class="ep-group-heading" id="group-model-selection-and-methodological-fit">Model selection and methodological fit</h3><section aria-labelledby="step-the-question-guides-the-method" class="ep-subsection"><h4 data-source-block="205" id="step-the-question-guides-the-method">
+ The Question Guides the Method
+</h4><p data-source-block="206">
+ A useful principle is that the question determines which information must be preserved.
+</p><p data-source-block="207">
+ A scaling question must preserve how behavior changes with size or demand. A bottleneck question must preserve resource use, flow, and dependency. A feedback question must preserve time and causal influence. A failure question must preserve abnormal states, dependencies, and recovery paths. A stakeholder question must preserve perspectives, authority, incentives, and consequences. This is the link between systems questions and systems methods. The question identifies which features of the system are essential, and the model is chosen to keep those features visible.
+</p><p data-source-block="208">
+ The question does not determine everything by itself, however. The approach is jointly constrained by the structure of the system, the available evidence, the required confidence, the consequences of error, the available time, and the methods that can reasonably be applied.
+</p><p data-source-block="209">
+ An ideal model may require data that do not exist. A causal question may not be answerable from passive observations alone. A request for a precise forecast may exceed the quality of the available measurements. A detailed model may require parameters that cannot be estimated.
+</p><p data-source-block="210">
+ A disciplined analyst recognizes these limits rather than filling them with unsupported assumptions.
+</p></section><section aria-labelledby="step-model-classes" class="ep-subsection"><h4 data-source-block="211" id="step-model-classes">
+ Model Classes
+</h4><p data-source-block="212">
+ Model classes are often specific to domains and questions. A business systems analyst, control engineer, software architect, operations researcher, reliability analyst, and policy analyst may rely on very different representations.
+</p><p data-source-block="213">
+ The following categories illustrate the range without attempting to define a universal toolkit.
+</p><div class="table-wrap" data-source-block="214">
+<table class="three-col" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">
+     Model class
+    </th>
+<th role="columnheader" scope="col">
+     What it represents
+    </th>
+<th role="columnheader" scope="col">
+     Typical examples
+    </th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Model class" role="cell">
+     Structural
+    </td>
+<td data-label="What it represents" role="cell">
+     Components, organization, connectivity, dependencies
+    </td>
+<td data-label="Typical examples" role="cell">
+     Architecture diagrams, organizational models, dependency maps
+    </td>
+</tr>
+<tr role="row">
+<td data-label="Model class" role="cell">
+     Process and behavioral
+    </td>
+<td data-label="What it represents" role="cell">
+     Activities, decisions, events, sequences, states
+    </td>
+<td data-label="Typical examples" role="cell">
+     Workflows, process models, state diagrams, decision tables
+    </td>
+</tr>
+<tr role="row">
+<td data-label="Model class" role="cell">
+     Informational
+    </td>
+<td data-label="What it represents" role="cell">
+     Data, meaning, ownership, classification, movement
+    </td>
+<td data-label="Typical examples" role="cell">
+     Data models, schemas, ontologies, information-flow models
+    </td>
+</tr>
+<tr role="row">
+<td data-label="Model class" role="cell">
+     Causal and dynamic
+    </td>
+<td data-label="What it represents" role="cell">
+     Influence, feedback, accumulation, change over time
+    </td>
+<td data-label="Typical examples" role="cell">
+     Causal-loop diagrams, stock-and-flow models, control models
+    </td>
+</tr>
+<tr role="row">
+<td data-label="Model class" role="cell">
+     Quantitative
+    </td>
+<td data-label="What it represents" role="cell">
+     Measurable relationships, cost, performance, risk, reliability
+    </td>
+<td data-label="Typical examples" role="cell">
+     Statistical, financial, capacity, queueing, and reliability models
+    </td>
+</tr>
+<tr role="row">
+<td data-label="Model class" role="cell">
+     Decision and optimization
+    </td>
+<td data-label="What it represents" role="cell">
+     Choices, constraints, objectives, tradeoffs
+    </td>
+<td data-label="Typical examples" role="cell">
+     Scheduling, allocation, routing, and optimization models
+    </td>
+</tr>
+<tr role="row">
+<td data-label="Model class" role="cell">
+     Executable and experimental
+    </td>
+<td data-label="What it represents" role="cell">
+     Behavior explored by running an approximation
+    </td>
+<td data-label="Typical examples" role="cell">
+     Simulation, prototypes, digital twins, test environments
+    </td>
+</tr>
+</tbody>
+</table>
+</div><p data-source-block="215">
+ The categories overlap. A simulation may contain structural, behavioral, statistical, and causal elements. A process model may also serve as a requirements model. A prototype may clarify both design and user behavior.
+</p><p data-source-block="216">
+ The analyst does not select a model because it is generally powerful. The model is selected because its form preserves the aspects of the system needed to answer the question.
+</p><p data-source-block="217">
+ In some disciplines, specialized model classes are central. Queueing models may be important for contention and waiting. Fault trees may be useful for safety and reliability. Financial models may be necessary for investment decisions. Control models may be required for feedback-driven physical systems. Organizational models may be essential when authority and incentives shape behavior.
+</p><p data-source-block="218">
+ These tools are important, but none defines systems analysis as a whole.
+</p><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-24"><a aria-label="Open full-size SVG: A question-driven model selection guide. A question-driven view of model selection. Each candidate must still be checked against available evidence, assumptions, and intended use." href="../img/24-question-model-matrix.svg" rel="noopener" target="_blank"><img alt="A question-driven model selection guide. A question-driven view of model selection. Each candidate must still be checked against available evidence, assumptions, and intended use." decoding="async" height="355" loading="lazy" src="../img/24-question-model-matrix.svg" width="760"/></a><figcaption>Figure 24. A question-driven view of model selection. Each candidate must still be checked against available evidence, assumptions, and intended use. <a aria-label="Open full-size SVG: Figure 24" class="ep-figure-open" href="../img/24-question-model-matrix.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div></section><section aria-labelledby="step-model-fidelity" class="ep-subsection"><h4 data-source-block="219" id="step-model-fidelity">
+ Model Fidelity
+</h4><p data-source-block="220">
+ Model fidelity refers to how well a model preserves the aspects of a real system that matter for the purpose of the analysis. It is often described as the degree of realism or detail in a representation, but that definition is incomplete. A model can contain a great deal of detail while still failing to represent the mechanisms that determine the answer. Conversely, a highly simplified model can be useful when it preserves the few distinctions that actually matter for the question being asked.
+</p><p data-source-block="221">
+ Fidelity is therefore not an absolute property. It is always relative to a particular use.
+</p><p data-source-block="222">
+ A process model created to clarify responsibilities may only need to represent major activities, decision points, and handoffs. That same model may be too coarse for estimating completion time because it omits queueing, rework, staffing constraints, and variation among cases. A software architecture diagram may be sufficient for understanding component dependencies while being unsuitable for analyzing memory consumption or concurrency defects. An organization-wide performance model may support strategic capacity planning while concealing serious problems affecting a particular region, user group, or transaction type.
+</p><p data-source-block="223">
+ The relevant question is not simply, “How realistic is this model?” It is, “Does this model preserve the features of reality that could materially change the conclusion?”
+</p><p data-source-block="224">
+ Fidelity can concern several different aspects of a system. Structural fidelity concerns whether the model represents the relevant components, relationships, and dependencies. Behavioral fidelity concerns whether it captures the processes, state changes, decision rules, and exceptional paths that shape system behavior. Temporal fidelity concerns whether timing, delays, accumulation, and sequencing are represented adequately. Statistical fidelity concerns whether variation, uncertainty, correlation, and heterogeneity are preserved. Causal fidelity concerns whether the model captures the mechanisms through which changes in one part of the system affect another.
+</p><p data-source-block="225">
+ A model does not need high fidelity along every dimension. It needs sufficient fidelity along the dimensions relevant to its intended use.
+</p><p data-source-block="226">
+ A model becomes too coarse when it combines distinctions that should remain separate. Treating all requests as identical may be misleading if a small class of unusually large or complicated requests accounts for most delays. Describing only the normal workflow may conceal the exceptional cases responsible for most rework or cost. Representing an organization solely through its formal reporting structure may miss the informal coordination through which work actually gets done. Using only average performance may hide variability that determines reliability or user experience.
+</p><p data-source-block="227">
+ In each of these cases, the model fails not because it is simple, but because it suppresses a distinction that changes the answer.
+</p><p data-source-block="228">
+ The opposite problem occurs when a model includes more detail than the analysis can support or use. Analysts may be tempted to model every component, rule, dependency, stakeholder category, and source of uncertainty in the belief that greater detail produces greater accuracy. In practice, each added distinction creates new demands. Additional variables must be defined, parameters must be estimated, assumptions must be justified, and outputs must be validated.
+</p><p data-source-block="229">
+ When the available evidence cannot support that level of detail, the model may produce false precision. Its complexity can make it appear authoritative even though many of its parameters are weakly estimated or unobservable. Different combinations of assumptions may produce the same apparent result, making the underlying mechanisms difficult to identify. Small changes in uncertain inputs may produce large changes in the conclusion. The model may also become too difficult to explain, test, maintain, or revise.
+</p><p data-source-block="230">
+ Excessive fidelity can therefore reduce usefulness rather than improve it.
+</p><p data-source-block="231">
+ This is especially important because models are not built under ideal conditions. Analysts work with limited time, incomplete data, imperfect instrumentation, uncertain definitions, and changing systems. A model that requires quantities that cannot be measured or estimated credibly may be mathematically elegant but operationally indefensible. A less detailed representation may produce a more trustworthy conclusion because its assumptions can be examined and its outputs can be compared with evidence.
+</p><p data-source-block="232">
+ The appropriate level of fidelity also depends on the consequences of error. A rough model may be sufficient for early exploration, screening alternatives, or estimating an order of magnitude. A high-cost investment, safety-critical design, or regulatory decision may require more detailed representation, stronger evidence, and more conservative assumptions. Even then, greater detail should be introduced because it reduces a relevant uncertainty or improves the decision, not because realism is valuable for its own sake.
+</p><p data-source-block="233">
+ A useful design principle is to use the simplest model that preserves the phenomena relevant to the question and can be supported by the available evidence. Simplicity here does not mean superficiality. It means avoiding distinctions that do not affect the conclusion while retaining those that do.
+</p><p data-source-block="234">
+ Determining which distinctions matter is itself part of the analysis. The analyst may begin with a coarse model, compare its predictions with observation, and then add detail where the model fails. If overall averages explain ordinary behavior but not severe delays, workload classes or exceptional paths may need to be represented separately. If a static model cannot explain repeated oscillation, feedback and delay may need to be introduced. If a technical model cannot explain persistent workarounds, organizational incentives and human behavior may need to be included.
+</p><p data-source-block="235">
+ Model development is therefore often iterative. Fidelity is increased selectively in response to evidence, discrepancies, or unresolved questions. The goal is not to reproduce the entire real system. It is to construct a representation that is detailed enough to support the required conclusion, simple enough to understand and validate, and honest about what it leaves out.
+</p><p data-source-block="236">
+ Two models of the same system can therefore both be appropriate while looking very different. One may represent a hospital as a network of patient flows for capacity planning. Another may represent it as an information system for studying record quality. A third may focus on authority, incentives, and communication for analyzing organizational change. Each model excludes much of the real institution, but each may preserve the features necessary for its particular question.
+</p><p data-source-block="237">
+ Model fidelity should ultimately be judged by usefulness, supportability, and validity relative to purpose. The best model is not the one that contains the most detail. It is the one that preserves the right detail.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: Question-dependent adequacy" class="ep-formal" id="formalization-15"><p class="ep-augment-kicker">Formalization 15</p><p class="ep-augment-title">Question-dependent adequacy</p><p>When a question admits a defensible numerical discrepancy measure, model choice can sometimes be framed as a tradeoff.</p><div class="math-block">\[M^*\in\arg\min_{M\in\mathcal M}\big[L_Q(M;D)+\gamma C(M)\big]\]</div><p>\(\mathcal M\) is a candidate set, \(L_Q\) a question-specific estimate of model inadequacy based on evidence \(D\), \(C\) a complexity or implementation cost, and \(\gamma\ge0\) a weighting factor making the terms commensurate. This is illustrative, not a requirement to quantify fidelity in this way.</p><p class="ep-implication"><strong>Analytical implication.</strong> A more complex model is preferable only when the additional detail is supported and helps answer the question. A small measured loss does not establish external validity.</p></aside><p class="ep-related"><strong>Related: </strong><a href="#ep-figure-21">Question–evidence–abstraction</a> · <a href="#case-study-3">Case study 3: model scope</a></p></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-25"><a aria-label="Open full-size SVG: Fidelity is relative to purpose. A schematic tradeoff between question-specific adequacy and model cost. Extra detail may cease to improve the answer, or introduce unsupported parameters." href="../img/25-fidelity-tradeoff.svg" rel="noopener" target="_blank"><img alt="Fidelity is relative to purpose. A schematic tradeoff between question-specific adequacy and model cost. Extra detail may cease to improve the answer, or introduce unsupported parameters." decoding="async" height="300" loading="lazy" src="../img/25-fidelity-tradeoff.svg" width="760"/></a><figcaption>Figure 25. A schematic tradeoff between question-specific adequacy and model cost. Extra detail may cease to improve the answer, or introduce unsupported parameters. <a aria-label="Open full-size SVG: Figure 25" class="ep-figure-open" href="../img/25-fidelity-tradeoff.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div></section></section><section aria-labelledby="group-evidence-measurement-and-uncertainty" class="ep-group"><h3 class="ep-group-heading" id="group-evidence-measurement-and-uncertainty">Evidence, measurement, and uncertainty</h3><section aria-labelledby="step-data-availability-and-observability" class="ep-subsection"><h4 data-source-block="238" id="step-data-availability-and-observability">
+ Data Availability and Observability
+</h4><p data-source-block="239">
+ Systems analysis is constrained not only by the question being asked, but also by what the system makes observable. Analysts may want to understand internal behavior, explain an outcome, or predict what will happen under different conditions, but those questions can only be answered when the relevant states, events, relationships, and outcomes can be observed or estimated with reasonable confidence.
+</p><p data-source-block="240">
+ Observability is the degree to which the condition and behavior of a system can be inferred from available evidence. In technical systems, that evidence may include logs, traces, metrics, sensors, and diagnostic tests. In organizational or social systems, it may include records, interviews, surveys, direct observation, and documented workflows. A system may be highly observable for one purpose and poorly observable for another. Overall throughput may be easy to measure while the causes of individual delays remain hidden.
+</p><p data-source-block="241">
+ The level of detail in a model should therefore not exceed the level of detail supported by the evidence. If measurements distinguish among process stages, workload classes, system states, or stakeholder groups, the analysis may preserve those distinctions. If only aggregate outcomes are available, the analysis may need to remain correspondingly aggregate.
+</p><p data-source-block="242">
+ For example, end-to-end completion times may show that delays increase under certain conditions without revealing which stage creates them. Similarly, a department’s missed deadlines may be visible even when the evidence cannot distinguish among insufficient staffing, unusually difficult work, incomplete upstream information, or conflicting priorities. In such cases, the analyst may propose hypotheses, but should not present one mechanism as established without further evidence.
+</p><p data-source-block="243">
+ Rich observability supports more detailed explanation and validation. Moderate observability may support broader comparisons, relationships, or black-box models that describe how observed outputs respond to observed inputs without claiming to reproduce the internal mechanism. When evidence is sparse or unreliable, the analysis may instead rely on bounds, scenarios, sensitivity analysis, qualitative reconstruction, or structured expert judgment.
+</p><p data-source-block="244">
+ Limited data do not eliminate analysis; they change the kinds of conclusions that can be defended. Sometimes the appropriate result is not a precise estimate but a statement of what is plausible, which explanations remain possible, or which assumptions drive the outcome. In other cases, the most valuable output is a measurement plan identifying what should be observed, where instrumentation should be added, or which experiment could distinguish among competing explanations.
+</p><p data-source-block="245">
+ A related issue is identifiability. A quantity or mechanism is identifiable when the available evidence can distinguish it from plausible alternatives. If several internal mechanisms could produce the same observed behavior, adding complexity to the model will not resolve the uncertainty. Better evidence is required.
+</p><p data-source-block="246">
+ The practical principle is that claims should not exceed observability. The granularity of the model, the specificity of the explanation, and the confidence of the conclusion should remain proportional to the evidence that genuinely supports them. Recognizing when a question cannot yet be answered reliably is not analytical weakness. It is analytical discipline.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: An observation model" class="ep-formal" id="formalization-16"><p class="ep-augment-kicker">Formalization 16</p><p class="ep-augment-title">An observation model</p><p>A model can distinguish the system condition from the evidence through which that condition is inferred.</p><div class="math-block">\[z_t=h(x_t)+\epsilon_t\]</div><p>\(x_t\) is the latent state, \(z_t\) the measured quantity, \(h\) an observation mapping, and \(\epsilon_t\) measurement error in this additive example. For a linear time-invariant model \(x_{t+1}=Ax_t\), \(z_t=Cx_t\), full state observability is equivalent to the observability matrix having rank equal to the state dimension \(n\).</p><div class="math-block">\[\mathcal O=\begin{bmatrix}C\\ CA\\ \vdots\\ CA^{n-1}\end{bmatrix},\qquad \operatorname{rank}(\mathcal O)=n\]</div><p class="ep-implication"><strong>Analytical implication.</strong> This narrower mathematical notion is not identical to the broad practical use of observability in the text. If different internal conditions generate indistinguishable observations, adding parameters alone does not resolve the inference.</p></aside><p class="ep-clarification">The rank criterion refers to exact, finite-dimensional linear state observability with known dynamics and noiseless output (or known inputs accounted for). Measurement noise, uncertain parameters, or nonlinear dynamics require additional analysis.</p><p class="ep-related"><strong>Related: </strong><a href="#example-observability">Worked example: indistinguishable output</a> · <a href="#formalization-17">Identifiability</a></p></div><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: Identifiability" class="ep-formal" id="formalization-17"><p class="ep-augment-kicker">Formalization 17</p><p class="ep-augment-title">Identifiability</p><p>For an idealized statistical model, two parameter values may be observationally indistinguishable.</p><div class="math-block">\[p_\theta(z)=p_{\theta\prime}(z)\ \text{for all }z\quad\not\Rightarrow\quad\theta=\theta\prime\]</div><p>\(p_\theta\) denotes the observation distribution under parameter \(\theta\). A globally identifiable model requires equality of distributions to imply equality of the relevant parameters (up to explicitly accepted symmetries). Finite noisy data may still make estimation difficult.</p><p class="ep-implication"><strong>Analytical implication.</strong> If two mechanisms imply the same observations, distinguish them with new measurements or experiments rather than claiming one is established.</p></aside></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-26"><a aria-label="Open full-size SVG: Observability and indistinguishable mechanisms. Two distinct stage-level explanations produce the same end-to-end total. Stage instrumentation is needed to distinguish them; the aggregate alone does not identify the mechanism." href="../img/26-observability-indistinguishable.svg" rel="noopener" target="_blank"><img alt="Observability and indistinguishable mechanisms. Two distinct stage-level explanations produce the same end-to-end total. Stage instrumentation is needed to distinguish them; the aggregate alone does not identify the mechanism." decoding="async" height="250" loading="lazy" src="../img/26-observability-indistinguishable.svg" width="760"/></a><figcaption>Figure 26. Two distinct stage-level explanations produce the same end-to-end total. Stage instrumentation is needed to distinguish them; the aggregate alone does not identify the mechanism. <a aria-label="Open full-size SVG: Figure 26" class="ep-figure-open" href="../img/26-observability-indistinguishable.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div><aside aria-labelledby="example-observability" class="ep-worked-example" data-augmentation="5"><p class="ep-augment-kicker">Worked example</p><h5 id="example-observability">Identical output, different explanations</h5><p>Two lossless serial operations each receive 90 items/hour and initially have empty queues. One has capacities 60 and 100; the other has capacities 100 and 60. Both complete 60 per hour under immediate flow. The first accumulates 30 items/hour upstream, the second downstream. End-to-end completion counts alone cannot identify which stage is limiting. Stage-specific transfer and queue measurements discriminate between these explanations, subject to the model assumptions. See <a href="#case-study-3">Case study 3</a>.</p></aside></section><section aria-labelledby="step-measurement-quality" class="ep-subsection"><h4 data-source-block="247" id="step-measurement-quality">
+ Measurement Quality
+</h4><p data-source-block="248">
+ The usefulness of data depends not only on how much of it is available, but on how well it represents the system and the question being studied. A large dataset can still produce a misleading analysis if it excludes important cases, measures the wrong concept, combines unlike populations, or records events at a level that hides the relevant behavior.
+</p><p data-source-block="249">
+ Every measurement is itself a representation of the system. It preserves certain information while discarding other information. Average completion time, for example, summarizes duration but conceals differences among case types, variation around the average, and the process events that produced the result. The analyst must therefore understand what was measured, how it was measured, and what conclusions that measurement can reasonably support.
+</p><p data-source-block="250">
+ Important attributes of measurement quality include:
+</p><ul data-source-block="251">
+<li>
+<strong>
+   Resolution:
+  </strong>
+  At what temporal, spatial, organizational, or process level is the measurement recorded? Hourly averages may hide brief periods of severe overload, while organization-wide figures may hide persistent problems within one team or region.
+ </li>
+<li>
+<strong>
+   Coverage:
+  </strong>
+  Which components, populations, events, and operating conditions are included? Data may represent successful transactions well while omitting abandoned requests, failed operations, informal work, or unusual cases.
+ </li>
+<li>
+<strong>
+   Sampling:
+  </strong>
+  How were the observed cases selected, and which population do they represent? A sample suited to estimating ordinary behavior may be inadequate for studying rare failures or small subgroups.
+ </li>
+<li>
+<strong>
+   Bias:
+  </strong>
+  Does the collection process systematically favor some observations over others? Failures may be underreported, slow requests may disappear before logging completes, and surveys may overrepresent people with unusually strong opinions.
+ </li>
+<li>
+<strong>
+   Reliability and consistency:
+  </strong>
+  Would the same condition be recorded similarly across time, observers, departments, or systems? A metric may appear standardized even though different groups use different definitions or collection procedures.
+ </li>
+<li>
+<strong>
+   Validity:
+  </strong>
+  Does the measurement actually represent the concept of interest? Ticket closure time is not necessarily the same as problem resolution, system uptime is not necessarily the same as service availability, and the number of completed tasks is not necessarily a valid measure of productivity.
+ </li>
+<li>
+<strong>
+   Timeliness:
+  </strong>
+  Does the evidence still describe the current system? Changes in policy, technology, workload, staffing, or user behavior may make older data less relevant.
+ </li>
+<li>
+<strong>
+   Granularity:
+  </strong>
+  Have unlike cases been combined in a way that conceals important differences? Overall averages may hide variation among request types, process stages, products, locations, or stakeholder groups.
+ </li>
+<li>
+<strong>
+   Provenance:
+  </strong>
+  Where did the data come from, and how were they transformed? Filtering, aggregation, categorization, joining, and handling of missing values can all change the meaning of the resulting measurement.
+ </li>
+</ul><p data-source-block="252">
+ Measurement quality also affects the kind of conclusion the analyst can make. Data may accurately describe an observed pattern without explaining why it occurred. A relationship may be useful for prediction without establishing that one variable causes another. Stronger causal claims often require experiments, comparative designs, or careful reasoning about alternative explanations.
+</p><p data-source-block="253">
+ The analyst should therefore treat measurement as part of the analytical design rather than as a neutral source of facts. The strength and specificity of the conclusion should remain proportional to the quality of the evidence supporting it.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: Aggregation and tail behavior" class="ep-formal" id="formalization-18"><p class="ep-augment-kicker">Formalization 18</p><p class="ep-augment-title">Aggregation and tail behavior</p><p>The mean is one statistic of a distribution; it does not preserve all distinctions among observations.</p><div class="math-block">\[\bar t=\frac{1}{n}\sum_{i=1}^{n}t_i,\qquad \widehat P(T&gt;c)=\frac{1}{n}\sum_{i=1}^{n}\mathbf 1\{t_i&gt;c\}\]</div><p>\(t_i\) are measured durations, \(n\) is the number observed, and \(c\) is a threshold. The exceedance fraction is an empirical statistic, not a guarantee about future requests. Censored or missing failures can bias both measures.</p><p class="ep-implication"><strong>Analytical implication.</strong> Two populations can have identical averages while differing substantially in tail latency and service-level compliance. The data collection process must preserve the measurements the question requires.</p></aside><p class="ep-related"><strong>Related: </strong><a href="#example-latency">Worked example: empirical latency</a> · <a href="../part-5/part-5.html#formalization-25">Candidate latency requirement</a></p></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-27"><a aria-label="Open full-size SVG: Same mean, different tails. System A has 100 requests at 100 ms; B has 90 at 50 ms and 10 at 550 ms. Both means equal 100 ms, but B has substantially worse tail behavior." href="../img/27-equal-means-different-tails.svg" rel="noopener" target="_blank"><img alt="Same mean, different tails. System A has 100 requests at 100 ms; B has 90 at 50 ms and 10 at 550 ms. Both means equal 100 ms, but B has substantially worse tail behavior." decoding="async" height="336" loading="lazy" src="../img/27-equal-means-different-tails.svg" width="760"/></a><figcaption>Figure 27. System A has 100 requests at 100 ms; B has 90 at 50 ms and 10 at 550 ms. Both means equal 100 ms, but B has substantially worse tail behavior. <a aria-label="Open full-size SVG: Figure 27" class="ep-figure-open" href="../img/27-equal-means-different-tails.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div><aside aria-labelledby="example-latency" class="ep-worked-example" data-augmentation="5"><p class="ep-augment-kicker">Worked example</p><h5 id="example-latency">Work through the identical-mean example</h5><p>In the latency illustration above, System A has 100 measurements of 100 ms. System B has 90 measurements of 50 ms and 10 of 550 ms. Both means are 100 ms: (90 × 50 + 10 × 550) / 100 = 100. Using nearest-rank empirical percentiles, the 95th percentiles are 100 ms and 550 ms. Under a 200 ms threshold, the exceedance fractions are 0% and 10%. These are sample statistics, not proof of a population probability. A measurement window or sampling rule that excludes slow requests can invalidate the comparison.</p></aside></section><section aria-labelledby="step-assumptions-sensitivity-and-uncertainty" class="ep-subsection"><h4 data-source-block="254" id="step-assumptions-sensitivity-and-uncertainty">
+ Assumptions, Sensitivity, and Uncertainty
+</h4><p data-source-block="255">
+ Every analysis contains uncertainty, even when the underlying model appears precise. Some uncertainty comes from variability or randomness in the system itself: workloads fluctuate, failures occur unpredictably, people behave differently, and future conditions cannot be known exactly. Other uncertainty comes from incomplete knowledge. Relevant variables may be unobserved, measurements may be imperfect, parameters may be estimated from limited data, and several explanations may fit the available evidence.
+</p><p data-source-block="256">
+ The analyst should therefore distinguish among what has been directly observed, what has been inferred from evidence, what has been estimated, what has been assumed, and what remains unknown. These categories should not be presented as though they carry equal weight. A measured quantity supported by reliable data is different from a parameter chosen because no measurement was available. An observed association is different from an established causal relationship. A plausible future scenario is different from a prediction with a well-supported probability.
+</p><p data-source-block="257">
+ Assumptions are unavoidable because no analysis can represent every detail or observe every relevant condition. The important issue is whether the assumptions are visible, defensible, and appropriate for the intended use. Assumptions about demand, user behavior, independence, failure rates, future costs, process compliance, or environmental stability may have a substantial effect on the result. When they do, they should be stated explicitly rather than hidden inside the model or treated as facts.
+</p><p data-source-block="258">
+ The analyst should then examine how dependent the conclusion is on those assumptions. Several related methods can be used:
+</p><ul data-source-block="259">
+<li>
+<strong>
+   Sensitivity analysis
+  </strong>
+  varies inputs, parameters, or assumptions to determine which ones have the greatest influence on the result.
+ </li>
+<li>
+<strong>
+   Scenario analysis
+  </strong>
+  compares outcomes under several plausible combinations of future conditions or system behaviors.
+ </li>
+<li>
+<strong>
+   Stress testing
+  </strong>
+  examines conditions outside the normal operating range, including extreme demand, failures, shortages, or unfavorable interactions.
+ </li>
+<li>
+<strong>
+   Alternative-model analysis
+  </strong>
+  asks whether the conclusion remains similar when the system is represented in a different but still defensible way.
+ </li>
+</ul><p data-source-block="260">
+ These methods help distinguish conclusions that are robust from those that are fragile. A robust conclusion remains useful across a reasonable range of assumptions, parameter values, and plausible conditions. A fragile conclusion changes substantially when a poorly known quantity is adjusted or when a different representation is used.
+</p><p data-source-block="261">
+ Fragility does not necessarily make an analysis useless. It may reveal that the decision depends heavily on one uncertain assumption, that additional measurement would be especially valuable, or that a cautious and reversible action is preferable to a large commitment. Sensitivity analysis is therefore not only a way to test a model. It can also help determine what should be measured next and where risk-reduction efforts should be concentrated.
+</p><p data-source-block="262">
+ Uncertainty should be communicated in a form appropriate to the decision. Depending on the analysis, this may involve ranges, scenarios, confidence intervals, probability estimates, qualitative confidence levels, or explicit statements about what cannot yet be determined. The analyst should also explain which assumptions drive the result and what developments would cause the conclusion to change.
+</p><p data-source-block="263">
+ Communicating uncertainty does not weaken an analysis. Concealing it creates false confidence. A useful analysis tells decision-makers not only what the evidence suggests, but how strongly it supports the conclusion, where that conclusion is vulnerable, and which uncertainties matter most.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: Local sensitivity and propagated uncertainty" class="ep-formal" id="formalization-19"><p class="ep-augment-kicker">Formalization 19</p><p class="ep-augment-title">Local sensitivity and propagated uncertainty</p><p>For a scalar model output \(y=f(\theta)\), a local sensitivity can be estimated through a small perturbation.</p><div class="math-block">\[S_i=\frac{\partial f}{\partial\theta_i}\approx\frac{f(\theta+h e_i)-f(\theta-h e_i)}{2h}\]</div><div class="math-block">\[\operatorname{Var}(y)\approx\nabla f(\bar\theta)^\top\Sigma_\theta\nabla f(\bar\theta)\]</div><p>\(e_i\) is a unit direction, \(h\) a small perturbation, \(\bar\theta\) a nominal parameter vector, and \(\Sigma_\theta\) its covariance matrix. The variance approximation is first-order and is appropriate only when local linearization is adequate.</p><p class="ep-implication"><strong>Analytical implication.</strong> Sensitivity is not uncertainty: a highly influential but well-known parameter may contribute little uncertainty. Correlation, nonlinearity, and discontinuities can invalidate simple local approximations.</p></aside><p class="ep-related"><strong>Related: </strong><a href="#example-sensitivity">Worked example: operating regions</a> · <a href="../part-6/part-6.html#case-study-6">Case study 6: switching conditions</a></p></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-28"><a aria-label="Open full-size SVG: Sensitivity: which assumptions matter?. A tornado-style plot compares illustrative changes in model output under specified parameter perturbations. Its ranking depends on the perturbation ranges and model assumptions." href="../img/28-sensitivity-tornado.svg" rel="noopener" target="_blank"><img alt="Sensitivity: which assumptions matter?. A tornado-style plot compares illustrative changes in model output under specified parameter perturbations. Its ranking depends on the perturbation ranges and model assumptions." decoding="async" height="310" loading="lazy" src="../img/28-sensitivity-tornado.svg" width="760"/></a><figcaption>Figure 28. A tornado-style plot compares illustrative changes in model output under specified parameter perturbations. Its ranking depends on the perturbation ranges and model assumptions. <a aria-label="Open full-size SVG: Figure 28" class="ep-figure-open" href="../img/28-sensitivity-tornado.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div><aside aria-labelledby="example-sensitivity" class="ep-worked-example" data-augmentation="5"><p class="ep-augment-kicker">Worked example</p><h5 id="example-sensitivity">Sensitivity depends on the operating region</h5><p>In the normal case, increasing intake from 80 to 90 orders/hour has no effect on 60-order/hour throughput if fulfillment is unchanged. Increasing fulfillment from 60 to 70 increases throughput by 10. Once fulfillment reaches 80, another increase does not help unless intake also changes. The response is piecewise rather than globally linear. This is why a derivative or a one-at-a-time sensitivity result should always be interpreted relative to the operating region.</p></aside></section></section><section aria-labelledby="validation-is-relative-to-use" class="ep-subsection"><h3 data-source-block="264" id="validation-is-relative-to-use">
+ Validation Is Relative to Use
+</h3><p data-source-block="265">
+ A model cannot be declared valid for every purpose. Validation is always relative to the question the model is intended to answer, the decision it is meant to support, and the consequences of relying on it.
+</p><p data-source-block="266">
+ A process model may accurately describe roles, handoffs, and decision points while being too coarse to predict completion time. A statistical model may perform well for ordinary cases but fail when applied to rare events or changing conditions. A prototype may demonstrate that users understand an interface while providing little evidence about production-scale performance, security, or long-term reliability. In each case, the model may be useful, but only within a limited range of uses.
+</p><p data-source-block="267">
+ Validation therefore asks whether the model is adequate for its intended purpose. Relevant questions include:
+</p><ul data-source-block="268">
+<li>
+  Does the model preserve the mechanisms and distinctions that matter for the question?
+ </li>
+<li>
+  Are its assumptions plausible under the conditions in which it will be used?
+ </li>
+<li>
+  Can its variables and parameters be supported by evidence?
+ </li>
+<li>
+  Does it reproduce important observed behavior or known cases?
+ </li>
+<li>
+  Does it remain useful under reasonable changes in conditions or assumptions?
+ </li>
+<li>
+  Is its accuracy sufficient given the cost of an incorrect conclusion?
+ </li>
+</ul><p data-source-block="269">
+ The form of validation depends on the model and the domain. A process model may be reviewed with the people who perform the work and compared with observed practice. A quantitative model may be tested against historical data or held-out observations. A simulation may be compared with known system behavior, simpler analytical results, or controlled experiments. A prototype may be evaluated through user testing or pilot implementation. In some cases, several forms of validation are needed because no single test addresses every important aspect of the model.
+</p><p data-source-block="270">
+ Validation should also examine where the model fails. A model that performs well under normal conditions may break down under unusual demand, failure, environmental change, or behavior outside the data used to construct it. Identifying these limits helps define the conditions under which the model can be trusted and the situations in which it should not be used.
+</p><p data-source-block="271">
+ No model reproduces reality completely. A model may be imperfect and still be useful when its limitations are understood, its assumptions are visible, and its accuracy is appropriate for the decision. The goal of validation is not to prove that the model is universally correct. It is to establish whether the model is sufficiently credible for a particular use.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: Validation against a specified use" class="ep-formal" id="formalization-20"><p class="ep-augment-kicker">Formalization 20</p><p class="ep-augment-title">Validation against a specified use</p><p>Suppose the intended use calls for predicted quantities to agree with independent reference measurements within a tolerance.</p><div class="math-block">\[e_i=y_i-\hat y_i,\qquad \mathrm{RMSE}=\sqrt{\frac{1}{n}\sum_{i=1}^{n}e_i^2}\]</div><div class="math-block">\[\mathrm{RMSE}\le\varepsilon_Q\]</div><p>\(y_i\) and \(\hat y_i\) are reference and predicted quantities; \(\varepsilon_Q\) is an acceptance tolerance chosen for the question, not inferred after seeing the errors. Other uses may require different validation metrics, scenarios, or qualitative evidence.</p><p class="ep-implication"><strong>Analytical implication.</strong> Passing one validation criterion over a test set does not validate the model for every possible use or extrapolation.</p></aside><p class="ep-related"><strong>Related: </strong><a href="../part-5/part-5.html#example-vv">Worked example: verification and validation</a> · <a href="../part-5/part-5.html#case-study-5">Case study 5: requirement evidence</a></p></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-29"><a aria-label="Open full-size SVG: Validation is bounded by intended use. Validation evidence supports a stated use over specified conditions. Extrapolation outside that envelope needs additional justification or validation." href="../img/29-validation-envelope.svg" rel="noopener" target="_blank"><img alt="Validation is bounded by intended use. Validation evidence supports a stated use over specified conditions. Extrapolation outside that envelope needs additional justification or validation." decoding="async" height="285" loading="lazy" src="../img/29-validation-envelope.svg" width="760"/></a><figcaption>Figure 29. Validation evidence supports a stated use over specified conditions. Extrapolation outside that envelope needs additional justification or validation. <a aria-label="Open full-size SVG: Figure 29" class="ep-figure-open" href="../img/29-validation-envelope.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div></section><section aria-labelledby="guiding-principles" class="ep-subsection"><h3 data-source-block="283" id="guiding-principles">
+ Guiding Principles
+</h3><p data-source-block="284">
+ When facing a systems-analysis problem, the analyst begins by clarifying the question and defining the relevant system. The analyst identifies the mechanisms that could affect the answer, determines what evidence exists, and selects a representation that preserves the distinctions that matter. Assumptions are made visible. Alternative explanations are considered. Side effects and failure paths are examined. Findings are tested against observation, measurement, experimentation, or expert knowledge. Conclusions are communicated with their limitations and uncertainty.
+</p><p data-source-block="285">
+ Systems analysis is not merely the application of a technique to a predefined model. It includes deciding what should be represented, what evidence can support that representation, which methods fit the question, and how strongly the resulting conclusions can be stated. That design problem comes before the mathematics, diagrams, software, or formal methodology. The most capable systems analysts are not necessarily those who use the most elaborate tools. They are those who can define the relevant system, organize its complexity, choose a suitable abstraction, evaluate evidence, select an appropriate method, and produce conclusions that are transparent, defensible, and useful.
+</p></section><section aria-labelledby="case-study-3" class="ep-case" data-augmentation="5"><p class="ep-augment-kicker">Applying the concepts · Case study 3 of 6</p><h3 id="case-study-3">From a complaint to a defensible capacity model</h3><p>Management originally asked whether the ordering application needs an upgrade. From <a href="../part-2/part-2.html#case-study-2">Case study 2</a>, a more useful analytical question emerges: under a specified workload, which changes to intake and fulfillment capacity reduce the number of unfinished eligible orders by the end of a four-hour operating window?</p><h4>Question, evidence, and abstraction</h4><p>I would need arrival events, unique order identifiers, intake-acceptance events, fulfillment-completion events, initial queue counts, and evidence of available processing capacity under load. If only total completions were logged, several different internal bottlenecks could produce the same observed throughput. I would not treat the assumed capacities as measured quantities. The following values are generated by the model, not observed in production.</p><p>Let \(q_{1,t}\) and \(q_{2,t}\) be the two queue counts at the beginning of hour \(t\). Let \(a_t\) be arrivals, \(u_{1,t}\) and \(u_{2,t}\) the maximum counts processed at each stage during that hour, and \(m_t\), \(c_t\) the actual intake transfers and completions. For the lossless, immediate-flow approximation:</p><div class="math-block">\[m_t=\min(q_{1,t}+a_t,u_{1,t}),\qquad c_t=\min(q_{2,t}+m_t,u_{2,t})\]</div><div class="math-block">\[q_{1,t+1}=q_{1,t}+a_t-m_t,\qquad q_{2,t+1}=q_{2,t}+m_t-c_t\]</div><p>Counts are in orders; because the interval is one hour, the numerical capacity counts equal the stated hourly rates. The equations allow previously queued work to be processed when capacity is available. They assume no in-transit stock at interval boundaries.</p><div class="table-wrap"><table class="ep-case-table" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">End of hour</th><th role="columnheader" scope="col">Arrivals to date</th><th role="columnheader" scope="col">Intake queue</th><th role="columnheader" scope="col">Fulfillment queue</th><th role="columnheader" scope="col">Completions to date</th></tr></thead><tbody role="rowgroup"><tr role="row"><td data-label="End of hour" role="cell">1</td><td data-label="Arrivals to date" role="cell">90</td><td data-label="Intake queue" role="cell">10</td><td data-label="Fulfillment queue" role="cell">20</td><td data-label="Completions to date" role="cell">60</td></tr><tr role="row"><td data-label="End of hour" role="cell">2</td><td data-label="Arrivals to date" role="cell">180</td><td data-label="Intake queue" role="cell">20</td><td data-label="Fulfillment queue" role="cell">40</td><td data-label="Completions to date" role="cell">120</td></tr><tr role="row"><td data-label="End of hour" role="cell">3</td><td data-label="Arrivals to date" role="cell">270</td><td data-label="Intake queue" role="cell">30</td><td data-label="Fulfillment queue" role="cell">60</td><td data-label="Completions to date" role="cell">180</td></tr><tr role="row"><td data-label="End of hour" role="cell">4</td><td data-label="Arrivals to date" role="cell">360</td><td data-label="Intake queue" role="cell">40</td><td data-label="Fulfillment queue" role="cell">80</td><td data-label="Completions to date" role="cell">240</td></tr></tbody></table></div><figure class="ep-structural-figure ep-technical-figure" id="case-figure-3"><a aria-label="Open full-size SVG: At hours 0 to 4, cumulative arrivals are 0, 90, 180, 270, 360; completions 0, 60, 120, 180, 240; outstanding 0, 30, 60, 90, 120." href="../img/48-case-baseline-trajectory.svg" rel="noopener" target="_blank"><img alt="At hours 0 to 4, cumulative arrivals are 0, 90, 180, 270, 360; completions 0, 60, 120, 180, 240; outstanding 0, 30, 60, 90, 120." decoding="async" height="382" loading="lazy" src="../img/48-case-baseline-trajectory.svg" width="760"/></a><figcaption>Case figure 3. Four-hour baseline trajectory. The vertical gap between cumulative arrivals and completions is total unfinished work. <a aria-label="Open full-size SVG: Case figure 3" class="ep-figure-open" href="../img/48-case-baseline-trajectory.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure><h4>Challenge and validate the result</h4><p>At the end of hour 4, 360 orders have arrived, 240 have been completed, and 120 remain outstanding. The accounting identity is \(360=240+40+80\). This is an internal verification check, not validation against reality. In an actual study, I would reconcile queue counts and event totals against independent records, estimate capacities using intervals with available work, and compare modeled and observed trajectories on held-out operating windows.</p><p>The simplified model does not predict individual latency or its distribution; it treats processing within each interval as immediately available. The M/M/1 illustration earlier in the blog concerns a different stochastic model with different assumptions, not a latency prediction for this order system. If the decision depended on deadlines or tail latency, a finer event-based representation would be warranted.</p><p class="ep-case-insight"><strong>Analytical implication.</strong> A precise equation is not evidence that a model is adequate. The relevant question, the measurements that could support the assumptions, and the consequences of model error determine how far this analysis can be trusted.</p><p class="ep-case-nav"><a href="../part-2/part-2.html#case-study-2">← Case study 2</a><a href="../part-4/part-4.html#case-study-4">Case study 4 →</a></p></section><p class="chapter-transition ep-added-transition">A well-designed analysis also requires a way to carry it out. The next part turns to the computational and engineering foundations that make analytical work operational.</p><p class="ep-back"><a href="../blog.html#table-of-contents-title">Back to contents ↑</a></p></section><nav aria-label="Blog series navigation" class="ep-series-nav"><p><a href="../blog.html#table-of-contents-title">← Series home &amp; table of contents</a></p><ul><li><a href="../part-2/part-2.html#systems-and-computational-thinking">← Part II — Systems and Computational Thinking</a></li><li><a href="../part-4/part-4.html#engineering-concepts">Part IV — Engineering concepts →</a></li></ul></nav></article>
+<script id="ep-interactive-illustrations">
+(()=>{
+ const money=v=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(v);
+ const pct=v=>v.toFixed(1)+'%'; const f=v=>Number(v.toFixed(2)).toString();
+ const scopes={application:['Ordering application: UI, services, database.','Payment and inventory services, network, users.'],fulfillment:['Order intake, payment, inventory, warehouse and delivery.','Supplier conditions, customer demand, weather, external regulation.'],ecosystem:['Fulfillment system, suppliers, customers and commercial relationships.','Broader market and regulatory conditions, regional infrastructure.']};
+ document.querySelectorAll('.ep-post [data-demo]').forEach(el=>{
+  const inputs=[...el.querySelectorAll('[data-param]')], defaults=inputs.map(i=>i.value);
+  const update=()=>{
+   const p={}; inputs.forEach(i=>{p[i.dataset.param]=i.type==='range'?Number(i.value):i.value; const o=el.querySelector('[data-value="'+i.dataset.param+'"]');if(o)o.textContent=i.value;});
+   let r={}; switch(el.dataset.demo){
+    case 'capacity': {const released=Math.min(90,p.intake), throughput=Math.min(released,p.fulfill);r={throughput,first:90-released,second:released-throughput,total:90-throughput};break;}
+    case 'queue': {const stable=p.arrival<p.service;const W=stable?60/(p.service-p.arrival):null;r={util:pct(100*p.arrival/p.service),time:stable?W.toFixed(2)+' s':'No finite mean',wait:stable?(W-60/p.service).toFixed(2)+' s':'No finite mean',state:stable?'Stable':'No stationary mean'};break;}
+    case 'feedback': {const b=[20];for(let t=0;t<8;t++){const prior=b[Math.max(0,t-p.delay)],cap=Math.max(0,10+(p.gain/10)*(prior-10)),arr=(t===2||t===3)?25:10; b.push(b[t]+arr-Math.min(b[t]+arr,cap));}r={peak:f(Math.max(...b)),end:f(b[8]),series:b.map(f).join(' → ')};break;}
+    case 'risk': {const t=p.threshold*1000;r={expected:money(p.prob/100*1000000),a:pct(10000>t?100:0),b:pct(1000000>t?p.prob:0)};break;}
+    case 'scope': {const sc=scopes[p.question];r={inside:sc[0],outside:sc[1]};break;}
+   } Object.entries(r).forEach(([k,v])=>{const dest=el.querySelector('[data-result="'+k+'"]');if(dest)dest.textContent=v;});
+  };inputs.forEach(i=>i.addEventListener('input',update));el.querySelector('.ep-demo-reset').addEventListener('click',()=>{inputs.forEach((i,n)=>i.value=defaults[n]);update();});update();
+ });
+})();</script></body>
+</html>

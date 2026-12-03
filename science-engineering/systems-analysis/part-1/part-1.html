@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Part I — What Is a System? | What Does a Systems Analyst Actually Do?</title>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<style>
+      /* Scoped styles for Blogger dark themes. No white table backgrounds. */
+      .ep-post {
+        color: inherit;
+        background: transparent;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        line-height: 1.65;
+        font-size: 1rem;
+        max-width: 980px;
+        margin: 0 auto;
+      }
+
+      .ep-post * {
+        box-sizing: border-box;
+      }
+
+
+      .ep-post {
+        box-sizing: border-box;
+        width: min(100%, 980px);
+        padding-left: 1rem;
+        padding-right: 1rem;
+        overflow-wrap: break-word;
+      }
+
+      .ep-post img,
+      .ep-post video,
+      .ep-post canvas,
+      .ep-post svg {
+        max-width: 100%;
+        height: auto;
+      }
+
+      .ep-post figure {
+        margin: 1.15em 0;
+        max-width: 100%;
+      }
+
+      .ep-post .mermaid {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+
+      .ep-post .mermaid svg {
+        max-width: 100%;
+        height: auto;
+      }
+
+.ep-post h1,
+      .ep-post h2,
+      .ep-post h3,
+      .ep-post h4 {
+        line-height: 1.25;
+        margin: 1.8em 0 0.65em;
+        color: inherit;
+      }
+
+      .ep-post h1 {
+        font-size: 2rem;
+        border-bottom: 1px solid
+          color-mix(in srgb, currentColor 24%, transparent);
+        padding-bottom: 0.35em;
+      }
+
+      .ep-post h2 {
+        font-size: 1.45rem;
+        border-bottom: 1px solid
+          color-mix(in srgb, currentColor 16%, transparent);
+        padding-bottom: 0.25em;
+      }
+
+      .ep-post h3 {
+        font-size: 1.15rem;
+      }
+
+      .ep-post p {
+        margin: 0.75em 0;
+      }
+
+      .ep-post ul,
+      .ep-post ol {
+        margin: 0.65em 0 0.9em 1.35em;
+        padding: 0;
+      }
+
+      .ep-post li {
+        margin: 0.22em 0;
+      }
+
+      .ep-post a {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 0.16em;
+      }
+
+      .ep-post strong {
+        font-weight: 700;
+      }
+
+      .ep-post code {
+        background: color-mix(in srgb, currentColor 10%, transparent);
+        color: inherit;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.25rem;
+        padding: 0.08em 0.28em;
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono",
+          monospace;
+        font-size: 0.92em;
+      }
+
+      .ep-post pre {
+        background: color-mix(in srgb, currentColor 7%, transparent);
+        color: inherit;
+        border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        border-radius: 0.6rem;
+        padding: 1rem;
+        overflow-x: auto;
+      }
+
+      .ep-post pre code {
+        background: transparent;
+        border: 0;
+        padding: 0;
+      }
+
+      .ep-post blockquote {
+        margin: 1em 0;
+        padding: 0.2em 0 0.2em 1em;
+        border-left: 3px solid color-mix(in srgb, currentColor 32%, transparent);
+        color: color-mix(in srgb, currentColor 88%, transparent);
+      }
+
+      /* =========================================================
+   Readable Blogger tables
+   ========================================================= */
+
+      .ep-post .table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        margin: 1.15em 0;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.65rem;
+        background: transparent !important;
+      }
+
+      .ep-post table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        margin: 1.15em 0;
+        font-size: 0.9em;
+        line-height: 1.45;
+        color: inherit;
+        background: transparent !important;
+      }
+
+      .ep-post .table-wrap table {
+        margin: 0;
+      }
+
+      /* Wider tables can scroll, but text still wraps instead of becoming giant. */
+      .ep-post table.wide-table {
+        min-width: 760px;
+      }
+
+      .ep-post table.extra-wide-table {
+        min-width: 920px;
+      }
+
+      /* Long tables should feel more like a reference sheet. */
+      .ep-post table.long-table {
+        font-size: 0.86em;
+      }
+
+      .ep-post thead,
+      .ep-post tbody,
+      .ep-post tr,
+      .ep-post th,
+      .ep-post td {
+        background: transparent !important;
+        color: inherit;
+      }
+
+      .ep-post th,
+      .ep-post td {
+        border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+        padding: 0.48em 0.6em;
+        vertical-align: top;
+        white-space: normal;
+        overflow-wrap: break-word;
+        word-break: normal;
+        hyphens: auto;
+      }
+
+      .ep-post th {
+        font-weight: 700;
+        text-align: left;
+        background: color-mix(in srgb, currentColor 9%, transparent) !important;
+      }
+
+      .ep-post tr:nth-child(even) td {
+        background: color-mix(in srgb, currentColor 4%, transparent) !important;
+      }
+
+      /* First columns are usually labels/terms. Keep them compact but readable. */
+      .ep-post table:not(.extra-wide-table) th:first-child,
+      .ep-post table:not(.extra-wide-table) td:first-child {
+        width: 22%;
+      }
+
+      /* Two-column explanatory tables: give the explanation more room. */
+      .ep-post table.two-col th:first-child,
+      .ep-post table.two-col td:first-child {
+        width: 28%;
+      }
+
+      .ep-post table.two-col th:nth-child(2),
+      .ep-post table.two-col td:nth-child(2) {
+        width: 72%;
+      }
+
+      /* Three-column reference tables. */
+      .ep-post table.three-col th:first-child,
+      .ep-post table.three-col td:first-child {
+        width: 22%;
+      }
+
+      .ep-post table.three-col th:nth-child(2),
+      .ep-post table.three-col td:nth-child(2) {
+        width: 43%;
+      }
+
+      .ep-post table.three-col th:nth-child(3),
+      .ep-post table.three-col td:nth-child(3) {
+        width: 35%;
+      }
+
+      /* Keep short utility columns compact when manually applied. */
+      .ep-post th.short,
+      .ep-post td.short,
+      .ep-post th.date,
+      .ep-post td.date,
+      .ep-post th.number,
+      .ep-post td.number {
+        width: 1%;
+        white-space: nowrap;
+      }
+
+      /* Use on text-heavy columns when editing by hand later. */
+      .ep-post th.long,
+      .ep-post td.long,
+      .ep-post th.description,
+      .ep-post td.description,
+      .ep-post th.notes,
+      .ep-post td.notes {
+        min-width: 14rem;
+        line-height: 1.5;
+        white-space: normal;
+        overflow-wrap: break-word;
+      }
+
+      /* Dense option for especially long tables. */
+      .ep-post table.dense th,
+      .ep-post table.dense td {
+        padding: 0.38em 0.5em;
+        font-size: 0.96em;
+        line-height: 1.42;
+      }
+
+      /* Math support */
+      .ep-post .mjx-container {
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-width: 100%;
+      }
+
+      .ep-post .math-block {
+        margin: 1em 0;
+        overflow-x: auto;
+      }
+
+      @supports not (color: color-mix(in srgb, white 50%, black)) {
+        .ep-post h1,
+        .ep-post h2 {
+          border-bottom-color: rgba(128, 128, 128, 0.35);
+        }
+
+        .ep-post th,
+        .ep-post td {
+          border-color: rgba(128, 128, 128, 0.35);
+        }
+
+        .ep-post th {
+          background: rgba(128, 128, 128, 0.12) !important;
+        }
+
+        .ep-post tr:nth-child(even) td {
+          background: rgba(128, 128, 128, 0.06) !important;
+        }
+
+        .ep-post code,
+        .ep-post pre {
+          background: rgba(128, 128, 128, 0.12);
+          border-color: rgba(128, 128, 128, 0.25);
+        }
+
+        .ep-post .table-wrap {
+          border-color: rgba(128, 128, 128, 0.25);
+        }
+      }
+
+      /* Mobile: convert tables into readable cards instead of squeezed grids. */
+      @media (max-width: 720px) {
+        .ep-post {
+          font-size: 0.98rem;
+        }
+
+        .ep-post h1 {
+          font-size: 1.65rem;
+        }
+
+        .ep-post h2 {
+          font-size: 1.28rem;
+        }
+
+        .ep-post .table-wrap {
+          overflow-x: visible;
+          border: 0;
+          border-radius: 0;
+          margin: 1.1em 0;
+        }
+
+        .ep-post table,
+        .ep-post table.wide-table,
+        .ep-post table.extra-wide-table,
+        .ep-post table.long-table {
+          display: block;
+          width: 100%;
+          min-width: 0;
+          max-width: 100%;
+          font-size: 0.92em;
+          border: 0;
+        }
+
+        .ep-post thead {
+          display: none;
+        }
+
+        .ep-post tbody,
+        .ep-post tr,
+        .ep-post td {
+          display: block;
+          width: 100% !important;
+        }
+
+        .ep-post tr {
+          margin: 0 0 0.9em;
+          border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+          border-radius: 0.65rem;
+          overflow: hidden;
+          background: color-mix(
+            in srgb,
+            currentColor 3%,
+            transparent
+          ) !important;
+        }
+
+        .ep-post td {
+          border: 0;
+          border-bottom: 1px solid
+            color-mix(in srgb, currentColor 14%, transparent);
+          padding: 0.55em 0.7em;
+          line-height: 1.5;
+        }
+
+        .ep-post td:last-child {
+          border-bottom: 0;
+        }
+
+        .ep-post td::before {
+          content: attr(data-label);
+          display: block;
+          margin-bottom: 0.18em;
+          font-size: 0.78em;
+          line-height: 1.25;
+          font-weight: 700;
+          letter-spacing: 0.02em;
+          text-transform: uppercase;
+          color: color-mix(in srgb, currentColor 72%, transparent);
+        }
+      }
+
+
+      /* Phase 2 structural hierarchy */
+      .ep-post .ep-part-banner {
+        margin: 3.2em 0 1.1em;
+        padding: 0.9em 1em;
+        border-top: 2px solid color-mix(in srgb, currentColor 34%, transparent);
+        border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        background: color-mix(in srgb, currentColor 4%, transparent);
+      }
+      .ep-post .ep-part-banner .ep-part-kicker {
+        display: block;
+        font-size: 0.78em;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.72;
+        margin-bottom: 0.18em;
+      }
+      .ep-post .ep-part-banner .ep-part-title {
+        display: block;
+        margin: 0.08em 0 0.24em;
+        padding: 0;
+        border: 0;
+        font-size: 1.72rem;
+        line-height: 1.2;
+        font-weight: 750;
+      }
+      .ep-post h2.ep-source-section {
+        margin-top: 2.2em;
+        padding-top: 0.35em;
+        border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+      }
+      .ep-post .ep-toc {
+        margin: 0.8em 0 2.2em;
+      }
+      .ep-post .ep-toc-part {
+        margin: 1.15em 0;
+      }
+      .ep-post .ep-toc-part > p {
+        margin-bottom: 0.25em;
+        font-weight: 700;
+      }
+      .ep-post .ep-toc-part ul ul {
+        margin-top: 0.25em;
+        margin-bottom: 0.4em;
+      }
+
+
+      /* =========================================================
+         Phase 4: editorial presentation system
+         ========================================================= */
+      .ep-post .chapter-lead {
+        font-size: 1.04em;
+        line-height: 1.68;
+        margin: 0.9em 0 1.2em;
+      }
+
+      .ep-post .concept-callout,
+      .ep-post .formula-callout,
+      .ep-post .core-claim {
+        margin: 1.05em 0;
+        padding: 0.78em 0.95em;
+        border-left: 4px solid color-mix(in srgb, currentColor 34%, transparent);
+        background: color-mix(in srgb, currentColor 5%, transparent);
+        border-radius: 0.35rem;
+      }
+
+      .ep-post .formula-callout {
+        text-align: center;
+        font-weight: 650;
+        letter-spacing: 0.01em;
+      }
+
+      .ep-post ul.compact-grid,
+      .ep-post ul.question-grid {
+        list-style-position: outside;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.28em 1.6em;
+        margin: 0.8em 0 1.05em 1.25em;
+      }
+
+      .ep-post ul.compact-grid li,
+      .ep-post ul.question-grid li {
+        break-inside: avoid;
+        padding-right: 0.4em;
+      }
+
+      .ep-post .checkpoint-block,
+      .ep-post .learning-insight-block {
+        margin: 1.6em 0;
+        padding: 0.35em 1em 0.85em;
+        border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        border-radius: 0.7rem;
+        background: color-mix(in srgb, currentColor 3%, transparent);
+      }
+
+      .ep-post .checkpoint-block > h2,
+      .ep-post .checkpoint-block > h3,
+      .ep-post .learning-insight-block > h3 {
+        margin-top: 0.65em;
+      }
+
+      .ep-post table.comparison-table th:first-child,
+      .ep-post table.comparison-table td:first-child {
+        width: 32%;
+      }
+
+      .ep-post table.worksheet-table th:first-child,
+      .ep-post table.worksheet-table td:first-child {
+        width: 24%;
+      }
+
+      .ep-post table.glossary-table th:first-child,
+      .ep-post table.glossary-table td:first-child {
+        width: 18%;
+      }
+
+      .ep-post table.lens-table th:first-child,
+      .ep-post table.lens-table td:first-child {
+        width: 24%;
+      }
+
+      @media (max-width: 720px) {
+        .ep-post ul.compact-grid,
+        .ep-post ul.question-grid {
+          grid-template-columns: 1fr;
+          gap: 0.2em;
+        }
+
+        .ep-post .concept-callout,
+        .ep-post .formula-callout,
+        .ep-post .core-claim {
+          padding: 0.7em 0.8em;
+        }
+      }
+
+
+      /* =========================================================
+         Phase 6: section-level coherence and navigation
+         ========================================================= */
+      .ep-post .chapter-guide {
+        margin: 0.8em 0 1.25em;
+        padding: 0.72em 0.9em;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.55rem;
+        background: color-mix(in srgb, currentColor 2.5%, transparent);
+      }
+      .ep-post .chapter-guide p {
+        margin: 0.18em 0;
+      }
+      .ep-post .chapter-guide .chapter-path {
+        font-size: 0.94em;
+        opacity: 0.88;
+      }
+      .ep-post .chapter-transition {
+        margin: 1.45em 0 0.4em;
+        padding-top: 0.85em;
+        border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        font-style: italic;
+      }
+      .ep-post .ep-part-banner .ep-part-summary {
+        display: block;
+        margin-top: 0.42em;
+        max-width: 72rem;
+        font-size: 0.92em;
+        line-height: 1.5;
+        font-weight: 400;
+        opacity: 0.82;
+      }
+
+      .ep-post header.ep-part-banner {
+        clear: both;
+        position: relative;
+      }
+      .ep-post .checkpoint-block + header.ep-part-banner {
+        margin-top: 3.8em;
+      }
+</style>
+<script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [
+            ["\\(", "\\)"],
+          ],
+          displayMath: [
+            ["\\[", "\\]"],
+            ["$$", "$$"],
+          ],
+          processEscapes: true,
+        },
+        options: {
+          skipHtmlTags: [
+            "script",
+            "noscript",
+            "style",
+            "textarea",
+            "pre",
+            "code",
+          ],
+        },
+      };
+    </script>
+<script async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style id="ep-phase-6-styles">
+/* Phase 6: consistent navigation, contextual links, readable technical material. */
+.ep-post .ep-chapter-path { max-width:100%; margin:0 auto 1.45em; padding:.7em 0; border-bottom:1px solid color-mix(in srgb,currentColor 19%,transparent); }
+.ep-post .ep-chapter-path ul { display:flex; flex-wrap:wrap; gap:.28em 1.1em; list-style:none; padding:0; margin:.25em 0; font-size:.89em; }
+.ep-post .ep-chapter-path li { margin:0; }
+.ep-post .ep-related,.ep-post .ep-clarification { max-width:100%; margin:.4em auto 1.25em; font-size:.89em; line-height:1.55; }
+.ep-post .ep-clarification { border-left:2px solid color-mix(in srgb,currentColor 26%,transparent); padding-left:.75em; }
+.ep-post .ep-reference-index { margin:1.2em 0; padding:.65em .8em; border:1px solid color-mix(in srgb,currentColor 18%,transparent); border-radius:.45rem; }
+.ep-post .ep-reference-index summary { cursor:pointer; font-weight:650; }
+.ep-post .ep-reference-index .ep-reference-part { border-top:1px solid color-mix(in srgb,currentColor 15%,transparent); padding:.45em 0; }
+.ep-post .ep-reference-index li { font-size:.89em; }
+.ep-post .ep-synthesis { max-width:100%; margin:1.7em auto; }
+.ep-post .ep-synthesis li { margin:.45em 0; }
+.ep-post .ep-formal,.ep-post .ep-case .math-block { min-width:0; }
+.ep-post .math-block mjx-container[display="true"] { margin:.5em 0; }
+.ep-post .ep-structural-figure figcaption { opacity:1; color:color-mix(in srgb,currentColor 85%,transparent); }
+.ep-post .ep-augment-kicker { opacity:1; color:color-mix(in srgb,currentColor 82%,transparent); }
+.ep-post .ep-demo-note { opacity:1; color:color-mix(in srgb,currentColor 85%,transparent); }
+.ep-post :is(a,summary,button,input,select):focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+@media(max-width:720px) {
+  .ep-post table thead { display:table-header-group; position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .ep-post .ep-chapter-path ul { gap:.45em .9em; }
+  .ep-post .ep-chapter-path li { min-height:1.5em; }
+  .ep-post .ep-case-table td { overflow-wrap:anywhere; }
+}
+@media print {
+ .ep-post .ep-chapter-path,.ep-post .ep-reference-index,.ep-post .ep-case-nav,.ep-post .ep-figure-open,.ep-post .ep-demo-reset { display:none; }
+ .ep-post .ep-formal,.ep-post .ep-worked-example { break-inside:avoid; }
+ .ep-post a { text-decoration:none; }
+}
+</style><!-- FINAL TECHNICAL VERIFICATION
+All 51 SVGs parsed as XML and rendered with CairoSVG. All assets and internal anchor targets exist; no duplicate IDs or inline SVG/canvas drawings.
+Local Chromium in-memory test at viewport widths 1366, 390, and 360 pixels using MathJax 3.2.1 and its local font resources: 191 math expressions, 48 display equations, no detected typesetting errors; currency strings intact. All 51 images loaded. All five interactive controls and resets, collapsible reference index, light/dark theme toggle and page width checks passed. No JavaScript errors detected. The public CDN and direct navigation were not tested; normal use still requires access to the configured MathJax CDN. No local font or third-party library files are included.
+Case Python assertions executed, 15 trade-study scenario calculations checked, 1280 additional deterministic windows tested for conservation and nonnegative queues; 7.5% break-even and equal-mean/95th-percentile example checked. These checks do not validate the hypothetical model against operational data.
+-->
+<style id="ep-series-styles">
+.ep-post .ep-series-nav { margin: 1.4rem auto; max-width: var(--ep-prose, 76ch); padding: .6rem 0; border-block: 1px solid color-mix(in srgb,currentColor 20%,transparent); }
+.ep-post .ep-series-nav p { margin: .3em 0; }
+.ep-post .ep-series-nav ul { display:flex; justify-content:space-between; gap:.7rem 1.25rem; flex-wrap:wrap; list-style:none; padding:0; margin:.5em 0; }
+.ep-post .ep-series-nav li { margin:0; }
+.ep-post .ep-series-nav li:last-child:not(:first-child) { margin-left:auto; }
+.ep-post.ep-series-page > .ep-chapter { margin-top: 1.4rem; }
+.ep-post.ep-series-page .ep-part-title { border:0; }
+.ep-post .ep-series-part-link { margin:1.1em 0 .15em; font-weight:700; }
+.ep-post .ep-series-local-toc { margin:1em auto 1.8em; max-width:var(--ep-prose,76ch); }
+.ep-post .ep-series-local-toc summary { cursor:pointer; font-weight:650; }
+@media print { .ep-post .ep-series-nav {display:none;} .ep-post.ep-series-page > .ep-chapter {break-before:auto;} }
+</style></head>
+<!-- PHASES 1–2 CONTENT MAP / PRESERVATION AUDIT
+Original source: blog.html. Source blocks are zero-based direct article child indices in the original.
+Original table of contents (block 3) replaced with generated hierarchical navigation. Original ontology (block 15) regrouped; each item retains data-source-ontology (zero-based original index). All other original blocks have data-source-block and preserve their text, links and markup except heading levels, added IDs, and styling classes.
+Prologue: 0–2. Part I: 4–42 (ontology grouped). Part II: 43–132 (six reasoning groups).
+Part III: 133–285; 272–282 moved after 138–141; procedure 160–204 grouped in four phases; 205–263 separated into model selection and evidence groups.
+Part IV: 286–331; 326–328 moved before 291–325; 329–331 retained as synthesis.
+Part V: 332–362; 346–350 moved before 340–345 to group requirements and architecture.
+Part VI: 363–412; 378–381 separated as decision problem and moved before 374–377. Epilogue: 413–414.
+Added: title/subtitle, prologue heading, chapter framing, group headings, figure captions, reading roadmap, ontology roadmap, procedure roadmap, transitions, navigation. No new mathematical formalizations, substantive worked examples, or full visual augmentation (later phases).
+-->
+<body><!-- PHASES 6–7 EDITORIAL AND PRESERVATION AUDIT
+{
+  "source_blocks": 413,
+  "ontology_entries": 16,
+  "original_anchors": 51,
+  "formalizations": 34,
+  "math_blocks": 48,
+  "figures": 51,
+  "interactive_demos": 5,
+  "case_studies": 6,
+  "worked_examples": 10,
+  "prior_augmentation_blocks": 81
+}
+Source prose and link targets preserved; original table of contents replaced in phase 2, ontology regrouped. Phase 1–5 augmentation text preserved except for the reading-order correction to formalization labels 31 and 32. All 51 previous SVGs unchanged. Added chapter paths, reference index, notation context, related links, selected clarifications, conclusion synthesis, and accessible table semantics. Single-dollar inline math delimiters disabled to protect monetary examples. No inline drawing assets. --><style id="ep-augmentation-styles">
+.ep-post .ep-augmentation { margin: 1.4em 0 1.8em; }
+.ep-post .ep-formal,.ep-post .ep-demo { box-sizing:border-box; padding:1em 1.15em; margin:1.35em auto; max-width: 100%; border:1px solid color-mix(in srgb,currentColor 19%,transparent); border-radius:.6rem; background:color-mix(in srgb,currentColor 3%,transparent); }
+.ep-post .ep-augment-kicker { font-size:.76em; font-weight:700; letter-spacing:.075em; text-transform:uppercase; margin:0 0 .25em; opacity:.72; }
+.ep-post .ep-augment-title { font-size:1.12em; line-height:1.35; font-weight:700; margin:.2em 0 .55em; }
+.ep-post .ep-formal .math-block { margin:.75em 0; max-width:100%; padding:.35em 0; }
+.ep-post .ep-implication { margin-bottom:0; }
+.ep-post .ep-technical-figure { max-width:760px; }
+.ep-post .ep-demo-controls { display:grid; gap:.25em; margin:1em 0; }
+.ep-post .ep-demo-controls label { display:flex; justify-content:space-between; align-items:baseline; gap:.7em; font-size:.92em; font-weight:600; }
+.ep-post .ep-demo input[type=range] { width:100%; margin:.15em 0 .8em; accent-color:#527fa3; min-height:28px; }
+.ep-post .ep-demo output { font-variant-numeric:tabular-nums; font-weight:700; }
+.ep-post .ep-demo-results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55em; margin:1em 0; }
+.ep-post .ep-demo-results div { border:1px solid color-mix(in srgb,currentColor 15%,transparent); padding:.6em .7em; border-radius:.35rem; }
+.ep-post .ep-demo-results dt { font-size:.82em; opacity:.8; }
+.ep-post .ep-demo-results dd { margin:.25em 0 0; font-size:1.04em; font-weight:650; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+.ep-post .ep-demo button,.ep-post .ep-demo select { font:inherit; color:inherit; background:transparent; border:1px solid currentColor; border-radius:.35rem; padding:.45em .7em; min-height:44px; }
+.ep-post .ep-demo select { max-width:100%; width:100%; margin:.5em 0; }
+.ep-post .ep-demo select option { background:Canvas; color:CanvasText; }
+.ep-post .ep-demo button { cursor:pointer; }
+.ep-post .ep-demo :focus-visible { outline:3px solid #60a5fa; outline-offset:3px; }
+.ep-post .ep-demo-note { font-size:.86em; opacity:.84; margin:.8em 0 0; }
+@media(max-width:600px) { .ep-post .ep-formal,.ep-post .ep-demo { padding:.8em .75em; } .ep-post .ep-demo-results { grid-template-columns:1fr; } }
+
+.ep-post .ep-figure-open { display:inline-block; margin-left:.35em; font-weight:650; }
+.ep-post .ep-structural-figure > a { display:block; }
+.ep-post .ep-structural-figure > a:focus-visible { outline:3px solid #60a5fa; outline-offset:4px; }
+</style>
+<!-- CTA dark-mode toggle -->
+<style id="cta-theme-toggle-styles">
+  :root { color-scheme: light dark; }
+  .cta-theme-toggle-wrap {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-end;
+    width: min(100%, 980px);
+    margin: 0 auto;
+    padding: 0.75rem 1rem 0.25rem;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .cta-theme-toggle {
+    appearance: none;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 650;
+    line-height: 1;
+    padding: 0.6rem 0.85rem;
+  }
+  .cta-theme-toggle:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+  .cta-theme-toggle:focus-visible { outline: 3px solid #60a5fa; outline-offset: 3px; }
+  html[data-cta-theme="light"] { color-scheme: light; background: #ffffff; }
+  html[data-cta-theme="light"] body,
+  html[data-cta-theme="light"] .ep-post,
+  html[data-cta-theme="light"] article { background-color: #ffffff; color: #1f2937; }
+  html[data-cta-theme="dark"] { color-scheme: dark; background: #111827; }
+  html[data-cta-theme="dark"] body,
+  html[data-cta-theme="dark"] .ep-post,
+  html[data-cta-theme="dark"] article { background-color: #111827; color: #e5e7eb; }
+  html[data-cta-theme="dark"] a { color: #93c5fd; }
+  html[data-cta-theme="dark"] :where(table, th, td, pre, code, blockquote) {
+    border-color: #4b5563;
+  }
+  html[data-cta-theme="dark"] :where(th, td, pre, blockquote) { background-color: #1f2937; }
+  @media (max-width: 720px) {
+    .cta-theme-toggle-wrap { width: 100%; padding: 0.6rem 0.85rem 0.15rem; }
+    .cta-theme-toggle { min-height: 44px; }
+  }
+</style>
+<div class="cta-theme-toggle-wrap" data-cta-theme-toggle="">
+<button aria-label="Switch color theme" aria-pressed="false" class="cta-theme-toggle" type="button">Dark mode</button>
+</div>
+<script data-cta-theme-toggle-script="">
+  (() => {
+    const root = document.documentElement;
+    const key = "cta-color-theme";
+    let saved = null;
+    try { saved = localStorage.getItem(key); } catch (_) {}
+    const preferred = saved === "dark" || saved === "light"
+      ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    root.dataset.ctaTheme = preferred;
+
+    const updateButtons = () => {
+      const dark = root.dataset.ctaTheme === "dark";
+      document.querySelectorAll(".cta-theme-toggle").forEach((button) => {
+        button.textContent = dark ? "Light mode" : "Dark mode";
+        button.setAttribute("aria-pressed", String(dark));
+      });
+    };
+
+    document.querySelectorAll(".cta-theme-toggle").forEach((button) => {
+      button.addEventListener("click", () => {
+        const next = root.dataset.ctaTheme === "dark" ? "light" : "dark";
+        root.dataset.ctaTheme = next;
+        try { localStorage.setItem(key, next); } catch (_) {}
+        updateButtons();
+      });
+    });
+    updateButtons();
+  })();
+</script>
+<style id="ep-phase-1-2-styles">
+/* Phase 1–2: structural hierarchy and full-width reading layout. */
+.ep-post { --ep-prose: 100%; max-width: 980px; padding-bottom: 3rem; text-align: left; }
+.ep-post .ep-main-title { font-size: clamp(1.9rem, 4vw, 2.75rem); margin: 0.65em auto 0.2em; max-width: var(--ep-prose); border: 0; line-height: 1.12; letter-spacing: -.025em; }
+.ep-post .ep-subtitle { font-size: 1.08em; opacity: .78; margin: 0 auto 2em; max-width: var(--ep-prose); }
+.ep-post :is(.ep-chapter,.ep-group,.ep-subsection,.ep-prologue) > :is(p,ul,ol,blockquote,h2,h3,h4,h5) { max-width: var(--ep-prose); margin-left: auto; margin-right: auto; }
+.ep-post :is(.ep-chapter,.ep-group,.ep-subsection,.ep-prologue) > :is(ul,ol) { padding-left: 1.5rem; }
+.ep-post .ep-chapter { margin-top: 3.5rem; scroll-margin-top: 1rem; }
+.ep-post .ep-part-banner { margin: 0 auto 1.6em; padding: 1.2em 1.3em; border-radius: .25rem; }
+.ep-post .ep-part-banner .ep-part-title { font-size: clamp(1.55rem,3vw,2rem); margin: .15em 0 .3em; }
+.ep-post .ep-part-banner .ep-part-summary { margin: 0; }
+.ep-post .ep-group { margin: 2.2em 0 1.4em; }
+.ep-post .ep-group-heading { font-size: 1.25rem; border-bottom: 1px solid color-mix(in srgb,currentColor 22%,transparent); padding-bottom: .4em; margin-top: 1.8em; }
+.ep-post .ep-subsection { margin: 1.3em 0 1.75em; }
+.ep-post .ep-subsection > h4 { font-size: 1.08rem; margin-top: 1.5em; margin-bottom: .55em; }
+.ep-post .ep-subsection > h5 { font-size: 1rem; margin: 1.3em auto .5em; font-weight: 700; line-height: 1.35; }
+.ep-post .ep-ontology-heading { font-size: 1.08rem; margin-top: 1.5em; }
+.ep-post .ep-ontology-list > li { margin-bottom: .8em; }
+.ep-post .ep-structural-figure { margin: 1.65em auto; max-width: 760px; }
+.ep-post .ep-structural-figure img { display: block; width: 100%; height: auto; border-radius: .6rem; border: 1px solid color-mix(in srgb,currentColor 19%,transparent); }
+.ep-post .ep-structural-figure figcaption { font-size: .88em; opacity: .78; margin: .55em 0 0; line-height: 1.45; }
+.ep-post .ep-toc { max-width: 100%; margin: 2em auto 3em; }
+.ep-post .ep-toc-intro { font-size: .95em; }
+.ep-post .ep-toc-detail { border-top: 1px solid color-mix(in srgb,currentColor 18%,transparent); padding: .65em 0; }
+.ep-post .ep-toc-detail summary { cursor: pointer; font-weight: 650; line-height: 1.4; padding: .25em .1em; }
+.ep-post .ep-toc-detail > ul { margin: .4em 0 .8em 1.5em; }
+.ep-post .ep-toc-detail ul ul { margin-top: .3em; margin-bottom: .5em; }
+.ep-post .ep-toc-detail > p { margin: .45em 0 .6em 1.2em; font-size: .9em; }
+.ep-post .ep-back { text-align: right; font-size: .88em; margin-top: 1.8em; }
+.ep-post [id] { scroll-margin-top: 1.1rem; }
+.ep-post .ep-added-transition { margin-top: 2em; }
+.ep-post a:focus-visible,.ep-post summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (max-width:720px) { .ep-post .ep-part-banner { padding: .9em .8em; } .ep-post .ep-group-heading { font-size: 1.15rem; } .ep-post .ep-chapter { margin-top: 2.6rem; } .ep-post .ep-toc-detail ul { margin-left: 1.1em; } }
+@media print { .ep-post .ep-back,.cta-theme-toggle-wrap { display:none; } .ep-post .ep-chapter { break-before: page; } .ep-post figure { break-inside:avoid; } }
+</style><style id="ep-phase-5-styles">
+.ep-post .ep-case { margin: 2.5em auto 1.5em; padding: 1.1em 1.25em; border-top: 3px solid #527fa3; border-bottom: 1px solid color-mix(in srgb,currentColor 20%,transparent); background: color-mix(in srgb,currentColor 2.5%,transparent); border-radius:.4rem; }
+.ep-post .ep-case > :is(p,h3,h4,ul,ol,pre,.math-block), .ep-post .ep-worked-example { max-width:100%; margin-left:auto; margin-right:auto; }
+.ep-post .ep-case > h3 { margin-top:.2em; font-size:1.32em; line-height:1.3; }
+.ep-post .ep-case > h4 { margin-top:1.45em; }
+.ep-post .ep-case .ep-case-table { table-layout:auto; font-variant-numeric:tabular-nums; }
+.ep-post .ep-case .ep-case-table th:first-child,.ep-post .ep-case .ep-case-table td:first-child { width:auto; }
+.ep-post .ep-case .ep-case-table th,.ep-post .ep-case .ep-case-table td { hyphens:none; }
+.ep-post .ep-case .table-wrap:has(th:nth-child(7)) { overflow-x:auto; }
+@media(min-width:721px) { .ep-post .ep-case .ep-case-table:has(th:nth-child(7)) { min-width:850px; } }
+.ep-post .ep-case-insight { border-left:3px solid #527fa3; padding:.3em .8em; }
+.ep-post .ep-case-nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1em; font-size:.86em; border-top:1px solid color-mix(in srgb,currentColor 18%,transparent); padding-top:.85em; }
+.ep-post .ep-worked-example { box-sizing:border-box; border-left:3px solid #527fa3; margin:1.4em auto; padding:.7em .95em; background:color-mix(in srgb,currentColor 3%,transparent); }
+.ep-post .ep-worked-example h5 { font-size:1.06em; margin:.3em 0 .5em; }
+.ep-post .ep-worked-example > :last-child { margin-bottom:.25em; }
+.ep-post .ep-case-toc { margin-top:.65em; font-weight:650; }
+@media(max-width:720px) { .ep-post .ep-case { padding:.8em .6em; } .ep-post .ep-worked-example { padding:.65em .7em; } .ep-post .ep-case .ep-case-table { min-width:0; } .ep-post .ep-case .table-wrap:has(th:nth-child(7)) { overflow-x:visible; } }
+.ep-post .ep-case > :is(ul,ol) { max-width:none; margin-left:1.35em; margin-right:0; }
+</style><article class="ep-post ep-series-page"><nav aria-label="Blog series navigation" class="ep-series-nav"><p><a href="../blog.html#table-of-contents-title">← Series home &amp; table of contents</a></p><ul><li><a href="../blog.html#blog-title">← Introduction &amp; Prologue</a></li><li><a href="../part-2/part-2.html#systems-and-computational-thinking">Part II — Systems and Computational Thinking →</a></li></ul></nav><section aria-labelledby="what-is-a-system" class="ep-chapter"><header class="ep-part-banner"><span class="ep-part-kicker">Part I</span><h1 class="ep-part-title" data-source-block="4" id="what-is-a-system">
+ What Is a System?
+</h1><p class="ep-part-summary">Understanding systems — What is the object of analysis?</p></header><nav aria-label="Contents of this part" class="ep-series-local-toc"><details class="ep-toc-detail"><summary>On this page</summary><ul><li><a href="#the-basic-elements-of-a-system">The Basic Elements of a System</a><ul><li><a href="#ontology-structure">Structure</a></li><li><a href="#ontology-behavior">Behavior</a></li><li><a href="#ontology-exchange-and-resources">Exchange and resources</a></li><li><a href="#ontology-context">Context</a></li><li><a href="#ontology-organization-and-function">Organization and function</a></li><li><a href="#ontology-system-level-behavior">System-level behavior</a></li></ul></li><li><a href="#group-boundaries-environments-and-hierarchy">Boundaries, environments, and hierarchy</a><ul><li><a href="#boundaries-and-environments">Boundaries and Environments</a></li><li><a href="#systems-and-subsystems">Systems and Subsystems</a></li></ul></li><li><a href="#group-classification-and-complexity">Classification and complexity</a><ul><li><a href="#types-of-systems">Types of Systems</a></li><li><a href="#simple-complicated-and-complex-systems">Simple, Complicated, and Complex Systems</a></li></ul></li><li><a href="#systems-as-realities-and-representations">Systems as Realities and Representations</a></li><li class="ep-case-toc"><a href="#case-study-1">Case study 1: Defining an order-processing system</a></li></ul></details></nav><nav aria-label="Part 1 reading path" class="ep-chapter-path"><p class="ep-augment-kicker">In this part</p><ul><li><a href="#the-basic-elements-of-a-system">System vocabulary</a></li><li><a href="#group-boundaries-environments-and-hierarchy">Scope and scale</a></li><li><a href="#group-classification-and-complexity">Types and complexity</a></li><li><a href="#systems-as-realities-and-representations">Representation</a></li><li><a href="#case-study-1">Apply the concepts</a></li></ul></nav><p data-source-block="5">
+ Before discussing what systems analysts do, it is useful to establish what they analyze. The word
+ <em>
+  system
+ </em>
+ is used in many disciplines, including computing, engineering, business, biology, economics, public policy, healthcare, and the social sciences. Each field may emphasize different aspects of the concept, but they share a broad underlying idea.
+</p><blockquote data-source-block="6">
+<p>
+  A system is a set of distinguishable entities whose relationships and interactions produce behaviors, functions, or properties that are meaningful when considered as a whole.
+ </p>
+</blockquote><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-02"><a aria-label="Open full-size SVG: Collection versus system. A collection of entities and a system described through relationships. The relationships, not simply membership, make system-level behavior possible." href="../img/04-collection-vs-system.svg" rel="noopener" target="_blank"><img alt="Collection versus system. A collection of entities and a system described through relationships. The relationships, not simply membership, make system-level behavior possible." decoding="async" height="275" loading="lazy" src="../img/04-collection-vs-system.svg" width="760"/></a><figcaption>Figure 2. A collection of entities and a system described through relationships. The relationships, not simply membership, make system-level behavior possible. <a aria-label="Open full-size SVG: Figure 2" class="ep-figure-open" href="../img/04-collection-vs-system.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: Structure as a graph" class="ep-formal" id="formalization-01"><p class="ep-augment-kicker">Formalization 01</p><p class="ep-augment-title">Structure as a graph</p><p>A simple way to make the relational part of the definition explicit is to represent structure as a directed graph.</p><div class="math-block">\[G=(V,E),\qquad E\subseteq V\times V\]</div><p>\(V\) is a set of entities, and an ordered pair \((v_i,v_j)\in E\) represents a specified relationship from \(v_i\) to \(v_j\). Edge types, weights, and attributes can be added when needed. An undirected graph or hypergraph may be more appropriate for other relationships.</p><p class="ep-implication"><strong>Analytical implication.</strong> The graph specifies the organization of entities, not necessarily their dynamics or purpose. Two graphs with the same vertices can represent very different systems.</p></aside><p class="ep-related"><strong>Related: </strong><a href="#ep-figure-04">Open-system diagram</a> · <a href="#case-study-1">Case study 1: choosing the boundary</a></p></div><p data-source-block="7">
+ The entities may be physical components, software services, people, organizations, processes, rules, data, machines, or combinations of these. A system is not defined merely by the presence of multiple parts. The parts must be related in ways that affect what the whole does.
+</p><p data-source-block="8">
+ A computer network, for example, is not simply a collection of devices. Its behavior depends on how those devices communicate, how traffic is routed, how failures are handled, and how access is controlled. An enterprise is more than a collection of employees and departments. Its behavior arises from workflows, responsibilities, incentives, policies, information flows, technologies, and relationships with customers and suppliers. A biological organism is more than a collection of cells. Its functions depend on how those cells are organized, specialized, and coordinated. In each case, the arrangement and interaction of the parts matter. A system is therefore defined as much by its relationships as by its components.
+</p><p data-source-block="9">
+ Systems can be thought of as organized wholes. A collection and a system are not necessarily the same thing. A collection can often be described by listing its members. A system must also be described in terms of organization, interaction, and dependence. A pile of mechanical parts is a collection. When those parts are arranged so that force and motion pass between them in a coordinated way, they may form a machine. A list of employees is a collection. When those employees are connected through roles, authority, communication, and shared processes, they participate in an organization. A set of applications becomes a larger information system when the applications exchange data, depend on shared infrastructure, and jointly support some activity.
+</p><p data-source-block="10">
+ This does not mean that every part of a system must interact directly with every other part. Relationships may be indirect, conditional, or mediated through several layers. A component may influence another through an interface, a shared resource, a policy, or a chain of dependencies. What matters is that the entities are organized in such a way that their condition or behavior cannot always be understood independently of the rest.
+</p><p data-source-block="11">
+ Some system properties belong primarily to individual components. Others arise only at the level of the whole. A server may have a known processing capacity, but the performance of a distributed application depends on network behavior, workload distribution, coordination, storage, and the interactions among many services. A department may operate efficiently according to its own metrics while the organization as a whole performs poorly because work is delayed or distorted at departmental boundaries. The behavior of the whole is therefore not always reducible to a simple inventory of the parts.
+</p><section aria-labelledby="the-basic-elements-of-a-system" class="ep-subsection"><h3 data-source-block="12" id="the-basic-elements-of-a-system">
+ The Basic Elements of a System
+</h3><p data-source-block="13">
+ Different disciplines use different terminology, but a common set of concepts recurs in descriptions of systems. Together, these concepts form a basic ontology: a general vocabulary for describing what kinds of things a system contains, how those things are related, and how the system exists and behaves as a whole.
+</p><p data-source-block="14">
+ Not every system will exhibit every element in the same way. Some elements, such as components and relationships, are fundamental to the idea of a system. Others, such as feedback, purpose, or explicit control, may be prominent in some systems and absent or only implicitly present in others.
+</p><figure class="ep-structural-figure" id="ep-figure-03"><a aria-label="Open full-size SVG: The sixteen system elements grouped into six complementary lenses: structural, behavioral, exchange and resources, contextual, organizational and functional, and systemic." href="../img/02-system-ontology.svg" rel="noopener" target="_blank"><img alt="The sixteen system elements grouped into six complementary lenses: structural, behavioral, exchange and resources, contextual, organizational and functional, and systemic." decoding="async" height="688" loading="lazy" src="../img/02-system-ontology.svg" width="640"/></a><figcaption>Figure 3. A reading map of the existing ontology. The categories are complementary rather than mutually exclusive. <a aria-label="Open full-size SVG: Figure 3" class="ep-figure-open" href="../img/02-system-ontology.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure><h4 class="ep-ontology-heading" id="ontology-structure">Structure</h4><ol class="ep-ontology-list" start="1"><li data-source-ontology="0">
+<p>
+<strong>
+    Components
+   </strong>
+   : These are the distinguishable entities that participate in the system. A component may be a machine, software module, person, team, institution, rule, process, physical object, or body of information. Components can differ greatly in scale. A database may be treated as one component of an application even though it contains many internal structures and processes. A department may be one component of an organization while also constituting a system in its own right.
+  </p>
+</li><li data-source-ontology="1">
+<p>
+<strong>
+    Relationships
+   </strong>
+   : These are the ways in which components are connected, associated, coordinated, or dependent on one another. They may involve communication, authority, exchange, physical connection, causal influence, sequencing, shared resources, or mutual constraint. Some relationships are formal and deliberately designed. Others are informal, historical, adaptive, or emergent. The relationships among components are essential because a system is not simply a collection of parts; its behavior depends on how those parts are organized and interact.
+  </p>
+</li><li data-source-ontology="2">
+<p>
+<strong>
+    Interfaces
+   </strong>
+   : These are the points or mechanisms through which components interact. They define how information, material, energy, authority, responsibility, or services pass from one component to another. A software interface may specify messages, data formats, operations, and error behavior. An organizational interface may take the form of a handoff between teams, an approval relationship, or a shared responsibility. A physical interface may transfer force, heat, material, or electrical energy. Interfaces deserve separate attention because many system failures arise not within individual components but from mismatched expectations between them.
+  </p>
+</li></ol><h4 class="ep-ontology-heading" id="ontology-behavior">Behavior</h4><ol class="ep-ontology-list" start="4"><li data-source-ontology="3">
+<p>
+<strong>
+    Processes and Transformations
+   </strong>
+   : These describe the activities through which the system changes information, material, energy, resources, conditions, or state. A process may be a sequence of software operations, an administrative procedure, a production workflow, a biological mechanism, a decision process, or a physical transformation. Processes describe how the system moves from one condition to another and how its components collectively produce behavior.
+  </p>
+</li><li data-source-ontology="6">
+<p>
+<strong>
+    State
+   </strong>
+   : This is the set of conditions that persist within the system and influence its future behavior. A customer account may be active or suspended. An order may be pending, fulfilled, or cancelled. A machine may be idle, operating, degraded, or failed. An organization may have a backlog, staffing level, inventory position, or set of commitments that shapes what it can do next. State matters because the same input may produce different results depending on the system’s prior history or present condition.
+  </p>
+</li><li data-source-ontology="7">
+<p>
+<strong>
+    Behavior
+   </strong>
+   : This describes what the system does: how it responds to inputs, changes state, interacts with its environment, and develops over time. Structure describes what the system consists of and how its parts are arranged. Behavior describes what occurs when those parts operate and interact. Two systems with similar components may behave differently because their relationships, rules, timing, or environments differ.
+  </p>
+</li></ol><h4 class="ep-ontology-heading" id="ontology-exchange-and-resources">Exchange and resources</h4><ol class="ep-ontology-list" start="7"><li data-source-ontology="4">
+<p>
+<strong>
+    Inputs
+   </strong>
+   : These are the signals, information, materials, resources, demands, or environmental conditions that enter the system or influence its behavior. An input may be a customer request, sensor reading, shipment, payment, policy decision, change in temperature, or action taken by another system. Some inputs are deliberately supplied, while others arise from the surrounding environment.
+  </p>
+</li><li data-source-ontology="5">
+<p>
+<strong>
+    Outputs
+   </strong>
+   : These are the products, services, decisions, signals, physical effects, or state changes produced by the system. An output may be intended, such as a completed transaction or manufactured product, or unintended, such as waste, delay, risk, pollution, or a change in stakeholder behavior. Outputs may also affect other systems or later return as inputs through feedback.
+  </p>
+</li><li data-source-ontology="8">
+<p>
+<strong>
+    Resources
+   </strong>
+   : These are the things the system uses, consumes, stores, or allocates in order to operate. They may include time, money, labor, information, materials, energy, attention, authority, physical space, or computing capacity. Resources may be renewable, reusable, consumable, scarce, shared, or constrained. Their availability often limits what the system can accomplish and how well it can perform.
+  </p>
+</li></ol><h4 class="ep-ontology-heading" id="ontology-context">Context</h4><ol class="ep-ontology-list" start="10"><li data-source-ontology="9">
+<p>
+<strong>
+    Constraints
+   </strong>
+   : These describe the limits, rules, conditions, or dependencies that restrict the possible behavior of the system. They may arise from physical laws, technology, budgets, deadlines, regulations, contracts, policies, organizational authority, social expectations, resource availability, or dependencies on other systems. Constraints do not merely obstruct the system. They also help define the range of behavior that is possible.
+  </p>
+</li><li data-source-ontology="10">
+<p>
+<strong>
+    Boundary
+   </strong>
+   : The boundary distinguishes what is being treated as part of the system from what is being treated as external to it. A boundary may be physical, organizational, legal, technical, or conceptual. Some boundaries are clearly defined, while others depend on the perspective and purpose of the observer. The boundary determines which components, relationships, and processes are represented as internal and which are treated as external influences or assumptions.
+  </p>
+</li><li data-source-ontology="11">
+<p>
+<strong>
+    Environment
+   </strong>
+   : The environment consists of the entities and conditions outside the system boundary that influence the system or are influenced by it. Customers, suppliers, regulators, competitors, weather, economic conditions, infrastructure, and neighboring systems may all form part of a system’s environment. Something does not become irrelevant simply because it lies outside the boundary. Environmental conditions may still shape the system through inputs, constraints, dependencies, disturbances, or opportunities.
+  </p>
+</li></ol><h4 class="ep-ontology-heading" id="ontology-organization-and-function">Organization and function</h4><ol class="ep-ontology-list" start="13"><li data-source-ontology="12">
+<p>
+<strong>
+    Purpose, Function, and Outcomes
+   </strong>
+   : Purpose refers to what an actor or designer intends the system to accomplish. Function refers to the role the system or one of its components performs. Outcomes are the results that actually arise from the system’s operation. These concepts should be distinguished because not every system has a single agreed-upon purpose. Engineered systems may have explicit objectives, while natural or social systems may exhibit functions and outcomes without having been centrally designed. Systems involving many stakeholders may also contain competing purposes.
+  </p>
+</li><li data-source-ontology="13">
+<p>
+<strong>
+    Hierarchy and Subsystems
+   </strong>
+   : Systems are often nested within other systems and composed of subsystems. A software service may contain modules while also functioning as one component of an enterprise platform. A department may contain teams and processes while participating in a larger organization. A hospital may contain clinical, administrative, and technical subsystems while also belonging to a regional healthcare system. Whether something is treated as a system, subsystem, or component depends on the level and purpose of the description.
+  </p>
+</li></ol><h4 class="ep-ontology-heading" id="ontology-system-level-behavior">System-level behavior</h4><ol class="ep-ontology-list" start="15"><li data-source-ontology="14">
+<p>
+<strong>
+    Feedback and Control
+   </strong>
+   : Feedback occurs when the consequences of a system’s past behavior influence its future behavior. An output may return as an input, directly or indirectly, altering later decisions, processes, or state. Feedback may reinforce change, counteract it, stabilize the system, or contribute to oscillation and instability. Some systems also contain explicit control mechanisms that compare current conditions with a target and adjust behavior accordingly. Not every system contains a formal controller, but feedback is common in dynamic technical, biological, organizational, economic, and social systems.
+  </p>
+</li><li data-source-ontology="15">
+<p>
+<strong>
+    System-Level Properties
+   </strong>
+   : Some properties belong to the system as a whole rather than to any one component. These may include reliability, resilience, stability, adaptability, security, efficiency, coordination, or overall performance. Some system-level properties are emergent: they arise from the interaction of components and cannot be understood simply by examining each component independently. Traffic congestion, market behavior, organizational culture, and cascading failure are examples of outcomes that may emerge from many local interactions.
+  </p>
+</li></ol><p data-source-block="16">
+ These concepts provide a general ontology for describing systems across disciplines. They do not imply that every system must be represented in exactly the same way or that every element will matter equally in every inquiry. Their purpose is to establish a shared vocabulary from which more specific descriptions, models, and analyses can be developed.
+</p><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-04"><a aria-label="Open full-size SVG: An open, dynamic system. Canonical open-system representation: components interact through interfaces, inputs and outputs cross a boundary, and state and feedback can influence behavior." href="../img/05-open-system.svg" rel="noopener" target="_blank"><img alt="An open, dynamic system. Canonical open-system representation: components interact through interfaces, inputs and outputs cross a boundary, and state and feedback can influence behavior." decoding="async" height="340" loading="lazy" src="../img/05-open-system.svg" width="760"/></a><figcaption>Figure 4. Canonical open-system representation: components interact through interfaces, inputs and outputs cross a boundary, and state and feedback can influence behavior. <a aria-label="Open full-size SVG: Figure 4" class="ep-figure-open" href="../img/05-open-system.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div></section><section aria-labelledby="group-boundaries-environments-and-hierarchy" class="ep-group"><h3 class="ep-group-heading" id="group-boundaries-environments-and-hierarchy">Boundaries, environments, and hierarchy</h3><section aria-labelledby="boundaries-and-environments" class="ep-subsection"><h4 data-source-block="17" id="boundaries-and-environments">
+ Boundaries and Environments
+</h4><p data-source-block="18">
+ A system boundary distinguishes what is being treated as part of the system from what is being treated as part of its environment.
+</p><p data-source-block="19">
+ Some boundaries are physical. A machine may have a casing, a building may occupy a defined site, and an electrical circuit may have identifiable terminals. Other boundaries are institutional, legal, operational, or conceptual. The boundary of an organization may be defined by ownership, authority, employment, contract, or responsibility. The boundary of a software system may depend on whether third-party services, user devices, or external networks are included.
+</p><p data-source-block="20">
+ Boundaries are not always naturally given. They are often partly determined by perspective. Consider an online ordering service. It could be described narrowly as the application that receives an order. It could also include the customer interface, payment processor, inventory service, warehouse, delivery provider, and support process. If the subject is customer satisfaction, supplier reliability and delivery conditions may also matter. If the subject is financial risk, fraud controls and settlement processes may become central. These descriptions refer to the same broad situation, but they define different systems.
+</p><p data-source-block="21">
+ The
+ <strong>
+  environment
+ </strong>
+ consists of entities and conditions outside the selected boundary that influence the system or are influenced by it. Customers, suppliers, regulators, competitors, weather, economic conditions, infrastructure, and neighboring systems may all be part of the environment. Something does not become irrelevant simply because it is outside the boundary. External factors can still be represented as inputs, dependencies, assumptions, constraints, or sources of uncertainty.
+</p><p data-source-block="22">
+ Most systems of practical interest are open systems. They exchange information, resources, material, energy, or influence with their environments. A perfectly closed system, unaffected by outside conditions, is usually an analytical ideal rather than a description of an actual organization, application, or physical process.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: Boundary as a choice of scope" class="ep-formal" id="formalization-02"><p class="ep-augment-kicker">Formalization 02</p><p class="ep-augment-title">Boundary as a choice of scope</p><p>Suppose a wider structural model has entities \(V\) and directed relationships \(E\). Choose the entities included in the analysis.</p><div class="math-block">\[B\subseteq V,\qquad V_{\mathrm{ext}}=V\setminus B\]</div><div class="math-block">\[E_{\partial B}=\{(i,j)\in E:\mathbf{1}_B(i)\ne\mathbf{1}_B(j)\}\]</div><p>\(B\) is the selected scope, \(\mathbf{1}_B\) is its membership indicator, and \(E_{\partial B}\) contains modeled relationships crossing the boundary in either direction. Not every environmental influence must be represented as a graph edge.</p><p class="ep-implication"><strong>Analytical implication.</strong> A change of scope can turn an external dependency into an internal interaction. The boundary is a modeling decision, not a claim that everything outside it is irrelevant.</p></aside></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-05"><a aria-label="Open full-size SVG: Scope changes with the question. The same situation can be scoped narrowly to an ordering application or more broadly to fulfillment and its environment. Nested containment is illustrative; real boundaries may overlap." href="../img/06-nested-boundaries.svg" rel="noopener" target="_blank"><img alt="Scope changes with the question. The same situation can be scoped narrowly to an ordering application or more broadly to fulfillment and its environment. Nested containment is illustrative; real boundaries may overlap." decoding="async" height="350" loading="lazy" src="../img/06-nested-boundaries.svg" width="760"/></a><figcaption>Figure 5. The same situation can be scoped narrowly to an ordering application or more broadly to fulfillment and its environment. Nested containment is illustrative; real boundaries may overlap. <a aria-label="Open full-size SVG: Figure 5" class="ep-figure-open" href="../img/06-nested-boundaries.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div><div class="ep-augmentation" data-augmentation="3-4"><section aria-label="System scope selector" class="ep-demo" data-demo="scope" id="demo-scope"><p class="ep-augment-kicker">Interactive illustration</p><p class="ep-augment-title">Choose a question, change the boundary</p><label for="scope-question">Analytical question</label><select data-param="question" id="scope-question"><option value="application">Why does the ordering application time out?</option><option value="fulfillment">Why are orders delivered late?</option><option value="ecosystem">Why does supplier reliability affect customer outcomes?</option></select><dl aria-live="polite" class="ep-demo-results"><div><dt>Candidate scope</dt><dd data-result="inside">Ordering application: UI, services, database.</dd></div><div><dt>External influences</dt><dd data-result="outside">Payment and inventory services, network, users.</dd></div></dl><button class="ep-demo-reset" type="button">Reset illustration</button><p class="ep-demo-note">These are plausible starting scopes, not uniquely correct answers; evidence may require revising the boundary.</p></section><p class="ep-clarification">The example scopes here are candidates for the three questions shown. The recurring case study deliberately stops at release to delivery, not customer receipt; its boundary answers a different question.</p></div><aside aria-labelledby="example-boundary" class="ep-worked-example" data-augmentation="5"><p class="ep-augment-kicker">Worked example</p><h5 id="example-boundary">A boundary changes what counts as a cause</h5><p>Suppose an ordering application reports 100 successful submissions, but 20 customers complain that nothing arrived. A model bounded around the application can correctly report successful submissions without explaining the complaints. A fulfillment-level model would distinguish submission, inventory reservation, dispatch, and delivery. An analyst studying customer outcomes may need to include the carrier as well. The definition of success changes with scope; the earlier result is not necessarily false, but it is inadequate for the broader question.</p><p>See <a href="#case-study-1">Case study 1</a> for the initial boundary used in the recurring example.</p></aside></section><section aria-labelledby="systems-and-subsystems" class="ep-subsection"><h4 data-source-block="23" id="systems-and-subsystems">
+ Systems and Subsystems
+</h4><p data-source-block="24">
+ Systems are often nested. A system may contain subsystems, and it may itself be part of a larger system. A software service may contain modules, data stores, and internal workflows while also functioning as one component of an enterprise platform. A department may contain teams and processes while also participating in the larger organization. A hospital may contain clinical, administrative, financial, and technical subsystems while also belonging to a regional healthcare system.
+</p><p data-source-block="25">
+ This means that the distinction between a system and a component is relative to the level of analysis. Something treated as a single component in one inquiry may become the primary system in another. An analyst examining enterprise architecture might treat a customer-management application as one component. An analyst investigating a defect within that application might treat it as the system and decompose it into services, data stores, interfaces, and processes. An analyst examining one service might move down another level. The reverse is also true. A system that appears self-contained from one perspective may need to be understood as part of a broader system when external relationships become important.
+</p><p data-source-block="26">
+ This nested structure allows systems to be described at different scales. It also creates the possibility that behavior at one level may not be visible or understandable at another.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: Nested descriptions" class="ep-formal" id="formalization-03"><p class="ep-augment-kicker">Formalization 03</p><p class="ep-augment-title">Nested descriptions</p><p>One possible hierarchical description treats a subsystem as a set of entities contained within a larger system.</p><div class="math-block">\[V_1\subseteq V_2\subseteq V_3\]</div><p>\(V_1\) might describe a service, \(V_2\) the application containing it, and \(V_3\) the larger operational system. This is a containment representation; functional, organizational, and technical decompositions can overlap.</p><p class="ep-implication"><strong>Analytical implication.</strong> What is a component at one scale can be an entire system at another. The containment hierarchy is not necessarily the same as the dependency graph.</p></aside></div></section></section><section aria-labelledby="group-classification-and-complexity" class="ep-group"><h3 class="ep-group-heading" id="group-classification-and-complexity">Classification and complexity</h3><section aria-labelledby="types-of-systems" class="ep-subsection"><h4 data-source-block="27" id="types-of-systems">
+ Types of Systems
+</h4><p data-source-block="28">
+ There is no single complete taxonomy of systems. Different classifications highlight different properties, and a system may belong to several categories at once.
+</p><div class="table-wrap" data-source-block="29">
+<table class="two-col" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">
+     Dimension
+    </th>
+<th role="columnheader" scope="col">
+     Examples
+    </th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Dimension" role="cell">
+     Origin
+    </td>
+<td data-label="Examples" role="cell">
+     Natural, engineered, social, socio-technical
+    </td>
+</tr>
+<tr role="row">
+<td data-label="Dimension" role="cell">
+     Relationship with the environment
+    </td>
+<td data-label="Examples" role="cell">
+     Open, relatively closed
+    </td>
+</tr>
+<tr role="row">
+<td data-label="Dimension" role="cell">
+     Change over time
+    </td>
+<td data-label="Examples" role="cell">
+     Static, dynamic
+    </td>
+</tr>
+<tr role="row">
+<td data-label="Dimension" role="cell">
+     Predictability
+    </td>
+<td data-label="Examples" role="cell">
+     Deterministic, stochastic
+    </td>
+</tr>
+<tr role="row">
+<td data-label="Dimension" role="cell">
+     Adaptation
+    </td>
+<td data-label="Examples" role="cell">
+     Fixed, adaptive, self-organizing
+    </td>
+</tr>
+<tr role="row">
+<td data-label="Dimension" role="cell">
+     Organization
+    </td>
+<td data-label="Examples" role="cell">
+     Centralized, decentralized, distributed
+    </td>
+</tr>
+<tr role="row">
+<td data-label="Dimension" role="cell">
+     Continuity
+    </td>
+<td data-label="Examples" role="cell">
+     Discrete, continuous, hybrid
+    </td>
+</tr>
+<tr role="row">
+<td data-label="Dimension" role="cell">
+     Composition
+    </td>
+<td data-label="Examples" role="cell">
+     Physical, informational, conceptual, mixed
+    </td>
+</tr>
+</tbody>
+</table>
+</div><p data-source-block="30">
+ A software-controlled manufacturing operation, for example, may be engineered, socio-technical, open, dynamic, partially stochastic, adaptive, distributed, and both physical and informational. These classifications do not prescribe a method. They identify characteristics that may matter when the system is described or analyzed.
+</p><p data-source-block="31">
+ A static representation focuses on structure at a point in time. A dynamic representation focuses on change. A deterministic system may be described as producing the same behavior under the same relevant conditions, while a stochastic system includes meaningful randomness or uncertainty. A distributed system raises questions about coordination and local autonomy that may not arise in the same way in a centralized system. The classifications are therefore descriptive lenses rather than rigid categories.
+</p></section><section aria-labelledby="simple-complicated-and-complex-systems" class="ep-subsection"><h4 data-source-block="32" id="simple-complicated-and-complex-systems">
+ Simple, Complicated, and Complex Systems
+</h4><p data-source-block="33">
+ Systems also differ in the difficulty of understanding or predicting their behavior.
+</p><p data-source-block="34">
+ A
+ <strong>
+  simple system
+ </strong>
+ has relatively few elements and interactions. Its behavior can often be understood through straightforward cause and effect. A
+ <strong>
+  complicated system
+ </strong>
+ may contain many parts, detailed procedures, and numerous dependencies, but it remains substantially decomposable. With sufficient expertise, documentation, and effort, the behavior of the parts and their interactions can often be traced. An aircraft, a large software application, or a manufacturing facility may be highly complicated. A
+ <strong>
+  complex system
+ </strong>
+ is difficult not merely because it has many components, but because its interactions create feedback, adaptation, nonlinearity, emergence, or changing patterns of behavior. Markets, ecosystems, cities, healthcare systems, and large organizations often display these characteristics.
+</p><p data-source-block="35">
+ The distinction is not absolute. The same system may be complicated for one question and complex for another. A service may behave predictably under normal operating conditions but become difficult to anticipate when congestion, retries, failures, and human interventions begin interacting. An organization may appear stable when viewed through its formal structure but behave less predictably when incentives, informal networks, and adaptation are considered.
+</p><p data-source-block="36">
+ Complexity therefore depends partly on the system and partly on the behavior, scale, and level of detail being examined.
+</p><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-06"><a aria-label="Open full-size SVG: Three lenses on complexity. Simple, complicated, and complex are interpretive lenses. Feedback and changing interaction patterns can matter more than the number of parts." href="../img/07-complexity-lenses.svg" rel="noopener" target="_blank"><img alt="Three lenses on complexity. Simple, complicated, and complex are interpretive lenses. Feedback and changing interaction patterns can matter more than the number of parts." decoding="async" height="270" loading="lazy" src="../img/07-complexity-lenses.svg" width="760"/></a><figcaption>Figure 6. Simple, complicated, and complex are interpretive lenses. Feedback and changing interaction patterns can matter more than the number of parts. <a aria-label="Open full-size SVG: Figure 6" class="ep-figure-open" href="../img/07-complexity-lenses.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div></section></section><section aria-labelledby="systems-as-realities-and-representations" class="ep-subsection"><h3 data-source-block="37" id="systems-as-realities-and-representations">
+ Systems as Realities and Representations
+</h3><p data-source-block="38">
+ The word
+ <em>
+  system
+ </em>
+ can refer both to a real arrangement of interacting entities and to a conceptual representation of that arrangement.
+</p><p data-source-block="39">
+ A hospital exists as a real institution, but it can be represented as a clinical-care system, an information system, an organization, a financial system, a logistics system, or part of a regional public-health system. Each representation emphasizes different components, relationships, boundaries, and outcomes. None captures the hospital in its entirety. Each may nevertheless be useful.
+</p><p data-source-block="40">
+ This does not mean that a system can be defined arbitrarily. A representation must correspond to reality closely enough to support its purpose. Important relationships cannot be excluded simply because they are inconvenient. At the same time, no useful description includes every detail.
+</p><p data-source-block="41">
+ Systems analysts therefore work with both the real system and a selected conception of it. They must understand what exists while also deciding how it should be described for communication, design, investigation, or decision-making.
+</p><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-07"><a aria-label="Open full-size SVG: One reality, several representations. Different models of the same hospital preserve different aspects of reality. A useful model is selected relative to its purpose." href="../img/08-multiple-representations.svg" rel="noopener" target="_blank"><img alt="One reality, several representations. Different models of the same hospital preserve different aspects of reality. A useful model is selected relative to its purpose." decoding="async" height="260" loading="lazy" src="../img/08-multiple-representations.svg" width="760"/></a><figcaption>Figure 7. Different models of the same hospital preserve different aspects of reality. A useful model is selected relative to its purpose. <a aria-label="Open full-size SVG: Figure 7" class="ep-figure-open" href="../img/08-multiple-representations.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div></section><section aria-labelledby="case-study-1" class="ep-case" data-augmentation="5"><p class="ep-augment-kicker">Applying the concepts · Case study 1 of 6</p><h3 id="case-study-1">Defining an order-processing system</h3><p>Consider an enterprise that accepts customer orders and sends them to a fulfillment operation. Management has noticed that orders are accumulating and wants to know whether the ordering application needs to be upgraded. That sounds like a software question. It may turn out to be a question about capacity, an interface, the structure of the operation, or the way performance is measured.</p>
+<p>For the remainder of this post, I will return to this example. It is a constructed case, not a description of my employer or a dataset from an actual operation. The rates, costs, probabilities, requirements, and observations introduced throughout are hypothetical and are deliberately simple enough to be followed by hand.</p>
+<p>Start with the system boundary. The question is not yet how to optimize the ordering application, but why accepted work remains unfinished. I would initially include the intake and fulfillment stages and their queues. Customers and delivery providers are outside this particular boundary. Payment and inventory services are external dependencies; the model will not attempt to reproduce their internal behavior. If one of those dependencies becomes the dominant source of delay, that boundary may have to change.</p><figure class="ep-structural-figure ep-technical-figure" id="case-figure-1"><a aria-label="Open full-size SVG: Order intake and fulfillment within a selected boundary; customers, payment and inventory, and delivery outside it." href="../img/46-case-system-boundary.svg" rel="noopener" target="_blank"><img alt="Order intake and fulfillment within a selected boundary; customers, payment and inventory, and delivery outside it." decoding="async" height="384" loading="lazy" src="../img/46-case-system-boundary.svg" width="760"/></a><figcaption>Case figure 1. The initial scope includes both processing stages and the queues at their interfaces. The completion event is release to delivery, not delivery to the customer. <a aria-label="Open full-size SVG: Case figure 1" class="ep-figure-open" href="../img/46-case-system-boundary.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure><div class="table-wrap"><table class="ep-case-table" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">System element</th><th role="columnheader" scope="col">In this example</th></tr></thead><tbody role="rowgroup"><tr role="row"><td data-label="System element" role="cell">Components and interfaces</td><td data-label="In this example" role="cell">Intake service, fulfillment operation, intake queue, fulfillment queue; transfer of accepted orders.</td></tr><tr role="row"><td data-label="System element" role="cell">Inputs and outputs</td><td data-label="In this example" role="cell">New eligible orders enter; completed orders are released to the delivery provider.</td></tr><tr role="row"><td data-label="System element" role="cell">State</td><td data-label="In this example" role="cell">Outstanding work at each stage; at the individual level, order status and identifiers.</td></tr><tr role="row"><td data-label="System element" role="cell">Resources and constraints</td><td data-label="In this example" role="cell">Staffing, processing capacity, inventory availability, interface correctness.</td></tr><tr role="row"><td data-label="System element" role="cell">Environment</td><td data-label="In this example" role="cell">Customers, payment and inventory services, delivery providers, workload conditions.</td></tr><tr role="row"><td data-label="System element" role="cell">Purpose and outcome</td><td data-label="In this example" role="cell">Process eligible orders; measure completed orders and unfinished work, not just intake activity.</td></tr></tbody></table></div><h4>Initial conditions for the recurring example</h4><p>In a four-hour operating window, assume 90 eligible new orders arrive each hour, intake can accept 80 orders/hour, and fulfillment can complete 60 orders/hour. Both queues begin empty. For the first model, assume constant rates, immediate transfer within an interval, no blocking, no cancellations or losses, and no inventory or payment constraint beyond the specified capacities. These are modeling assumptions, not a claim about the way an actual warehouse operates.</p><p class="ep-case-insight"><strong>Analytical implication.</strong> The choice of boundary changes what can be explained. A narrow application model can show that intake is busy. A wider flow model can reveal whether accelerating intake merely moves unfinished work into another queue.</p><p class="ep-case-nav"><a href="../part-2/part-2.html#case-study-2">Case study 2 →</a></p></section><p class="chapter-transition" data-source-block="42">
+ Defining a system establishes the object and vocabulary of study. The next challenge is learning how to reason about systems and translate real-world situations into forms that can be understood, specified, and acted upon.
+</p><p class="ep-back"><a href="../blog.html#table-of-contents-title">Back to contents ↑</a></p></section><nav aria-label="Blog series navigation" class="ep-series-nav"><p><a href="../blog.html#table-of-contents-title">← Series home &amp; table of contents</a></p><ul><li><a href="../blog.html#blog-title">← Introduction &amp; Prologue</a></li><li><a href="../part-2/part-2.html#systems-and-computational-thinking">Part II — Systems and Computational Thinking →</a></li></ul></nav></article>
+<script id="ep-interactive-illustrations">
+(()=>{
+ const money=v=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(v);
+ const pct=v=>v.toFixed(1)+'%'; const f=v=>Number(v.toFixed(2)).toString();
+ const scopes={application:['Ordering application: UI, services, database.','Payment and inventory services, network, users.'],fulfillment:['Order intake, payment, inventory, warehouse and delivery.','Supplier conditions, customer demand, weather, external regulation.'],ecosystem:['Fulfillment system, suppliers, customers and commercial relationships.','Broader market and regulatory conditions, regional infrastructure.']};
+ document.querySelectorAll('.ep-post [data-demo]').forEach(el=>{
+  const inputs=[...el.querySelectorAll('[data-param]')], defaults=inputs.map(i=>i.value);
+  const update=()=>{
+   const p={}; inputs.forEach(i=>{p[i.dataset.param]=i.type==='range'?Number(i.value):i.value; const o=el.querySelector('[data-value="'+i.dataset.param+'"]');if(o)o.textContent=i.value;});
+   let r={}; switch(el.dataset.demo){
+    case 'capacity': {const released=Math.min(90,p.intake), throughput=Math.min(released,p.fulfill);r={throughput,first:90-released,second:released-throughput,total:90-throughput};break;}
+    case 'queue': {const stable=p.arrival<p.service;const W=stable?60/(p.service-p.arrival):null;r={util:pct(100*p.arrival/p.service),time:stable?W.toFixed(2)+' s':'No finite mean',wait:stable?(W-60/p.service).toFixed(2)+' s':'No finite mean',state:stable?'Stable':'No stationary mean'};break;}
+    case 'feedback': {const b=[20];for(let t=0;t<8;t++){const prior=b[Math.max(0,t-p.delay)],cap=Math.max(0,10+(p.gain/10)*(prior-10)),arr=(t===2||t===3)?25:10; b.push(b[t]+arr-Math.min(b[t]+arr,cap));}r={peak:f(Math.max(...b)),end:f(b[8]),series:b.map(f).join(' → ')};break;}
+    case 'risk': {const t=p.threshold*1000;r={expected:money(p.prob/100*1000000),a:pct(10000>t?100:0),b:pct(1000000>t?p.prob:0)};break;}
+    case 'scope': {const sc=scopes[p.question];r={inside:sc[0],outside:sc[1]};break;}
+   } Object.entries(r).forEach(([k,v])=>{const dest=el.querySelector('[data-result="'+k+'"]');if(dest)dest.textContent=v;});
+  };inputs.forEach(i=>i.addEventListener('input',update));el.querySelector('.ep-demo-reset').addEventListener('click',()=>{inputs.forEach((i,n)=>i.value=defaults[n]);update();});update();
+ });
+})();</script></body>
+</html>

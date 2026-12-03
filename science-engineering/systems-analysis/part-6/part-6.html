@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Part VI — Decision Science and Risk Analysis | What Does a Systems Analyst Actually Do?</title>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<style>
+      /* Scoped styles for Blogger dark themes. No white table backgrounds. */
+      .ep-post {
+        color: inherit;
+        background: transparent;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        line-height: 1.65;
+        font-size: 1rem;
+        max-width: 980px;
+        margin: 0 auto;
+      }
+
+      .ep-post * {
+        box-sizing: border-box;
+      }
+
+
+      .ep-post {
+        box-sizing: border-box;
+        width: min(100%, 980px);
+        padding-left: 1rem;
+        padding-right: 1rem;
+        overflow-wrap: break-word;
+      }
+
+      .ep-post img,
+      .ep-post video,
+      .ep-post canvas,
+      .ep-post svg {
+        max-width: 100%;
+        height: auto;
+      }
+
+      .ep-post figure {
+        margin: 1.15em 0;
+        max-width: 100%;
+      }
+
+      .ep-post .mermaid {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+
+      .ep-post .mermaid svg {
+        max-width: 100%;
+        height: auto;
+      }
+
+.ep-post h1,
+      .ep-post h2,
+      .ep-post h3,
+      .ep-post h4 {
+        line-height: 1.25;
+        margin: 1.8em 0 0.65em;
+        color: inherit;
+      }
+
+      .ep-post h1 {
+        font-size: 2rem;
+        border-bottom: 1px solid
+          color-mix(in srgb, currentColor 24%, transparent);
+        padding-bottom: 0.35em;
+      }
+
+      .ep-post h2 {
+        font-size: 1.45rem;
+        border-bottom: 1px solid
+          color-mix(in srgb, currentColor 16%, transparent);
+        padding-bottom: 0.25em;
+      }
+
+      .ep-post h3 {
+        font-size: 1.15rem;
+      }
+
+      .ep-post p {
+        margin: 0.75em 0;
+      }
+
+      .ep-post ul,
+      .ep-post ol {
+        margin: 0.65em 0 0.9em 1.35em;
+        padding: 0;
+      }
+
+      .ep-post li {
+        margin: 0.22em 0;
+      }
+
+      .ep-post a {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 0.16em;
+      }
+
+      .ep-post strong {
+        font-weight: 700;
+      }
+
+      .ep-post code {
+        background: color-mix(in srgb, currentColor 10%, transparent);
+        color: inherit;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.25rem;
+        padding: 0.08em 0.28em;
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono",
+          monospace;
+        font-size: 0.92em;
+      }
+
+      .ep-post pre {
+        background: color-mix(in srgb, currentColor 7%, transparent);
+        color: inherit;
+        border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        border-radius: 0.6rem;
+        padding: 1rem;
+        overflow-x: auto;
+      }
+
+      .ep-post pre code {
+        background: transparent;
+        border: 0;
+        padding: 0;
+      }
+
+      .ep-post blockquote {
+        margin: 1em 0;
+        padding: 0.2em 0 0.2em 1em;
+        border-left: 3px solid color-mix(in srgb, currentColor 32%, transparent);
+        color: color-mix(in srgb, currentColor 88%, transparent);
+      }
+
+      /* =========================================================
+   Readable Blogger tables
+   ========================================================= */
+
+      .ep-post .table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        margin: 1.15em 0;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.65rem;
+        background: transparent !important;
+      }
+
+      .ep-post table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        margin: 1.15em 0;
+        font-size: 0.9em;
+        line-height: 1.45;
+        color: inherit;
+        background: transparent !important;
+      }
+
+      .ep-post .table-wrap table {
+        margin: 0;
+      }
+
+      /* Wider tables can scroll, but text still wraps instead of becoming giant. */
+      .ep-post table.wide-table {
+        min-width: 760px;
+      }
+
+      .ep-post table.extra-wide-table {
+        min-width: 920px;
+      }
+
+      /* Long tables should feel more like a reference sheet. */
+      .ep-post table.long-table {
+        font-size: 0.86em;
+      }
+
+      .ep-post thead,
+      .ep-post tbody,
+      .ep-post tr,
+      .ep-post th,
+      .ep-post td {
+        background: transparent !important;
+        color: inherit;
+      }
+
+      .ep-post th,
+      .ep-post td {
+        border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+        padding: 0.48em 0.6em;
+        vertical-align: top;
+        white-space: normal;
+        overflow-wrap: break-word;
+        word-break: normal;
+        hyphens: auto;
+      }
+
+      .ep-post th {
+        font-weight: 700;
+        text-align: left;
+        background: color-mix(in srgb, currentColor 9%, transparent) !important;
+      }
+
+      .ep-post tr:nth-child(even) td {
+        background: color-mix(in srgb, currentColor 4%, transparent) !important;
+      }
+
+      /* First columns are usually labels/terms. Keep them compact but readable. */
+      .ep-post table:not(.extra-wide-table) th:first-child,
+      .ep-post table:not(.extra-wide-table) td:first-child {
+        width: 22%;
+      }
+
+      /* Two-column explanatory tables: give the explanation more room. */
+      .ep-post table.two-col th:first-child,
+      .ep-post table.two-col td:first-child {
+        width: 28%;
+      }
+
+      .ep-post table.two-col th:nth-child(2),
+      .ep-post table.two-col td:nth-child(2) {
+        width: 72%;
+      }
+
+      /* Three-column reference tables. */
+      .ep-post table.three-col th:first-child,
+      .ep-post table.three-col td:first-child {
+        width: 22%;
+      }
+
+      .ep-post table.three-col th:nth-child(2),
+      .ep-post table.three-col td:nth-child(2) {
+        width: 43%;
+      }
+
+      .ep-post table.three-col th:nth-child(3),
+      .ep-post table.three-col td:nth-child(3) {
+        width: 35%;
+      }
+
+      /* Keep short utility columns compact when manually applied. */
+      .ep-post th.short,
+      .ep-post td.short,
+      .ep-post th.date,
+      .ep-post td.date,
+      .ep-post th.number,
+      .ep-post td.number {
+        width: 1%;
+        white-space: nowrap;
+      }
+
+      /* Use on text-heavy columns when editing by hand later. */
+      .ep-post th.long,
+      .ep-post td.long,
+      .ep-post th.description,
+      .ep-post td.description,
+      .ep-post th.notes,
+      .ep-post td.notes {
+        min-width: 14rem;
+        line-height: 1.5;
+        white-space: normal;
+        overflow-wrap: break-word;
+      }
+
+      /* Dense option for especially long tables. */
+      .ep-post table.dense th,
+      .ep-post table.dense td {
+        padding: 0.38em 0.5em;
+        font-size: 0.96em;
+        line-height: 1.42;
+      }
+
+      /* Math support */
+      .ep-post .mjx-container {
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-width: 100%;
+      }
+
+      .ep-post .math-block {
+        margin: 1em 0;
+        overflow-x: auto;
+      }
+
+      @supports not (color: color-mix(in srgb, white 50%, black)) {
+        .ep-post h1,
+        .ep-post h2 {
+          border-bottom-color: rgba(128, 128, 128, 0.35);
+        }
+
+        .ep-post th,
+        .ep-post td {
+          border-color: rgba(128, 128, 128, 0.35);
+        }
+
+        .ep-post th {
+          background: rgba(128, 128, 128, 0.12) !important;
+        }
+
+        .ep-post tr:nth-child(even) td {
+          background: rgba(128, 128, 128, 0.06) !important;
+        }
+
+        .ep-post code,
+        .ep-post pre {
+          background: rgba(128, 128, 128, 0.12);
+          border-color: rgba(128, 128, 128, 0.25);
+        }
+
+        .ep-post .table-wrap {
+          border-color: rgba(128, 128, 128, 0.25);
+        }
+      }
+
+      /* Mobile: convert tables into readable cards instead of squeezed grids. */
+      @media (max-width: 720px) {
+        .ep-post {
+          font-size: 0.98rem;
+        }
+
+        .ep-post h1 {
+          font-size: 1.65rem;
+        }
+
+        .ep-post h2 {
+          font-size: 1.28rem;
+        }
+
+        .ep-post .table-wrap {
+          overflow-x: visible;
+          border: 0;
+          border-radius: 0;
+          margin: 1.1em 0;
+        }
+
+        .ep-post table,
+        .ep-post table.wide-table,
+        .ep-post table.extra-wide-table,
+        .ep-post table.long-table {
+          display: block;
+          width: 100%;
+          min-width: 0;
+          max-width: 100%;
+          font-size: 0.92em;
+          border: 0;
+        }
+
+        .ep-post thead {
+          display: none;
+        }
+
+        .ep-post tbody,
+        .ep-post tr,
+        .ep-post td {
+          display: block;
+          width: 100% !important;
+        }
+
+        .ep-post tr {
+          margin: 0 0 0.9em;
+          border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+          border-radius: 0.65rem;
+          overflow: hidden;
+          background: color-mix(
+            in srgb,
+            currentColor 3%,
+            transparent
+          ) !important;
+        }
+
+        .ep-post td {
+          border: 0;
+          border-bottom: 1px solid
+            color-mix(in srgb, currentColor 14%, transparent);
+          padding: 0.55em 0.7em;
+          line-height: 1.5;
+        }
+
+        .ep-post td:last-child {
+          border-bottom: 0;
+        }
+
+        .ep-post td::before {
+          content: attr(data-label);
+          display: block;
+          margin-bottom: 0.18em;
+          font-size: 0.78em;
+          line-height: 1.25;
+          font-weight: 700;
+          letter-spacing: 0.02em;
+          text-transform: uppercase;
+          color: color-mix(in srgb, currentColor 72%, transparent);
+        }
+      }
+
+
+      /* Phase 2 structural hierarchy */
+      .ep-post .ep-part-banner {
+        margin: 3.2em 0 1.1em;
+        padding: 0.9em 1em;
+        border-top: 2px solid color-mix(in srgb, currentColor 34%, transparent);
+        border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        background: color-mix(in srgb, currentColor 4%, transparent);
+      }
+      .ep-post .ep-part-banner .ep-part-kicker {
+        display: block;
+        font-size: 0.78em;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.72;
+        margin-bottom: 0.18em;
+      }
+      .ep-post .ep-part-banner .ep-part-title {
+        display: block;
+        margin: 0.08em 0 0.24em;
+        padding: 0;
+        border: 0;
+        font-size: 1.72rem;
+        line-height: 1.2;
+        font-weight: 750;
+      }
+      .ep-post h2.ep-source-section {
+        margin-top: 2.2em;
+        padding-top: 0.35em;
+        border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+      }
+      .ep-post .ep-toc {
+        margin: 0.8em 0 2.2em;
+      }
+      .ep-post .ep-toc-part {
+        margin: 1.15em 0;
+      }
+      .ep-post .ep-toc-part > p {
+        margin-bottom: 0.25em;
+        font-weight: 700;
+      }
+      .ep-post .ep-toc-part ul ul {
+        margin-top: 0.25em;
+        margin-bottom: 0.4em;
+      }
+
+
+      /* =========================================================
+         Phase 4: editorial presentation system
+         ========================================================= */
+      .ep-post .chapter-lead {
+        font-size: 1.04em;
+        line-height: 1.68;
+        margin: 0.9em 0 1.2em;
+      }
+
+      .ep-post .concept-callout,
+      .ep-post .formula-callout,
+      .ep-post .core-claim {
+        margin: 1.05em 0;
+        padding: 0.78em 0.95em;
+        border-left: 4px solid color-mix(in srgb, currentColor 34%, transparent);
+        background: color-mix(in srgb, currentColor 5%, transparent);
+        border-radius: 0.35rem;
+      }
+
+      .ep-post .formula-callout {
+        text-align: center;
+        font-weight: 650;
+        letter-spacing: 0.01em;
+      }
+
+      .ep-post ul.compact-grid,
+      .ep-post ul.question-grid {
+        list-style-position: outside;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.28em 1.6em;
+        margin: 0.8em 0 1.05em 1.25em;
+      }
+
+      .ep-post ul.compact-grid li,
+      .ep-post ul.question-grid li {
+        break-inside: avoid;
+        padding-right: 0.4em;
+      }
+
+      .ep-post .checkpoint-block,
+      .ep-post .learning-insight-block {
+        margin: 1.6em 0;
+        padding: 0.35em 1em 0.85em;
+        border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        border-radius: 0.7rem;
+        background: color-mix(in srgb, currentColor 3%, transparent);
+      }
+
+      .ep-post .checkpoint-block > h2,
+      .ep-post .checkpoint-block > h3,
+      .ep-post .learning-insight-block > h3 {
+        margin-top: 0.65em;
+      }
+
+      .ep-post table.comparison-table th:first-child,
+      .ep-post table.comparison-table td:first-child {
+        width: 32%;
+      }
+
+      .ep-post table.worksheet-table th:first-child,
+      .ep-post table.worksheet-table td:first-child {
+        width: 24%;
+      }
+
+      .ep-post table.glossary-table th:first-child,
+      .ep-post table.glossary-table td:first-child {
+        width: 18%;
+      }
+
+      .ep-post table.lens-table th:first-child,
+      .ep-post table.lens-table td:first-child {
+        width: 24%;
+      }
+
+      @media (max-width: 720px) {
+        .ep-post ul.compact-grid,
+        .ep-post ul.question-grid {
+          grid-template-columns: 1fr;
+          gap: 0.2em;
+        }
+
+        .ep-post .concept-callout,
+        .ep-post .formula-callout,
+        .ep-post .core-claim {
+          padding: 0.7em 0.8em;
+        }
+      }
+
+
+      /* =========================================================
+         Phase 6: section-level coherence and navigation
+         ========================================================= */
+      .ep-post .chapter-guide {
+        margin: 0.8em 0 1.25em;
+        padding: 0.72em 0.9em;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.55rem;
+        background: color-mix(in srgb, currentColor 2.5%, transparent);
+      }
+      .ep-post .chapter-guide p {
+        margin: 0.18em 0;
+      }
+      .ep-post .chapter-guide .chapter-path {
+        font-size: 0.94em;
+        opacity: 0.88;
+      }
+      .ep-post .chapter-transition {
+        margin: 1.45em 0 0.4em;
+        padding-top: 0.85em;
+        border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        font-style: italic;
+      }
+      .ep-post .ep-part-banner .ep-part-summary {
+        display: block;
+        margin-top: 0.42em;
+        max-width: 72rem;
+        font-size: 0.92em;
+        line-height: 1.5;
+        font-weight: 400;
+        opacity: 0.82;
+      }
+
+      .ep-post header.ep-part-banner {
+        clear: both;
+        position: relative;
+      }
+      .ep-post .checkpoint-block + header.ep-part-banner {
+        margin-top: 3.8em;
+      }
+</style>
+<script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [
+            ["\\(", "\\)"],
+          ],
+          displayMath: [
+            ["\\[", "\\]"],
+            ["$$", "$$"],
+          ],
+          processEscapes: true,
+        },
+        options: {
+          skipHtmlTags: [
+            "script",
+            "noscript",
+            "style",
+            "textarea",
+            "pre",
+            "code",
+          ],
+        },
+      };
+    </script>
+<script async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style id="ep-phase-6-styles">
+/* Phase 6: consistent navigation, contextual links, readable technical material. */
+.ep-post .ep-chapter-path { max-width:100%; margin:0 auto 1.45em; padding:.7em 0; border-bottom:1px solid color-mix(in srgb,currentColor 19%,transparent); }
+.ep-post .ep-chapter-path ul { display:flex; flex-wrap:wrap; gap:.28em 1.1em; list-style:none; padding:0; margin:.25em 0; font-size:.89em; }
+.ep-post .ep-chapter-path li { margin:0; }
+.ep-post .ep-related,.ep-post .ep-clarification { max-width:100%; margin:.4em auto 1.25em; font-size:.89em; line-height:1.55; }
+.ep-post .ep-clarification { border-left:2px solid color-mix(in srgb,currentColor 26%,transparent); padding-left:.75em; }
+.ep-post .ep-reference-index { margin:1.2em 0; padding:.65em .8em; border:1px solid color-mix(in srgb,currentColor 18%,transparent); border-radius:.45rem; }
+.ep-post .ep-reference-index summary { cursor:pointer; font-weight:650; }
+.ep-post .ep-reference-index .ep-reference-part { border-top:1px solid color-mix(in srgb,currentColor 15%,transparent); padding:.45em 0; }
+.ep-post .ep-reference-index li { font-size:.89em; }
+.ep-post .ep-synthesis { max-width:100%; margin:1.7em auto; }
+.ep-post .ep-synthesis li { margin:.45em 0; }
+.ep-post .ep-formal,.ep-post .ep-case .math-block { min-width:0; }
+.ep-post .math-block mjx-container[display="true"] { margin:.5em 0; }
+.ep-post .ep-structural-figure figcaption { opacity:1; color:color-mix(in srgb,currentColor 85%,transparent); }
+.ep-post .ep-augment-kicker { opacity:1; color:color-mix(in srgb,currentColor 82%,transparent); }
+.ep-post .ep-demo-note { opacity:1; color:color-mix(in srgb,currentColor 85%,transparent); }
+.ep-post :is(a,summary,button,input,select):focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+@media(max-width:720px) {
+  .ep-post table thead { display:table-header-group; position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .ep-post .ep-chapter-path ul { gap:.45em .9em; }
+  .ep-post .ep-chapter-path li { min-height:1.5em; }
+  .ep-post .ep-case-table td { overflow-wrap:anywhere; }
+}
+@media print {
+ .ep-post .ep-chapter-path,.ep-post .ep-reference-index,.ep-post .ep-case-nav,.ep-post .ep-figure-open,.ep-post .ep-demo-reset { display:none; }
+ .ep-post .ep-formal,.ep-post .ep-worked-example { break-inside:avoid; }
+ .ep-post a { text-decoration:none; }
+}
+</style><!-- FINAL TECHNICAL VERIFICATION
+All 51 SVGs parsed as XML and rendered with CairoSVG. All assets and internal anchor targets exist; no duplicate IDs or inline SVG/canvas drawings.
+Local Chromium in-memory test at viewport widths 1366, 390, and 360 pixels using MathJax 3.2.1 and its local font resources: 191 math expressions, 48 display equations, no detected typesetting errors; currency strings intact. All 51 images loaded. All five interactive controls and resets, collapsible reference index, light/dark theme toggle and page width checks passed. No JavaScript errors detected. The public CDN and direct navigation were not tested; normal use still requires access to the configured MathJax CDN. No local font or third-party library files are included.
+Case Python assertions executed, 15 trade-study scenario calculations checked, 1280 additional deterministic windows tested for conservation and nonnegative queues; 7.5% break-even and equal-mean/95th-percentile example checked. These checks do not validate the hypothetical model against operational data.
+-->
+<style id="ep-series-styles">
+.ep-post .ep-series-nav { margin: 1.4rem auto; max-width: var(--ep-prose, 76ch); padding: .6rem 0; border-block: 1px solid color-mix(in srgb,currentColor 20%,transparent); }
+.ep-post .ep-series-nav p { margin: .3em 0; }
+.ep-post .ep-series-nav ul { display:flex; justify-content:space-between; gap:.7rem 1.25rem; flex-wrap:wrap; list-style:none; padding:0; margin:.5em 0; }
+.ep-post .ep-series-nav li { margin:0; }
+.ep-post .ep-series-nav li:last-child:not(:first-child) { margin-left:auto; }
+.ep-post.ep-series-page > .ep-chapter { margin-top: 1.4rem; }
+.ep-post.ep-series-page .ep-part-title { border:0; }
+.ep-post .ep-series-part-link { margin:1.1em 0 .15em; font-weight:700; }
+.ep-post .ep-series-local-toc { margin:1em auto 1.8em; max-width:var(--ep-prose,76ch); }
+.ep-post .ep-series-local-toc summary { cursor:pointer; font-weight:650; }
+@media print { .ep-post .ep-series-nav {display:none;} .ep-post.ep-series-page > .ep-chapter {break-before:auto;} }
+</style></head>
+<!-- PHASES 1–2 CONTENT MAP / PRESERVATION AUDIT
+Original source: blog.html. Source blocks are zero-based direct article child indices in the original.
+Original table of contents (block 3) replaced with generated hierarchical navigation. Original ontology (block 15) regrouped; each item retains data-source-ontology (zero-based original index). All other original blocks have data-source-block and preserve their text, links and markup except heading levels, added IDs, and styling classes.
+Prologue: 0–2. Part I: 4–42 (ontology grouped). Part II: 43–132 (six reasoning groups).
+Part III: 133–285; 272–282 moved after 138–141; procedure 160–204 grouped in four phases; 205–263 separated into model selection and evidence groups.
+Part IV: 286–331; 326–328 moved before 291–325; 329–331 retained as synthesis.
+Part V: 332–362; 346–350 moved before 340–345 to group requirements and architecture.
+Part VI: 363–412; 378–381 separated as decision problem and moved before 374–377. Epilogue: 413–414.
+Added: title/subtitle, prologue heading, chapter framing, group headings, figure captions, reading roadmap, ontology roadmap, procedure roadmap, transitions, navigation. No new mathematical formalizations, substantive worked examples, or full visual augmentation (later phases).
+-->
+<body><!-- PHASES 6–7 EDITORIAL AND PRESERVATION AUDIT
+{
+  "source_blocks": 413,
+  "ontology_entries": 16,
+  "original_anchors": 51,
+  "formalizations": 34,
+  "math_blocks": 48,
+  "figures": 51,
+  "interactive_demos": 5,
+  "case_studies": 6,
+  "worked_examples": 10,
+  "prior_augmentation_blocks": 81
+}
+Source prose and link targets preserved; original table of contents replaced in phase 2, ontology regrouped. Phase 1–5 augmentation text preserved except for the reading-order correction to formalization labels 31 and 32. All 51 previous SVGs unchanged. Added chapter paths, reference index, notation context, related links, selected clarifications, conclusion synthesis, and accessible table semantics. Single-dollar inline math delimiters disabled to protect monetary examples. No inline drawing assets. --><style id="ep-augmentation-styles">
+.ep-post .ep-augmentation { margin: 1.4em 0 1.8em; }
+.ep-post .ep-formal,.ep-post .ep-demo { box-sizing:border-box; padding:1em 1.15em; margin:1.35em auto; max-width: 100%; border:1px solid color-mix(in srgb,currentColor 19%,transparent); border-radius:.6rem; background:color-mix(in srgb,currentColor 3%,transparent); }
+.ep-post .ep-augment-kicker { font-size:.76em; font-weight:700; letter-spacing:.075em; text-transform:uppercase; margin:0 0 .25em; opacity:.72; }
+.ep-post .ep-augment-title { font-size:1.12em; line-height:1.35; font-weight:700; margin:.2em 0 .55em; }
+.ep-post .ep-formal .math-block { margin:.75em 0; max-width:100%; padding:.35em 0; }
+.ep-post .ep-implication { margin-bottom:0; }
+.ep-post .ep-technical-figure { max-width:760px; }
+.ep-post .ep-demo-controls { display:grid; gap:.25em; margin:1em 0; }
+.ep-post .ep-demo-controls label { display:flex; justify-content:space-between; align-items:baseline; gap:.7em; font-size:.92em; font-weight:600; }
+.ep-post .ep-demo input[type=range] { width:100%; margin:.15em 0 .8em; accent-color:#527fa3; min-height:28px; }
+.ep-post .ep-demo output { font-variant-numeric:tabular-nums; font-weight:700; }
+.ep-post .ep-demo-results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55em; margin:1em 0; }
+.ep-post .ep-demo-results div { border:1px solid color-mix(in srgb,currentColor 15%,transparent); padding:.6em .7em; border-radius:.35rem; }
+.ep-post .ep-demo-results dt { font-size:.82em; opacity:.8; }
+.ep-post .ep-demo-results dd { margin:.25em 0 0; font-size:1.04em; font-weight:650; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+.ep-post .ep-demo button,.ep-post .ep-demo select { font:inherit; color:inherit; background:transparent; border:1px solid currentColor; border-radius:.35rem; padding:.45em .7em; min-height:44px; }
+.ep-post .ep-demo select { max-width:100%; width:100%; margin:.5em 0; }
+.ep-post .ep-demo select option { background:Canvas; color:CanvasText; }
+.ep-post .ep-demo button { cursor:pointer; }
+.ep-post .ep-demo :focus-visible { outline:3px solid #60a5fa; outline-offset:3px; }
+.ep-post .ep-demo-note { font-size:.86em; opacity:.84; margin:.8em 0 0; }
+@media(max-width:600px) { .ep-post .ep-formal,.ep-post .ep-demo { padding:.8em .75em; } .ep-post .ep-demo-results { grid-template-columns:1fr; } }
+
+.ep-post .ep-figure-open { display:inline-block; margin-left:.35em; font-weight:650; }
+.ep-post .ep-structural-figure > a { display:block; }
+.ep-post .ep-structural-figure > a:focus-visible { outline:3px solid #60a5fa; outline-offset:4px; }
+</style>
+<!-- CTA dark-mode toggle -->
+<style id="cta-theme-toggle-styles">
+  :root { color-scheme: light dark; }
+  .cta-theme-toggle-wrap {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-end;
+    width: min(100%, 980px);
+    margin: 0 auto;
+    padding: 0.75rem 1rem 0.25rem;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .cta-theme-toggle {
+    appearance: none;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 650;
+    line-height: 1;
+    padding: 0.6rem 0.85rem;
+  }
+  .cta-theme-toggle:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+  .cta-theme-toggle:focus-visible { outline: 3px solid #60a5fa; outline-offset: 3px; }
+  html[data-cta-theme="light"] { color-scheme: light; background: #ffffff; }
+  html[data-cta-theme="light"] body,
+  html[data-cta-theme="light"] .ep-post,
+  html[data-cta-theme="light"] article { background-color: #ffffff; color: #1f2937; }
+  html[data-cta-theme="dark"] { color-scheme: dark; background: #111827; }
+  html[data-cta-theme="dark"] body,
+  html[data-cta-theme="dark"] .ep-post,
+  html[data-cta-theme="dark"] article { background-color: #111827; color: #e5e7eb; }
+  html[data-cta-theme="dark"] a { color: #93c5fd; }
+  html[data-cta-theme="dark"] :where(table, th, td, pre, code, blockquote) {
+    border-color: #4b5563;
+  }
+  html[data-cta-theme="dark"] :where(th, td, pre, blockquote) { background-color: #1f2937; }
+  @media (max-width: 720px) {
+    .cta-theme-toggle-wrap { width: 100%; padding: 0.6rem 0.85rem 0.15rem; }
+    .cta-theme-toggle { min-height: 44px; }
+  }
+</style>
+<div class="cta-theme-toggle-wrap" data-cta-theme-toggle="">
+<button aria-label="Switch color theme" aria-pressed="false" class="cta-theme-toggle" type="button">Dark mode</button>
+</div>
+<script data-cta-theme-toggle-script="">
+  (() => {
+    const root = document.documentElement;
+    const key = "cta-color-theme";
+    let saved = null;
+    try { saved = localStorage.getItem(key); } catch (_) {}
+    const preferred = saved === "dark" || saved === "light"
+      ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    root.dataset.ctaTheme = preferred;
+
+    const updateButtons = () => {
+      const dark = root.dataset.ctaTheme === "dark";
+      document.querySelectorAll(".cta-theme-toggle").forEach((button) => {
+        button.textContent = dark ? "Light mode" : "Dark mode";
+        button.setAttribute("aria-pressed", String(dark));
+      });
+    };
+
+    document.querySelectorAll(".cta-theme-toggle").forEach((button) => {
+      button.addEventListener("click", () => {
+        const next = root.dataset.ctaTheme === "dark" ? "light" : "dark";
+        root.dataset.ctaTheme = next;
+        try { localStorage.setItem(key, next); } catch (_) {}
+        updateButtons();
+      });
+    });
+    updateButtons();
+  })();
+</script>
+<style id="ep-phase-1-2-styles">
+/* Phase 1–2: structural hierarchy and full-width reading layout. */
+.ep-post { --ep-prose: 100%; max-width: 980px; padding-bottom: 3rem; text-align: left; }
+.ep-post .ep-main-title { font-size: clamp(1.9rem, 4vw, 2.75rem); margin: 0.65em auto 0.2em; max-width: var(--ep-prose); border: 0; line-height: 1.12; letter-spacing: -.025em; }
+.ep-post .ep-subtitle { font-size: 1.08em; opacity: .78; margin: 0 auto 2em; max-width: var(--ep-prose); }
+.ep-post :is(.ep-chapter,.ep-group,.ep-subsection,.ep-prologue) > :is(p,ul,ol,blockquote,h2,h3,h4,h5) { max-width: var(--ep-prose); margin-left: auto; margin-right: auto; }
+.ep-post :is(.ep-chapter,.ep-group,.ep-subsection,.ep-prologue) > :is(ul,ol) { padding-left: 1.5rem; }
+.ep-post .ep-chapter { margin-top: 3.5rem; scroll-margin-top: 1rem; }
+.ep-post .ep-part-banner { margin: 0 auto 1.6em; padding: 1.2em 1.3em; border-radius: .25rem; }
+.ep-post .ep-part-banner .ep-part-title { font-size: clamp(1.55rem,3vw,2rem); margin: .15em 0 .3em; }
+.ep-post .ep-part-banner .ep-part-summary { margin: 0; }
+.ep-post .ep-group { margin: 2.2em 0 1.4em; }
+.ep-post .ep-group-heading { font-size: 1.25rem; border-bottom: 1px solid color-mix(in srgb,currentColor 22%,transparent); padding-bottom: .4em; margin-top: 1.8em; }
+.ep-post .ep-subsection { margin: 1.3em 0 1.75em; }
+.ep-post .ep-subsection > h4 { font-size: 1.08rem; margin-top: 1.5em; margin-bottom: .55em; }
+.ep-post .ep-subsection > h5 { font-size: 1rem; margin: 1.3em auto .5em; font-weight: 700; line-height: 1.35; }
+.ep-post .ep-ontology-heading { font-size: 1.08rem; margin-top: 1.5em; }
+.ep-post .ep-ontology-list > li { margin-bottom: .8em; }
+.ep-post .ep-structural-figure { margin: 1.65em auto; max-width: 760px; }
+.ep-post .ep-structural-figure img { display: block; width: 100%; height: auto; border-radius: .6rem; border: 1px solid color-mix(in srgb,currentColor 19%,transparent); }
+.ep-post .ep-structural-figure figcaption { font-size: .88em; opacity: .78; margin: .55em 0 0; line-height: 1.45; }
+.ep-post .ep-toc { max-width: 100%; margin: 2em auto 3em; }
+.ep-post .ep-toc-intro { font-size: .95em; }
+.ep-post .ep-toc-detail { border-top: 1px solid color-mix(in srgb,currentColor 18%,transparent); padding: .65em 0; }
+.ep-post .ep-toc-detail summary { cursor: pointer; font-weight: 650; line-height: 1.4; padding: .25em .1em; }
+.ep-post .ep-toc-detail > ul { margin: .4em 0 .8em 1.5em; }
+.ep-post .ep-toc-detail ul ul { margin-top: .3em; margin-bottom: .5em; }
+.ep-post .ep-toc-detail > p { margin: .45em 0 .6em 1.2em; font-size: .9em; }
+.ep-post .ep-back { text-align: right; font-size: .88em; margin-top: 1.8em; }
+.ep-post [id] { scroll-margin-top: 1.1rem; }
+.ep-post .ep-added-transition { margin-top: 2em; }
+.ep-post a:focus-visible,.ep-post summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (max-width:720px) { .ep-post .ep-part-banner { padding: .9em .8em; } .ep-post .ep-group-heading { font-size: 1.15rem; } .ep-post .ep-chapter { margin-top: 2.6rem; } .ep-post .ep-toc-detail ul { margin-left: 1.1em; } }
+@media print { .ep-post .ep-back,.cta-theme-toggle-wrap { display:none; } .ep-post .ep-chapter { break-before: page; } .ep-post figure { break-inside:avoid; } }
+</style><style id="ep-phase-5-styles">
+.ep-post .ep-case { margin: 2.5em auto 1.5em; padding: 1.1em 1.25em; border-top: 3px solid #527fa3; border-bottom: 1px solid color-mix(in srgb,currentColor 20%,transparent); background: color-mix(in srgb,currentColor 2.5%,transparent); border-radius:.4rem; }
+.ep-post .ep-case > :is(p,h3,h4,ul,ol,pre,.math-block), .ep-post .ep-worked-example { max-width:100%; margin-left:auto; margin-right:auto; }
+.ep-post .ep-case > h3 { margin-top:.2em; font-size:1.32em; line-height:1.3; }
+.ep-post .ep-case > h4 { margin-top:1.45em; }
+.ep-post .ep-case .ep-case-table { table-layout:auto; font-variant-numeric:tabular-nums; }
+.ep-post .ep-case .ep-case-table th:first-child,.ep-post .ep-case .ep-case-table td:first-child { width:auto; }
+.ep-post .ep-case .ep-case-table th,.ep-post .ep-case .ep-case-table td { hyphens:none; }
+.ep-post .ep-case .table-wrap:has(th:nth-child(7)) { overflow-x:auto; }
+@media(min-width:721px) { .ep-post .ep-case .ep-case-table:has(th:nth-child(7)) { min-width:850px; } }
+.ep-post .ep-case-insight { border-left:3px solid #527fa3; padding:.3em .8em; }
+.ep-post .ep-case-nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1em; font-size:.86em; border-top:1px solid color-mix(in srgb,currentColor 18%,transparent); padding-top:.85em; }
+.ep-post .ep-worked-example { box-sizing:border-box; border-left:3px solid #527fa3; margin:1.4em auto; padding:.7em .95em; background:color-mix(in srgb,currentColor 3%,transparent); }
+.ep-post .ep-worked-example h5 { font-size:1.06em; margin:.3em 0 .5em; }
+.ep-post .ep-worked-example > :last-child { margin-bottom:.25em; }
+.ep-post .ep-case-toc { margin-top:.65em; font-weight:650; }
+@media(max-width:720px) { .ep-post .ep-case { padding:.8em .6em; } .ep-post .ep-worked-example { padding:.65em .7em; } .ep-post .ep-case .ep-case-table { min-width:0; } .ep-post .ep-case .table-wrap:has(th:nth-child(7)) { overflow-x:visible; } }
+.ep-post .ep-case > :is(ul,ol) { max-width:none; margin-left:1.35em; margin-right:0; }
+</style><article class="ep-post ep-series-page"><nav aria-label="Blog series navigation" class="ep-series-nav"><p><a href="../blog.html#table-of-contents-title">← Series home &amp; table of contents</a></p><ul><li><a href="../part-5/part-5.html#systems-engineering-as-the-outer-frame-for-systems-analysis">← Part V — Systems engineering as the outer frame for systems analysis</a></li><li><a href="../epilogue/epilogue.html#conclusions">Epilogue — Conclusions →</a></li></ul></nav><section aria-labelledby="decision-science-and-risk-analysis" class="ep-chapter"><header class="ep-part-banner"><span class="ep-part-kicker">Part VI</span><h1 class="ep-part-title" data-source-block="363" id="decision-science-and-risk-analysis">
+ Decision Science and Risk Analysis
+</h1><p class="ep-part-summary">From analysis to decisions — Choosing among alternatives under uncertainty.</p></header><nav aria-label="Contents of this part" class="ep-series-local-toc"><details class="ep-toc-detail"><summary>On this page</summary><ul><li><a href="#why-decision-science-and-risk-analysis-matter-to-systems-analysis">Why decision science and risk analysis matter to systems analysis</a></li><li><a href="#group-the-anatomy-of-a-decision-problem">The anatomy of a decision problem</a></li><li><a href="#risk-as-a-systems-concept">Risk as a systems concept</a></li><li><a href="#common-decision-science-concepts-relevant-to-systems-analysts">Common decision-science concepts relevant to systems analysts</a></li><li><a href="#common-risk-analysis-concepts-relevant-to-systems-analysts">Common risk-analysis concepts relevant to systems analysts</a></li><li><a href="#bridges-to-decisions">Bridges to decisions</a></li><li><a href="#typical-questions-a-systems-analyst-may-face-that-are-really-decision-and-risk-questions">Typical questions a systems analyst may face that are really decision and risk questions</a></li><li class="ep-case-toc"><a href="#case-study-6">Case study 6: Comparing alternatives and communicating a conditional recommendation</a></li></ul></details></nav><nav aria-label="Part 6 reading path" class="ep-chapter-path"><p class="ep-augment-kicker">In this part</p><ul><li><a href="#group-the-anatomy-of-a-decision-problem">Decision anatomy</a></li><li><a href="#risk-as-a-systems-concept">Risk</a></li><li><a href="#common-decision-science-concepts-relevant-to-systems-analysts">Decision concepts</a></li><li><a href="#common-risk-analysis-concepts-relevant-to-systems-analysts">Risk concepts</a></li><li><a href="#bridges-to-decisions">Bridges to decisions</a></li><li><a href="#case-study-6">Apply the concepts</a></li></ul></nav><p data-source-block="364">
+ A systems analyst is rarely analyzing a system simply to describe how it behaves. In most real settings, the analysis exists to support a decision. That decision might involve choosing among competing architectures, accepting or rejecting a particular risk, allocating limited resources, setting or refining requirements, prioritizing mitigations, deciding whether the available evidence is sufficient, or determining whether the right next step is to test further, redesign, defer, or deploy. In other words, the purpose of analysis is usually not knowledge for its own sake, but judgment in support of action.
+</p><p data-source-block="365">
+ This is why decision science and risk analysis form a natural next layer after systems engineering and modeling. Systems engineering provides the lifecycle context, the stakeholder structure, and the framing of the problem. Modeling and analysis provide structured evidence about behavior, performance, uncertainty, and tradeoffs. Decision science and risk analysis are what connect that evidence to actual choices. They help answer not just what is true about the system, but what should be done given what is known, what remains uncertain, what is at stake, and what alternatives are available.
+</p><p data-source-block="366">
+ That connection is crucial because evidence does not automatically translate into action. A model may show that one design is faster, another is cheaper, and a third is more robust under uncertainty, but someone still has to decide which tradeoff matters most. A risk analysis may show that a failure mode is unlikely but severe, or that a mitigation is costly but reduces uncertainty, yet the real question is whether that is enough to justify intervention. Decision science provides the logic for moving from analysis to choice, while risk analysis provides the language for reasoning about uncertainty, consequence, and acceptable exposure. Together, they turn systems analysis from a descriptive activity into a decision-support discipline.
+</p><section aria-labelledby="why-decision-science-and-risk-analysis-matter-to-systems-analysis" class="ep-subsection"><h3 data-source-block="367" id="why-decision-science-and-risk-analysis-matter-to-systems-analysis">
+ Why decision science and risk analysis matter to systems analysis
+</h3><p data-source-block="368">
+ A model can tell you many important things about a system. It can estimate expected performance, describe variability, quantify failure probability, identify bottlenecks, trace out cost curves, and show sensitivity to assumptions. But those outputs are not decisions by themselves. They are pieces of evidence. A decision requires additional structure: what alternatives are actually being compared, what objectives matter, what tradeoffs are acceptable, what uncertainties remain unresolved, which consequences matter most, who bears the risk, and what threshold of evidence is needed before action is justified. That is where decision science enters. Its role is to provide a framework for moving from analytical results to reasoned choice.
+</p><p data-source-block="369">
+ This matters because many of the most important questions in systems work are not purely descriptive. They are questions such as which option is preferable given uncertainty, which uncertainties matter enough to justify reducing them, what the value of collecting more information would be, when a design should be considered good enough rather than over-engineered, and how competing objectives should be balanced. Without that decision framing, analysis can be technically correct and still operationally unusable. It may describe the system well while failing to support the actual judgment that stakeholders need to make.
+</p><p data-source-block="370">
+ Risk analysis becomes essential for a similar reason. System decisions are almost always made under uncertainty, incomplete information, and asymmetric consequences. In real engineering problems, it is rarely possible to know future workloads, real operating conditions, failure dependencies, adversary behavior, integration outcomes, human interaction patterns, implementation defects, or supply and schedule disruptions with certainty. Because of that, the analyst usually has to go beyond asking only what the expected behavior is. The more complete set of questions includes what can go wrong, how likely it is, how severe it would be, how detectable it is, how robust the design remains under stress, and what residual risk remains after mitigation. That broader perspective is the substance of risk analysis.
+</p><p data-source-block="371">
+ A great deal of technical analysis is descriptive or predictive in nature. It estimates the mean latency, characterizes the workload distribution, simulates throughput under load, or fits a failure model. Decision-oriented analysis adds another layer on top of that. It asks which design should be chosen, whether a residual tail risk should be accepted, whether mitigation A or mitigation B is the better investment, whether additional testing is worth the cost, and whether the system should be optimized for average performance or worst-case resilience. In that sense, a systems analyst often has to translate from system behavior to consequences, from consequences to tradeoffs, and from tradeoffs to recommendations. That translation is one of the hardest parts of the job because it requires more than technical accuracy. It requires framing evidence in a way that supports action.
+</p><p data-source-block="372">
+ Decision science helps by giving a structure for choosing among alternatives when multiple options exist, objectives conflict, uncertainty is present, information is incomplete, and consequences differ across stakeholders. That description fits many systems problems exactly. Common engineering decisions include architecture selection, algorithm selection, sensor or platform choice, redundancy level, interface design, test strategy, deployment policy, maintenance policy, resource allocation, and mitigation prioritization. In all of these cases, the systems analyst contributes by helping define the alternatives under consideration, the criteria by which they should be judged, the uncertainties that affect the comparison, the outcome measures that matter, and the sensitivity of the final choice to assumptions.
+</p><p data-source-block="373">
+ It is also important to recognize that the analyst is often not the final decision-maker. That distinction matters. Even when someone else ultimately makes the call, the analyst strongly shapes the decision by influencing what options are compared, what metrics are reported, which risks are made visible, how uncertainty is framed, which scenarios are emphasized, what tradeoffs appear most salient, and whether a recommendation seems robust or fragile. For that reason, understanding decision science is important not only for making decisions directly, but for producing analysis that is genuinely decision-relevant rather than merely technically interesting.
+</p></section><section aria-labelledby="group-the-anatomy-of-a-decision-problem" class="ep-group"><h3 class="ep-group-heading" id="group-the-anatomy-of-a-decision-problem">The anatomy of a decision problem</h3><p data-source-block="378">
+ Decision-oriented systems analysis often follows a recurring structure built around
+ <strong>
+  alternatives, uncertainties, and consequences
+ </strong>
+ . The first step is to define the alternatives. These are the options actually available for choice, such as architecture A versus architecture B, centralized versus distributed control, high redundancy versus moderate redundancy, a faster algorithm versus a safer one, or more testing now versus more testing later. Without clearly defined alternatives, analysis may be informative but not decision-relevant, because there is no actual choice being evaluated.
+</p><p data-source-block="379">
+ The second step is to identify the uncertainties. These are the factors that are not known with confidence but materially affect outcomes. They may include future workload, failure behavior, environmental conditions, cost realization, implementation quality, operator behavior, integration outcomes, or adversary actions. This step is central because system decisions are almost always made before all important facts are known. The analyst therefore has to represent not only what is likely, but what remains unresolved and how much those uncertainties matter.
+</p><p data-source-block="380">
+ The third step is to characterize the consequences under each alternative and uncertainty realization. Those consequences may include latency, mission success, safety incidents, cost, maintainability, schedule delay, resilience, or other outcomes relevant to stakeholders. This is where technical modeling becomes decision analysis. The analyst is no longer asking only how the system behaves in the abstract, but what that behavior means under realistic choices and uncertain conditions. In many cases, these consequences are exactly the kinds of entries that eventually feed into a risk registry: what can happen, under what conditions, how bad it would be, how likely it seems, what mitigations exist, and what residual exposure remains.
+</p><p data-source-block="381">
+ This alternatives–uncertainties–consequences structure is the bridge from technical modeling to decision analysis. It is what allows the analyst to move from describing a system to supporting a choice about that system. Risk concepts, including formal tools like risk registries, matter because they preserve the connection between uncertain behavior and managed consequence. They make clear that systems analysis is not only about estimating what may happen, but about helping organizations decide what they are willing to accept, what they need to mitigate, and what they must continue to monitor.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: Alternatives, uncertainties, consequences" class="ep-formal" id="formalization-30"><p class="ep-augment-kicker">Formalization 30</p><p class="ep-augment-title">Alternatives, uncertainties, consequences</p><p>A minimal decision representation distinguishes what can be chosen from what remains uncertain.</p><div class="math-block">\[a\in A,\qquad \theta\in\Theta,\qquad c=f(a,\theta)\]</div><p>\(A\) is the alternative set, \(\Theta\) uncertain conditions, and \(c\) a possibly multidimensional consequence vector. The mapping \(f\) may be informed by a simulation, statistical model, or structured judgment.</p><p class="ep-implication"><strong>Analytical implication.</strong> The same consequence model may support different decisions depending on whose objectives and constraints are relevant.</p></aside></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-43"><a aria-label="Open full-size SVG: Anatomy of a decision problem. A consequence model combines alternatives and uncertain conditions to describe outcomes. A separate decision criterion evaluates those consequences against preferences and constraints." href="../img/43-decision-anatomy.svg" rel="noopener" target="_blank"><img alt="Anatomy of a decision problem. A consequence model combines alternatives and uncertain conditions to describe outcomes. A separate decision criterion evaluates those consequences against preferences and constraints." decoding="async" height="315" loading="lazy" src="../img/43-decision-anatomy.svg" width="760"/></a><figcaption>Figure 43. A consequence model combines alternatives and uncertain conditions to describe outcomes. A separate decision criterion evaluates those consequences against preferences and constraints. <a aria-label="Open full-size SVG: Figure 43" class="ep-figure-open" href="../img/43-decision-anatomy.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div></section><section aria-labelledby="risk-as-a-systems-concept" class="ep-subsection"><h3 data-source-block="374" id="risk-as-a-systems-concept">
+ Risk as a systems concept
+</h3><p data-source-block="375">
+ In systems work, risk is broader than statistical variance or probabilistic spread around an expected value. A more useful engineering view treats risk as the combination of uncertain events or conditions, potential adverse consequences, and the effect those consequences may have on mission success, technical performance, cost, schedule, safety, reliability, compliance, or reputation. It also includes uncertainty in both likelihood and consequence. In other words, risk is not just about whether something bad might happen, but about what kind of bad outcome is possible, how severe it would be, how uncertain the judgment is, and how that outcome would affect the larger system context. This broader definition matters because many of the most important system decisions are not purely about technical performance. A design may meet average performance goals and still carry serious integration, safety, or schedule risk. A system may look strong analytically and still expose the organization to operational or decision risk.
+</p><p data-source-block="376">
+ Seen this way, risk in systems analysis can take many forms. It may appear as performance shortfall risk, where the system may not meet required throughput, latency, accuracy, or availability under realistic conditions. It may appear as integration risk, where components that look acceptable in isolation fail to work together as expected. It may appear as interface risk, where assumptions at system boundaries are ambiguous, mismatched, or unstable. It may take the form of requirement feasibility risk, where requirements may be technically incompatible, underdefined, or unattainable within available resources. It may also include schedule risk, cost growth risk, safety risk, operational risk, cybersecurity risk, model risk, and decision risk. Model risk is especially important for analysts, because a recommendation may be distorted by an inappropriate abstraction, unsupported assumptions, poor calibration, or misuse of evidence. Decision risk matters because even when a model is technically valid, the wrong conclusion may be drawn if tradeoffs are framed badly or uncertainty is communicated poorly.
+</p><p data-source-block="377">
+ In practice, organizations often make this broader conception operational through a
+ <strong>
+  risk registry
+ </strong>
+ or
+ <strong>
+  risk register
+ </strong>
+ . A risk registry is a structured way to record and track identified risks, typically including the source of the risk, a description of the uncertain event or condition, the affected part of the system, the potential consequences, estimated likelihood and impact, current mitigations, residual risk, ownership, status, and any trigger conditions or monitoring indicators. For a systems analyst, the importance of a risk registry is not merely administrative. It provides a disciplined bridge between analysis and action. It forces risks to be stated explicitly rather than remaining informal concerns, makes assumptions and consequences more visible, helps organize mitigation priorities, and creates traceability between analytical findings and program decisions. It also reminds analysts that risks are not only things to quantify, but things to manage over time. A well-maintained risk registry can capture performance risk, interface risk, schedule risk, safety concerns, model limitations, and unresolved uncertainties in one place, making it easier to connect technical evidence to program governance and decision review.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: Risk as a distribution of consequences" class="ep-formal" id="formalization-31"><p class="ep-augment-kicker">Formalization 31</p><p class="ep-augment-title">Risk as a distribution of consequences</p><p>For a specified decision and scenario model, let \(L\) denote adverse loss over a defined horizon.</p><div class="math-block">\[\mathbb E[L]=\sum_i p_i\ell_i,\qquad P(L&gt;\ell_c)=\sum_{i:\ell_i&gt;\ell_c}p_i\]</div><p>\(p_i\) are probabilities of mutually exclusive, exhaustive outcomes and \(\ell_i\) their losses; \(\ell_c\) is a critical threshold. Probabilities and losses may themselves be uncertain. Multiple consequence dimensions may not admit a meaningful single monetary loss.</p><p class="ep-implication"><strong>Analytical implication.</strong> Expected loss and exceedance probability answer different questions. Neither alone captures the full structure of risk, including irreversible or noncompensable consequences.</p></aside><p class="ep-related"><strong>Related: </strong><a href="#demo-risk">Interactive loss comparison</a> · <a href="#case-study-6">Case study 6: expected cost and exposure</a></p></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-44"><a aria-label="Open full-size SVG: Equal expected loss, different exposure. A certain annual loss of $10,000 and a 1% probability of $1 million loss (otherwise zero) have the same expected loss but different tail exposures." href="../img/44-equal-expected-loss.svg" rel="noopener" target="_blank"><img alt="Equal expected loss, different exposure. A certain annual loss of $10,000 and a 1% probability of $1 million loss (otherwise zero) have the same expected loss but different tail exposures." decoding="async" height="320" loading="lazy" src="../img/44-equal-expected-loss.svg" width="760"/></a><figcaption>Figure 44. A certain annual loss of $10,000 and a 1% probability of $1 million loss (otherwise zero) have the same expected loss but different tail exposures. <a aria-label="Open full-size SVG: Figure 44" class="ep-figure-open" href="../img/44-equal-expected-loss.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div><div class="ep-augmentation" data-augmentation="3-4"><section aria-label="Expected loss versus threshold exceedance" class="ep-demo" data-demo="risk" id="demo-risk"><p class="ep-augment-kicker">Interactive illustration</p><p class="ep-augment-title">Expected loss versus threshold exceedance</p><p>Design A loses $10,000 with certainty. Design B loses $1,000,000 with the selected probability, otherwise nothing.</p><div class="ep-demo-controls"><label for="risk-prob">Design B adverse-event probability (%) <output data-value="prob" for="risk-prob">1</output></label><input data-param="prob" id="risk-prob" max="5" min="0" step="0.1" type="range" value="1"/><label for="risk-threshold">Loss threshold ($ thousands) <output data-value="threshold" for="risk-threshold">100</output></label><input data-param="threshold" id="risk-threshold" max="1000" min="0" step="10" type="range" value="100"/></div><dl aria-live="polite" class="ep-demo-results"><div><dt>Design B expected loss</dt><dd data-result="expected">$10,000</dd></div><div><dt>Design A probability above threshold</dt><dd data-result="a">0.0%</dd></div><div><dt>Design B probability above threshold</dt><dd data-result="b">1.0%</dd></div></dl><button class="ep-demo-reset" type="button">Reset illustration</button><p class="ep-demo-note">Hypothetical annual loss; exceedance means strictly greater than the selected threshold. Utility and nonfinancial consequences are not represented.</p></section></div></section><section aria-labelledby="common-decision-science-concepts-relevant-to-systems-analysts" class="ep-subsection"><h3 data-source-block="382" id="common-decision-science-concepts-relevant-to-systems-analysts">
+ Common decision-science concepts relevant to systems analysts
+</h3><p data-source-block="383">
+ Several decision-science concepts are especially important for systems analysts because analytical results only become useful when they are tied to a choice. A model can estimate performance, reliability, cost, or failure probability, but those outputs do not by themselves say what should be done. Decision-oriented analysis requires a structure for interpreting results in light of goals, competing priorities, hard limits, and uncertainty. That is where concepts such as objectives, utility, tradeoffs, constraints, uncertainty, and robustness become important.
+</p><p data-source-block="384">
+<strong>
+  Objectives
+ </strong>
+ come first because any recommendation depends on what the system is trying to achieve. In some settings the goal may be to maximize mission effectiveness. In others it may be to minimize lifecycle cost, reduce the risk of catastrophic failure, satisfy required performance with margin, or minimize operator workload. Often there are several objectives at once, and they may not align perfectly. Systems analysts need to make objectives explicit because a model without an objective can generate many correct numbers without providing any basis for recommendation. If the analyst does not know what counts as success, then there is no principled way to judge whether one alternative is better than another.
+</p><p data-source-block="385">
+<strong>
+  Utility or value
+ </strong>
+ matters because not all outcome differences are equally important, even when they look similar numerically. A five-second reduction in latency may be enormously valuable if it cuts response time from ten seconds to five seconds, but almost meaningless if it cuts it from one hundred milliseconds to ninety-five milliseconds. Decision thinking asks how much a change actually matters, to whom it matters, and under what operational context it matters. This is important because engineering decisions are often not linear in raw metrics. A small improvement near a critical threshold may matter more than a much larger improvement in a region where the system is already performing well enough. Systems analysts therefore need to think not just in terms of measured changes, but in terms of how those changes translate into real value.
+</p><p data-source-block="386">
+<strong>
+  Tradeoffs
+ </strong>
+ are central because engineering decisions usually involve competing aims rather than a single clean objective. Common tradeoffs include cost versus performance, efficiency versus resilience, speed versus accuracy, flexibility versus simplicity, autonomy versus human oversight, and robustness versus optimization. In practice, there is often no universally best option independent of how these tradeoffs are weighted. A design that is best for pure performance may be unattractive once cost, safety, or maintainability are considered. A system that is highly optimized for nominal conditions may be too fragile under disruption. For that reason, a systems analyst needs to recognize when the recommendation depends less on absolute performance and more on the relative importance assigned to conflicting goals.
+</p><p data-source-block="387">
+<strong>
+  Constraints
+ </strong>
+ matter because some options are infeasible regardless of how attractive they look on one metric. A design may perform well and still be unacceptable because it violates a safety threshold, exceeds a regulatory limit, breaks the budget, misses the schedule, fails interface compatibility requirements, or exceeds available power or weight. This matters because the real problem is rarely just to choose the highest-performing option in isolation. It is usually to choose the best option among those that remain feasible under real-world constraints. Systems analysts therefore need to separate performance comparisons from feasibility judgments and make clear when an option is excluded not because it is weak in general, but because it fails a hard requirement.
+</p><p data-source-block="388">
+<strong>
+  Uncertainty
+ </strong>
+ is fundamental in decision science because it is not enough to know what outcome seems most likely. It also matters how much uncertainty remains and whether the decision is sensitive to that uncertainty. This is especially important in systems analysis because the system may be only partially observed, not yet built, operating in uncertain conditions, or changing over time. In such cases, a recommendation based only on nominal assumptions can be misleading. Decision-oriented analysis therefore asks not just what the expected outcome is, but how stable that conclusion remains if assumptions change, data are incomplete, or the environment evolves. This is what makes uncertainty a core part of decision support rather than a side note.
+</p><p data-source-block="389">
+<strong>
+  Robustness
+ </strong>
+ is important because in many systems settings the best design is not the one that performs optimally at a single nominal point, but the one that performs acceptably across a wide range of plausible conditions. That is a deeply important systems idea. A robust design may not dominate on every nominal metric, but it may be preferable because it degrades gracefully, remains safe under stress, and is less sensitive to modeling assumptions or environmental variation. For that reason, analytical recommendations should often consider not only nominal performance, but also worst credible cases, sensitivity to assumptions, and degradation behavior. Robustness helps shift the analysis from narrow optimization toward decisions that remain defensible when the real world turns out to be messier than the model assumed.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: Expected utility and robust alternatives" class="ep-formal" id="formalization-32"><p class="ep-augment-kicker">Formalization 32</p><p class="ep-augment-title">Expected utility and robust alternatives</p><p>Where preferences and probabilities can be meaningfully specified, expected utility is one possible criterion; where probabilities are unavailable or contested, a worst-case criterion may be informative.</p><div class="math-block">\[a_{\mathrm{EU}}^*\in\arg\max_{a\in A_F}\mathbb E_\theta[U(f(a,\theta))]\]</div><div class="math-block">\[a_{\mathrm{rob}}^*\in\arg\max_{a\in A_F}\inf_{\theta\in\Theta}U(f(a,\theta))\]</div><p>\(U\) is a utility representation, \(A_F\) feasible alternatives, and the expectation uses a specified probability distribution. The robust formulation uses a specified uncertainty set and assumes its worst case is decision-relevant.</p><p class="ep-implication"><strong>Analytical implication.</strong> These criteria can favor different designs. Neither is a universal choice rule; the decision-maker’s preferences and assumptions matter.</p></aside></div></section><section aria-labelledby="common-risk-analysis-concepts-relevant-to-systems-analysts" class="ep-subsection"><h3 data-source-block="390" id="common-risk-analysis-concepts-relevant-to-systems-analysts">
+ Common risk-analysis concepts relevant to systems analysts
+</h3><p data-source-block="391">
+ Several risk-analysis concepts are especially important for systems analysts because technical systems are rarely judged only by how well they perform on average. They are also judged by what can go wrong, how often it may go wrong, how severe the consequences would be, how exposed the system is to the risky condition, how vulnerable it is under stress, what mitigations are available, and what risk remains afterward. Risk analysis gives structure to those questions and helps connect technical modeling to judgments about acceptability, safety, resilience, and action.
+</p><p data-source-block="392">
+<strong>
+  Hazard or adverse outcome identification
+ </strong>
+ is usually the first task. Before likelihoods or consequences can be discussed, the analyst has to identify what bad things could actually happen. In systems settings, this might include overload, an unsafe state transition, loss of coordination, a missed deadline, integration failure, data corruption, or unacceptable tail latency. This step matters because risk analysis begins by making potential failure modes explicit. If hazards are not identified clearly, the rest of the analysis may be focused on the wrong outcomes or may miss the most important ones entirely.
+</p><p data-source-block="393">
+<strong>
+  Likelihood
+ </strong>
+ asks how probable the adverse event or condition is. This may be estimated from historical data, probabilistic models, simulation, expert judgment, or scenario analysis, depending on what evidence is available. In some cases the analyst may have enough operational data to estimate likelihood directly. In others, the system may be new, rare events may dominate, or dependencies may make direct estimation difficult, so modeling and judgment play a larger role. Likelihood is important, but it is only one part of risk. A low-probability event may still matter greatly if the consequences are severe enough.
+</p><p data-source-block="394">
+ That is why
+ <strong>
+  consequence or severity
+ </strong>
+ is equally important. Once a bad event occurs, the analyst has to ask how bad it would actually be. The consequences might range from a small slowdown to mission degradation, loss of service, a safety incident, major financial loss, or irreversible damage. Systems analysts need this concept because probability alone is not enough for decision-making. A rare catastrophic event may matter much more than a common minor inconvenience. Severity helps keep the analysis focused on outcomes that truly matter to stakeholders, rather than treating all failures as equivalent.
+</p><p data-source-block="395">
+<strong>
+  Exposure
+ </strong>
+ adds another important dimension by asking how often the system is in situations where the hazard could actually matter. A subsystem might fail only under a rare operating mode, in a narrow environmental condition, or during a specific mission phase. That affects total risk even if the conditional failure behavior is serious. Exposure matters because overall system risk depends not just on what can happen in principle, but on how often the system enters the conditions in which that hazard becomes relevant.
+</p><p data-source-block="396">
+<strong>
+  Vulnerability or susceptibility
+ </strong>
+ focuses on how easily the system can be pushed into a bad state under stress, attack, load, or failure. Two systems may face the same environment and the same hazard, yet one may be much more fragile because it has tighter coupling, poorer isolation, weaker safeguards, or less graceful degradation. This concept is especially useful in systems analysis because it shifts attention from external uncertainty alone to the internal properties that make the system robust or brittle.
+</p><p data-source-block="397">
+<strong>
+  Mitigation
+ </strong>
+ concerns what can be done to reduce either the likelihood of the adverse event or the severity of its consequences. Common mitigations include redundancy, monitoring, rate limiting, safer defaults, fallback modes, interface redesign, added verification, and additional operator support. For systems analysts, mitigation is important because analysis is often not meant just to diagnose a problem, but to support decisions about how to reduce risk. A good risk analysis therefore does not stop at identifying hazards; it also explores what design or operational changes could make the system safer or more resilient.
+</p><p data-source-block="398">
+<strong>
+  Residual risk
+ </strong>
+ is the risk that remains after mitigation has been applied. This is often the form of risk that is actually reviewed and accepted in engineering practice. No realistic system eliminates all risk, so the real question is usually whether the remaining risk is acceptable given mission needs, constraints, and available alternatives. Systems analysts need to think in terms of residual risk because stakeholders are often not deciding whether risk exists, but whether the remaining exposure after mitigation is tolerable.
+</p><p data-source-block="399">
+ A key lesson from decision science is that
+ <strong>
+  expected value alone is often insufficient
+ </strong>
+ . Many system decisions depend not just on the average outcome, but on tail events, catastrophic loss, asymmetric preferences, safety thresholds, nonlinearity in value, irreversibility, and risk tolerance. Two architectures, for example, could have very similar expected mission performance, yet one might exhibit small and manageable variability while the other carries a small chance of catastrophic failure. If one looked only at expected performance, the two designs might seem nearly equivalent. In a real decision, however, they should often be treated very differently.
+</p><p data-source-block="400">
+ That is why systems analysts need to go beyond averages and include tails, scenario extremes, downside risk, threshold exceedance probabilities, and resilience metrics in their work. These concepts make it possible to distinguish between systems that are merely good on average and systems that remain acceptable under stress, disruption, or rare but consequential failures. In many practical settings, that distinction is exactly what risk analysis is meant to illuminate.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: Exposure, susceptibility, and residual risk" class="ep-formal" id="formalization-33"><p class="ep-augment-kicker">Formalization 33</p><p class="ep-augment-title">Exposure, susceptibility, and residual risk</p><p>If an adverse event \(H\) can occur only under a specific exposure condition \(E\), then its probability can be decomposed.</p><div class="math-block">\[P(H)=P(E)P(H\mid E)\]</div><div class="math-block">\[R(t)=P(T_{\mathrm{failure}}&gt;t)\]</div><p>The first expression assumes \(P(H\mid E^c)=0\); otherwise add \(P(E^c)P(H\mid E^c)\). The second is the survival or reliability function for time to the defined failure event, under stated operating conditions. Mitigation can change exposure, conditional susceptibility, or the consequence distribution.</p><p class="ep-implication"><strong>Analytical implication.</strong> Residual risk should be recomputed using the post-mitigation assumptions. The effect of redundancy cannot generally be computed by multiplying marginal failure probabilities unless independence is justified.</p></aside><p class="ep-related"><strong>Related: </strong><a href="#example-risk">Worked example: exposure and susceptibility</a> · <a href="#ep-figure-45">Risk mitigation</a></p></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-45"><a aria-label="Open full-size SVG: Risk, mitigation and residual exposure. Risk identification connects exposure and susceptibility to consequences. Mitigation can alter the event pathway or impact; residual risk must be reassessed afterward." href="../img/45-risk-mitigation-pathway.svg" rel="noopener" target="_blank"><img alt="Risk, mitigation and residual exposure. Risk identification connects exposure and susceptibility to consequences. Mitigation can alter the event pathway or impact; residual risk must be reassessed afterward." decoding="async" height="258" loading="lazy" src="../img/45-risk-mitigation-pathway.svg" width="760"/></a><figcaption>Figure 45. Risk identification connects exposure and susceptibility to consequences. Mitigation can alter the event pathway or impact; residual risk must be reassessed afterward. <a aria-label="Open full-size SVG: Figure 45" class="ep-figure-open" href="../img/45-risk-mitigation-pathway.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div><aside aria-labelledby="example-risk" class="ep-worked-example" data-augmentation="5"><p class="ep-augment-kicker">Worked example</p><h5 id="example-risk">Distinguish exposure from susceptibility</h5><p>Imagine an interface is exposed to an overload condition in 10% of operating windows and fails in 20% of exposed windows. If failure by this mechanism cannot occur outside overload, its probability is 0.10 × 0.20 = 2% per window. Reducing exposure to 5% would reduce this modeled probability to 1%; reducing conditional susceptibility to 5% instead would reduce it to 0.5%. These hypothetical rates illustrate different mitigation mechanisms. They are independent of the scenario probabilities used in the recurring order case. Other failure modes would require separate modeling.</p></aside></section><section aria-labelledby="bridges-to-decisions" class="ep-subsection"><h3 data-source-block="401" id="bridges-to-decisions">
+ Bridges to decisions
+</h3><p data-source-block="402">
+ Several ideas serve as practical bridges between technical analysis and actual decision-making, because even strong models do not automatically produce good decisions. A systems analyst often has to help decision-makers understand not just what the model predicts, but what drives the prediction, how stable it is, how it changes across plausible conditions, and how much confidence should be placed in it. This is where sensitivity analysis, multi-criteria reasoning, scenario analysis, risk communication, and awareness of model risk become especially important.
+</p><p data-source-block="403">
+<strong>
+  Sensitivity analysis
+ </strong>
+ asks which inputs, assumptions, or parameters most influence the outputs or recommendations. This is central in systems work because decision-makers usually care less about a single predicted number than about what really matters underneath it. They want to know where better data would most improve confidence, which assumptions are driving the recommendation, and where the design is fragile rather than robust. For a systems analyst, sensitivity analysis is therefore often more useful than a single-point prediction. It can reveal dominant uncertainties, hidden coupling, thresholds, phase changes, and whether a recommendation remains stable when assumptions move. In many practical settings, this is what makes an analysis actionable: not that it predicts one exact outcome, but that it shows which factors are most likely to change the decision.
+</p><p data-source-block="404">
+<strong>
+  Multi-criteria thinking
+ </strong>
+ is equally important because real systems decisions rarely optimize a single metric. In practice, alternatives often have to be judged across performance, reliability, safety, cost, schedule, maintainability, usability, interoperability, and adaptability all at once. This means the analyst often cannot stop with a statement like “Architecture A has lower average latency.” A more decision-relevant statement may be that Architecture A improves nominal performance, Architecture B is more resilient to load uncertainty and easier to integrate, and Architecture C has the lowest lifecycle cost but the highest tail risk. That kind of framing is much closer to how real systems decisions are made. It acknowledges that alternatives may be better on different dimensions and that the recommendation depends on how those dimensions are weighted. Because of this, systems analysts need some comfort with multiple objectives, non-commensurate criteria, trade-space reasoning, and explicit assumptions about weighting or priority.
+</p><p data-source-block="405">
+<strong>
+  Scenario analysis
+ </strong>
+ is often the most practical language of decision support because decision-makers frequently think more naturally in scenarios than in equations. Rather than focusing only on abstract distributions or average cases, scenario analysis asks how each alternative behaves under plausible futures such as nominal operation, peak demand, degraded communications, partial subsystem failure, delayed maintenance, adversarial conditions, or environmental extremes. This helps answer questions about how alternatives perform when conditions change, where each one breaks down, and which risks are handled robustly rather than only under ideal assumptions. Scenario analysis is especially useful when probabilities are uncertain, disputed, or impossible to estimate confidently. In those situations, it provides a concrete way to connect technical models to stakeholder concerns. For many systems analysts, scenarios become the working bridge between model structure and practical decision support.
+</p><p data-source-block="406">
+<strong>
+  Risk communication
+ </strong>
+ is also part of the analyst’s job, because useful analysis depends not only on computing risk correctly but on presenting it in a way that supports sound judgment. Good risk communication means distinguishing what is known from what is assumed, separating evidence from speculation, clarifying confidence levels, identifying the uncertainties that actually drive the decision, showing what risk remains after mitigation, and avoiding false precision. Poor communication can distort decisions even when the technical work itself is solid. For example, saying that a failure probability is 0.7 percent may sound impressively precise, but that number may depend heavily on a poorly known dependency model or on assumptions that have not been validated. In such cases, it may be more honest and more useful to communicate an estimate range, the assumptions behind it, the scenarios in which the risk increases sharply, and the mitigation options available. That is what good risk communication looks like in practice: not just a number, but the context needed to interpret it responsibly.
+</p><p data-source-block="407">
+ Finally,
+ <strong>
+  model risk
+ </strong>
+ is itself a crucial bridge-to-decision concept because sometimes the main risk is not only in the system, but in the analysis used to evaluate it. A model may be built on the wrong abstraction, omit an important failure mode, rely on biased data, assume an unvalidated distribution, use unrepresentative test conditions, or miss a hidden dependency that changes the result. This is sometimes called model risk or analytic risk, and it is especially important when the analysis is likely to influence major program decisions. A strong systems analyst should therefore ask not only what the model says, but how the model itself could mislead the decision, which assumptions are most dangerous if wrong, what has not been represented, and what evidence would seriously challenge the conclusion. This kind of self-scrutiny is part of trustworthy analysis. It helps ensure that recommendations are not only technically sophisticated, but also appropriately cautious about the limits of the analytical framework itself.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: Decision constraints and switching conditions" class="ep-formal" id="formalization-34"><p class="ep-augment-kicker">Formalization 34</p><p class="ep-augment-title">Decision constraints and switching conditions</p><p>A chance constraint can express a tolerable probability of violating a defined performance or safety limit.</p><div class="math-block">\[P_\theta(g(a,\theta)&gt;0)\le\alpha\]</div><div class="math-block">\[\Delta U(\theta)=U(f(a_1,\theta))-U(f(a_2,\theta))\]</div><p>\(g&gt;0\) indicates a violation, \(\alpha\) is the specified tolerance, and \(\Delta U\) is a preference difference between two alternatives under a common condition. A sign change in \(\Delta U\) can identify a switching region.</p><p class="ep-implication"><strong>Analytical implication.</strong> The analyst should identify which assumptions move an alternative across a constraint or change the preferred choice, rather than reporting only a nominal ranking.</p></aside><p class="ep-clarification">A sign change identifies a possible preference reversal between the two alternatives; a third alternative or a violated constraint can still change the overall choice. The case study uses expected monetary cost as a simplifying criterion, not a general utility model.</p><p class="ep-related"><strong>Related: </strong><a href="../part-5/part-5.html#case-study-5">Case study 5: chance constraint</a> · <a href="#case-study-6">Case study 6: switching conditions</a></p></div></section><section aria-labelledby="typical-questions-a-systems-analyst-may-face-that-are-really-decision-and-risk-questions" class="ep-subsection"><h3 data-source-block="408" id="typical-questions-a-systems-analyst-may-face-that-are-really-decision-and-risk-questions">
+ Typical questions a systems analyst may face that are really decision and risk questions
+</h3><p data-source-block="409">
+ Many questions that appear technical on the surface are actually decision questions in disguise. A question such as whether added redundancy is worth the cost is not just about reliability modeling. It is about whether the improvement in resilience justifies the added expense, complexity, weight, power use, or maintenance burden. Asking which subsystem most deserves mitigation budget is not only a question about failure probability; it is a question about where intervention produces the most meaningful reduction in overall risk. Asking whether more testing is likely to change the design choice is not simply about test coverage, but about the expected value of additional information and whether uncertainty is still large enough to affect the decision. In the same way, asking which requirement margin is truly decision-critical, whether to optimize for average throughput or graceful degradation, which architecture is most robust to uncertain workload growth, whether residual safety risk is acceptable for a release, when the system should switch to fallback mode, or whether an interface risk is tolerable rather than worth redesigning now are all questions that require more than technical metrics alone. They require explicit framing in terms of alternatives, uncertainty, consequence, and acceptable tradeoff.
+</p><p data-source-block="410">
+ Because of this, a strong systems analyst needs to be able to work in a way that is oriented toward decisions rather than toward metrics in isolation. That means framing analysis around the alternatives being considered and the decisions stakeholders actually face, rather than merely reporting technical quantities. It means identifying the objectives and constraints that matter to stakeholders, distinguishing nominal performance from true risk exposure, and characterizing uncertainty and downside rather than focusing only on mean behavior. It also means being able to perform sensitivity analysis and scenario analysis, compare mitigation options, articulate residual risk, communicate confidence and assumptions clearly, and explain the limitations of the model without undermining its usefulness. The point is not that the analyst must be the final authority on policy, governance, or formal risk acceptance. Rather, the analyst should understand how analytical work feeds those processes and how to produce evidence that genuinely supports them.
+</p><p data-source-block="411">
+ Seen in that broader way, the conceptual foundation of systems analysis becomes more complete.
+ <strong>
+  Systems engineering
+ </strong>
+ tells you what system is under discussion, what lifecycle stage it is in, what requirements matter, and what kinds of decisions are in play.
+ <strong>
+  Modeling and analysis
+ </strong>
+ tell you how behavior, uncertainty, and evidence can be structured into something that can be reasoned about.
+ <strong>
+  Decision science
+ </strong>
+ tells you how to compare alternatives and act under uncertainty.
+ <strong>
+  Risk analysis
+ </strong>
+ tells you how to think about adverse outcomes, their consequences, possible mitigations, and the residual exposure that remains after action is taken. Together, these areas make systems analysis genuinely decision-relevant rather than merely descriptive.
+</p><p data-source-block="412">
+ In that sense, a systems analyst is not just a person who studies how systems behave. A strong systems analyst is someone who can help answer what should be done, why that choice is justified, what evidence supports it, what uncertainty remains, what risk is attached to the recommendation, and how robust that recommendation is if conditions change. That is why decision science and risk analysis are not optional add-ons, but common and essential tools for systems analysts. Most important analysis is ultimately in service of choosing, prioritizing, accepting, mitigating, or deferring something. These disciplines provide the final bridge from technical understanding to engineering judgment.
+</p></section><section aria-labelledby="case-study-6" class="ep-case" data-augmentation="5"><p class="ep-augment-kicker">Applying the concepts · Case study 6 of 6</p><h3 id="case-study-6">Comparing alternatives and communicating a conditional recommendation</h3><p>We can now connect the earlier work to a decision. From <a href="../part-3/part-3.html#case-study-3">Case study 3</a> we have a capacity model; from <a href="../part-4/part-4.html#case-study-4">Case study 4</a> we have an implementation; from <a href="../part-5/part-5.html#case-study-5">Case study 5</a> we have candidate requirements. What remains is comparing the available interventions under uncertain conditions.</p><h4>Alternatives and scenarios</h4><p>Suppose management can retain the baseline, upgrade intake, upgrade fulfillment, upgrade both, or upgrade both with reserve fulfillment capacity. The last design is a hypothetical mitigation that preserves 90 orders/hour of fulfillment capacity in the degraded scenario. It does not increase normal fulfillment capacity beyond 100. Costs are incremental costs allocated to the four-hour comparison window, not actual capital or staffing estimates.</p><div class="table-wrap"><table class="ep-case-table" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Alternative</th><th role="columnheader" scope="col">Intake / h</th><th role="columnheader" scope="col">Normal fulfillment / h</th><th role="columnheader" scope="col">Degraded fulfillment / h</th><th role="columnheader" scope="col">Incremental cost / window</th></tr></thead><tbody role="rowgroup"><tr role="row"><td data-label="Alternative" role="cell">A — Baseline</td><td data-label="Intake / h" role="cell">80</td><td data-label="Normal fulfillment / h" role="cell">60</td><td data-label="Degraded fulfillment / h" role="cell">30</td><td data-label="Incremental cost / window" role="cell">$0</td></tr><tr role="row"><td data-label="Alternative" role="cell">B — Intake only</td><td data-label="Intake / h" role="cell">120</td><td data-label="Normal fulfillment / h" role="cell">60</td><td data-label="Degraded fulfillment / h" role="cell">30</td><td data-label="Incremental cost / window" role="cell">$80</td></tr><tr role="row"><td data-label="Alternative" role="cell">C — Fulfillment only</td><td data-label="Intake / h" role="cell">80</td><td data-label="Normal fulfillment / h" role="cell">100</td><td data-label="Degraded fulfillment / h" role="cell">50</td><td data-label="Incremental cost / window" role="cell">$120</td></tr><tr role="row"><td data-label="Alternative" role="cell">D — Both stages</td><td data-label="Intake / h" role="cell">120</td><td data-label="Normal fulfillment / h" role="cell">100</td><td data-label="Degraded fulfillment / h" role="cell">50</td><td data-label="Incremental cost / window" role="cell">$200</td></tr><tr role="row"><td data-label="Alternative" role="cell">E — Both + reserve</td><td data-label="Intake / h" role="cell">120</td><td data-label="Normal fulfillment / h" role="cell">100</td><td data-label="Degraded fulfillment / h" role="cell">90</td><td data-label="Incremental cost / window" role="cell">$260</td></tr></tbody></table></div><div class="table-wrap"><table class="ep-case-table" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Scenario</th><th role="columnheader" scope="col">Hypothetical probability</th><th role="columnheader" scope="col">Arrival rate / h</th><th role="columnheader" scope="col">Conditions</th></tr></thead><tbody role="rowgroup"><tr role="row"><td data-label="Scenario" role="cell">Normal</td><td data-label="Hypothetical probability" role="cell">70%</td><td data-label="Arrival rate / h" role="cell">90</td><td data-label="Conditions" role="cell">Normal capacities for all four hours</td></tr><tr role="row"><td data-label="Scenario" role="cell">Demand surge</td><td data-label="Hypothetical probability" role="cell">20%</td><td data-label="Arrival rate / h" role="cell">110</td><td data-label="Conditions" role="cell">Normal capacities for all four hours</td></tr><tr role="row"><td data-label="Scenario" role="cell">Degraded fulfillment</td><td data-label="Hypothetical probability" role="cell">10%</td><td data-label="Arrival rate / h" role="cell">90</td><td data-label="Conditions" role="cell">Degraded capacity for all four hours</td></tr></tbody></table></div><p>These three mutually exclusive and exhaustive scenarios form a deliberately simplified probability model; simultaneous surge and disruption, recovery time, correlated failures and other events are excluded. The probabilities are assumptions, not empirical estimates. In each scenario both queues begin empty and the same four-step recurrence applies.</p><h4>Consequences, constraints, and tradeoffs</h4><p>To make one cost comparison possible, assign an illustrative $5 penalty per unfinished order at the end of hour 4. The modeled cost is the incremental design cost plus that penalty. This is a proxy for consequences, not an estimate of actual economic loss. Compute scenario backlog, expected backlog, expected total cost, maximum cost over the three modeled scenarios, and the probability of exceeding 40 unfinished orders.</p><div class="table-wrap"><table class="ep-case-table" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Alternative</th><th role="columnheader" scope="col">Normal backlog</th><th role="columnheader" scope="col">Surge backlog</th><th role="columnheader" scope="col">Degraded backlog</th><th role="columnheader" scope="col">Expected backlog</th><th role="columnheader" scope="col">Expected cost</th><th role="columnheader" scope="col">Max scenario cost</th><th role="columnheader" scope="col">P(backlog &gt; 40)</th><th role="columnheader" scope="col">Meets R1 &amp; R2?</th></tr></thead><tbody role="rowgroup"><tr role="row"><td data-label="Alternative" role="cell">A — Baseline</td><td data-label="Normal backlog" role="cell">120</td><td data-label="Surge backlog" role="cell">200</td><td data-label="Degraded backlog" role="cell">240</td><td data-label="Expected backlog" role="cell">148</td><td data-label="Expected cost" role="cell">$740</td><td data-label="Max scenario cost" role="cell">$1,200</td><td data-label="P(backlog &gt; 40)" role="cell">100%</td><td data-label="Meets R1 &amp; R2?" role="cell">No</td></tr><tr role="row"><td data-label="Alternative" role="cell">B — Intake only</td><td data-label="Normal backlog" role="cell">120</td><td data-label="Surge backlog" role="cell">200</td><td data-label="Degraded backlog" role="cell">240</td><td data-label="Expected backlog" role="cell">148</td><td data-label="Expected cost" role="cell">$820</td><td data-label="Max scenario cost" role="cell">$1,280</td><td data-label="P(backlog &gt; 40)" role="cell">100%</td><td data-label="Meets R1 &amp; R2?" role="cell">No</td></tr><tr role="row"><td data-label="Alternative" role="cell">C — Fulfillment only</td><td data-label="Normal backlog" role="cell">40</td><td data-label="Surge backlog" role="cell">120</td><td data-label="Degraded backlog" role="cell">160</td><td data-label="Expected backlog" role="cell">68</td><td data-label="Expected cost" role="cell">$460</td><td data-label="Max scenario cost" role="cell">$920</td><td data-label="P(backlog &gt; 40)" role="cell">30%</td><td data-label="Meets R1 &amp; R2?" role="cell">No</td></tr><tr role="row"><td data-label="Alternative" role="cell">D — Both stages</td><td data-label="Normal backlog" role="cell">0</td><td data-label="Surge backlog" role="cell">40</td><td data-label="Degraded backlog" role="cell">160</td><td data-label="Expected backlog" role="cell">24</td><td data-label="Expected cost" role="cell">$320</td><td data-label="Max scenario cost" role="cell">$1,000</td><td data-label="P(backlog &gt; 40)" role="cell">10%</td><td data-label="Meets R1 &amp; R2?" role="cell">Yes</td></tr><tr role="row"><td data-label="Alternative" role="cell">E — Both + reserve</td><td data-label="Normal backlog" role="cell">0</td><td data-label="Surge backlog" role="cell">40</td><td data-label="Degraded backlog" role="cell">0</td><td data-label="Expected backlog" role="cell">8</td><td data-label="Expected cost" role="cell">$300</td><td data-label="Max scenario cost" role="cell">$460</td><td data-label="P(backlog &gt; 40)" role="cell">0%</td><td data-label="Meets R1 &amp; R2?" role="cell">Yes</td></tr></tbody></table></div><figure class="ep-structural-figure ep-technical-figure" id="case-figure-6"><a aria-label="Open full-size SVG: Expected costs A 740, B 820, C 460, D 320, E 300 dollars; max modeled scenario costs 1200, 1280, 920, 1000, 460 dollars respectively." href="../img/51-case-alternative-tradeoff.svg" rel="noopener" target="_blank"><img alt="Expected costs A 740, B 820, C 460, D 320, E 300 dollars; max modeled scenario costs 1200, 1280, 920, 1000, 460 dollars respectively." decoding="async" height="518" loading="lazy" src="../img/51-case-alternative-tradeoff.svg" width="760"/></a><figcaption>Case figure 6. Expected cost and maximum modeled scenario cost provide different views of consequences. D and E satisfy the numerical R1 and R2 checks in this model. <a aria-label="Open full-size SVG: Case figure 6" class="ep-figure-open" href="../img/51-case-alternative-tradeoff.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure><p>For example, D completes all normal orders, leaves 40 unfinished during the surge, and 160 during degradation. Its expected unfinished count is 0.7 × 0 + 0.2 × 40 + 0.1 × 160 = 24. Its expected total cost is $200 + $5 × 24 = $320. Its probability of exceeding 40 is 10%, since the surge produces exactly 40 rather than more than 40. E reduces the degraded backlog to zero and lowers expected total cost to $300.</p><p>Under these assumptions, A and B fail the nominal requirement. C improves both baseline cost and backlog, but still fails R1 and R2. D and E satisfy the numerical R1 and R2 checks; R3 is not evaluated by the aggregate capacity model and requires separate interface evidence. E has the lowest expected cost and lowest maximum cost over the specified scenarios. This is not a universal claim of optimality: alternatives not considered, different cost functions, and omitted scenarios may change the result.</p><h4>When does the recommendation change?</h4><p>The extra reserve in E costs $60 more per window than D. It avoids 160 unfinished orders in the degraded scenario and has no effect in the other two scenarios. With a $5 penalty per order, the reserve's expected benefit is $800 times the degradation probability. The expected-cost break-even probability is therefore 60 / 800 = 7.5%. If the true degradation probability is below that value, D is less expensive in expectation; if it is higher, E is less expensive. Holding the surge probability at 20% and assigning the remaining probability to normal operation, D also violates R2 once degradation probability exceeds 10%. E satisfies R2 throughout this simplified scenario family.</p><p>At this point I would communicate a conditional recommendation: investigate E as the preferred design under the current assumptions, but obtain evidence for the degradation probability, the feasibility and independence of reserve capacity, the actual consequences of unfinished orders, and the cost of mitigation. Test R3 separately. Also examine joint demand and disruption scenarios and validate the requirements against stakeholder needs before a deployment decision is made.</p><p class="ep-case-insight"><strong>Analytical implication.</strong> The final output is not simply a preferred design or an expected cost. It is an argument linking the question, the evidence, the model, the requirements, the alternatives, and the uncertainty that could reverse the decision. The decision-maker must still determine what exposure is acceptable.</p><p class="ep-case-nav"><a href="../part-5/part-5.html#case-study-5">← Case study 5</a><a href="../part-1/part-1.html#case-study-1">Return to case definition ↑</a></p></section><p class="ep-back"><a href="../blog.html#table-of-contents-title">Back to contents ↑</a></p></section><nav aria-label="Blog series navigation" class="ep-series-nav"><p><a href="../blog.html#table-of-contents-title">← Series home &amp; table of contents</a></p><ul><li><a href="../part-5/part-5.html#systems-engineering-as-the-outer-frame-for-systems-analysis">← Part V — Systems engineering as the outer frame for systems analysis</a></li><li><a href="../epilogue/epilogue.html#conclusions">Epilogue — Conclusions →</a></li></ul></nav></article>
+<script id="ep-interactive-illustrations">
+(()=>{
+ const money=v=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(v);
+ const pct=v=>v.toFixed(1)+'%'; const f=v=>Number(v.toFixed(2)).toString();
+ const scopes={application:['Ordering application: UI, services, database.','Payment and inventory services, network, users.'],fulfillment:['Order intake, payment, inventory, warehouse and delivery.','Supplier conditions, customer demand, weather, external regulation.'],ecosystem:['Fulfillment system, suppliers, customers and commercial relationships.','Broader market and regulatory conditions, regional infrastructure.']};
+ document.querySelectorAll('.ep-post [data-demo]').forEach(el=>{
+  const inputs=[...el.querySelectorAll('[data-param]')], defaults=inputs.map(i=>i.value);
+  const update=()=>{
+   const p={}; inputs.forEach(i=>{p[i.dataset.param]=i.type==='range'?Number(i.value):i.value; const o=el.querySelector('[data-value="'+i.dataset.param+'"]');if(o)o.textContent=i.value;});
+   let r={}; switch(el.dataset.demo){
+    case 'capacity': {const released=Math.min(90,p.intake), throughput=Math.min(released,p.fulfill);r={throughput,first:90-released,second:released-throughput,total:90-throughput};break;}
+    case 'queue': {const stable=p.arrival<p.service;const W=stable?60/(p.service-p.arrival):null;r={util:pct(100*p.arrival/p.service),time:stable?W.toFixed(2)+' s':'No finite mean',wait:stable?(W-60/p.service).toFixed(2)+' s':'No finite mean',state:stable?'Stable':'No stationary mean'};break;}
+    case 'feedback': {const b=[20];for(let t=0;t<8;t++){const prior=b[Math.max(0,t-p.delay)],cap=Math.max(0,10+(p.gain/10)*(prior-10)),arr=(t===2||t===3)?25:10; b.push(b[t]+arr-Math.min(b[t]+arr,cap));}r={peak:f(Math.max(...b)),end:f(b[8]),series:b.map(f).join(' → ')};break;}
+    case 'risk': {const t=p.threshold*1000;r={expected:money(p.prob/100*1000000),a:pct(10000>t?100:0),b:pct(1000000>t?p.prob:0)};break;}
+    case 'scope': {const sc=scopes[p.question];r={inside:sc[0],outside:sc[1]};break;}
+   } Object.entries(r).forEach(([k,v])=>{const dest=el.querySelector('[data-result="'+k+'"]');if(dest)dest.textContent=v;});
+  };inputs.forEach(i=>i.addEventListener('input',update));el.querySelector('.ep-demo-reset').addEventListener('click',()=>{inputs.forEach((i,n)=>i.value=defaults[n]);update();});update();
+ });
+})();</script></body>
+</html>

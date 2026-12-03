@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Part IV — Engineering concepts | What Does a Systems Analyst Actually Do?</title>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<style>
+      /* Scoped styles for Blogger dark themes. No white table backgrounds. */
+      .ep-post {
+        color: inherit;
+        background: transparent;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        line-height: 1.65;
+        font-size: 1rem;
+        max-width: 980px;
+        margin: 0 auto;
+      }
+
+      .ep-post * {
+        box-sizing: border-box;
+      }
+
+
+      .ep-post {
+        box-sizing: border-box;
+        width: min(100%, 980px);
+        padding-left: 1rem;
+        padding-right: 1rem;
+        overflow-wrap: break-word;
+      }
+
+      .ep-post img,
+      .ep-post video,
+      .ep-post canvas,
+      .ep-post svg {
+        max-width: 100%;
+        height: auto;
+      }
+
+      .ep-post figure {
+        margin: 1.15em 0;
+        max-width: 100%;
+      }
+
+      .ep-post .mermaid {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+
+      .ep-post .mermaid svg {
+        max-width: 100%;
+        height: auto;
+      }
+
+.ep-post h1,
+      .ep-post h2,
+      .ep-post h3,
+      .ep-post h4 {
+        line-height: 1.25;
+        margin: 1.8em 0 0.65em;
+        color: inherit;
+      }
+
+      .ep-post h1 {
+        font-size: 2rem;
+        border-bottom: 1px solid
+          color-mix(in srgb, currentColor 24%, transparent);
+        padding-bottom: 0.35em;
+      }
+
+      .ep-post h2 {
+        font-size: 1.45rem;
+        border-bottom: 1px solid
+          color-mix(in srgb, currentColor 16%, transparent);
+        padding-bottom: 0.25em;
+      }
+
+      .ep-post h3 {
+        font-size: 1.15rem;
+      }
+
+      .ep-post p {
+        margin: 0.75em 0;
+      }
+
+      .ep-post ul,
+      .ep-post ol {
+        margin: 0.65em 0 0.9em 1.35em;
+        padding: 0;
+      }
+
+      .ep-post li {
+        margin: 0.22em 0;
+      }
+
+      .ep-post a {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 0.16em;
+      }
+
+      .ep-post strong {
+        font-weight: 700;
+      }
+
+      .ep-post code {
+        background: color-mix(in srgb, currentColor 10%, transparent);
+        color: inherit;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.25rem;
+        padding: 0.08em 0.28em;
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono",
+          monospace;
+        font-size: 0.92em;
+      }
+
+      .ep-post pre {
+        background: color-mix(in srgb, currentColor 7%, transparent);
+        color: inherit;
+        border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        border-radius: 0.6rem;
+        padding: 1rem;
+        overflow-x: auto;
+      }
+
+      .ep-post pre code {
+        background: transparent;
+        border: 0;
+        padding: 0;
+      }
+
+      .ep-post blockquote {
+        margin: 1em 0;
+        padding: 0.2em 0 0.2em 1em;
+        border-left: 3px solid color-mix(in srgb, currentColor 32%, transparent);
+        color: color-mix(in srgb, currentColor 88%, transparent);
+      }
+
+      /* =========================================================
+   Readable Blogger tables
+   ========================================================= */
+
+      .ep-post .table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        margin: 1.15em 0;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.65rem;
+        background: transparent !important;
+      }
+
+      .ep-post table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        margin: 1.15em 0;
+        font-size: 0.9em;
+        line-height: 1.45;
+        color: inherit;
+        background: transparent !important;
+      }
+
+      .ep-post .table-wrap table {
+        margin: 0;
+      }
+
+      /* Wider tables can scroll, but text still wraps instead of becoming giant. */
+      .ep-post table.wide-table {
+        min-width: 760px;
+      }
+
+      .ep-post table.extra-wide-table {
+        min-width: 920px;
+      }
+
+      /* Long tables should feel more like a reference sheet. */
+      .ep-post table.long-table {
+        font-size: 0.86em;
+      }
+
+      .ep-post thead,
+      .ep-post tbody,
+      .ep-post tr,
+      .ep-post th,
+      .ep-post td {
+        background: transparent !important;
+        color: inherit;
+      }
+
+      .ep-post th,
+      .ep-post td {
+        border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+        padding: 0.48em 0.6em;
+        vertical-align: top;
+        white-space: normal;
+        overflow-wrap: break-word;
+        word-break: normal;
+        hyphens: auto;
+      }
+
+      .ep-post th {
+        font-weight: 700;
+        text-align: left;
+        background: color-mix(in srgb, currentColor 9%, transparent) !important;
+      }
+
+      .ep-post tr:nth-child(even) td {
+        background: color-mix(in srgb, currentColor 4%, transparent) !important;
+      }
+
+      /* First columns are usually labels/terms. Keep them compact but readable. */
+      .ep-post table:not(.extra-wide-table) th:first-child,
+      .ep-post table:not(.extra-wide-table) td:first-child {
+        width: 22%;
+      }
+
+      /* Two-column explanatory tables: give the explanation more room. */
+      .ep-post table.two-col th:first-child,
+      .ep-post table.two-col td:first-child {
+        width: 28%;
+      }
+
+      .ep-post table.two-col th:nth-child(2),
+      .ep-post table.two-col td:nth-child(2) {
+        width: 72%;
+      }
+
+      /* Three-column reference tables. */
+      .ep-post table.three-col th:first-child,
+      .ep-post table.three-col td:first-child {
+        width: 22%;
+      }
+
+      .ep-post table.three-col th:nth-child(2),
+      .ep-post table.three-col td:nth-child(2) {
+        width: 43%;
+      }
+
+      .ep-post table.three-col th:nth-child(3),
+      .ep-post table.three-col td:nth-child(3) {
+        width: 35%;
+      }
+
+      /* Keep short utility columns compact when manually applied. */
+      .ep-post th.short,
+      .ep-post td.short,
+      .ep-post th.date,
+      .ep-post td.date,
+      .ep-post th.number,
+      .ep-post td.number {
+        width: 1%;
+        white-space: nowrap;
+      }
+
+      /* Use on text-heavy columns when editing by hand later. */
+      .ep-post th.long,
+      .ep-post td.long,
+      .ep-post th.description,
+      .ep-post td.description,
+      .ep-post th.notes,
+      .ep-post td.notes {
+        min-width: 14rem;
+        line-height: 1.5;
+        white-space: normal;
+        overflow-wrap: break-word;
+      }
+
+      /* Dense option for especially long tables. */
+      .ep-post table.dense th,
+      .ep-post table.dense td {
+        padding: 0.38em 0.5em;
+        font-size: 0.96em;
+        line-height: 1.42;
+      }
+
+      /* Math support */
+      .ep-post .mjx-container {
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-width: 100%;
+      }
+
+      .ep-post .math-block {
+        margin: 1em 0;
+        overflow-x: auto;
+      }
+
+      @supports not (color: color-mix(in srgb, white 50%, black)) {
+        .ep-post h1,
+        .ep-post h2 {
+          border-bottom-color: rgba(128, 128, 128, 0.35);
+        }
+
+        .ep-post th,
+        .ep-post td {
+          border-color: rgba(128, 128, 128, 0.35);
+        }
+
+        .ep-post th {
+          background: rgba(128, 128, 128, 0.12) !important;
+        }
+
+        .ep-post tr:nth-child(even) td {
+          background: rgba(128, 128, 128, 0.06) !important;
+        }
+
+        .ep-post code,
+        .ep-post pre {
+          background: rgba(128, 128, 128, 0.12);
+          border-color: rgba(128, 128, 128, 0.25);
+        }
+
+        .ep-post .table-wrap {
+          border-color: rgba(128, 128, 128, 0.25);
+        }
+      }
+
+      /* Mobile: convert tables into readable cards instead of squeezed grids. */
+      @media (max-width: 720px) {
+        .ep-post {
+          font-size: 0.98rem;
+        }
+
+        .ep-post h1 {
+          font-size: 1.65rem;
+        }
+
+        .ep-post h2 {
+          font-size: 1.28rem;
+        }
+
+        .ep-post .table-wrap {
+          overflow-x: visible;
+          border: 0;
+          border-radius: 0;
+          margin: 1.1em 0;
+        }
+
+        .ep-post table,
+        .ep-post table.wide-table,
+        .ep-post table.extra-wide-table,
+        .ep-post table.long-table {
+          display: block;
+          width: 100%;
+          min-width: 0;
+          max-width: 100%;
+          font-size: 0.92em;
+          border: 0;
+        }
+
+        .ep-post thead {
+          display: none;
+        }
+
+        .ep-post tbody,
+        .ep-post tr,
+        .ep-post td {
+          display: block;
+          width: 100% !important;
+        }
+
+        .ep-post tr {
+          margin: 0 0 0.9em;
+          border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+          border-radius: 0.65rem;
+          overflow: hidden;
+          background: color-mix(
+            in srgb,
+            currentColor 3%,
+            transparent
+          ) !important;
+        }
+
+        .ep-post td {
+          border: 0;
+          border-bottom: 1px solid
+            color-mix(in srgb, currentColor 14%, transparent);
+          padding: 0.55em 0.7em;
+          line-height: 1.5;
+        }
+
+        .ep-post td:last-child {
+          border-bottom: 0;
+        }
+
+        .ep-post td::before {
+          content: attr(data-label);
+          display: block;
+          margin-bottom: 0.18em;
+          font-size: 0.78em;
+          line-height: 1.25;
+          font-weight: 700;
+          letter-spacing: 0.02em;
+          text-transform: uppercase;
+          color: color-mix(in srgb, currentColor 72%, transparent);
+        }
+      }
+
+
+      /* Phase 2 structural hierarchy */
+      .ep-post .ep-part-banner {
+        margin: 3.2em 0 1.1em;
+        padding: 0.9em 1em;
+        border-top: 2px solid color-mix(in srgb, currentColor 34%, transparent);
+        border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        background: color-mix(in srgb, currentColor 4%, transparent);
+      }
+      .ep-post .ep-part-banner .ep-part-kicker {
+        display: block;
+        font-size: 0.78em;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.72;
+        margin-bottom: 0.18em;
+      }
+      .ep-post .ep-part-banner .ep-part-title {
+        display: block;
+        margin: 0.08em 0 0.24em;
+        padding: 0;
+        border: 0;
+        font-size: 1.72rem;
+        line-height: 1.2;
+        font-weight: 750;
+      }
+      .ep-post h2.ep-source-section {
+        margin-top: 2.2em;
+        padding-top: 0.35em;
+        border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+      }
+      .ep-post .ep-toc {
+        margin: 0.8em 0 2.2em;
+      }
+      .ep-post .ep-toc-part {
+        margin: 1.15em 0;
+      }
+      .ep-post .ep-toc-part > p {
+        margin-bottom: 0.25em;
+        font-weight: 700;
+      }
+      .ep-post .ep-toc-part ul ul {
+        margin-top: 0.25em;
+        margin-bottom: 0.4em;
+      }
+
+
+      /* =========================================================
+         Phase 4: editorial presentation system
+         ========================================================= */
+      .ep-post .chapter-lead {
+        font-size: 1.04em;
+        line-height: 1.68;
+        margin: 0.9em 0 1.2em;
+      }
+
+      .ep-post .concept-callout,
+      .ep-post .formula-callout,
+      .ep-post .core-claim {
+        margin: 1.05em 0;
+        padding: 0.78em 0.95em;
+        border-left: 4px solid color-mix(in srgb, currentColor 34%, transparent);
+        background: color-mix(in srgb, currentColor 5%, transparent);
+        border-radius: 0.35rem;
+      }
+
+      .ep-post .formula-callout {
+        text-align: center;
+        font-weight: 650;
+        letter-spacing: 0.01em;
+      }
+
+      .ep-post ul.compact-grid,
+      .ep-post ul.question-grid {
+        list-style-position: outside;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.28em 1.6em;
+        margin: 0.8em 0 1.05em 1.25em;
+      }
+
+      .ep-post ul.compact-grid li,
+      .ep-post ul.question-grid li {
+        break-inside: avoid;
+        padding-right: 0.4em;
+      }
+
+      .ep-post .checkpoint-block,
+      .ep-post .learning-insight-block {
+        margin: 1.6em 0;
+        padding: 0.35em 1em 0.85em;
+        border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        border-radius: 0.7rem;
+        background: color-mix(in srgb, currentColor 3%, transparent);
+      }
+
+      .ep-post .checkpoint-block > h2,
+      .ep-post .checkpoint-block > h3,
+      .ep-post .learning-insight-block > h3 {
+        margin-top: 0.65em;
+      }
+
+      .ep-post table.comparison-table th:first-child,
+      .ep-post table.comparison-table td:first-child {
+        width: 32%;
+      }
+
+      .ep-post table.worksheet-table th:first-child,
+      .ep-post table.worksheet-table td:first-child {
+        width: 24%;
+      }
+
+      .ep-post table.glossary-table th:first-child,
+      .ep-post table.glossary-table td:first-child {
+        width: 18%;
+      }
+
+      .ep-post table.lens-table th:first-child,
+      .ep-post table.lens-table td:first-child {
+        width: 24%;
+      }
+
+      @media (max-width: 720px) {
+        .ep-post ul.compact-grid,
+        .ep-post ul.question-grid {
+          grid-template-columns: 1fr;
+          gap: 0.2em;
+        }
+
+        .ep-post .concept-callout,
+        .ep-post .formula-callout,
+        .ep-post .core-claim {
+          padding: 0.7em 0.8em;
+        }
+      }
+
+
+      /* =========================================================
+         Phase 6: section-level coherence and navigation
+         ========================================================= */
+      .ep-post .chapter-guide {
+        margin: 0.8em 0 1.25em;
+        padding: 0.72em 0.9em;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.55rem;
+        background: color-mix(in srgb, currentColor 2.5%, transparent);
+      }
+      .ep-post .chapter-guide p {
+        margin: 0.18em 0;
+      }
+      .ep-post .chapter-guide .chapter-path {
+        font-size: 0.94em;
+        opacity: 0.88;
+      }
+      .ep-post .chapter-transition {
+        margin: 1.45em 0 0.4em;
+        padding-top: 0.85em;
+        border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        font-style: italic;
+      }
+      .ep-post .ep-part-banner .ep-part-summary {
+        display: block;
+        margin-top: 0.42em;
+        max-width: 72rem;
+        font-size: 0.92em;
+        line-height: 1.5;
+        font-weight: 400;
+        opacity: 0.82;
+      }
+
+      .ep-post header.ep-part-banner {
+        clear: both;
+        position: relative;
+      }
+      .ep-post .checkpoint-block + header.ep-part-banner {
+        margin-top: 3.8em;
+      }
+</style>
+<script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [
+            ["\\(", "\\)"],
+          ],
+          displayMath: [
+            ["\\[", "\\]"],
+            ["$$", "$$"],
+          ],
+          processEscapes: true,
+        },
+        options: {
+          skipHtmlTags: [
+            "script",
+            "noscript",
+            "style",
+            "textarea",
+            "pre",
+            "code",
+          ],
+        },
+      };
+    </script>
+<script async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style id="ep-phase-6-styles">
+/* Phase 6: consistent navigation, contextual links, readable technical material. */
+.ep-post .ep-chapter-path { max-width:100%; margin:0 auto 1.45em; padding:.7em 0; border-bottom:1px solid color-mix(in srgb,currentColor 19%,transparent); }
+.ep-post .ep-chapter-path ul { display:flex; flex-wrap:wrap; gap:.28em 1.1em; list-style:none; padding:0; margin:.25em 0; font-size:.89em; }
+.ep-post .ep-chapter-path li { margin:0; }
+.ep-post .ep-related,.ep-post .ep-clarification { max-width:100%; margin:.4em auto 1.25em; font-size:.89em; line-height:1.55; }
+.ep-post .ep-clarification { border-left:2px solid color-mix(in srgb,currentColor 26%,transparent); padding-left:.75em; }
+.ep-post .ep-reference-index { margin:1.2em 0; padding:.65em .8em; border:1px solid color-mix(in srgb,currentColor 18%,transparent); border-radius:.45rem; }
+.ep-post .ep-reference-index summary { cursor:pointer; font-weight:650; }
+.ep-post .ep-reference-index .ep-reference-part { border-top:1px solid color-mix(in srgb,currentColor 15%,transparent); padding:.45em 0; }
+.ep-post .ep-reference-index li { font-size:.89em; }
+.ep-post .ep-synthesis { max-width:100%; margin:1.7em auto; }
+.ep-post .ep-synthesis li { margin:.45em 0; }
+.ep-post .ep-formal,.ep-post .ep-case .math-block { min-width:0; }
+.ep-post .math-block mjx-container[display="true"] { margin:.5em 0; }
+.ep-post .ep-structural-figure figcaption { opacity:1; color:color-mix(in srgb,currentColor 85%,transparent); }
+.ep-post .ep-augment-kicker { opacity:1; color:color-mix(in srgb,currentColor 82%,transparent); }
+.ep-post .ep-demo-note { opacity:1; color:color-mix(in srgb,currentColor 85%,transparent); }
+.ep-post :is(a,summary,button,input,select):focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+@media(max-width:720px) {
+  .ep-post table thead { display:table-header-group; position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .ep-post .ep-chapter-path ul { gap:.45em .9em; }
+  .ep-post .ep-chapter-path li { min-height:1.5em; }
+  .ep-post .ep-case-table td { overflow-wrap:anywhere; }
+}
+@media print {
+ .ep-post .ep-chapter-path,.ep-post .ep-reference-index,.ep-post .ep-case-nav,.ep-post .ep-figure-open,.ep-post .ep-demo-reset { display:none; }
+ .ep-post .ep-formal,.ep-post .ep-worked-example { break-inside:avoid; }
+ .ep-post a { text-decoration:none; }
+}
+</style><!-- FINAL TECHNICAL VERIFICATION
+All 51 SVGs parsed as XML and rendered with CairoSVG. All assets and internal anchor targets exist; no duplicate IDs or inline SVG/canvas drawings.
+Local Chromium in-memory test at viewport widths 1366, 390, and 360 pixels using MathJax 3.2.1 and its local font resources: 191 math expressions, 48 display equations, no detected typesetting errors; currency strings intact. All 51 images loaded. All five interactive controls and resets, collapsible reference index, light/dark theme toggle and page width checks passed. No JavaScript errors detected. The public CDN and direct navigation were not tested; normal use still requires access to the configured MathJax CDN. No local font or third-party library files are included.
+Case Python assertions executed, 15 trade-study scenario calculations checked, 1280 additional deterministic windows tested for conservation and nonnegative queues; 7.5% break-even and equal-mean/95th-percentile example checked. These checks do not validate the hypothetical model against operational data.
+-->
+<style id="ep-series-styles">
+.ep-post .ep-series-nav { margin: 1.4rem auto; max-width: var(--ep-prose, 76ch); padding: .6rem 0; border-block: 1px solid color-mix(in srgb,currentColor 20%,transparent); }
+.ep-post .ep-series-nav p { margin: .3em 0; }
+.ep-post .ep-series-nav ul { display:flex; justify-content:space-between; gap:.7rem 1.25rem; flex-wrap:wrap; list-style:none; padding:0; margin:.5em 0; }
+.ep-post .ep-series-nav li { margin:0; }
+.ep-post .ep-series-nav li:last-child:not(:first-child) { margin-left:auto; }
+.ep-post.ep-series-page > .ep-chapter { margin-top: 1.4rem; }
+.ep-post.ep-series-page .ep-part-title { border:0; }
+.ep-post .ep-series-part-link { margin:1.1em 0 .15em; font-weight:700; }
+.ep-post .ep-series-local-toc { margin:1em auto 1.8em; max-width:var(--ep-prose,76ch); }
+.ep-post .ep-series-local-toc summary { cursor:pointer; font-weight:650; }
+@media print { .ep-post .ep-series-nav {display:none;} .ep-post.ep-series-page > .ep-chapter {break-before:auto;} }
+</style></head>
+<!-- PHASES 1–2 CONTENT MAP / PRESERVATION AUDIT
+Original source: blog.html. Source blocks are zero-based direct article child indices in the original.
+Original table of contents (block 3) replaced with generated hierarchical navigation. Original ontology (block 15) regrouped; each item retains data-source-ontology (zero-based original index). All other original blocks have data-source-block and preserve their text, links and markup except heading levels, added IDs, and styling classes.
+Prologue: 0–2. Part I: 4–42 (ontology grouped). Part II: 43–132 (six reasoning groups).
+Part III: 133–285; 272–282 moved after 138–141; procedure 160–204 grouped in four phases; 205–263 separated into model selection and evidence groups.
+Part IV: 286–331; 326–328 moved before 291–325; 329–331 retained as synthesis.
+Part V: 332–362; 346–350 moved before 340–345 to group requirements and architecture.
+Part VI: 363–412; 378–381 separated as decision problem and moved before 374–377. Epilogue: 413–414.
+Added: title/subtitle, prologue heading, chapter framing, group headings, figure captions, reading roadmap, ontology roadmap, procedure roadmap, transitions, navigation. No new mathematical formalizations, substantive worked examples, or full visual augmentation (later phases).
+-->
+<body><!-- PHASES 6–7 EDITORIAL AND PRESERVATION AUDIT
+{
+  "source_blocks": 413,
+  "ontology_entries": 16,
+  "original_anchors": 51,
+  "formalizations": 34,
+  "math_blocks": 48,
+  "figures": 51,
+  "interactive_demos": 5,
+  "case_studies": 6,
+  "worked_examples": 10,
+  "prior_augmentation_blocks": 81
+}
+Source prose and link targets preserved; original table of contents replaced in phase 2, ontology regrouped. Phase 1–5 augmentation text preserved except for the reading-order correction to formalization labels 31 and 32. All 51 previous SVGs unchanged. Added chapter paths, reference index, notation context, related links, selected clarifications, conclusion synthesis, and accessible table semantics. Single-dollar inline math delimiters disabled to protect monetary examples. No inline drawing assets. --><style id="ep-augmentation-styles">
+.ep-post .ep-augmentation { margin: 1.4em 0 1.8em; }
+.ep-post .ep-formal,.ep-post .ep-demo { box-sizing:border-box; padding:1em 1.15em; margin:1.35em auto; max-width: 100%; border:1px solid color-mix(in srgb,currentColor 19%,transparent); border-radius:.6rem; background:color-mix(in srgb,currentColor 3%,transparent); }
+.ep-post .ep-augment-kicker { font-size:.76em; font-weight:700; letter-spacing:.075em; text-transform:uppercase; margin:0 0 .25em; opacity:.72; }
+.ep-post .ep-augment-title { font-size:1.12em; line-height:1.35; font-weight:700; margin:.2em 0 .55em; }
+.ep-post .ep-formal .math-block { margin:.75em 0; max-width:100%; padding:.35em 0; }
+.ep-post .ep-implication { margin-bottom:0; }
+.ep-post .ep-technical-figure { max-width:760px; }
+.ep-post .ep-demo-controls { display:grid; gap:.25em; margin:1em 0; }
+.ep-post .ep-demo-controls label { display:flex; justify-content:space-between; align-items:baseline; gap:.7em; font-size:.92em; font-weight:600; }
+.ep-post .ep-demo input[type=range] { width:100%; margin:.15em 0 .8em; accent-color:#527fa3; min-height:28px; }
+.ep-post .ep-demo output { font-variant-numeric:tabular-nums; font-weight:700; }
+.ep-post .ep-demo-results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55em; margin:1em 0; }
+.ep-post .ep-demo-results div { border:1px solid color-mix(in srgb,currentColor 15%,transparent); padding:.6em .7em; border-radius:.35rem; }
+.ep-post .ep-demo-results dt { font-size:.82em; opacity:.8; }
+.ep-post .ep-demo-results dd { margin:.25em 0 0; font-size:1.04em; font-weight:650; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+.ep-post .ep-demo button,.ep-post .ep-demo select { font:inherit; color:inherit; background:transparent; border:1px solid currentColor; border-radius:.35rem; padding:.45em .7em; min-height:44px; }
+.ep-post .ep-demo select { max-width:100%; width:100%; margin:.5em 0; }
+.ep-post .ep-demo select option { background:Canvas; color:CanvasText; }
+.ep-post .ep-demo button { cursor:pointer; }
+.ep-post .ep-demo :focus-visible { outline:3px solid #60a5fa; outline-offset:3px; }
+.ep-post .ep-demo-note { font-size:.86em; opacity:.84; margin:.8em 0 0; }
+@media(max-width:600px) { .ep-post .ep-formal,.ep-post .ep-demo { padding:.8em .75em; } .ep-post .ep-demo-results { grid-template-columns:1fr; } }
+
+.ep-post .ep-figure-open { display:inline-block; margin-left:.35em; font-weight:650; }
+.ep-post .ep-structural-figure > a { display:block; }
+.ep-post .ep-structural-figure > a:focus-visible { outline:3px solid #60a5fa; outline-offset:4px; }
+</style>
+<!-- CTA dark-mode toggle -->
+<style id="cta-theme-toggle-styles">
+  :root { color-scheme: light dark; }
+  .cta-theme-toggle-wrap {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-end;
+    width: min(100%, 980px);
+    margin: 0 auto;
+    padding: 0.75rem 1rem 0.25rem;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .cta-theme-toggle {
+    appearance: none;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 650;
+    line-height: 1;
+    padding: 0.6rem 0.85rem;
+  }
+  .cta-theme-toggle:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+  .cta-theme-toggle:focus-visible { outline: 3px solid #60a5fa; outline-offset: 3px; }
+  html[data-cta-theme="light"] { color-scheme: light; background: #ffffff; }
+  html[data-cta-theme="light"] body,
+  html[data-cta-theme="light"] .ep-post,
+  html[data-cta-theme="light"] article { background-color: #ffffff; color: #1f2937; }
+  html[data-cta-theme="dark"] { color-scheme: dark; background: #111827; }
+  html[data-cta-theme="dark"] body,
+  html[data-cta-theme="dark"] .ep-post,
+  html[data-cta-theme="dark"] article { background-color: #111827; color: #e5e7eb; }
+  html[data-cta-theme="dark"] a { color: #93c5fd; }
+  html[data-cta-theme="dark"] :where(table, th, td, pre, code, blockquote) {
+    border-color: #4b5563;
+  }
+  html[data-cta-theme="dark"] :where(th, td, pre, blockquote) { background-color: #1f2937; }
+  @media (max-width: 720px) {
+    .cta-theme-toggle-wrap { width: 100%; padding: 0.6rem 0.85rem 0.15rem; }
+    .cta-theme-toggle { min-height: 44px; }
+  }
+</style>
+<div class="cta-theme-toggle-wrap" data-cta-theme-toggle="">
+<button aria-label="Switch color theme" aria-pressed="false" class="cta-theme-toggle" type="button">Dark mode</button>
+</div>
+<script data-cta-theme-toggle-script="">
+  (() => {
+    const root = document.documentElement;
+    const key = "cta-color-theme";
+    let saved = null;
+    try { saved = localStorage.getItem(key); } catch (_) {}
+    const preferred = saved === "dark" || saved === "light"
+      ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    root.dataset.ctaTheme = preferred;
+
+    const updateButtons = () => {
+      const dark = root.dataset.ctaTheme === "dark";
+      document.querySelectorAll(".cta-theme-toggle").forEach((button) => {
+        button.textContent = dark ? "Light mode" : "Dark mode";
+        button.setAttribute("aria-pressed", String(dark));
+      });
+    };
+
+    document.querySelectorAll(".cta-theme-toggle").forEach((button) => {
+      button.addEventListener("click", () => {
+        const next = root.dataset.ctaTheme === "dark" ? "light" : "dark";
+        root.dataset.ctaTheme = next;
+        try { localStorage.setItem(key, next); } catch (_) {}
+        updateButtons();
+      });
+    });
+    updateButtons();
+  })();
+</script>
+<style id="ep-phase-1-2-styles">
+/* Phase 1–2: structural hierarchy and full-width reading layout. */
+.ep-post { --ep-prose: 100%; max-width: 980px; padding-bottom: 3rem; text-align: left; }
+.ep-post .ep-main-title { font-size: clamp(1.9rem, 4vw, 2.75rem); margin: 0.65em auto 0.2em; max-width: var(--ep-prose); border: 0; line-height: 1.12; letter-spacing: -.025em; }
+.ep-post .ep-subtitle { font-size: 1.08em; opacity: .78; margin: 0 auto 2em; max-width: var(--ep-prose); }
+.ep-post :is(.ep-chapter,.ep-group,.ep-subsection,.ep-prologue) > :is(p,ul,ol,blockquote,h2,h3,h4,h5) { max-width: var(--ep-prose); margin-left: auto; margin-right: auto; }
+.ep-post :is(.ep-chapter,.ep-group,.ep-subsection,.ep-prologue) > :is(ul,ol) { padding-left: 1.5rem; }
+.ep-post .ep-chapter { margin-top: 3.5rem; scroll-margin-top: 1rem; }
+.ep-post .ep-part-banner { margin: 0 auto 1.6em; padding: 1.2em 1.3em; border-radius: .25rem; }
+.ep-post .ep-part-banner .ep-part-title { font-size: clamp(1.55rem,3vw,2rem); margin: .15em 0 .3em; }
+.ep-post .ep-part-banner .ep-part-summary { margin: 0; }
+.ep-post .ep-group { margin: 2.2em 0 1.4em; }
+.ep-post .ep-group-heading { font-size: 1.25rem; border-bottom: 1px solid color-mix(in srgb,currentColor 22%,transparent); padding-bottom: .4em; margin-top: 1.8em; }
+.ep-post .ep-subsection { margin: 1.3em 0 1.75em; }
+.ep-post .ep-subsection > h4 { font-size: 1.08rem; margin-top: 1.5em; margin-bottom: .55em; }
+.ep-post .ep-subsection > h5 { font-size: 1rem; margin: 1.3em auto .5em; font-weight: 700; line-height: 1.35; }
+.ep-post .ep-ontology-heading { font-size: 1.08rem; margin-top: 1.5em; }
+.ep-post .ep-ontology-list > li { margin-bottom: .8em; }
+.ep-post .ep-structural-figure { margin: 1.65em auto; max-width: 760px; }
+.ep-post .ep-structural-figure img { display: block; width: 100%; height: auto; border-radius: .6rem; border: 1px solid color-mix(in srgb,currentColor 19%,transparent); }
+.ep-post .ep-structural-figure figcaption { font-size: .88em; opacity: .78; margin: .55em 0 0; line-height: 1.45; }
+.ep-post .ep-toc { max-width: 100%; margin: 2em auto 3em; }
+.ep-post .ep-toc-intro { font-size: .95em; }
+.ep-post .ep-toc-detail { border-top: 1px solid color-mix(in srgb,currentColor 18%,transparent); padding: .65em 0; }
+.ep-post .ep-toc-detail summary { cursor: pointer; font-weight: 650; line-height: 1.4; padding: .25em .1em; }
+.ep-post .ep-toc-detail > ul { margin: .4em 0 .8em 1.5em; }
+.ep-post .ep-toc-detail ul ul { margin-top: .3em; margin-bottom: .5em; }
+.ep-post .ep-toc-detail > p { margin: .45em 0 .6em 1.2em; font-size: .9em; }
+.ep-post .ep-back { text-align: right; font-size: .88em; margin-top: 1.8em; }
+.ep-post [id] { scroll-margin-top: 1.1rem; }
+.ep-post .ep-added-transition { margin-top: 2em; }
+.ep-post a:focus-visible,.ep-post summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (max-width:720px) { .ep-post .ep-part-banner { padding: .9em .8em; } .ep-post .ep-group-heading { font-size: 1.15rem; } .ep-post .ep-chapter { margin-top: 2.6rem; } .ep-post .ep-toc-detail ul { margin-left: 1.1em; } }
+@media print { .ep-post .ep-back,.cta-theme-toggle-wrap { display:none; } .ep-post .ep-chapter { break-before: page; } .ep-post figure { break-inside:avoid; } }
+</style><style id="ep-phase-5-styles">
+.ep-post .ep-case { margin: 2.5em auto 1.5em; padding: 1.1em 1.25em; border-top: 3px solid #527fa3; border-bottom: 1px solid color-mix(in srgb,currentColor 20%,transparent); background: color-mix(in srgb,currentColor 2.5%,transparent); border-radius:.4rem; }
+.ep-post .ep-case > :is(p,h3,h4,ul,ol,pre,.math-block), .ep-post .ep-worked-example { max-width:100%; margin-left:auto; margin-right:auto; }
+.ep-post .ep-case > h3 { margin-top:.2em; font-size:1.32em; line-height:1.3; }
+.ep-post .ep-case > h4 { margin-top:1.45em; }
+.ep-post .ep-case .ep-case-table { table-layout:auto; font-variant-numeric:tabular-nums; }
+.ep-post .ep-case .ep-case-table th:first-child,.ep-post .ep-case .ep-case-table td:first-child { width:auto; }
+.ep-post .ep-case .ep-case-table th,.ep-post .ep-case .ep-case-table td { hyphens:none; }
+.ep-post .ep-case .table-wrap:has(th:nth-child(7)) { overflow-x:auto; }
+@media(min-width:721px) { .ep-post .ep-case .ep-case-table:has(th:nth-child(7)) { min-width:850px; } }
+.ep-post .ep-case-insight { border-left:3px solid #527fa3; padding:.3em .8em; }
+.ep-post .ep-case-nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1em; font-size:.86em; border-top:1px solid color-mix(in srgb,currentColor 18%,transparent); padding-top:.85em; }
+.ep-post .ep-worked-example { box-sizing:border-box; border-left:3px solid #527fa3; margin:1.4em auto; padding:.7em .95em; background:color-mix(in srgb,currentColor 3%,transparent); }
+.ep-post .ep-worked-example h5 { font-size:1.06em; margin:.3em 0 .5em; }
+.ep-post .ep-worked-example > :last-child { margin-bottom:.25em; }
+.ep-post .ep-case-toc { margin-top:.65em; font-weight:650; }
+@media(max-width:720px) { .ep-post .ep-case { padding:.8em .6em; } .ep-post .ep-worked-example { padding:.65em .7em; } .ep-post .ep-case .ep-case-table { min-width:0; } .ep-post .ep-case .table-wrap:has(th:nth-child(7)) { overflow-x:visible; } }
+.ep-post .ep-case > :is(ul,ol) { max-width:none; margin-left:1.35em; margin-right:0; }
+</style><article class="ep-post ep-series-page"><nav aria-label="Blog series navigation" class="ep-series-nav"><p><a href="../blog.html#table-of-contents-title">← Series home &amp; table of contents</a></p><ul><li><a href="../part-3/part-3.html#modeling-and-analysis">← Part III — Modeling and Analysis</a></li><li><a href="../part-5/part-5.html#systems-engineering-as-the-outer-frame-for-systems-analysis">Part V — Systems engineering as the outer frame for systems analysis →</a></li></ul></nav><section aria-labelledby="engineering-concepts" class="ep-chapter"><header class="ep-part-banner"><span class="ep-part-kicker">Part IV</span><h1 class="ep-part-title" data-source-block="286" id="engineering-concepts">
+ Engineering concepts
+</h1><p class="ep-part-summary">Computational and engineering foundations — Building trustworthy analytical systems.</p></header><nav aria-label="Contents of this part" class="ep-series-local-toc"><details class="ep-toc-detail"><summary>On this page</summary><ul><li><a href="#the-conceptual-dependencies-from-simplest-to-most-advanced">The conceptual dependencies, from simplest to most advanced</a></li><li><a href="#group-core-computational-foundations">Core computational foundations</a></li><li><a href="#group-engineering-disciplines">Engineering disciplines</a><ul><li><a href="#software-engineering-concepts">Software Engineering Concepts</a></li><li><a href="#data-engineering-concepts">Data engineering concepts</a></li><li><a href="#systems-programming-concepts-required">Systems programming concepts required</a></li></ul></li><li><a href="#group-trustworthy-analytical-implementation">Trustworthy analytical implementation</a><ul><li><a href="#reproducibility-and-trustworthiness">Reproducibility and trustworthiness</a></li><li><a href="#common-implementation-patterns">Common implementation patterns</a></li></ul></li><li><a href="#group-bringing-the-competencies-together">Bringing the competencies together</a></li><li class="ep-case-toc"><a href="#case-study-4">Case study 4: Implementing the analysis as a trustworthy capability</a></li></ul></details></nav><nav aria-label="Part 4 reading path" class="ep-chapter-path"><p class="ep-augment-kicker">In this part</p><ul><li><a href="#the-conceptual-dependencies-from-simplest-to-most-advanced">Competency dependencies</a></li><li><a href="#group-core-computational-foundations">Core foundations</a></li><li><a href="#group-engineering-disciplines">Engineering disciplines</a></li><li><a href="#group-trustworthy-analytical-implementation">Trustworthiness</a></li><li><a href="#case-study-4">Apply the concepts</a></li></ul></nav><p data-source-block="287">
+ To design and implement solutions for system-analysis problems, you need more than math. You need a software and computational toolkit for turning a question about a system into something you can measure, model, simulate, analyze, validate, and communicate. What follows next are the software-engineering and programming foundational for good systems analysis.
+</p><p data-source-block="288">
+ System analysts typically do not just “write some code and run experiments.” They operate within a loop:
+</p><ol data-source-block="289">
+<li>
+  define the question
+ </li>
+<li>
+  decide what must be measured
+ </li>
+<li>
+  build data pipelines
+ </li>
+<li>
+  implement models or simulations
+ </li>
+<li>
+  estimate parameters
+ </li>
+<li>
+  validate against reality
+ </li>
+<li>
+  refine the abstraction
+ </li>
+<li>
+  communicate results and uncertainty
+ </li>
+</ol><p data-source-block="290">
+ So the key engineering skill is building
+ <strong>
+  trustworthy analytical systems
+ </strong>
+ . That means caring about correctness, reproducibility, modularity, observability, performance, numerical stability, experiment design and traceability from raw data to conclusion.
+</p><section aria-labelledby="the-conceptual-dependencies-from-simplest-to-most-advanced" class="ep-subsection"><h3 data-source-block="326" id="the-conceptual-dependencies-from-simplest-to-most-advanced">
+ The conceptual dependencies, from simplest to most advanced
+</h3><p data-source-block="327">
+ I think at a minimum, a system analyst must demonstrate proficiency in one or more of these layers.
+</p><ol data-source-block="328">
+<li>
+<strong>
+   Core programming
+  </strong>
+  : This is the foundation. A systems analyst needs basic fluency with functions, modules, data structures, algorithms, file I/O, testing, profiling, and debugging. These are the skills required to actually build analysis tools, manipulate data, inspect behavior, and fix problems when code or logic breaks. Without this layer, higher-level modeling and system work are difficult to make operational.
+ </li>
+<li>
+<strong>
+   Software engineering
+  </strong>
+  : Once basic programming is in place, the next layer is the ability to organize code so that it remains usable as the analysis grows more complex. This includes abstraction, interfaces, configuration, version control, reproducibility, and pipeline design. These concepts matter because systems analysis rarely stays as a one-off script. Methods change, inputs evolve, models get swapped, and stakeholders need repeatable outputs. Good software engineering makes that possible.
+ </li>
+<li>
+<strong>
+   Data engineering
+  </strong>
+  : Much of systems analysis depends on working with messy operational data, so analysts need to understand logs, metrics, tracing, schemas, time-series handling, aggregation, and sampling. This layer is about collecting, representing, cleaning, and structuring measurements so they can support analysis. Without it, even strong models can fail because the underlying data are incomplete, inconsistent, or poorly interpreted.
+ </li>
+<li>
+<strong>
+   Computational modeling
+  </strong>
+  : At this layer, the analyst moves from handling data to constructing explicit system models. This includes simulation, state machines, queue or event models, numerical methods, and optimization. These tools let the analyst represent how the system behaves, reason about dynamics, and evaluate scenarios that are difficult to study directly from raw measurement alone. This is where systems analysis becomes model-based rather than purely descriptive.
+ </li>
+<li>
+<strong>
+   Statistical computing
+  </strong>
+  : Once models and data are in play, the analyst also needs methods for estimation, uncertainty, distributions, validation, and sensitivity analysis. This layer matters because systems behavior is rarely deterministic or perfectly observed. Statistical computing makes it possible to fit parameters from data, quantify uncertainty in conclusions, check whether a model matches reality, and understand how sensitive results are to assumptions.
+ </li>
+<li>
+<strong>
+   Systems literacy
+  </strong>
+  : The most advanced layer is a working understanding of the underlying system mechanisms that often drive real behavior. This includes concurrency, memory, storage, networking, observability, and runtime behavior. These concepts matter because many important performance or reliability effects arise from low-level interactions that simpler abstractions may miss. Systems literacy helps the analyst know when a high-level model is adequate and when deeper system details must be taken into account.
+ </li>
+</ol><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-30"><a aria-label="Open full-size SVG: Competencies develop through dependencies. The six competency layers are shown as overlapping dependencies, not a mandatory learning sequence." href="../img/30-competency-dependencies.svg" rel="noopener" target="_blank"><img alt="Competencies develop through dependencies. The six competency layers are shown as overlapping dependencies, not a mandatory learning sequence." decoding="async" height="360" loading="lazy" src="../img/30-competency-dependencies.svg" width="760"/></a><figcaption>Figure 30. The six competency layers are shown as overlapping dependencies, not a mandatory learning sequence. <a aria-label="Open full-size SVG: Figure 30" class="ep-figure-open" href="../img/30-competency-dependencies.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div></section><section aria-labelledby="group-core-computational-foundations" class="ep-group"><h3 class="ep-group-heading" id="group-core-computational-foundations">Core computational foundations</h3><p data-source-block="291">
+ You need to represent events, states, graphs, queues, distributions, metrics, and experiment configurations computationally. This requires knowledge of data structures. Common structures analysts are usually aware of are arrays / vectors for time series and numeric data, hash maps / dictionaries for keyed aggregation, sets for membership and dependency tracking, heaps / priority queues for schedulers and discrete-event simulation, trees for hierarchical decompositions, graphs for dependency and network structure, and matrices / tensors for transitions, flows, correlations.
+</p><p data-source-block="292">
+ Understanding these structures is important because the wrong data structure can make either the model awkward or the computation too slow. For example, event simulation often needs a
+ <strong>
+  priority queue
+ </strong>
+ , dependency analysis often needs a
+ <strong>
+  graph
+ </strong>
+ , state counting may need a
+ <strong>
+  sparse map
+ </strong>
+ , and Markov transitions may need a
+ <strong>
+  matrix representation
+ </strong>
+ . Systems analysts need basic algorithmic literacy because the models they build operate on these data structures algorithmically. Many analysts should know important areas such as sorting/searching (peak finding), graph traversal, shortest paths, branch-and-cut, sampling, optimization, basic dynamic programming, randomized algorithms, and numerical linear algebra methods.
+</p><p data-source-block="293">
+ A major systems-analysis task is to analyze large datasets or run many simulated scenarios. So you need to think about time complexity, memory complexity, I/O cost, communication cost, and parallelization opportunities. Many analysis problems are dynamic. You need to represent changing queues, evolving states, mutable caches, event histories, and rolling metrics so you need to understand mutable vs immutable state, side effects, state transitions, event ordering, and concurrency issues. This is especially important in many types of modeling practices.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: Growth in computational cost" class="ep-formal" id="formalization-21"><p class="ep-augment-kicker">Formalization 21</p><p class="ep-augment-title">Growth in computational cost</p><p>Algorithms with different growth rates can have very different feasibility at the same problem scale.</p><div class="math-block">\[T_1(n)\in O(n),\qquad T_2(n)\in O(n^2)\]</div><p>\(n\) is input size. Big-O describes an asymptotic upper bound, not elapsed time on a particular machine. In a simple operation-count illustration, comparing every ordered pair requires \(n^2\) comparisons while a single pass requires \(n\).</p><p class="ep-implication"><strong>Analytical implication.</strong> The appropriate algorithm depends on scale, correctness, memory, runtime environment, and the intended analytical use; profiling is still required.</p></aside></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-31"><a aria-label="Open full-size SVG: Algorithmic scaling. Simple illustrative operation counts show why scale changes algorithm feasibility. The chart is not a benchmark." href="../img/31-algorithmic-scaling.svg" rel="noopener" target="_blank"><img alt="Algorithmic scaling. Simple illustrative operation counts show why scale changes algorithm feasibility. The chart is not a benchmark." decoding="async" height="305" loading="lazy" src="../img/31-algorithmic-scaling.svg" width="760"/></a><figcaption>Figure 31. Simple illustrative operation counts show why scale changes algorithm feasibility. The chart is not a benchmark. <a aria-label="Open full-size SVG: Figure 31" class="ep-figure-open" href="../img/31-algorithmic-scaling.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div></section><section aria-labelledby="group-engineering-disciplines" class="ep-group"><h3 class="ep-group-heading" id="group-engineering-disciplines">Engineering disciplines</h3><section aria-labelledby="software-engineering-concepts" class="ep-subsection"><h4 data-source-block="294" id="software-engineering-concepts">
+ Software Engineering Concepts
+</h4><p data-source-block="295">
+ Software design concepts matter in systems analysis because the work often does not stop at building a model and presenting the results. In many settings, the analyst is also expected to deliver something that other people can use repeatedly: a simulator, a forecasting tool, a dashboard-backed service, an internal API, or some other system that makes the model operational. That changes the nature of the work. The challenge is no longer just to produce one good analysis, but to build software that can support changing assumptions, updated data, alternative models, and repeated use by stakeholders. Because of that, systems analysts often need a working understanding of software architecture, not at the level of massive production systems in every case, but enough to design analytical software that is maintainable, testable, and adaptable.
+</p><p data-source-block="296">
+<strong>
+  Abstraction and modularity
+ </strong>
+ are central because model-based systems rarely stay fixed for long. The data source changes, the preprocessing changes, the model class changes, the estimation procedure changes, or the reporting requirements change. Good analytical software reflects this by separating major functions such as data ingestion, preprocessing, feature extraction, model definition, parameter estimation, simulation or inference, validation, and reporting. The reason this matters is that these parts often evolve independently. You may want to try a new model while keeping the same cleaned dataset and reporting layer. You may want to change the simulation engine without rewriting the data pipeline. You may need to decouple the data representation layer from the inference layer so that new estimation methods can be plugged in later. A modular architecture makes model experimentation much easier because assumptions are localized rather than spread everywhere. A poor architecture, by contrast, hardcodes assumptions across the codebase, so even a small modeling change forces costly rewrites and increases the risk of hidden errors.
+</p><p data-source-block="297">
+<strong>
+  Interfaces and contracts
+ </strong>
+ are important because analytical systems often contain interchangeable components, and those components need to interact in a predictable way. A clear interface allows one part of the system to depend on another without knowing its internal implementation. For example, you might define a simulator interface that consumes event generators and service policies, a metric interface that takes traces and returns summaries, a model interface with methods such as
+ <code>
+  fit
+ </code>
+ ,
+ <code>
+  predict
+ </code>
+ ,
+ <code>
+  simulate
+ </code>
+ , and
+ <code>
+  score
+ </code>
+ , or a data-source interface that can read from logs, traces, counters, or synthetic workloads. The value of these contracts is that they let you compare methods or swap components without rewriting the whole system. If all candidate models obey the same interface, then they can be evaluated under the same pipeline. If all trace sources produce data in the same contract-defined shape, then downstream metrics and validation code do not need to change whenever the source changes. In this way, interfaces make comparison more systematic, experimentation faster, and results easier to trust.
+</p><p data-source-block="298">
+<strong>
+  Separation of concerns
+ </strong>
+ matters because analytical work often mixes many different kinds of reasoning, and putting them all in the same place makes both the software and the analysis harder to understand. A very common mistake is to combine raw data cleaning, domain assumptions, statistical estimation, plotting, and substantive conclusions in one tangled workflow. When that happens, it becomes difficult to tell whether a surprising result comes from a parsing bug, a modeling assumption, a statistical issue, or a visualization choice. Keeping these responsibilities separate makes the whole analysis easier to inspect and debug. For example, one module might parse logs, another reconstruct sessions, another estimate interarrival distributions, another simulate queue dynamics, and another compute SLO metrics. With that structure, errors are easier to isolate, assumptions are easier to audit, and changes are easier to make safely. Separation of concerns is not just a coding preference; it is a way of preserving analytical clarity.
+</p><p data-source-block="299">
+<strong>
+  Configuration management
+ </strong>
+ becomes important because many results in systems analysis depend on choices that are easy to overlook but materially affect the outcome. Thresholds, time windows, sampling rates, model hyperparameters, simulation seeds, workload scenarios, and filtering rules can all change the conclusions. If these are buried implicitly in code, then results become hard to reproduce, hard to compare, and easy to misinterpret. Good practice is to make such settings explicit and versioned through config files, parameter registries, named experiment settings, and reproducible run definitions. This matters especially in analytical environments where you may revisit the same study months later, compare multiple scenarios, or explain why one run differed from another. Configuration management turns hidden choices into inspectable inputs. It supports reproducibility, makes experiments easier to rerun, and reduces the chance that important analytical differences are caused by silent parameter drift rather than real changes in the system.
+</p><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-32"><a aria-label="Open full-size SVG: Modular analytical software. A stable model interface can permit analytical or simulation implementations to be substituted while preserving output contracts. Comparability still requires aligned assumptions." href="../img/32-modular-analysis.svg" rel="noopener" target="_blank"><img alt="Modular analytical software. A stable model interface can permit analytical or simulation implementations to be substituted while preserving output contracts. Comparability still requires aligned assumptions." decoding="async" height="215" loading="lazy" src="../img/32-modular-analysis.svg" width="760"/></a><figcaption>Figure 32. A stable model interface can permit analytical or simulation implementations to be substituted while preserving output contracts. Comparability still requires aligned assumptions. <a aria-label="Open full-size SVG: Figure 32" class="ep-figure-open" href="../img/32-modular-analysis.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div></section><section aria-labelledby="data-engineering-concepts" class="ep-subsection"><h4 data-source-block="300" id="data-engineering-concepts">
+ Data engineering concepts
+</h4><p data-source-block="301">
+ A large part of systems analysis is really a data problem. Before you can model anything well, you need data that are collected in a useful form, represented coherently, cleaned carefully, and interpreted correctly over time. That is why systems analysts often need a working understanding of data engineering concepts in addition to modeling and software design.
+</p><p data-source-block="302">
+<strong>
+  Instrumentation design
+ </strong>
+ matters because the quality of the analysis depends heavily on what the system is capable of observing in the first place. Useful instrumentation includes logging, metrics, tracing, event schemas, timestamps, sampling strategies, and correlation or request IDs. In practice, this means deciding what events the system should emit, how fine-grained those events should be, what metadata should be attached, and how much overhead the measurement process can impose. Those choices are not just analytics choices; they are software-engineering design decisions because they shape what the system can later explain about itself. Poor instrumentation leads to familiar problems such as missing causal links between events, ambiguous timing relationships, biased observations, and an inability to estimate important parameters. In many cases, the limits of the analysis are set not by the sophistication of the model, but by the quality of the instrumentation design.
+</p><p data-source-block="303">
+<strong>
+  Data modeling
+ </strong>
+ is important because systems data need a usable representation before they can be analyzed meaningfully. In systems work, you may need structured representations for events, sessions, requests, stages, resources, failures, and dependencies. The key challenge is deciding what the primary unit of analysis should be and how different pieces of the system relate to that unit. For example, one analysis may treat a request as the main object, while another may treat each event in a trace as the main object. You also need to decide whether the data should be represented in a row-oriented form, an event-oriented form, or some hybrid structure. Other important questions include how to identify the same request as it moves across components and how to represent missing or partial observations without silently distorting the analysis. Good data modeling creates a representation that matches the structure of the system and the questions being asked. Poor data modeling makes later inference fragile or confusing because the relevant relationships are not preserved clearly.
+</p><p data-source-block="304">
+<strong>
+  Data cleaning and preprocessing
+ </strong>
+ are essential because real systems data are messy in ways that directly affect analysis quality. Analysts often need to deal with missing values, duplicate events, out-of-order timestamps, inconsistent schemas, clock skew, censored observations, truncated traces, retries, and duplicate executions. These are not small technical annoyances; they often determine whether the final conclusions are trustworthy. For example, a duplicate retry may be mistaken for independent work, truncated traces may understate latency, and clock skew can create impossible event orderings that mislead causal reasoning. A large share of systems-analysis failure comes from preprocessing errors rather than model errors, because even a strong model will give bad answers if the underlying data are misconstructed. Good preprocessing makes the data faithful enough to the real system that later modeling steps are actually meaningful.
+</p><p data-source-block="305">
+<strong>
+  Time-series handling
+ </strong>
+ matters because systems data are often indexed by time, and many important conclusions depend on getting temporal structure right. Analysts need to understand concepts such as sampling intervals, windowing, rolling aggregates, seasonality, nonstationarity, change-point detection, and synchronization across sources. These issues come up whenever you are tracking load, latency, errors, utilization, or any other metric over time. For example, the choice of window size can hide bursts or exaggerate noise, unsynchronized sources can make one component appear to cause another when the timestamps are simply misaligned, and nonstationarity can make yesterday’s behavior a poor guide to today’s system. Careful time-series handling is therefore not just a technical detail. It is what allows the analyst to distinguish persistent trends from transient fluctuations, real changes from measurement artifacts, and causal timing relationships from misleading coincidence. Without that care, conclusions about system behavior can be badly wrong even when the raw data seem plentiful.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: Transformations and data grain" class="ep-formal" id="formalization-22"><p class="ep-augment-kicker">Formalization 22</p><p class="ep-augment-title">Transformations and data grain</p><p>An analytical dataset can be thought of as a sequence of explicit transformations applied to raw records.</p><div class="math-block">\[D_{\mathrm{analysis}}=T_k\circ T_{k-1}\circ\cdots\circ T_1(D_{\mathrm{raw}})\]</div><p>Each \(T_i\) is a specified transformation, such as filtering, parsing, deduplication, joining, or aggregation. Its contract should describe keys, units, missing values, and output grain. Composition is read from right to left.</p><p class="ep-implication"><strong>Analytical implication.</strong> A correct model cannot repair evidence that was silently discarded or duplicated by an upstream transformation. Record counts and join cardinalities are useful checks, not substitutes for semantic validation.</p></aside></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-33"><a aria-label="Open full-size SVG: Evidence is transformed before analysis. Data engineering converts operational records into an analytical dataset. Each stage must preserve semantics, record lineage, and check quality." href="../img/33-evidence-pipeline.svg" rel="noopener" target="_blank"><img alt="Evidence is transformed before analysis. Data engineering converts operational records into an analytical dataset. Each stage must preserve semantics, record lineage, and check quality." decoding="async" height="215" loading="lazy" src="../img/33-evidence-pipeline.svg" width="760"/></a><figcaption>Figure 33. Data engineering converts operational records into an analytical dataset. Each stage must preserve semantics, record lineage, and check quality. <a aria-label="Open full-size SVG: Figure 33" class="ep-figure-open" href="../img/33-evidence-pipeline.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div></section><section aria-labelledby="systems-programming-concepts-required" class="ep-subsection"><h4 data-source-block="306" id="systems-programming-concepts-required">
+ Systems programming concepts required
+</h4><p data-source-block="307">
+ If the system being analyzed is low-level, high-performance, or distributed, then systems analysis often requires deeper systems programming knowledge. At that point, performance and reliability are not determined only by abstract workload or algorithmic structure. They are also shaped by how execution is scheduled, how memory behaves, how data move through the network, and how the operating system or runtime intervenes. For that reason, a systems analyst often needs enough low-level literacy to recognize when the real source of behavior lies below the abstraction layer of the model.
+</p><p data-source-block="308">
+<strong>
+  Concurrency
+ </strong>
+ matters because many system behaviors are really consequences of multiple activities interacting at once. To analyze such systems well, you need to understand threads, processes, async execution, locks, semaphores, contention, race conditions, and scheduling. These concepts matter because performance problems are often not just about how much work is being done, but about how that work interferes with itself. A system may scale poorly not because each request is expensive in isolation, but because requests compete for locks, wait on shared resources, or trigger scheduler behavior that increases latency under load. Concurrency also matters for correctness, since race conditions, deadlocks, and timing-dependent bugs can create failures that do not appear in simpler single-threaded reasoning. In practice, many throughput collapses, tail-latency spikes, and utilization anomalies are really concurrency problems in disguise.
+</p><p data-source-block="309">
+<strong>
+  Memory and storage behavior
+ </strong>
+ matter because observed latency is often dominated not by pure computation, but by where data live and how they are accessed. A systems analyst therefore needs some grasp of caching, allocation, locality, paging, disk I/O, serialization, and data layout. These concepts shape performance because modern systems are highly sensitive to memory hierarchy and storage access patterns. A computation that looks cheap at the algorithmic level may be slow in practice if it causes cache misses, fragmented allocation, poor locality, or expensive serialization. Similarly, storage effects such as paging or disk I/O can dominate runtime even when CPU usage looks modest. Data layout also matters because the same logical content can behave very differently depending on how it is arranged in memory or on disk. Without some understanding of these mechanisms, it is easy to tell a simplified story about system behavior that misses the true cause of latency or throughput problems.
+</p><p data-source-block="310">
+<strong>
+  Networking basics
+ </strong>
+ are essential for distributed systems analysis because once components communicate over a network, performance depends not just on computation but on communication conditions and protocol behavior. Important ideas include latency versus bandwidth, packet loss, retransmission, queueing in the network, connection pools, timeouts, and retries. These matter because distributed systems are often limited by delays in coordination, not just the time spent doing local work. For example, a service may appear slow because of repeated retries after packet loss, because connection pools are exhausted, or because network queueing adds delay under bursty traffic. It is also important to distinguish between bandwidth limits and latency limits, since some workloads move large volumes of data while others are dominated by many small round trips. In distributed systems analysis, these networking concepts help explain why performance can degrade even when each machine looks lightly loaded.
+</p><p data-source-block="311">
+<strong>
+  OS and runtime behavior
+ </strong>
+ matter because even an abstract model of a system can be invalidated by what the operating system or language runtime is actually doing underneath. Analysts often need to account for scheduler effects, garbage collection, system calls, interrupt behavior, file descriptor limits, and containerization or runtime overhead. These factors matter because they shape when work actually runs, when it pauses, and what hidden costs appear along the way. For instance, a service may show unpredictable latency because of garbage collection pauses, contention in kernel scheduling, or limits on file descriptors under high concurrency. Containerization and runtime overhead can also introduce performance effects that are small in isolation but meaningful at scale. The key point is not that every analysis must model these details explicitly, but that the analyst needs enough systems literacy to know when they may invalidate a simplified explanation. Without that awareness, it is easy to build a model that is internally elegant but detached from the real execution environment.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: Queueing near capacity" class="ep-formal" id="formalization-23"><p class="ep-augment-kicker">Formalization 23</p><p class="ep-augment-title">Queueing near capacity</p><p>A familiar idealization is an M/M/1 queue: Poisson arrivals, independent exponentially distributed service times, one work-conserving server, an unlimited queue, and steady-state operation.</p><div class="math-block">\[\rho=\lambda/\mu,\qquad W=\frac{1}{\mu-\lambda},\qquad W_q=W-\frac{1}{\mu}\quad(\lambda&lt;\mu)\]</div><p>\(\lambda\) is arrival rate, \(\mu\) service rate, \(\rho\) utilization, \(W\) mean time in the system including service, and \(W_q\) mean waiting before service. Rates per minute imply times in minutes. At \(\lambda\ge\mu\), this model has no finite stationary mean time.</p><p class="ep-implication"><strong>Analytical implication.</strong> Near capacity, waiting can increase nonlinearly even before nominal capacity is exceeded. Real runtime systems need not satisfy the M/M/1 assumptions; this is a mechanism illustration, not a performance prediction.</p></aside><p class="ep-clarification">Here the rates describe requests per minute and service by one idealized stochastic server. The recurring order-processing case uses two deterministic stages, orders per hour, and finite four-hour windows. Do not apply the stationary queueing formula to that case without establishing different assumptions.</p><p class="ep-related"><strong>Related: </strong><a href="#demo-queue">Interactive queueing model</a> · <a href="../part-3/part-3.html#case-study-3">Case study 3: contrasting modeling assumptions</a></p></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-34"><a aria-label="Open full-size SVG: Nonlinear delay near capacity. For this idealized M/M/1 queue, mean time rises sharply as arrivals approach service capacity. At or above capacity no stationary mean exists." href="../img/34-queue-near-capacity.svg" rel="noopener" target="_blank"><img alt="Nonlinear delay near capacity. For this idealized M/M/1 queue, mean time rises sharply as arrivals approach service capacity. At or above capacity no stationary mean exists." decoding="async" height="320" loading="lazy" src="../img/34-queue-near-capacity.svg" width="760"/></a><figcaption>Figure 34. For this idealized M/M/1 queue, mean time rises sharply as arrivals approach service capacity. At or above capacity no stationary mean exists. <a aria-label="Open full-size SVG: Figure 34" class="ep-figure-open" href="../img/34-queue-near-capacity.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-35"><a aria-label="Open full-size SVG: Runtime contention. Parallel workers may compete for a common resource. System performance depends on resource access, scheduling, contention, and coordination." href="../img/35-runtime-contention.svg" rel="noopener" target="_blank"><img alt="Runtime contention. Parallel workers may compete for a common resource. System performance depends on resource access, scheduling, contention, and coordination." decoding="async" height="278" loading="lazy" src="../img/35-runtime-contention.svg" width="760"/></a><figcaption>Figure 35. Parallel workers may compete for a common resource. System performance depends on resource access, scheduling, contention, and coordination. <a aria-label="Open full-size SVG: Figure 35" class="ep-figure-open" href="../img/35-runtime-contention.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div><div class="ep-augmentation" data-augmentation="3-4"><section aria-label="Queueing delay as utilization approaches capacity" class="ep-demo" data-demo="queue" id="demo-queue"><p class="ep-augment-kicker">Interactive illustration</p><p class="ep-augment-title">Queueing delay as utilization approaches capacity</p><p>Change arrival and service rates in an idealized M/M/1 queue.</p><div class="ep-demo-controls"><label for="queue-arrival">Arrival rate (requests/min) <output data-value="arrival" for="queue-arrival">85</output></label><input data-param="arrival" id="queue-arrival" max="140" min="10" step="1" type="range" value="85"/><label for="queue-service">Service rate (requests/min) <output data-value="service" for="queue-service">100</output></label><input data-param="service" id="queue-service" max="150" min="50" step="5" type="range" value="100"/></div><dl aria-live="polite" class="ep-demo-results"><div><dt>Utilization</dt><dd data-result="util">85.0%</dd></div><div><dt>Mean time in system</dt><dd data-result="time">4.00 s</dd></div><div><dt>Mean waiting before service</dt><dd data-result="wait">3.40 s</dd></div><div><dt>Steady-state condition</dt><dd data-result="state">Stable</dd></div></dl><button class="ep-demo-reset" type="button">Reset illustration</button><p class="ep-demo-note">Assumes Poisson arrivals, independent exponential service, one server, unlimited queue, and steady state. At or above capacity there is no finite stationary mean.</p></section></div></section></section><section aria-labelledby="group-trustworthy-analytical-implementation" class="ep-group"><h3 class="ep-group-heading" id="group-trustworthy-analytical-implementation">Trustworthy analytical implementation</h3><section aria-labelledby="reproducibility-and-trustworthiness" class="ep-subsection"><h4 data-source-block="312" id="reproducibility-and-trustworthiness">
+ Reproducibility and trustworthiness
+</h4><p data-source-block="313">
+ Reproducibility and trustworthiness are central in analysis software because the value of an analysis does not come only from getting an answer, but from being able to explain, verify, and repeat how that answer was produced. In systems analysis, results often influence design decisions, capacity planning, reliability strategy, or stakeholder confidence, so it is not enough for the analysis to seem plausible. It has to be inspectable and defensible. That is why analytical systems need strong practices around versioning, reproducible execution, provenance, and testing.
+</p><p data-source-block="314">
+<strong>
+  Versioning
+ </strong>
+ matters because nearly every part of an analysis can change over time, and those changes can affect the results. You need version control not only for code, but also for configs, schemas, datasets or dataset references, and experiment outputs. This matters because analytical conclusions often depend on more than the code alone. A schema change can alter parsing behavior, a config change can shift thresholds or model parameters, and a different dataset snapshot can produce a different result even when the code stays the same. Without versioning, it becomes difficult to explain why outputs changed or to recover the exact state that produced an earlier result. Versioning turns the analysis from a one-off artifact into something that can be audited and compared over time.
+</p><p data-source-block="315">
+<strong>
+  Reproducible runs
+ </strong>
+ matter because a result that cannot be recreated is difficult to trust, even if it looks reasonable. In practice, reproducibility often requires fixed seeds when randomness is involved, environment capture, dependency control, and deterministic pipelines whenever possible. These practices reduce the risk that the same analysis produces different answers merely because of hidden environmental differences, library changes, nondeterministic execution, or unstable ordering in data processing. In analytical work, this is especially important because small hidden changes can silently alter numerical results, simulated outcomes, or fitted model behavior. Reproducible runs make it possible to rerun an analysis, compare scenarios fairly, and know that differences in outputs reflect meaningful changes rather than accidental variation in execution conditions.
+</p><p data-source-block="316">
+<strong>
+  Provenance
+ </strong>
+ is essential because every analytical output should be traceable back to its origin. You should be able to answer questions such as which data produced this plot, with what configuration, using which code version, and under what assumptions. This is what makes an analytical result explainable rather than opaque. Provenance matters because stakeholders often need more than the final figure or conclusion; they need confidence that the result came from the intended data, the intended code, and the intended setup. It also matters for debugging and review. If a result looks suspicious, provenance makes it possible to inspect the chain that produced it instead of guessing. Without provenance, the analysis becomes hard to trust because there is no reliable link between output and process.
+</p><p data-source-block="317">
+<strong>
+  Testing
+ </strong>
+ matters because analysis software can fail in subtle ways, and those failures are often mistaken for insights if the software is not validated carefully. Good analytical systems benefit from multiple levels of testing, including unit tests for parsing and metric logic, property tests for invariants, simulation sanity tests, regression tests for known scenarios, and numerical checks against analytically solvable cases. This layered approach matters because different parts of the system fail differently. Parsing code may mishandle malformed logs, metric logic may compute summaries incorrectly, simulations may drift from known theoretical behavior, and later code changes may quietly break scenarios that used to work. In analysis software, testing is not only about software correctness in the ordinary engineering sense. It is also about scientific credibility. For example, if a queue simulator cannot reproduce a simple case with a known answer, then there is no good reason to trust it on a more complex system where the answer is unknown. Testing provides the bridge between implementation and confidence, making the analytical system more than just code that runs.
+</p><div class="ep-augmentation" data-augmentation="3-4"><aside aria-label="Formalization: The identity of an analytical run" class="ep-formal" id="formalization-24"><p class="ep-augment-kicker">Formalization 24</p><p class="ep-augment-title">The identity of an analytical run</p><p>An output can depend on more than the visible input data.</p><div class="math-block">\[R=F(D,v,c,s,e)\]</div><p>\(D\) is the data snapshot, \(v\) code and model version, \(c\) configuration, \(s\) random seed or generator state where relevant, and \(e\) execution environment. Additional nondeterminism may still need to be controlled or characterized.</p><p class="ep-implication"><strong>Analytical implication.</strong> A record of these dependencies makes a result more reproducible and auditable. A matching output is not evidence that the underlying method is valid.</p></aside><p class="ep-related"><strong>Related: </strong><a href="#case-study-4">Case study 4: reproducible implementation</a> · <a href="#ep-figure-36">Run provenance</a></p></div><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-36"><a aria-label="Open full-size SVG: Reproducible analytical runs. Record data, code, configuration, environment, and relevant randomness alongside results. The record supports audit and rerun, not proof of validity." href="../img/36-run-provenance.svg" rel="noopener" target="_blank"><img alt="Reproducible analytical runs. Record data, code, configuration, environment, and relevant randomness alongside results. The record supports audit and rerun, not proof of validity." decoding="async" height="283" loading="lazy" src="../img/36-run-provenance.svg" width="760"/></a><figcaption>Figure 36. Record data, code, configuration, environment, and relevant randomness alongside results. The record supports audit and rerun, not proof of validity. <a aria-label="Open full-size SVG: Figure 36" class="ep-figure-open" href="../img/36-run-provenance.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div></section><section aria-labelledby="common-implementation-patterns" class="ep-subsection"><h4 data-source-block="318" id="common-implementation-patterns">
+ Common implementation patterns
+</h4><p data-source-block="319">
+ A lot of systems-analysis code ends up following recurring implementation patterns because the work tends to involve the same broad tasks again and again: collecting data, transforming it into usable form, fitting or running a model, comparing scenarios, and communicating results. These patterns are useful because they give structure to analytical software that would otherwise become ad hoc and difficult to maintain. They also reflect the fact that systems analysis is not just about mathematical reasoning. It is also about building software that can repeatedly process evidence, generate predictions, and support decision-making.
+</p><p data-source-block="320">
+ An
+ <strong>
+  ETL-style pipeline
+ </strong>
+ is one of the most common patterns in systems analysis. In this structure, data are extracted from logs, traces, counters, or other sources, then cleaned, transformed, aggregated, and finally analyzed. This pattern is especially useful for log-based analysis, telemetry processing, and historical performance studies because raw systems data are usually not ready for direct use. They need to be normalized, deduplicated, aligned, and summarized before any modeling can happen. The ETL pattern helps make that process explicit and staged, which improves clarity and makes it easier to debug where things went wrong. In many practical analyses, most of the work is not the final model itself but the pipeline that turns messy operational records into something analytically meaningful.
+</p><p data-source-block="321">
+ A
+ <strong>
+  model-fitting pipeline
+ </strong>
+ is another common pattern, especially when the goal is to estimate parameters from data and then use those parameters for explanation or prediction. In this structure, raw data are turned into features or summary statistics, those are used for parameter estimation, the fitted model is checked through diagnostics, and then the model is used for prediction or scenario analysis. This pattern appears whenever the analysis needs to calibrate a queueing model, fit a workload distribution, estimate failure probabilities, or infer system behavior from observations. The value of this pattern is that it separates fitting from evaluation. It makes it easier to tell whether a weak result comes from poor feature construction, unstable estimation, or a model that simply does not match the system well.
+</p><p data-source-block="322">
+ A
+ <strong>
+  simulator framework
+ </strong>
+ often appears when analytic formulas are too limited and the analyst needs to represent system dynamics more directly. A common structure is an event source feeding a state-update mechanism, coordinated through an event queue, with a metrics collector tracking outcomes and a reporting layer summarizing results. This is a natural design for discrete-event simulation, where arrivals, service completions, retries, failures, and recoveries all happen over simulated time. The simulator framework is useful because it mirrors how many systems actually operate: events occur, the system state changes, and performance metrics emerge from the sequence of those changes. Organizing the simulator this way also makes it easier to swap policies, change workloads, or add new event types without rewriting the entire simulation engine.
+</p><p data-source-block="323">
+ An
+ <strong>
+  experiment runner
+ </strong>
+ is a common pattern when the goal is not to analyze just one case, but to compare many scenarios systematically. In this structure, you define scenarios, execute them in batches, store the results, and then generate comparison plots or summaries. This pattern is important for parameter sweeps, sensitivity analysis, stress testing, and “what if” studies. Instead of manually rerunning code with different settings, the experiment runner makes comparisons explicit and reproducible. It is especially valuable when systems questions are comparative rather than absolute, such as how performance changes with load, how different retry policies behave, or which parameter settings create instability.
+</p><p data-source-block="324">
+ A
+ <strong>
+  notebook plus library split
+ </strong>
+ is often the most practical overall structure for analytical work. In this pattern, notebooks are used for exploration, iteration, and presentation, while the core logic lives in reusable, tested modules. This balance works well because systems analysis usually requires both exploratory flexibility and software discipline. Analysts need a place to inspect data, try ideas quickly, and build visual explanations, but they also need reliable code for parsing, metric computation, simulation, and validation. Keeping the important logic in libraries rather than inside notebooks reduces duplication, improves testability, and makes the analysis easier to reuse and trust. The notebook remains useful as an interface for exploration and communication, while the library holds the stable implementation.
+</p><p data-source-block="325">
+ Taken together, these patterns support the implementation side of systems analysis. A capable person in this area is often able to build tools such as a parser for service logs that reconstructs requests and computes latency distributions, a queueing or resource model calibrated from measurements, a discrete-event simulator for arrivals, service, retries, and failures, a trace-driven replay tool, an experiment harness for parameter sweeps, a validation suite that compares model predictions to held-out measurements, or a dashboard or report generator that includes uncertainty and sensitivity summaries. That is what systems analysis looks like in practice when it moves from ideas to usable software: not just isolated models, but recurring implementation structures that make those models operational.
+</p><div class="ep-augmentation" data-augmentation="3-4"><figure class="ep-structural-figure ep-technical-figure" id="ep-figure-37"><a aria-label="Open full-size SVG: Analytical implementation architecture. An analytical software architecture connects the operational system to decision support, with cross-cutting assurance and reproducibility concerns." href="../img/37-analytical-architecture.svg" rel="noopener" target="_blank"><img alt="Analytical implementation architecture. An analytical software architecture connects the operational system to decision support, with cross-cutting assurance and reproducibility concerns." decoding="async" height="570" loading="lazy" src="../img/37-analytical-architecture.svg" width="760"/></a><figcaption>Figure 37. An analytical software architecture connects the operational system to decision support, with cross-cutting assurance and reproducibility concerns. <a aria-label="Open full-size SVG: Figure 37" class="ep-figure-open" href="../img/37-analytical-architecture.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure></div></section></section><section aria-labelledby="group-bringing-the-competencies-together" class="ep-group"><h3 class="ep-group-heading" id="group-bringing-the-competencies-together">Bringing the competencies together</h3><p data-source-block="329">
+ The software-engineering and computational foundation for system analysis is the ability to build reliable analytical machinery that connects measurements, abstractions, computations, and decisions. That requires:
+</p><ul data-source-block="330">
+<li>
+  programming to represent and process system behavior
+ </li>
+<li>
+  software engineering to make analysis modular and reproducible
+ </li>
+<li>
+  data engineering to obtain trustworthy inputs
+ </li>
+<li>
+  numerical and statistical computing to estimate and simulate
+ </li>
+<li>
+  systems knowledge to know what mechanisms matter
+ </li>
+<li>
+  validation discipline to know what conclusions deserve trust
+ </li>
+</ul><p data-source-block="331">
+ How you collect data, structure code, estimate parameters, and validate results determines what you can legitimately claim.
+</p></section><section aria-labelledby="case-study-4" class="ep-case" data-augmentation="5"><p class="ep-augment-kicker">Applying the concepts · Case study 4 of 6</p><h3 id="case-study-4">Implementing the analysis as a trustworthy capability</h3><p>The recurrence in <a href="../part-3/part-3.html#case-study-3">Case study 3</a> can be evaluated with a spreadsheet or a few lines of code. But doing it once is not the same thing as building an analytical capability that can be used repeatedly, audited, and modified as the enterprise changes.</p><h4>Evidence and data contracts</h4><p>Suppose the intake service and fulfillment operation emit order events. A minimal event contract includes a unique event ID, logical order ID, event type, timestamp in UTC, producer, schema version, and (where relevant) a retry or attempt identifier. This illustrative event excerpt is not a dataset for estimating the hourly rates.</p><div class="table-wrap"><table class="ep-case-table" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Event ID</th><th role="columnheader" scope="col">Order ID</th><th role="columnheader" scope="col">UTC time</th><th role="columnheader" scope="col">Event type</th><th role="columnheader" scope="col">Producer</th></tr></thead><tbody role="rowgroup"><tr role="row"><td data-label="Event ID" role="cell">e001</td><td data-label="Order ID" role="cell">o001</td><td data-label="UTC time" role="cell">09:00:00</td><td data-label="Event type" role="cell">received</td><td data-label="Producer" role="cell">intake</td></tr><tr role="row"><td data-label="Event ID" role="cell">e002</td><td data-label="Order ID" role="cell">o001</td><td data-label="UTC time" role="cell">09:00:04</td><td data-label="Event type" role="cell">accepted</td><td data-label="Producer" role="cell">intake</td></tr><tr role="row"><td data-label="Event ID" role="cell">e003</td><td data-label="Order ID" role="cell">o001</td><td data-label="UTC time" role="cell">09:01:12</td><td data-label="Event type" role="cell">completed</td><td data-label="Producer" role="cell">fulfillment</td></tr><tr role="row"><td data-label="Event ID" role="cell">e003 (replay)</td><td data-label="Order ID" role="cell">o001</td><td data-label="UTC time" role="cell">09:01:12</td><td data-label="Event type" role="cell">completed</td><td data-label="Producer" role="cell">fulfillment</td></tr></tbody></table></div><p>A replay of event e003 should not increment the logical completion count. Deduplication by event ID handles exact replays, but a duplicate logical completion with a different event ID requires a domain-level rule based on order identity and completion semantics. Timestamp ordering, late events, missing records, and cancellations would need explicit treatment before producing an hourly dataset. Events at the end of a window belong to the next window if the aggregation uses half-open intervals.</p><h4>Separate the implementation concerns</h4><figure class="ep-structural-figure ep-technical-figure" id="case-figure-4"><a aria-label="Open full-size SVG: Source events and versioned scenario configuration feed a validated transformation, capacity model, test and experiment runner, then a decision table." href="../img/49-case-analysis-architecture.svg" rel="noopener" target="_blank"><img alt="Source events and versioned scenario configuration feed a validated transformation, capacity model, test and experiment runner, then a decision table." decoding="async" height="460" loading="lazy" src="../img/49-case-analysis-architecture.svg" width="760"/></a><figcaption>Case figure 4. A small analytical architecture separates evidence preparation, the model, experiments, and reporting. Provenance links every result back to its inputs. <a aria-label="Open full-size SVG: Case figure 4" class="ep-figure-open" href="../img/49-case-analysis-architecture.svg" rel="noopener" target="_blank">Open full-size SVG</a></figcaption></figure><p>Here is a runnable Python kernel for the deterministic four-hour model. Inputs are nonnegative integer arrival counts and constant nonnegative integer capacities per one-hour interval. A production implementation should validate those preconditions before running. The core is intentionally independent of databases, logging, visualization, or a specific user interface.</p><pre><code class="language-python">def run_window(arrivals, intake, fulfillment):
+    q1 = q2 = completed = 0
+    history = []
+    for a in arrivals:
+        m = min(q1 + a, intake)
+        q1 += a - m
+        c = min(q2 + m, fulfillment)
+        q2 += m - c
+        completed += c
+        history.append((q1, q2, completed))
+    return history
+
+assert run_window([90] * 4, 80, 60)[-1] == (40, 80, 240)
+assert run_window([90] * 4, 120, 60)[-1] == (0, 120, 240)
+assert run_window([90] * 4, 120, 100)[-1] == (0, 0, 360)
+assert run_window([0] * 4, 80, 60)[-1] == (0, 0, 0)</code></pre><p>These assertions check known cases, including the local-optimization result and a zero-demand boundary case. Additional tests should check nonnegative queues, conservation of orders at every interval, and the relationship between throughput and capacity. Passing those tests verifies aspects of the implementation; it does not establish that the fluid approximation describes the real operation.</p><div class="table-wrap"><table class="ep-case-table" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Engineering concern</th><th role="columnheader" scope="col">Case-study artifact</th></tr></thead><tbody role="rowgroup"><tr role="row"><td data-label="Engineering concern" role="cell">Data engineering</td><td data-label="Case-study artifact" role="cell">Event schema, deduplicated and reconciled hourly counts, data-quality report.</td></tr><tr role="row"><td data-label="Engineering concern" role="cell">Software engineering</td><td data-label="Case-study artifact" role="cell">Pure model function, typed/validated inputs, unit tests, documented model interface.</td></tr><tr role="row"><td data-label="Engineering concern" role="cell">Systems programming</td><td data-label="Case-study artifact" role="cell">Profile actual workloads before parallelizing larger independent scenario runs; avoid contention and nondeterministic aggregation.</td></tr><tr role="row"><td data-label="Engineering concern" role="cell">Reproducibility</td><td data-label="Case-study artifact" role="cell">Versioned scenario configuration, input snapshot, code version, output table, environment record.</td></tr><tr role="row"><td data-label="Engineering concern" role="cell">Reporting</td><td data-label="Case-study artifact" role="cell">Each alternative links to its assumptions, scenario outputs, and requirement checks.</td></tr></tbody></table></div><p>For this deterministic model, a random seed is unnecessary. For a stochastic event simulation, seeds, distributions, replication counts, and uncertainty estimates would also become part of the run record. The distinction matters: reproducibility means recreating the analysis, not merely reproducing the same numerical result by chance.</p><p class="ep-case-insight"><strong>Analytical implication.</strong> Software and data engineering are what allow an analytical idea to become an inspectable, repeatable result. The implementation should make the assumptions easier to examine, not bury them.</p><p class="ep-case-nav"><a href="../part-3/part-3.html#case-study-3">← Case study 3</a><a href="../part-5/part-5.html#case-study-5">Case study 5 →</a></p></section><p class="chapter-transition ep-added-transition">The technical capability to implement an analysis is only part of the work. The surrounding engineering enterprise determines how the analysis relates to requirements, architecture, and lifecycle decisions.</p><p class="ep-back"><a href="../blog.html#table-of-contents-title">Back to contents ↑</a></p></section><nav aria-label="Blog series navigation" class="ep-series-nav"><p><a href="../blog.html#table-of-contents-title">← Series home &amp; table of contents</a></p><ul><li><a href="../part-3/part-3.html#modeling-and-analysis">← Part III — Modeling and Analysis</a></li><li><a href="../part-5/part-5.html#systems-engineering-as-the-outer-frame-for-systems-analysis">Part V — Systems engineering as the outer frame for systems analysis →</a></li></ul></nav></article>
+<script id="ep-interactive-illustrations">
+(()=>{
+ const money=v=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(v);
+ const pct=v=>v.toFixed(1)+'%'; const f=v=>Number(v.toFixed(2)).toString();
+ const scopes={application:['Ordering application: UI, services, database.','Payment and inventory services, network, users.'],fulfillment:['Order intake, payment, inventory, warehouse and delivery.','Supplier conditions, customer demand, weather, external regulation.'],ecosystem:['Fulfillment system, suppliers, customers and commercial relationships.','Broader market and regulatory conditions, regional infrastructure.']};
+ document.querySelectorAll('.ep-post [data-demo]').forEach(el=>{
+  const inputs=[...el.querySelectorAll('[data-param]')], defaults=inputs.map(i=>i.value);
+  const update=()=>{
+   const p={}; inputs.forEach(i=>{p[i.dataset.param]=i.type==='range'?Number(i.value):i.value; const o=el.querySelector('[data-value="'+i.dataset.param+'"]');if(o)o.textContent=i.value;});
+   let r={}; switch(el.dataset.demo){
+    case 'capacity': {const released=Math.min(90,p.intake), throughput=Math.min(released,p.fulfill);r={throughput,first:90-released,second:released-throughput,total:90-throughput};break;}
+    case 'queue': {const stable=p.arrival<p.service;const W=stable?60/(p.service-p.arrival):null;r={util:pct(100*p.arrival/p.service),time:stable?W.toFixed(2)+' s':'No finite mean',wait:stable?(W-60/p.service).toFixed(2)+' s':'No finite mean',state:stable?'Stable':'No stationary mean'};break;}
+    case 'feedback': {const b=[20];for(let t=0;t<8;t++){const prior=b[Math.max(0,t-p.delay)],cap=Math.max(0,10+(p.gain/10)*(prior-10)),arr=(t===2||t===3)?25:10; b.push(b[t]+arr-Math.min(b[t]+arr,cap));}r={peak:f(Math.max(...b)),end:f(b[8]),series:b.map(f).join(' → ')};break;}
+    case 'risk': {const t=p.threshold*1000;r={expected:money(p.prob/100*1000000),a:pct(10000>t?100:0),b:pct(1000000>t?p.prob:0)};break;}
+    case 'scope': {const sc=scopes[p.question];r={inside:sc[0],outside:sc[1]};break;}
+   } Object.entries(r).forEach(([k,v])=>{const dest=el.querySelector('[data-result="'+k+'"]');if(dest)dest.textContent=v;});
+  };inputs.forEach(i=>i.addEventListener('input',update));el.querySelector('.ep-demo-reset').addEventListener('click',()=>{inputs.forEach((i,n)=>i.value=defaults[n]);update();});update();
+ });
+})();</script></body>
+</html>

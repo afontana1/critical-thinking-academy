@@ -13,7 +13,9 @@ SKIP_PARTS = {".git"}
 # Supporting essays are reached through their series' main post.
 LINKED_ESSAY_DIRS = {Path("policy-politics/trump/html")}
 SERIES_MAIN_POSTS = {
+    Path("science-engineering/systems-analysis/blog.html"),
     Path("science-engineering/systems-thinking/4. emergent-properties/blog.html"),
+    Path("science-engineering/thoughtless-engineering/blog.html"),
 }
 TITLE_RE = re.compile(r"<title\b[^>]*>(.*?)</title>", re.I | re.S)
 HEADING_RE = re.compile(r"<h([12])\b[^>]*>(.*?)</h\1>", re.I | re.S)

@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+
+<html class="ep-standalone" lang="en">
+<head><meta charset="utf-8"/><title>Part VI — Observability and the Engineering Feedback Loop | Thoughtless Engineering</title><meta content="width=device-width, initial-scale=1" name="viewport"/><style>
+      /* Scoped styles for Blogger dark themes. No white table backgrounds. */
+      .ep-post {
+        color: inherit;
+        background: transparent;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        line-height: 1.65;
+        font-size: 1.0625rem;
+        max-width: 980px;
+        margin: 0 auto;
+      }
+
+      .ep-post * {
+        box-sizing: border-box;
+      }
+
+
+      .ep-post {
+        box-sizing: border-box;
+        width: min(100%, 980px);
+        padding-left: 1rem;
+        padding-right: 1rem;
+        overflow-wrap: break-word;
+      }
+
+      .ep-post img,
+      .ep-post video,
+      .ep-post canvas,
+      .ep-post svg {
+        max-width: 100%;
+        height: auto;
+      }
+
+      .ep-post figure {
+        margin: 1.15em 0;
+        max-width: 100%;
+      }
+
+      .ep-post .mermaid {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+
+      .ep-post .mermaid svg {
+        max-width: 100%;
+        height: auto;
+      }
+
+.ep-post h1,
+      .ep-post h2,
+      .ep-post h3,
+      .ep-post h4 {
+        line-height: 1.25;
+        margin: 1.8em 0 0.65em;
+        color: inherit;
+      }
+
+      .ep-post h1 {
+        font-size: 2rem;
+        border-bottom: 1px solid
+          color-mix(in srgb, currentColor 24%, transparent);
+        padding-bottom: 0.35em;
+      }
+
+      .ep-post h2 {
+        font-size: 1.45rem;
+        border-bottom: 1px solid
+          color-mix(in srgb, currentColor 16%, transparent);
+        padding-bottom: 0.25em;
+      }
+
+      .ep-post h3 {
+        font-size: 1.15rem;
+      }
+
+      .ep-post p {
+        margin: 0.75em 0;
+      }
+
+      .ep-post ul,
+      .ep-post ol {
+        margin: 0.65em 0 0.9em 1.35em;
+        padding: 0;
+      }
+
+      .ep-post li {
+        margin: 0.22em 0;
+      }
+
+      .ep-post a {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 0.16em;
+      }
+
+      .ep-post strong {
+        font-weight: 700;
+      }
+
+      .ep-post code {
+        background: color-mix(in srgb, currentColor 10%, transparent);
+        color: inherit;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.25rem;
+        padding: 0.08em 0.28em;
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono",
+          monospace;
+        font-size: 0.92em;
+      }
+
+      .ep-post pre {
+        background: color-mix(in srgb, currentColor 7%, transparent);
+        color: inherit;
+        border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        border-radius: 0.6rem;
+        padding: 1rem;
+        overflow-x: auto;
+      }
+
+      .ep-post pre code {
+        background: transparent;
+        border: 0;
+        padding: 0;
+      }
+
+      .ep-post blockquote {
+        margin: 1em 0;
+        padding: 0.2em 0 0.2em 1em;
+        border-left: 3px solid color-mix(in srgb, currentColor 32%, transparent);
+        color: color-mix(in srgb, currentColor 88%, transparent);
+      }
+
+      /* =========================================================
+   Readable Blogger tables
+   ========================================================= */
+
+      .ep-post .table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        margin: 1.15em 0;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.65rem;
+        background: transparent !important;
+      }
+
+      .ep-post table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        margin: 1.15em 0;
+        font-size: 0.9em;
+        line-height: 1.45;
+        color: inherit;
+        background: transparent !important;
+      }
+
+      .ep-post .table-wrap table {
+        margin: 0;
+      }
+
+      /* Wider tables can scroll, but text still wraps instead of becoming giant. */
+      .ep-post table.wide-table {
+        min-width: 760px;
+      }
+
+      .ep-post table.extra-wide-table {
+        min-width: 920px;
+      }
+
+      /* Long tables should feel more like a reference sheet. */
+      .ep-post table.long-table {
+        font-size: 0.86em;
+      }
+
+      .ep-post thead,
+      .ep-post tbody,
+      .ep-post tr,
+      .ep-post th,
+      .ep-post td {
+        background: transparent !important;
+        color: inherit;
+      }
+
+      .ep-post th,
+      .ep-post td {
+        border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+        padding: 0.48em 0.6em;
+        vertical-align: top;
+        white-space: normal;
+        overflow-wrap: break-word;
+        word-break: normal;
+        hyphens: auto;
+      }
+
+      .ep-post th {
+        font-weight: 700;
+        text-align: left;
+        background: color-mix(in srgb, currentColor 9%, transparent) !important;
+      }
+
+      .ep-post tr:nth-child(even) td {
+        background: color-mix(in srgb, currentColor 4%, transparent) !important;
+      }
+
+      /* First columns are usually labels/terms. Keep them compact but readable. */
+      .ep-post table:not(.extra-wide-table) th:first-child,
+      .ep-post table:not(.extra-wide-table) td:first-child {
+        width: 22%;
+      }
+
+      /* Two-column explanatory tables: give the explanation more room. */
+      .ep-post table.two-col th:first-child,
+      .ep-post table.two-col td:first-child {
+        width: 28%;
+      }
+
+      .ep-post table.two-col th:nth-child(2),
+      .ep-post table.two-col td:nth-child(2) {
+        width: 72%;
+      }
+
+      /* Three-column reference tables. */
+      .ep-post table.three-col th:first-child,
+      .ep-post table.three-col td:first-child {
+        width: 22%;
+      }
+
+      .ep-post table.three-col th:nth-child(2),
+      .ep-post table.three-col td:nth-child(2) {
+        width: 43%;
+      }
+
+      .ep-post table.three-col th:nth-child(3),
+      .ep-post table.three-col td:nth-child(3) {
+        width: 35%;
+      }
+
+      /* Keep short utility columns compact when manually applied. */
+      .ep-post th.short,
+      .ep-post td.short,
+      .ep-post th.date,
+      .ep-post td.date,
+      .ep-post th.number,
+      .ep-post td.number {
+        width: 1%;
+        white-space: nowrap;
+      }
+
+      /* Use on text-heavy columns when editing by hand later. */
+      .ep-post th.long,
+      .ep-post td.long,
+      .ep-post th.description,
+      .ep-post td.description,
+      .ep-post th.notes,
+      .ep-post td.notes {
+        min-width: 14rem;
+        line-height: 1.5;
+        white-space: normal;
+        overflow-wrap: break-word;
+      }
+
+      /* Dense option for especially long tables. */
+      .ep-post table.dense th,
+      .ep-post table.dense td {
+        padding: 0.38em 0.5em;
+        font-size: 0.96em;
+        line-height: 1.42;
+      }
+
+      /* Math support */
+      .ep-post .mjx-container {
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-width: 100%;
+      }
+
+      .ep-post .math-block {
+        margin: 1em 0;
+        overflow-x: auto;
+      }
+
+      @supports not (color: color-mix(in srgb, white 50%, black)) {
+        .ep-post h1,
+        .ep-post h2 {
+          border-bottom-color: rgba(128, 128, 128, 0.35);
+        }
+
+        .ep-post th,
+        .ep-post td {
+          border-color: rgba(128, 128, 128, 0.35);
+        }
+
+        .ep-post th {
+          background: rgba(128, 128, 128, 0.12) !important;
+        }
+
+        .ep-post tr:nth-child(even) td {
+          background: rgba(128, 128, 128, 0.06) !important;
+        }
+
+        .ep-post code,
+        .ep-post pre {
+          background: rgba(128, 128, 128, 0.12);
+          border-color: rgba(128, 128, 128, 0.25);
+        }
+
+        .ep-post .table-wrap {
+          border-color: rgba(128, 128, 128, 0.25);
+        }
+      }
+
+      /* Mobile: convert tables into readable cards instead of squeezed grids. */
+      @media (max-width: 720px) {
+        .ep-post {
+          font-size: 1rem;
+        }
+
+        .ep-post h1 {
+          font-size: 1.65rem;
+        }
+
+        .ep-post h2 {
+          font-size: 1.28rem;
+        }
+
+        .ep-post .table-wrap {
+          overflow-x: visible;
+          border: 0;
+          border-radius: 0;
+          margin: 1.1em 0;
+        }
+
+        .ep-post table,
+        .ep-post table.wide-table,
+        .ep-post table.extra-wide-table,
+        .ep-post table.long-table {
+          display: block;
+          width: 100%;
+          min-width: 0;
+          max-width: 100%;
+          font-size: 0.92em;
+          border: 0;
+        }
+
+        .ep-post thead {
+          display: none;
+        }
+
+        .ep-post tbody,
+        .ep-post tr,
+        .ep-post td {
+          display: block;
+          width: 100% !important;
+        }
+
+        .ep-post tr {
+          margin: 0 0 0.9em;
+          border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+          border-radius: 0.65rem;
+          overflow: hidden;
+          background: color-mix(
+            in srgb,
+            currentColor 3%,
+            transparent
+          ) !important;
+        }
+
+        .ep-post td {
+          border: 0;
+          border-bottom: 1px solid
+            color-mix(in srgb, currentColor 14%, transparent);
+          padding: 0.55em 0.7em;
+          line-height: 1.5;
+        }
+
+        .ep-post td:last-child {
+          border-bottom: 0;
+        }
+
+        .ep-post td::before {
+          content: attr(data-label);
+          display: block;
+          margin-bottom: 0.18em;
+          font-size: 0.78em;
+          line-height: 1.25;
+          font-weight: 700;
+          letter-spacing: 0.02em;
+          text-transform: uppercase;
+          color: color-mix(in srgb, currentColor 72%, transparent);
+        }
+      }
+
+
+      /* Phase 2 structural hierarchy */
+      .ep-post .ep-part-banner {
+        margin: 3.2em 0 1.1em;
+        padding: 0.9em 1em;
+        border-top: 2px solid color-mix(in srgb, currentColor 34%, transparent);
+        border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        background: color-mix(in srgb, currentColor 4%, transparent);
+      }
+      .ep-post .ep-part-banner .ep-part-kicker {
+        display: block;
+        font-size: 0.78em;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.72;
+        margin-bottom: 0.18em;
+      }
+      .ep-post .ep-part-banner .ep-part-title {
+        display: block;
+        margin: 0.08em 0 0.24em;
+        padding: 0;
+        border: 0;
+        font-size: 1.72rem;
+        line-height: 1.2;
+        font-weight: 750;
+      }
+      .ep-post .ep-source-section {
+        margin-top: 2.2em;
+        padding-top: 0.35em;
+        border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+      }
+      .ep-post .ep-toc {
+        margin: 0.8em 0 2.2em;
+      }
+      .ep-post .ep-toc-part {
+        margin: 1.15em 0;
+      }
+      .ep-post .ep-toc-part > p {
+        margin-bottom: 0.25em;
+        font-weight: 700;
+      }
+      .ep-post .ep-toc-part ul ul {
+        margin-top: 0.25em;
+        margin-bottom: 0.4em;
+      }
+
+
+      /* =========================================================
+         Phase 4: editorial presentation system
+         ========================================================= */
+      .ep-post .chapter-lead {
+        font-size: 1.04em;
+        line-height: 1.68;
+        margin: 0.9em 0 1.2em;
+      }
+
+      .ep-post .concept-callout,
+      .ep-post .formula-callout,
+      .ep-post .core-claim {
+        margin: 1.05em 0;
+        padding: 0.78em 0.95em;
+        border-left: 4px solid color-mix(in srgb, currentColor 34%, transparent);
+        background: color-mix(in srgb, currentColor 5%, transparent);
+        border-radius: 0.35rem;
+      }
+
+      .ep-post .formula-callout {
+        text-align: center;
+        font-weight: 650;
+        letter-spacing: 0.01em;
+      }
+
+      .ep-post ul.compact-grid,
+      .ep-post ul.question-grid {
+        list-style-position: outside;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.28em 1.6em;
+        margin: 0.8em 0 1.05em 1.25em;
+      }
+
+      .ep-post ul.compact-grid li,
+      .ep-post ul.question-grid li {
+        break-inside: avoid;
+        padding-right: 0.4em;
+      }
+
+      .ep-post .checkpoint-block,
+      .ep-post .learning-insight-block {
+        margin: 1.6em 0;
+        padding: 0.35em 1em 0.85em;
+        border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        border-radius: 0.7rem;
+        background: color-mix(in srgb, currentColor 3%, transparent);
+      }
+
+      .ep-post .checkpoint-block > h2,
+      .ep-post .checkpoint-block > h3,
+      .ep-post .learning-insight-block > h3 {
+        margin-top: 0.65em;
+      }
+
+      .ep-post table.comparison-table th:first-child,
+      .ep-post table.comparison-table td:first-child {
+        width: 32%;
+      }
+
+      .ep-post table.worksheet-table th:first-child,
+      .ep-post table.worksheet-table td:first-child {
+        width: 24%;
+      }
+
+      .ep-post table.glossary-table th:first-child,
+      .ep-post table.glossary-table td:first-child {
+        width: 18%;
+      }
+
+      .ep-post table.lens-table th:first-child,
+      .ep-post table.lens-table td:first-child {
+        width: 24%;
+      }
+
+      @media (max-width: 720px) {
+        .ep-post ul.compact-grid,
+        .ep-post ul.question-grid {
+          grid-template-columns: 1fr;
+          gap: 0.2em;
+        }
+
+        .ep-post .concept-callout,
+        .ep-post .formula-callout,
+        .ep-post .core-claim {
+          padding: 0.7em 0.8em;
+        }
+      }
+
+
+      /* =========================================================
+         Phase 6: section-level coherence and navigation
+         ========================================================= */
+      .ep-post .chapter-guide {
+        margin: 0.8em 0 1.25em;
+        padding: 0.72em 0.9em;
+        border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        border-radius: 0.55rem;
+        background: color-mix(in srgb, currentColor 2.5%, transparent);
+      }
+      .ep-post .chapter-guide p {
+        margin: 0.18em 0;
+      }
+      .ep-post .chapter-guide .chapter-path {
+        font-size: 0.94em;
+        opacity: 0.88;
+      }
+      .ep-post .chapter-transition {
+        margin: 1.45em 0 0.4em;
+        padding-top: 0.85em;
+        border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        font-style: italic;
+      }
+      .ep-post .ep-part-banner .ep-part-summary {
+        display: block;
+        margin-top: 0.42em;
+        max-width: none;
+        font-size: 0.92em;
+        line-height: 1.5;
+        font-weight: 400;
+        opacity: 0.82;
+      }
+
+      .ep-post header.ep-part-banner {
+        clear: both;
+        position: relative;
+      }
+      .ep-post .checkpoint-block + header.ep-part-banner {
+        margin-top: 3.8em;
+      }
+</style><style id="cta-theme-toggle-styles">
+  html.ep-standalone { color-scheme: light dark; }
+  .cta-theme-toggle-wrap {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-end;
+    width: min(100%, 980px);
+    margin: 0 auto;
+    padding: 0.75rem 1rem 0.25rem;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .cta-theme-toggle {
+    appearance: none;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 650;
+    line-height: 1;
+    padding: 0.6rem 0.85rem;
+  }
+  .cta-theme-toggle:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+  .cta-theme-toggle:focus-visible { outline: 3px solid #60a5fa; outline-offset: 3px; }
+  html.ep-standalone[data-cta-theme="light"],
+  html.ep-standalone[data-cta-theme="light"] > body.ep-standalone-body,
+  .ep-post[data-cta-theme="light"], .cta-theme-toggle-wrap[data-cta-theme="light"] { color-scheme: light; background-color:#fff; color:#1f2937; }
+  html.ep-standalone[data-cta-theme="dark"],
+  html.ep-standalone[data-cta-theme="dark"] > body.ep-standalone-body,
+  .ep-post[data-cta-theme="dark"], .cta-theme-toggle-wrap[data-cta-theme="dark"] { color-scheme: dark; background-color:#111827; color:#e5e7eb; }
+  .ep-post[data-cta-theme="dark"] a { color:#93c5fd; }
+  .ep-post[data-cta-theme="dark"] :where(table,th,td,pre,code,blockquote) { border-color:#4b5563; }
+  .ep-post[data-cta-theme="dark"] :where(th,td,pre,blockquote) { background-color:#1f2937; }
+  .cta-theme-toggle-wrap[hidden] { display:none!important; }
+  html.ep-standalone:not([data-cta-theme]) { background:#fff; color:#1f2937; color-scheme:light; }
+  @media (prefers-color-scheme:dark) {
+    html.ep-standalone:not([data-cta-theme]) { background:#111827; color:#e5e7eb; color-scheme:dark; }
+    html.ep-standalone:not([data-cta-theme]) .ep-post a { color:#93c5fd; }
+  }
+  @media (max-width: 720px) {
+    .cta-theme-toggle-wrap { width: 100%; padding: 0.6rem 0.85rem 0.15rem; }
+    .cta-theme-toggle { min-height: 44px; }
+  }
+</style><style id="ep-augmentation-styles">
+.ep-post { --ep-accent:#2464a0; }
+.ep-post > p:not(.chapter-transition), .ep-post > blockquote, .ep-post > ul, .ep-post > ol { max-width: none; }
+.ep-post > p, .ep-post > blockquote { margin-left:0; margin-right:0; }
+.ep-post .ep-source-section { scroll-margin-top: 1.5rem; }
+.ep-post h3 { margin-top:1.8em; }
+.ep-post .ep-augmentation { margin:1.6rem 0 2rem; padding:1rem 1.15rem; border:1px solid rgba(128,128,128,.30); border-left:3px solid var(--ep-accent); border-radius:.45rem; }
+.ep-post .ep-augmentation :is(h4,h5) { font-size:1.1rem; margin:0 0 .8rem; }
+.ep-post .ep-augmentation :is(h5,h6) { font-size:1rem; margin:1.4rem 0 .45rem; }
+.ep-post .ep-kind { display:block; text-transform:uppercase; letter-spacing:.075em; font-size:.68em; opacity:.8; margin-bottom:.22rem; }
+.ep-post .ep-augmentation p { max-width:none; }
+.ep-post .ep-figure { margin:1.65rem auto; max-width:760px; }
+.ep-post .ep-figure img { display:block; width:100%; height:auto; border:1px solid rgba(128,128,128,.35); border-radius:.6rem; }
+.ep-post .ep-figure figcaption { font-size:.86em; line-height:1.5; margin:.5rem .1rem; opacity:.87; }
+.ep-post .ep-bridge { max-width:none; margin-left:0; margin-right:0; }
+.ep-post .math-block { overflow-x:auto; padding:.25em 0; }
+.ep-post .ep-augmentation pre { white-space:pre; overflow-x:auto; }
+.ep-post .ep-augmentation table { table-layout:auto; }
+.ep-post .ep-augmentation table th:first-child,.ep-post .ep-augmentation table td:first-child { width:auto; }
+@media(max-width:720px){.ep-post .ep-augmentation{padding:.75rem .7rem}.ep-post .ep-figure figcaption{font-size:.83em}.ep-post .ep-figure{margin:1.25rem 0}}
+
+.ep-post .ep-source-note{font-size:.86em;opacity:.85;margin-top:1rem;}
+.ep-post .ep-figure{overflow-x:auto;}
+.ep-post .ep-figure-open{display:inline-block;margin-left:.35em;font-size:.95em;text-decoration:underline;text-underline-offset:.15em;}
+.ep-post .ep-figure:focus-visible{outline:2px solid currentColor;outline-offset:3px;}
+@media(max-width:540px){.ep-post .ep-figure figcaption{max-width:100%;}}
+</style><style id="ep-final-presentation-styles">
+/* Phase 15: readable article, accessible native tables, responsive figures. */
+body.ep-standalone-body {margin:0;}
+.ep-post {--ep-accent:#2464a0; padding-inline:clamp(.85rem,3vw,1.6rem); overflow-wrap:anywhere;}
+.ep-post[data-cta-theme="dark"] {--ep-accent:#93c5fd;}
+.ep-post .ep-subtitle {font-size:clamp(1.03rem,2.2vw,1.24rem); line-height:1.45; max-width:none; margin:0 0 1.8rem;}
+.ep-post :is(p,blockquote,ul,ol,dl) {line-height:1.68;}
+.ep-post > :is(p,blockquote,ul,ol) {max-width:none;}
+.ep-post > :is(p,blockquote) {margin-inline:0;}
+.ep-post .ep-part-title {border:0; padding:0; margin:0;}
+.ep-post .ep-source-section {font-size:1.45rem; line-height:1.27; margin:2.2em 0 .65em; border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent); padding-bottom:.25em;}
+.ep-post > h4,.ep-post .checkpoint-block > h4,.ep-post .learning-insight-block > h4 {font-size:1.15rem; line-height:1.35; margin:1.8em 0 .55em;}
+.ep-post .checkpoint-block > h5 {font-size:1rem; margin:1.35em 0 .5em;}
+.ep-post .ep-augmentation > :is(h4,h5):first-child {font-size:1.1rem; margin:0 0 .8rem;}
+.ep-post .ep-augmentation > :is(h5,h6):not(:first-child) {font-size:1rem; margin:1.4rem 0 .45rem;}
+.ep-post .ep-reading-guide,.ep-post .ep-glossary {border:1px solid color-mix(in srgb,currentColor 23%,transparent); border-radius:.5rem; padding:.65rem 1rem; max-width:none; margin:1.2rem 0;}
+.ep-post .ep-glossary summary {cursor:pointer; font-weight:650; padding:.45rem 0;}
+.ep-post .ep-glossary dt {font-weight:650; margin-top:.7rem;}
+.ep-post .ep-glossary dd {margin:.15rem 0 .6rem;}
+.ep-post .ep-part-question {font-size:.95rem; margin:.7rem 0 1.6rem; max-width:none;}
+.ep-post .ep-reader-note {font-size:1em; border-left:2px solid var(--ep-accent); padding:.12em 0 .12em .8em; margin:1.05em 0;}
+.ep-post .ep-return {font-size:.86em; margin:1.6rem 0 0;}
+.ep-post .ep-skip {position:absolute; left:1rem; top:-10rem; background:Canvas; color:CanvasText; padding:.6rem; z-index:1000;}
+.ep-post .ep-skip:focus {top:1rem;}
+.ep-post :is(a,summary,[tabindex]):focus-visible {outline:2px solid var(--ep-accent); outline-offset:3px;}
+.ep-post [id] {scroll-margin-top:1.25rem;}
+.ep-post .table-wrap {max-width:100%; overflow-x:auto;}
+.ep-post table {table-layout:auto;}
+.ep-post .ep-figure {overflow:visible; width:100%;}
+.ep-post .ep-figure img {width:100%; min-width:0; max-width:100%; height:auto;}
+.ep-post .ep-figure-open {min-height:24px;}
+.ep-post mjx-container[display="true"] {max-width:100%; overflow-x:auto; overflow-y:hidden; padding-block:.25em;}
+.ep-post .math-block {max-width:100%; overflow-x:auto;}
+.ep-post pre {max-width:100%; white-space:pre; overflow-x:auto;}
+.ep-post .ep-augmentation {min-width:0;}
+.ep-post .ep-toc a {display:inline-block; padding:.16rem 0;}
+@media(max-width:720px){
+ .ep-post .ep-source-section{font-size:1.28rem;}
+ .ep-post .table-wrap {overflow-x:auto; border:1px solid color-mix(in srgb,currentColor 20%,transparent); border-radius:.45rem;}
+ .ep-post .table-wrap table,.ep-post .table-wrap table.wide-table,.ep-post .table-wrap table.extra-wide-table,.ep-post .table-wrap table.long-table {display:table; width:100%; min-width:0; table-layout:auto; margin:0; border-collapse:collapse; font-size:.88em;}
+ .ep-post .table-wrap table:has(th:nth-child(3)) {min-width:460px;}
+ .ep-post .table-wrap thead {display:table-header-group;}
+ .ep-post .table-wrap tbody {display:table-row-group;}
+ .ep-post .table-wrap tr {display:table-row; border:0; border-radius:0;}
+ .ep-post .table-wrap :is(th,td) {display:table-cell; width:auto!important; border:1px solid color-mix(in srgb,currentColor 20%,transparent); padding:.5em .6em; vertical-align:top;}
+ .ep-post .table-wrap td:last-child {border-bottom:1px solid color-mix(in srgb,currentColor 20%,transparent);}
+ .ep-post .table-wrap td::before {content:none; display:none;}
+ .ep-post .ep-figure img {min-width:0;}
+ .ep-post .ep-figure-open {display:block; margin:.35rem 0; min-height:44px; padding:.55rem 0;}
+ .ep-post .ep-toc a {padding:.35rem 0;}
+ .ep-post .ep-reading-guide,.ep-post .ep-glossary {padding:.6rem .75rem;}
+}
+@media print {
+ .cta-theme-toggle-wrap,.ep-post .ep-skip,.ep-post .ep-return,.ep-post .ep-figure-open {display:none!important;}
+ .ep-post {max-width:none; padding:0;}
+ .ep-post .ep-figure {break-inside:avoid;}
+ .ep-post :is(h1,h2,h3,h4,h5,h6) {break-after:avoid;}
+ .ep-post .ep-augmentation {border-color:#999;}
+ .ep-post pre {white-space:pre-wrap; overflow:visible;}
+}
+
+/* Offline mathematical presentation and final acceptance hardening. */
+.ep-post .ep-math-native { max-width:100%; }
+.ep-post .ep-math-native math { font-family:math, "STIX Two Math", "Cambria Math", serif; color:inherit; }
+.ep-post .ep-math-display { display:block; }
+.ep-post .math-block { padding-block:.3em; }
+.ep-post .math-block math[display="block"] { margin-inline:auto; }
+.ep-post .ep-tex-fallback { display:none; }
+@supports not (math-style: normal) {
+ .ep-post .ep-math-native math { display:none; }
+ .ep-post .ep-tex-fallback { display:inline; font-family:monospace; font-size:.9em; white-space:normal; overflow-wrap:anywhere; }
+}
+.ep-post :is(.math-block,pre):focus-visible {outline:2px solid var(--ep-accent); outline-offset:3px;}
+@media(prefers-color-scheme:dark) {
+ html.ep-standalone:not([data-cta-theme]) .ep-post {--ep-accent:#93c5fd;}
+}
+@media print {
+ html.ep-standalone, html.ep-standalone > body.ep-standalone-body, .ep-post[data-cta-theme] { color:#111!important; background:#fff!important; color-scheme:light; }
+ .ep-post[data-cta-theme] a { color:#111!important; }
+ .ep-post[data-cta-theme] :where(th,td,pre,blockquote) { background-color:transparent!important; }
+}
+</style><meta content="A long-form engineering essay about testing, semantic correctness, systemic risk, scalability, architecture, observability, and the reasoning behind technical decisions." name="description"/><style id="ep-series-navigation-styles">
+/* Multi-page navigation: keep existing article margins and full-width prose. */
+.ep-post .ep-series-nav {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.65rem 1.2rem; margin:1rem 0 1.7rem; padding:.8rem 0; border-block:1px solid color-mix(in srgb,currentColor 20%,transparent);}
+.ep-post .ep-series-nav a {display:inline-block; padding:.25rem 0; text-underline-offset:.2em;}
+.ep-post .ep-series-nav .ep-next {margin-inline-start:auto; text-align:end;}
+.ep-post .ep-series-nav .ep-position {font-size:.9em; opacity:.8;}
+.ep-post .ep-series-footer {margin:2.5rem 0 2rem; padding-block:1rem;}
+.ep-post .ep-series-footer a {max-width:100%;}
+.ep-post .ep-series-home-title {margin-top:.6em;}
+.ep-post .ep-series-home-title a {text-decoration:none;}
+.ep-post .ep-series-home-title a:hover {text-decoration:underline;}
+.ep-post .ep-series-nav + .ep-part-banner {margin-top:1.5rem;}
+.ep-post .ep-local-toc {margin:1.1rem 0 1.8rem; padding:.7rem 1rem; border:1px solid color-mix(in srgb,currentColor 20%,transparent); border-radius:.5rem;}
+.ep-post .ep-local-toc > p {font-weight:650; margin:.2em 0;}
+.ep-post .ep-local-toc ul {margin:.35em 0 .35em 1.25em;}
+.ep-post .ep-local-toc a {display:inline-block; padding:.2rem 0;}
+.ep-post .ep-part-directory {margin-top:2.5rem;}
+.ep-post .ep-part-directory .ep-toc-part {padding:.8rem 0; border-top:1px solid color-mix(in srgb,currentColor 15%,transparent);}
+.ep-post .ep-part-directory .ep-toc-part > p {margin:0 0 .3rem;}
+.ep-post .ep-part-directory .ep-toc-part > .ep-directory-summary {font-size:.95em; font-weight:400; margin:.35rem 0 .5rem;}
+@media(max-width:720px){.ep-post .ep-series-nav a {padding:.45rem 0;} .ep-post .ep-series-nav .ep-next {margin-inline-start:0;text-align:start;} .ep-post .ep-series-footer a {flex-basis:100%;}}
+@media print {.ep-post .ep-series-nav,.ep-post .ep-local-toc {display:none!important;}}
+</style></head><body class="ep-standalone-body">
+<!-- Revised for structure, readability, prose flow, and presentation. -->
+<!-- CTA dark-mode toggle -->
+<div class="cta-theme-toggle-wrap" data-cta-theme-toggle="" hidden="">
+<button aria-label="Switch to dark mode" class="cta-theme-toggle" type="button">Dark mode</button>
+</div>
+<article class="ep-post" id="main-content"><a class="ep-skip" href="#part-contents">Skip to part contents</a><h1 class="ep-series-home-title"><a href="../blog.html">Thoughtless Engineering</a></h1><nav aria-label="Series navigation" class="ep-series-nav"><a href="../blog.html#contents">← All parts</a><a href="../part-5/part-5.html" rel="prev">← Part 5</a><a class="ep-next" href="../part-7/part-7.html" rel="next">Next: Part 7 →</a></nav><header class="ep-part-banner" id="part-vi-observability-feedback"><span class="ep-part-kicker">Part VI</span><h2 class="ep-part-title">Observability and the Engineering Feedback Loop</h2><span class="ep-part-summary">Connect operational signals to semantic behavior, diagnosis, design assumptions, and revision.</span></header><nav aria-label="Contents of this part" class="ep-local-toc" id="part-contents" tabindex="-1"><p>In this part</p><ul><li><a href="#observability-is-not-just-looking-at-logs">21. Observability Is Not “Just Looking at Logs”</a></li><li><a href="#ch-22-learning-from-the-running-system">22. Learning From the Running System</a></li></ul></nav><p class="ep-part-question"><strong>Question for this part:</strong> What must we observe to know whether the system is keeping its promises? Relate each operational signal to a behavioral claim or a specific failure hypothesis.</p><h3 class="ep-source-section" id="observability-is-not-just-looking-at-logs">Observability Is Not “Just Looking at Logs”</h3><p class="chapter-lead">The same pattern of shallow reasoning appeared when the discussion turned to production behavior and diagnosis. When I asked how the system would be understood after deployment, the answer was essentially that we could look at the logs. Logs are certainly useful, and I would be concerned by any production system that did not produce them. But “look at the logs” is not an observability strategy. It names one source of evidence without explaining how that evidence helps engineers infer the state of a distributed system, distinguish one failure mode from another, or detect degradation before users report it.</p><h4 class="ep-subsection" id="ch-21-the-meaning-of-observability">The meaning of observability</h4><p>Observability is the ability to infer what is happening inside a system from the signals it exposes. The term has its formal roots in control theory, where observability concerns reconstructing internal state from output history under a specified system model and known inputs. Software systems are not identical to mathematical control systems, but the underlying idea remains useful. A service is observable when engineers can examine its external signals and form a reliable account of what it is doing, why it is doing it, and where its behavior diverges from expectations. That requires more than the existence of textual records. It requires a deliberate relationship among instrumentation, system architecture, operational objectives, and diagnostic questions.</p><section class="ep-augmentation ep-technical-note"><h5><span class="ep-kind">Technical Note</span> The control-theoretic analogy</h5><p>For a continuous-time linear time-invariant system with state <span class="ep-math-native" data-tex-source="\(x\)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math><span class="ep-tex-fallback">\(x\)</span></span>, known input <span class="ep-math-native" data-tex-source="\(u\)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math><span class="ep-tex-fallback">\(u\)</span></span>, and output <span class="ep-math-native" data-tex-source="\(y\)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math><span class="ep-tex-fallback">\(y\)</span></span>, a familiar model is:</p><div aria-label="Displayed equation (scroll horizontally if needed)" class="math-block" role="region" tabindex="0"><span class="ep-math-native ep-math-display" data-tex-source="\[\dot x=Ax+Bu,\qquad y=Cx+Du\]"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mover><mi>x</mi><mo>˙</mo></mover></mrow><mo>=</mo><mi>A</mi><mi>x</mi><mo>+</mo><mi>B</mi><mi>u</mi><mo>,</mo><mstyle scriptlevel="0"><mspace width="2em"></mspace></mstyle><mi>y</mi><mo>=</mo><mi>C</mi><mi>x</mi><mo>+</mo><mi>D</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">\dot x=Ax+Bu,\qquad y=Cx+Du</annotation></semantics></math><span class="ep-tex-fallback">\[\dot x=Ax+Bu,\qquad y=Cx+Du\]</span></span></div><div aria-label="Displayed equation (scroll horizontally if needed)" class="math-block" role="region" tabindex="0"><span class="ep-math-native ep-math-display" data-tex-source="\[\mathcal O=\begin{bmatrix}C\\CA\\\vdots\\CA^{n-1}\end{bmatrix},\qquad \operatorname{rank}(\mathcal O)=n\]"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi>𝒪</mi></mrow><mo>=</mo><mrow><mo>[</mo><mtable columnspacing="1em" rowspacing="4pt"><mtr><mtd><mi>C</mi></mtd></mtr><mtr><mtd><mi>C</mi><mi>A</mi></mtd></mtr><mtr><mtd><mrow><mo>⋮</mo></mrow></mtd></mtr><mtr><mtd><mi>C</mi><msup><mi>A</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mtd></mtr></mtable><mo>]</mo></mrow><mo>,</mo><mstyle scriptlevel="0"><mspace width="2em"></mspace></mstyle><mi>rank</mi><mo stretchy="false">(</mo><mrow><mi>𝒪</mi></mrow><mo stretchy="false">)</mo><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">\mathcal O=\begin{bmatrix}C\\CA\\\vdots\\CA^{n-1}\end{bmatrix},\qquad \operatorname{rank}(\mathcal O)=n</annotation></semantics></math><span class="ep-tex-fallback">\[\mathcal O=\begin{bmatrix}C\\CA\\\vdots\\CA^{n-1}\end{bmatrix},\qquad \operatorname{rank}(\mathcal O)=n\]</span></span></div><p>Here <span class="ep-math-native" data-tex-source="\(A\)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math><span class="ep-tex-fallback">\(A\)</span></span> is the state dynamics matrix, <span class="ep-math-native" data-tex-source="\(B\)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math><span class="ep-tex-fallback">\(B\)</span></span> maps inputs into state dynamics, <span class="ep-math-native" data-tex-source="\(C\)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math><span class="ep-tex-fallback">\(C\)</span></span> maps state to output, and <span class="ep-math-native" data-tex-source="\(D\)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math><span class="ep-tex-fallback">\(D\)</span></span> accounts for direct input-to-output effects. Full column rank of <span class="ep-math-native" data-tex-source="\(\mathcal O\)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi>𝒪</mi></mrow></mrow><annotation encoding="application/x-tex">\mathcal O</annotation></semantics></math><span class="ep-tex-fallback">\(\mathcal O\)</span></span> is the standard observability test for this finite-dimensional LTI model with known inputs and exact model/output history. It is not a literal test of distributed software observability. The analogy is useful because it makes a distinction between having output signals and being able to infer the relevant internal state from those signals.</p><p class="ep-reader-note"><strong>Reading the example.</strong> For an intuitive two-state example, suppose x₁ and x₂ never change and the only sensor reports x₁. No amount of observing that sensor reveals x₂. If the dynamics instead make x₁ change at a rate determined by x₂, an exact history of x₁ can reveal x₂. The rank test formalizes that distinction in its stated model.</p><p class="ep-reference">Further reading: MathWorks, <a href="https://www.mathworks.com/help/control/ref/statespacemodel.obsv.html">Observability of state-space models</a> (the rank criterion and its numerical limitations).</p></section><h4 class="ep-subsection" id="ch-21-logs-metrics-and-their-limitations">Logs, metrics, and their limitations</h4><p>Logs answer certain questions well. They can record that a request was received, that validation failed, that a dependency returned an error, that a retry occurred, or that an unexpected exception was raised. Structured logs can attach fields such as request identifiers, user or tenant identifiers, service versions, dependency names, error categories, and execution duration. When those fields are consistent, logs can support detailed investigation. They can help reconstruct the sequence of events surrounding a specific failure and preserve contextual information that would be difficult to represent in a simple metric.</p><p>But logs also have serious limitations. They tend to describe individual events rather than the statistical behavior of the system. A log file may tell me that a timeout occurred, but not whether timeout frequency has doubled over the last hour. It may tell me that one database query was slow, but not whether the connection pool is approaching saturation. It may show several retries, but not whether retry traffic is amplifying load across the platform. It may contain all the necessary evidence, but at a volume and level of detail that makes the relevant pattern nearly impossible to recognize during an incident.</p><p>This is where metrics become necessary. Metrics compress repeated behavior into quantities that can be tracked over time. Request counts, latency distributions, error rates, CPU utilization, memory pressure, queue depth, connection-pool usage, cache hit rate, retry volume, and dependency availability provide different views of the system’s condition. They allow engineers to see trends, compare current behavior with historical baselines, and identify thresholds that precede failure. Logs may explain a particular event, while metrics reveal that the event is part of a larger pattern.</p><div aria-label="Table 9: Signal / discipline, Primary question it helps answer (scrollable if needed)" class="table-wrap" role="region" tabindex="0">
+<table aria-label="Table 9: Signal / discipline, Primary question it helps answer" class="long-table two-col">
+<thead><tr><th scope="col">Signal / discipline</th><th scope="col">Primary question it helps answer</th></tr></thead>
+<tbody>
+<tr><td data-label="Signal / discipline"><strong>Logs</strong></td><td data-label="Primary question it helps answer">What happened in a particular event or request, with enough structured context to reconstruct details?</td></tr>
+<tr><td data-label="Signal / discipline"><strong>Metrics</strong></td><td data-label="Primary question it helps answer">How is repeated system behavior changing over time—latency, errors, saturation, throughput, queue depth, retries, and availability?</td></tr>
+<tr><td data-label="Signal / discipline"><strong>Traces and correlation</strong></td><td data-label="Primary question it helps answer">Where did time or failure accumulate across a distributed workflow, and how did one operation move through service boundaries?</td></tr>
+<tr><td data-label="Signal / discipline"><strong>SLIs / SLOs</strong></td><td data-label="Primary question it helps answer">Which measured behaviors matter to users or dependent systems, and what level of performance is acceptable?</td></tr>
+</tbody></table></div><h4 class="ep-subsection" id="ch-21-latency-errors-saturation-and-service-objectives">Latency, errors, saturation, and service objectives</h4><p>The distinction matters because operational failures rarely begin with a single dramatic exception. They often begin as gradual changes in system behavior. Latency increases slightly. Queue depth grows. A dependency begins returning more throttling responses. Retries increase. Worker utilization approaches its limit. The system continues to function, but with less margin. By the time users begin reporting errors, the causal chain may have been developing for hours. A mature observability strategy should make that deterioration visible before the final failure.</p><p>Latency is a good example. Reporting average response time is usually insufficient because averages conceal the distribution. A service may have an acceptable mean latency while a meaningful fraction of users experiences severe delays. Percentiles such as the fiftieth, ninety-fifth, ninety-ninth, or ninety-ninth-point-ninth percentile reveal different parts of that distribution. In a distributed system, the tail is often where degradation first becomes operationally important. If observability captures only averages, it may systematically hide the same tail-risk behavior discussed earlier in this essay.</p><p>Error rate requires similar care. A single aggregate error count may tell us that requests are failing, but not why. Are failures concentrated in one endpoint, one model, one customer, one deployment version, or one downstream dependency? Are they validation failures caused by bad input, internal exceptions caused by defects, or timeouts caused by external degradation? A useful observability system preserves enough dimensions to separate those categories without producing an unmanageable explosion of data. High-cardinality request and job identifiers generally belong in logs or traces rather than metric labels; aggregate metric dimensions should be selected deliberately.</p><p>Saturation is another essential concept. A service can appear healthy while running dangerously close to its limits. CPU usage, memory consumption, active connections, thread or worker utilization, queue depth, and concurrency limits help reveal how much capacity remains. This matters because nonlinear failure often begins at saturation points. A queue that is ninety percent full is not necessarily only ten percent away from trouble in any practical sense. Once consumers fall behind, latency may rise, retries may increase, and backlog may compound. The system’s response can change abruptly after a threshold is crossed.</p><p>These operational signals should be connected to explicit service objectives. Service-level indicators, or SLIs, are measurements of behavior that matters to users or dependent systems, such as successful-request rate, latency, data freshness, or job-completion time. Service-level objectives, or SLOs, define the acceptable target for those indicators. A team might decide that 99.9 percent of analysis requests should complete successfully within a particular time window, or that queued model jobs should begin execution within a defined delay. These objectives turn observability from passive data collection into an operational model of acceptable behavior.</p><p>Without an SLO, a dashboard may show that latency is 800 milliseconds, but the significance of that number remains unclear. Is 800 milliseconds excellent, tolerable, or already a violation? Without a defined objective, alerting tends to become either too noisy or too weak. Teams alert on arbitrary resource thresholds, ignore repeated false positives, and eventually discover that the system can violate user expectations while every infrastructure graph remains green. Thoughtful observability begins with the question of what successful service actually means.</p><p>Alerts should therefore correspond to meaningful conditions rather than merely to the presence of unusual data. An alert is useful when it indicates that action may be required. A temporary CPU spike may not deserve attention if the system remains within its latency and error objectives. A small but sustained increase in failed requests may deserve immediate investigation if it threatens an important workflow. Alert design requires the same kind of trade-off reasoning as testing and architecture: what signal matters, what threshold indicates risk, how quickly must someone respond, and what evidence should accompany the notification?</p><h4 class="ep-subsection" id="ch-21-correlation-and-distributed-tracing">Correlation and distributed tracing</h4><p>Distributed systems make these questions more difficult because a single user operation may traverse several services. A frontend request may pass through an API gateway, an authentication service, a FastAPI backend, a database, a queue, a model worker, and one or more external dependencies before the user sees a result. Each component may produce its own logs and metrics, yet the user experiences one operation. If engineers cannot connect the signals across those boundaries, they may see several apparently unrelated symptoms without understanding the common request that links them.</p><p>Correlation identifiers provide one mechanism for preserving that connection. A request identifier can be generated at the system boundary and propagated through downstream calls, messages, and background jobs. Each service includes that identifier in its logs, allowing an engineer to reconstruct the path of one operation across the platform. In asynchronous systems, additional identifiers may be needed to connect a submitted job with later worker execution, result storage, and notification. Without consistent propagation, debugging becomes a manual search through timestamps, guessed relationships, and partial evidence.</p><p>Distributed tracing extends this idea by representing a request as a collection of spans. Each span records an operation, its duration, its parent-child relationship, and relevant attributes. A trace can show that a request spent five milliseconds in routing, forty milliseconds in the database, two seconds waiting for model execution, and another half-second in an external API. It can reveal parallel work, repeated calls, retry behavior, and the point where latency accumulated. Concurrent and nested spans can overlap, so their durations must not simply be summed to obtain end-to-end latency. Sampling, missing spans, and asynchronous trace links also limit what can be inferred from any individual trace. This is especially useful in service-oriented architectures because the performance of the whole cannot be inferred reliably from the performance of each service in isolation.</p><p>Tracing does not replace logs or metrics. Each signal serves a different purpose. Metrics are effective for detecting trends and deviations across many requests. Traces explain the path and timing of selected operations. Logs provide detailed event context. A mature observability strategy combines them so that an engineer can move from detection to localization to explanation. A metric may show that tail latency has increased. A trace may reveal that the increase occurs in calls to one dependency. Logs from that dependency interaction may then reveal throttling responses, malformed payloads, or exhausted connections.</p><p class="ep-reference">Further reading: OpenTelemetry, <a href="https://opentelemetry.io/docs/specs/otel/trace/data-model/">Traces Data Model</a>; Google SRE, <a href="https://sre.google/sre-book/monitoring-distributed-systems/">Monitoring Distributed Systems</a>.</p><p>The architecture should support that investigative flow intentionally. Instrumentation added as an afterthought often produces inconsistent names, missing identifiers, incompatible timestamps, and large volumes of low-value data. One service reports duration in milliseconds, another in seconds, and a third records only start and completion messages. Error categories differ across teams. Dependency calls are not labeled consistently. Important state transitions are silent, while routine messages flood the logs. The system technically emits telemetry, but it still cannot explain itself.</p><figure aria-label="A request trace decomposes the 20.055-second request into routing, database and model execution. Tiny spans have minimum visual width." class="ep-figure" id="fig-19-distributed-trace" tabindex="0"><img alt="A request trace decomposes the 20.055-second request into routing, database and model execution. Tiny spans have minimum visual width." decoding="async" height="310" loading="lazy" src="../img/19-distributed-trace.svg" width="760"/><figcaption><strong>Figure 19.</strong> A request trace decomposes the 20.055-second request into routing, database and model execution. Tiny spans have minimum visual width. <a aria-label="Open 19 distributed trace as a full-size SVG" class="ep-figure-open" href="../img/19-distributed-trace.svg" rel="noopener" target="_blank">Open full-size figure</a></figcaption></figure><p>The trace reuses the 20.055-second request from Part IV. A latency metric indicates that a request was slow; the trace localizes the delay; logs and domain-level signals can explain which model and scenario were involved. The short spans are enlarged slightly for legibility.</p><p class="chapter-transition ep-bridge">Instrumentation becomes valuable when the evidence it exposes can change our understanding of the design.</p><h3 class="ep-source-section" id="ch-22-learning-from-the-running-system">Learning From the Running System</h3><h4 class="ep-subsection" id="ch-22-semantic-and-dependency-level-signals">Semantic and dependency-level signals</h4><p>Observability must also account for semantic behavior, not only infrastructure health. A service may have low CPU usage, fast response times, and no exceptions while producing incorrect business outcomes. A model pipeline may complete successfully but use the wrong scenario configuration. A notification service may return success while delivering messages to the wrong channel. An entitlement system may respond quickly while granting access based on stale state. Operational visibility therefore needs domain-level indicators as well as technical ones. The question is not only whether the process is alive, but whether the system is fulfilling its intended purpose.</p><p>This connects observability to the earlier discussion of semantic correctness. We should measure the invariants and outcomes that matter. How many jobs enter each terminal state? How often are results marked partial? How many duplicate requests are deduplicated? How often does the system fall back to degraded behavior? How many responses rely on stale data? Which model versions produce which error classes? These measurements help reveal failures that ordinary infrastructure dashboards would miss.</p><p>Dependency health deserves similar attention. A service may appear to have an internal error problem when the real issue is a downstream system. Metrics should separate internal processing time from dependency time, identify timeout and retry rates by dependency, and show how external failures affect end-to-end service behavior. This is especially important because retries can temporarily hide dependency instability while increasing total load. A simple success-rate metric may remain acceptable even as the system consumes growing resources to preserve it.</p><h4 class="ep-subsection" id="ch-22-queue-and-failure-diagnosis">Queue and failure diagnosis</h4><p>Queue-based systems require additional signals. Queue depth, message age, consumer throughput, retry counts, dead-letter volume, and processing duration help distinguish ordinary bursts from sustained backlog. A queue containing one thousand messages may be healthy if consumers clear it in seconds, or disastrous if the oldest message has been waiting for hours. The raw count is less informative than its relationship to arrival rate, processing rate, and service objectives.</p><p>The candidate’s “look at the logs” answer did not reach any of these concerns. It named an artifact but did not explain the diagnostic model around it. There was no discussion of which events should be logged, how requests would be correlated, what metrics would indicate degradation, how distributed calls would be traced, which service objectives mattered, or how alerts would distinguish actionable failures from ordinary variation. The answer assumed that because evidence existed somewhere, understanding would follow.</p><p>That assumption is rarely justified. During an incident, engineers operate under time pressure and uncertainty. They need the system to reduce ambiguity rather than produce more of it. They need to know whether the problem is local or systemic, whether it began after a deployment, whether it affects all users or one workflow, whether retries are helping or causing harm, and whether the system is approaching a broader failure threshold. Good observability shortens the distance between symptom and explanation.</p><h4 class="ep-subsection" id="ch-22-runtime-evidence-informs-architecture">Runtime evidence informs architecture</h4><p>It also changes engineering before incidents occur. When teams can see latency distributions, dependency behavior, saturation, and domain outcomes, they make better architectural decisions. They can verify whether a cache helped, whether a rewrite improved the relevant path, whether horizontal scaling reduced queue delay, or whether a new service boundary introduced excessive network latency. Observability supplies the feedback required to test architectural hypotheses against actual system behavior.</p><p>This makes observability part of systems reasoning rather than an operational accessory. Architecture determines what can fail, how failure propagates, and which relationships need to be visible. Observability determines whether engineers can recognize those dynamics in the running system. A service boundary without cross-service visibility can become a boundary of ignorance. Independent deployment without version and trace information can make regressions difficult to isolate. Asynchronous processing without job correlation can make work appear to disappear.</p><p class="core-claim">Observability is not the existence of logs. It is the system’s capacity to explain itself under stress.</p><p>A thoughtful engineer should therefore discuss observability in terms of questions and evidence. What does healthy behavior look like? Which indicators correspond to user experience? How will we detect slow degradation? Can one request be followed across service boundaries? Can we distinguish dependency failure from internal failure? Do alerts correspond to objectives? Can we observe queues, retries, saturation, and degraded modes? Can we determine which version of the system produced a result? Can the platform reveal not only that it failed, but how the failure developed?</p><p>“Just look at the logs” does not answer those questions. It is another instance of Thoughtless Engineering: a visible technical artifact substituted for the reasoning that gives the artifact value. Logs are one instrument in an observability system. Without metrics, traces, correlation, objectives, and a deliberate diagnostic model, they may tell us many things while still failing to tell us what we most need to know.</p><h4 id="observability-as-feedback">Observability as Feedback</h4><p>Thoughtful engineering assumes that some important facts will remain unknown until the system operates under real conditions. Observability is therefore part of the design, not an afterthought.</p><p>The engineer identifies the service-level indicators that correspond to user experience, the metrics that expose saturation and degradation, the traces needed to understand cross-service workflows, and the logs required to reconstruct detailed events. They define what healthy behavior looks like and decide which deviations require action.</p><p>This creates a feedback loop:</p><p class="formula-callout"><strong>Design assumption → implementation → instrumentation → observed behavior → revised understanding</strong></p><p>Without that loop, architecture remains based on speculation. A team cannot know whether a rewrite improved the real bottleneck, whether horizontal scaling reduced end-to-end latency, or whether a new service boundary created unacceptable coordination cost. Thoughtful engineering treats production behavior as evidence that may confirm or challenge earlier decisions.</p><figure aria-label="Design assumptions lead to implementation and operation; runtime evidence revises understanding and may reopen design decisions." class="ep-figure" id="fig-20-engineering-feedback" tabindex="0"><img alt="Design assumptions lead to implementation and operation; runtime evidence revises understanding and may reopen design decisions." decoding="async" height="320" loading="lazy" src="../img/20-engineering-feedback.svg" width="760"/><figcaption><strong>Figure 20.</strong> Design assumptions lead to implementation and operation; runtime evidence revises understanding and may reopen design decisions. <a aria-label="Open 20 engineering feedback as a full-size SVG" class="ep-figure-open" href="../img/20-engineering-feedback.svg" rel="noopener" target="_blank">Open full-size figure</a></figcaption></figure><p>The loop is the same engineering chain introduced in Part I, viewed after deployment. If the workload changes or the bottleneck moves, the decision should be reopened rather than defended out of attachment to the original implementation.</p><p class="chapter-transition">The critique is useful only if it yields a method. The final part turns the recurring failures into a positive standard that can guide real decisions.</p><p class="ep-return"><a href="../blog.html#contents">Back to table of contents ↑</a></p><nav aria-label="End of page navigation" class="ep-series-nav ep-series-footer"><a href="../blog.html#contents">← All parts</a><a href="../part-5/part-5.html" rel="prev">← Part V — Architecture, Boundaries, and Composition</a><a class="ep-next" href="../part-7/part-7.html" rel="next">Continue to Part VII — The Positive Standard →</a></nav></article>
+<script data-cta-theme-toggle-script="">
+(() => {
+ const article = document.querySelector('article.ep-post#main-content');
+ const wrap = document.querySelector('[data-cta-theme-toggle]');
+ const button = wrap && wrap.querySelector('.cta-theme-toggle');
+ if (!article || !wrap || !button) return;
+ const root = document.documentElement;
+ const standalone = root.classList.contains('ep-standalone');
+ const key = 'cta-color-theme';
+ let saved = null;
+ try { saved = localStorage.getItem(key); } catch (_) {}
+ let theme = saved === 'dark' || saved === 'light' ? saved :
+   (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+ function applyTheme() {
+   article.dataset.ctaTheme = theme;
+   wrap.dataset.ctaTheme = theme;
+   if (standalone) root.dataset.ctaTheme = theme;
+   button.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+   button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+ }
+ button.addEventListener('click', () => {
+   theme = theme === 'dark' ? 'light' : 'dark';
+   try { localStorage.setItem(key, theme); } catch (_) {}
+   applyTheme();
+ });
+ applyTheme();
+ wrap.hidden = false;
+})();
+</script></body></html>
