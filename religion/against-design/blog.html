@@ -586,6 +586,42 @@
       .ep-post .checkpoint-block + header.ep-part-banner {
         margin-top: 3.8em;
       }
+
+      /* Keep full-size equations inside independent horizontal scrollers. */
+      .ep-post { min-width: 0; }
+      .ep-post .math-scroll {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        border-radius: 0.55rem;
+      }
+      .ep-post .math-scroll > .math.display {
+        display: block;
+        width: max-content;
+        min-width: 100%;
+        max-width: none;
+      }
+      .ep-post .math-scroll mjx-container[display="true"] {
+        max-width: none;
+        overflow: visible;
+      }
+      .ep-post .math-scroll.is-overflowing {
+        box-shadow: inset 0 0 0 1px rgba(128,128,128,.35);
+        background: color-mix(in srgb, currentColor 4%, transparent);
+        scrollbar-color: rgba(128,128,128,.65) transparent;
+      }
+      .ep-post .math-scroll.is-overflowing > .math.display {
+        padding-inline: 0.65em;
+      }
+      .ep-post .math-scroll:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+      }
+
 </style>
 <script>
       window.MathJax = {
@@ -746,7 +782,7 @@ develops an operational concept, derives requirements, identifies
 constraints, evaluates competing architectures, and only then converges
 toward an implementation. Schematically, the forward process looks
 something like:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \text{Needs}
 \rightarrow
 \text{Stakeholders}
@@ -771,7 +807,7 @@ direction. We begin with the implementation—the observed universe,
 biological organisms, physical constants, consciousness, or some other
 feature of reality—and attempt to reason backward toward an otherwise
 unobserved designer:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \text{Observed system}
 \rightarrow
 \text{Design objectives}
@@ -795,7 +831,7 @@ argument do not automatically solve the problem. Contemporary versions
 are often expressed in Bayesian terms. Rather than claiming that order
 deductively proves a designer, one claims that some observation <span class="math inline">\(E\)</span> is more probable if God exists than if
 God does not:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid G) &gt; P(E\mid \neg G).
 \]</span></p>
 <p>The language is more modest, and the formalism appears more rigorous.
@@ -872,7 +908,7 @@ interpretation of this one room therefore takes place within an enormous
 body of prior knowledge about both the objects I am observing and the
 kinds of agents responsible for them. The inference can be represented
 as something like:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \text{Observed arrangement}
 +
 \text{Background knowledge of humans}
@@ -903,26 +939,26 @@ current arrangement may even be an accident produced by a previous use
 of the room.</p>
 <p>The same implementation is therefore compatible with many different
 histories and objectives:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 R_1 \rightarrow A
 \]</span></p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 R_2 \rightarrow A
 \]</span></p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 R_3 \rightarrow A,
 \]</span></p>
 <p>where different sets of requirements <span class="math inline">\(R_1\)</span>, <span class="math inline">\(R_2\)</span>, and <span class="math inline">\(R_3\)</span> can all produce the same observed
 architecture <span class="math inline">\(A\)</span>. The reverse is also
 true. A single requirement can often be satisfied by many different
 architectures:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 R \rightarrow A_1,
 \]</span></p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 R \rightarrow A_2,
 \]</span></p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 R \rightarrow A_3.
 \]</span></p>
 <p>If the requirement is simply to provide a space in which several
@@ -944,11 +980,11 @@ purposes and origins are already known.</p>
 <p>In effect, ordinary design inference is heavily regularized. If we
 denote the observed architecture by <span class="math inline">\(A\)</span>, the designer by <span class="math inline">\(D\)</span>, the designer’s objectives by <span class="math inline">\(O\)</span>, and relevant constraints by <span class="math inline">\(C\)</span>, then what we are really reasoning
 about is not simply:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(D\mid A).
 \]</span></p>
 <p>Our inference relies on something much richer:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(D,O,C\mid A,B),
 \]</span></p>
 <p>where <span class="math inline">\(B\)</span> represents the enormous
@@ -980,7 +1016,7 @@ objectives. And unlike human engineers, a classical divine being is
 often described as possessing capacities so unlike ours that even the
 constraints responsible for familiar engineering tradeoffs may no longer
 apply. The relevant comparison is therefore not simply:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \text{living room} \leftrightarrow \text{universe}.
 \]</span></p>
 <p>It is between two very different inferential situations. In the
@@ -1023,7 +1059,7 @@ allow wheelchair access, provide task lighting, and remain within a
 specified budget. Those requirements sharply constrain the range of
 acceptable designs. The engineer may still have many options, but the
 direction of explanation is relatively clear:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \text{Objectives}
 +
 \text{Constraints}
@@ -1048,16 +1084,16 @@ by another.</p>
 requirements. More generally, let an architecture be represented by
 <span class="math inline">\(A\)</span>, requirements by <span class="math inline">\(R\)</span>, constraints by <span class="math inline">\(C\)</span>, and objectives by <span class="math inline">\(O\)</span>. A forward model might take the
 form:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 A = f(R,C,O).
 \]</span></p>
 <p>But observing <span class="math inline">\(A\)</span> does not
 ordinarily allow us to uniquely recover the inputs:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 A \not\Rightarrow (R,C,O).
 \]</span></p>
 <p>There may be many combinations such that</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 f(R_1,C_1,O_1)
 =
 f(R_2,C_2,O_2)
@@ -1099,7 +1135,7 @@ divine design. It is almost the opposite. Too many architectures may be
 compatible with divine design. If the designer is sufficiently powerful
 and the objective sufficiently general, then the mapping from objective
 to implementation may become extraordinarily non-unique:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 O_{\text{conscious life}}
 \rightarrow
 \{A_1,A_2,A_3,\ldots,A_n\}.
@@ -1109,7 +1145,7 @@ observing one architecture among them tells us relatively little unless
 we have some additional theory explaining why the designer would prefer
 this architecture in particular. This suggests a counterintuitive
 principle:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \boxed{
 \text{Fewer known constraints on the designer}
 \;\Rightarrow\;
@@ -1126,7 +1162,7 @@ psychology returns.</p>
 organisms eventually emerge. A defender of the design argument may
 suggest that this is expected because God would desire conscious or
 rational beings. But that inference introduces an objective:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 O_G = \text{produce conscious rational agents}.
 \]</span></p>
 <p>Where did that objective come from? It cannot simply be inferred from
@@ -1135,7 +1171,7 @@ reasoning becomes circular. We observe an outcome, infer that God must
 have wanted that outcome, and then argue that the outcome is evidence
 for God because it is what God would have wanted. The structure would
 be:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 E
 \rightarrow
 \text{God probably values }E
@@ -1158,7 +1194,7 @@ flexible, almost any observation can be incorporated after the fact.
 That severely weakens the evidential value of the observation. A useful
 way to see this is to compare two kinds of models. Model <span class="math inline">\(M_1\)</span> predicts only a narrow range of
 outcomes:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid M_1)
 \]</span></p>
 <p>is high for some observations and low for many others. Model <span class="math inline">\(M_2\)</span>, by contrast, can accommodate almost
@@ -1203,13 +1239,13 @@ signals, physical constraints, and alternative natural explanations. The
 identity of the designer may be unknown, but the relevant agent class
 and competing causal processes remain constrained. The more defensible
 principle is therefore:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \boxed{
 \text{Design inference does not require identifying the designer,}
 }
 \]</span></p>
 <p>but</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \boxed{
 \text{it does require a sufficiently constrained model of design.}
 }
@@ -1245,11 +1281,11 @@ indexed to some objective. Formally, if an architecture is represented
 by <span class="math inline">\(A\)</span> and a set of objectives or
 requirements by <span class="math inline">\(R\)</span>, then engineering
 evaluation is not simply a function of the architecture:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 Q = Q(A).
 \]</span></p>
 <p>It is more properly something like:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 Q = Q(A\mid R,C,S),
 \]</span></p>
 <p>where <span class="math inline">\(C\)</span> represents constraints
@@ -1262,7 +1298,7 @@ maximum towing capacity. A highly redundant system may be desirable in
 aviation and wasteful in a low-cost disposable device. So when someone
 says that the universe appears “well designed,” the immediate
 engineering question is:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \boxed{\text{Well designed for what?}}
 \]</span></p>
 <p>This question is much harder than it first appears. Perhaps the
@@ -1276,26 +1312,26 @@ mathematical elegance, or some combination of these. Each candidate
 objective defines a different design problem. Suppose, for instance, we
 hypothesize that the principal divine objective is to produce embodied
 rational agents. We might then write a notional requirement such as:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 R_1:
 \text{The created system shall support the emergence of embodied
 rational agents.}
 \]</span></p>
 <p>But perhaps the goal also includes stable and intelligible physical
 laws:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 R_2:
 \text{The created system shall exhibit regularities discoverable by
 those agents.}
 \]</span></p>
 <p>Perhaps the agents must possess substantial autonomy:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 R_3:
 \text{The created system shall permit morally significant autonomous
 action.}
 \]</span></p>
 <p>Perhaps overt divine intervention must be limited:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 R_4:
 \text{The created system shall operate primarily through persistent
 natural regularities.}
@@ -1307,11 +1343,11 @@ physical laws might be understood as supporting rational inquiry. A
 degree of uncertainty might be said to preserve epistemic or moral
 freedom. But notice what has happened. The explanatory power did not
 come from the generic proposition:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 G = \text{God exists}.
 \]</span></p>
 <p>It came from a much richer model:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 G^* =
 \text{God exists and possesses objectives }R_1,R_2,R_3,R_4,\ldots
 \]</span></p>
@@ -1327,7 +1363,7 @@ rational agents. We next claim that rational agents are probable given
 God because God values rational agents. Finally, we conclude that the
 existence of rational agents is evidence for God. The reasoning takes
 the form:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 E
 \rightarrow
 R_G(E)
@@ -1376,7 +1412,7 @@ outcome has very little discriminatory power. This can be expressed in
 terms of a design objective function. Suppose the designer chooses an
 architecture <span class="math inline">\(A\)</span> to maximize some
 utility function:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 A^* = \arg\max_A U(A).
 \]</span></p>
 <p>If <span class="math inline">\(U\)</span> is known or at least
@@ -1385,7 +1421,7 @@ tell us something about the designer. But if <span class="math inline">\(U\)</sp
 almost any architecture <span class="math inline">\(A_i\)</span> we can
 construct some utility function <span class="math inline">\(U_i\)</span>
 for which that architecture is optimal:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 A_i = \arg\max_A U_i(A).
 \]</span></p>
 <p>The mere fact that some objective function could rationalize the
@@ -1409,7 +1445,7 @@ welfare.</p>
 <p>Once multiple stakeholders are introduced, the assessment of whether
 the system is well designed depends on their relative weighting. Let the
 total objective be:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 U(A)
 =
 w_1U_1(A)
@@ -1466,7 +1502,7 @@ to merge directly with the Bayesian one. If the design advocate wants to
 claim that a particular observation <span class="math inline">\(E\)</span> is likely under God, then the
 requirements, objectives, and stakeholder priorities attributed to God
 must somehow determine the distribution:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid G).
 \]</span></p>
 <p>In other words, the theological requirements model is not merely an
@@ -1486,7 +1522,7 @@ enters the discussion.</p>
 <p>Let <span class="math inline">\(G\)</span> represent the hypothesis
 that God exists and let <span class="math inline">\(E\)</span> represent
 some observed feature of the world. Bayes’ theorem gives:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(G\mid E)
 =
 \frac{P(E\mid G)P(G)}
@@ -1494,7 +1530,7 @@ P(G\mid E)
 \]</span></p>
 <p>Or, when comparing two hypotheses, the argument can be expressed in
 terms of posterior odds:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \frac{P(G\mid E)}
 {P(\neg G\mid E)}
 =
@@ -1505,7 +1541,7 @@ terms of posterior odds:</p>
 {P(\neg G)}.
 \]</span></p>
 <p>The quantity</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \frac{P(E\mid G)}
 {P(E\mid \neg G)}
 \]</span></p>
@@ -1516,11 +1552,11 @@ about this mathematics. The problem begins earlier.</p>
 probabilities once they have been supplied. The difficult question is
 why the relevant probabilities should have those values in the first
 place. Suppose an argument is presented as:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid G)=0.9
 \]</span></p>
 <p>and</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid\neg G)=0.01.
 \]</span></p>
 <p>The arithmetic that follows is trivial. The substantive analysis is
@@ -1537,7 +1573,7 @@ evidential problem.</p>
 analysis. Bayes’ theorem does not begin the analysis from nowhere.
 Before a posterior distribution can be interpreted, one ordinarily
 specifies a model of how the data are generated. In schematic form:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \text{Substantive assumptions}
 \rightarrow
 \text{Model}
@@ -1552,13 +1588,13 @@ specifies a model of how the data are generated. In schematic form:</p>
 an observation process, dependence structure, latent variables,
 measurement error, selection mechanisms, and model uncertainty. The
 expression</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid G)
 \]</span></p>
 <p>therefore should not be mistaken for a model merely because it has
 been written in probabilistic notation. It is a quantity that a model
 would have to justify. This distinction can be put simply:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \boxed{
 \text{Bayes' theorem updates a model; it does not construct one.}
 }
@@ -1583,7 +1619,7 @@ properties determine how a divine designer chooses among possible
 worlds. These might include divine goals, values, preferences, design
 principles, and intended relationships with created beings. Then a more
 realistic expression for the likelihood would be something like:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid G)
 =
 \int
@@ -1593,7 +1629,7 @@ P(\theta\mid G)
 \]</span></p>
 <p>The variable <span class="math inline">\(\theta\)</span> is doing
 enormous work. It might include assumptions such as:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \theta =
 \{
 \text{preference for conscious life},
@@ -1607,7 +1643,7 @@ enormous work. It might include assumptions such as:</p>
 governed by stable physical laws, then perhaps a life-permitting
 universe becomes more expected. But that conclusion is conditional on
 those additional assumptions. The generic proposition</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 G=\text{God exists}
 \]</span></p>
 <p>does not itself tell us how probability mass should be distributed
@@ -1615,14 +1651,14 @@ across possible worlds. This reveals the connection with the
 systems-engineering argument developed earlier. In systems language, we
 required a mapping from divine needs, objectives, requirements, and
 constraints to an architecture:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 (G,O,R,C)
 \rightarrow
 A.
 \]</span></p>
 <p>In Bayesian language, we require a probability distribution over
 architectures conditional on those same features:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(A\mid G,O,R,C).
 \]</span></p>
 <p>The likelihood is therefore the probabilistic form of the forward
@@ -1685,11 +1721,11 @@ evidence about an observed architecture becomes informative only through
 a sufficiently constrained account of how candidate causes generate that
 architecture. If the forward model is missing, the likelihood is missing
 with it. Writing</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid G)
 \]</span></p>
 <p>does not solve this problem any more than writing</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 A=f(R,C,O)
 \]</span></p>
 <p>would tell us what the function <span class="math inline">\(f\)</span> actually is. The notation labels the
@@ -1727,13 +1763,13 @@ observations to build a probabilistic model of divine design.</p>
 <p>Instead, the observed universe is simultaneously being used to infer
 the designer and to infer the designer’s preferences. This creates an
 identification problem. Suppose we observe <span class="math inline">\(E\)</span> and choose <span class="math inline">\(\theta\)</span> because <span class="math inline">\(\theta\)</span> would make <span class="math inline">\(E\)</span> probable:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 E
 \rightarrow
 \theta_E.
 \]</span></p>
 <p>We then calculate:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid G,\theta_E)
 \]</span></p>
 <p>and find, unsurprisingly, that it is high. But this does not provide
@@ -1753,11 +1789,11 @@ under the expanded theological model.</p>
 observations they explain, the resulting likelihood comparison risks
 becoming retrospective. The design argument can then appear to possess
 the form:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid G) \gg P(E\mid\neg G),
 \]</span></p>
 <p>while the substantive reasoning is really closer to:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid G,\text{God wants }E)
 \gg
 P(E\mid\neg G).
@@ -1773,11 +1809,11 @@ inferential quantities have been disciplined simply because they have
 been named. But naming a likelihood is not the same thing as specifying
 a likelihood, and specifying one is not the same thing as justifying it.
 The appropriate question is therefore not merely:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \text{Does }E\text{ raise }P(G)?
 \]</span></p>
 <p>It is:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \boxed{
 \text{What independently justified model makes }P(E\mid G)
 \text{ different from }P(E\mid H)?
@@ -1830,13 +1866,13 @@ convergence diagnostics, or a fully estimable empirical model.</p>
 </blockquote>
 <p>That would be a category mistake. The more precise distinction is
 between two different claims. The first is formal:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \text{Given }P(H), P(E\mid H), \text{ and }P(E\mid\neg H),
 \text{ how should }P(H\mid E)\text{ change?}
 \]</span></p>
 <p>Bayes’ theorem answers this cleanly. If the relevant quantities are
 supplied, then:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(H\mid E)
 =
 \frac{P(E\mid H)P(H)}
@@ -1844,7 +1880,7 @@ P(H\mid E)
 \]</span></p>
 <p>There is no controversy here. The second claim is epistemic and
 substantive:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \text{These particular probability assignments accurately represent
 the evidential relationship between }E\text{ and }H.
 \]</span></p>
@@ -1853,18 +1889,18 @@ supply it. This is the central distinction. A formal relationship among
 probabilities does not by itself tell us whether the probabilities
 correspond to a defensible representation of the world. One can
 write:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid H)=0.95
 \]</span></p>
 <p>and:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid\neg H)=0.05,
 \]</span></p>
 <p>and the posterior calculation may be perfectly correct. But the
 theorem is silent about whether <span class="math inline">\(0.95\)</span> and <span class="math inline">\(0.05\)</span> were responsibly assigned. That
 question belongs to model construction, evidential interpretation, and
 substantive reasoning. The problem can be stated in a compact way:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \boxed{
 \text{Conditionalization is not model justification.}
 }
@@ -1873,7 +1909,7 @@ substantive reasoning. The problem can be stated in a compact way:</p>
 on Bayes’ theorem but disagree sharply about whether some observation
 strongly supports a hypothesis. Their disagreement will often lie not in
 the rule of updating but in the likelihoods. One believes:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid H)\gg P(E\mid\neg H),
 \]</span></p>
 <p>while the other denies that asymmetry. At that point, repeatedly
@@ -1897,13 +1933,13 @@ a substantive statement about how reality would be expected to look
 under competing hypotheses. That is already a form of model comparison.
 One need not be doing applied statistics for questions about model
 specification to arise. If the argument asserts:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid G) &gt; P(E\mid H),
 \]</span></p>
 <p>then it must explain why the left-hand model assigns more probability
 to the observation than the right-hand model. This is where the earlier
 systems-engineering critique becomes relevant again. The quantity:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid G)
 \]</span></p>
 <p>depends on what kinds of worlds a divine agent would be disposed to
@@ -1917,17 +1953,17 @@ computable likelihood function.</p>
 account of why the evidence should be expected under the hypothesis.
 This suggests a useful distinction between three levels of Bayesian
 reasoning. At the first level is pure probability theory:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(H\mid E)
 \propto
 P(E\mid H)P(H).
 \]</span></p>
 <p>This is formal. At the second level is epistemic interpretation:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \text{What should these probabilities mean as rational credences?}
 \]</span></p>
 <p>This is philosophical. At the third level is model justification:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \text{Why should this hypothesis assign this likelihood to this
 evidence?}
 \]</span></p>
@@ -1938,14 +1974,14 @@ Bayes’ theorem can still contain an unjustified likelihood. The
 mathematics may be flawless while the evidential model remains weak.
 This is why numerical precision can sometimes be misleading. Suppose
 someone assigns:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(G)=0.2,
 \]</span></p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid G)=0.8,
 \]</span></p>
 <p>and:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid\neg G)=0.1.
 \]</span></p>
 <p>The resulting posterior can be calculated to several decimal places.
@@ -1955,7 +1991,7 @@ than intuitions, then the posterior is a precise transformation of
 imprecise judgments. The arithmetic has not created information. It has
 only propagated assumptions. This can be represented schematically
 as:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \text{Weakly justified inputs}
 +
 \text{exact probability calculus}
@@ -1969,7 +2005,7 @@ Bayesian notation is used rhetorically. Probability symbols can create
 an impression of rigor because they resemble the language of statistics,
 decision theory, and formal science. But the notation itself does not
 certify the evidential structure underneath it. The expression:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid G)
 \]</span></p>
 <p>may represent a carefully constrained model. Or it may simply
@@ -1997,13 +2033,13 @@ Bayesian statistics ultimately strengthens rather than weakens the
 present critique. The argument does not require every philosophical
 probability claim to behave like a statistical estimator. It requires
 only a more modest principle:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \boxed{
 \text{If a Bayesian argument makes a substantive claim about evidential
 support,}
 }
 \]</span></p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \boxed{
 \text{the likelihood judgments carrying that support must themselves be
 justified.}
@@ -2025,12 +2061,12 @@ than long-run frequencies or estimated parameters. This leaves the
 criticism in a narrower but stronger form. Bayesian epistemology is not
 the target. Bayesian rhetoric is not the target simply because it is
 informal. The target is the move from:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \text{Given these probability assignments, Bayes' theorem implies
 this update}
 \]</span></p>
 <p>to:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \text{Therefore these probability assignments constitute a rigorous
 account
 of the evidence for God}.
@@ -2045,19 +2081,19 @@ evidential weight.</p>
 The Alternative-Model Problem: “Not God” Is Not a Model</h2>
 <p class="chapter-lead">The preceding Bayesian discussion has focused primarily on the
 difficulty of specifying</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid G).
 \]</span></p>
 <p>But the problem does not end there. A Bayesian design argument needs
 a comparison. To say that some observation supports theism is to say, at
 minimum, that the observation is more expected under theism than under
 some relevant alternative. This is typically expressed as:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \frac{P(E\mid G)}{P(E\mid \neg G)} &gt; 1.
 \]</span></p>
 <p>Yet the denominator introduces a second modeling problem that is
 often even less appreciated. The proposition</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \neg G
 \]</span></p>
 <p>is not itself a generative model. It is simply the negation of one
@@ -2076,11 +2112,11 @@ alternatives need not resemble one another in any substantive way. The
 complement of a hypothesis is therefore not automatically a coherent
 explanatory theory. Consider an analogy. Suppose I want to evaluate the
 hypothesis:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 H = \text{The patient has influenza}.
 \]</span></p>
 <p>Its negation is:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \neg H = \text{The patient does not have influenza}.
 \]</span></p>
 <p>But “not influenza” is not a disease model. It includes COVID-19,
@@ -2088,14 +2124,14 @@ bacterial pneumonia, allergies, lung cancer, asthma, common cold
 viruses, environmental exposure, psychosomatic symptoms, and many other
 possibilities. If the evidence is a cough, it would be meaningless to
 ask for</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(\text{cough}\mid \neg H)
 \]</span></p>
 <p>without specifying how probability is distributed across these
 alternatives. A cough may be very likely under one non-influenza
 diagnosis and very unlikely under another. To calculate the aggregate
 quantity, we need something like:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid \neg H)
 =
 \sum_i
@@ -2106,14 +2142,14 @@ P(M_i\mid\neg H),
 relevant alternative models. The same problem arises in arguments about
 God, except that the alternative model space is vastly larger and much
 less empirically constrained. If</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \mathcal{M}_{\neg G}
 =
 \{M_1,M_2,\ldots,M_n\}
 \]</span></p>
 <p>represents the relevant set of non-theistic explanatory models,
 then:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid\neg G)
 =
 \sum_{i=1}^{n}
@@ -2122,7 +2158,7 @@ P(M_i\mid\neg G).
 \]</span></p>
 <p>If the space is continuous or indefinitely large, the expression
 becomes something more like:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid\neg G)
 =
 \int_{\mathcal{M}_{\neg G}}
@@ -2138,14 +2174,14 @@ assigned to a multiverse model compared with a brute-fact model?</p>
 models in which the apparent constants are not fundamental at all? How
 much probability should be reserved for theories we have not yet
 formulated? The simple expression</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid\neg G)
 \]</span></p>
 <p>conceals all of these choices. This is particularly important in
 fine-tuning arguments. Suppose <span class="math inline">\(E\)</span> is
 the observation that certain physical parameters fall within a range
 compatible with complex life. One may argue:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid G)
 \gg
 P(E\mid\neg G).
@@ -2162,7 +2198,7 @@ constrain the constants? Would changing variables alter what appears
 distribution over possible constants?</p>
 <p>These questions are not peripheral details. They determine the
 denominator of the likelihood ratio. One cannot infer:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid\neg G)\ll 1
 \]</span></p>
 <p>merely from the intuition that the observed configuration occupies a
@@ -2170,21 +2206,21 @@ small portion of some imagined possibility space. A probability
 distribution is not determined by a possibility space alone. Suppose a
 parameter <span class="math inline">\(x\)</span> could, in principle,
 take values in an interval:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 x\in[a,b].
 \]</span></p>
 <p>That tells us the support. It does not tell us the probability
 density:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 p(x).
 \]</span></p>
 <p>A uniform distribution is one possibility:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 p(x)=\frac{1}{b-a},
 \]</span></p>
 <p>but infinitely many other distributions are compatible with the same
 support. The inference</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \text{small region of possibility space}
 \Rightarrow
 \text{low probability}
@@ -2218,7 +2254,7 @@ random.</p>
 generate highly structured distributions. A deeper unknown law could
 make currently free-looking parameters inevitable. Thus the
 comparison</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \text{design}
 \quad\text{versus}\quad
 \text{chance}
@@ -2233,7 +2269,7 @@ is surely more surprising without God.</p>
 <p>This may be a reasonable intuition to investigate, but the Bayesian
 language does not strengthen it unless the comparative likelihoods can
 actually be defended. The formal expression</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid G) &gt; P(E\mid \neg G)
 \]</span></p>
 <p>still requires an argument for both sides. It cannot be established
@@ -2242,11 +2278,11 @@ sense under <span class="math inline">\(G\)</span>. Compatibility with
 one hypothesis tells us nothing by itself about comparative evidential
 support. An observation can be highly compatible with two competing
 hypotheses. Indeed, even if</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid G)
 \]</span></p>
 <p>is high, the evidence does not strongly favor <span class="math inline">\(G\)</span> if</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid H)
 \]</span></p>
 <p>is similarly high for a relevant alternative <span class="math inline">\(H\)</span>. What matters is comparative predictive
@@ -2255,14 +2291,14 @@ evaluated rhetorically rather than probabilistically. If a theological
 story can be constructed under which the observation is unsurprising,
 the observation may begin to feel like evidence for the theological
 story. But Bayesian confirmation requires more. For two hypotheses <span class="math inline">\(G\)</span> and <span class="math inline">\(H\)</span>, the relevant quantity is:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 BF_{G,H}
 =
 \frac{P(E\mid G)}{P(E\mid H)}.
 \]</span></p>
 <p>If both assign similar likelihood to the observation, then the Bayes
 factor is approximately:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 BF_{G,H}\approx 1,
 \]</span></p>
 <p>and the observation provides little discriminatory evidence between
@@ -2273,29 +2309,29 @@ expected under a sufficiently specified divine model than under
 sufficiently specified competing models. That is a much more demanding
 claim. There is also a practical consequence for how the argument should
 be framed. Instead of comparing:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 G
 \quad\text{versus}\quad
 \neg G,
 \]</span></p>
 <p>a more disciplined analysis would compare particular models:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 G_1
 \quad\text{versus}\quad
 M_1,
 \]</span></p>
 <p>or perhaps a collection such as:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \{G_1,G_2,\ldots,G_k\}
 \]</span></p>
 <p>against</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \{M_1,M_2,\ldots,M_n\}.
 \]</span></p>
 <p>Here <span class="math inline">\(G_1\)</span> might represent a
 specific theological model with specified divine objectives, while <span class="math inline">\(M_1\)</span> might represent a particular
 cosmological theory. At least then the question</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid G_1)
 \quad\text{versus}\quad
 P(E\mid M_1)
@@ -2308,11 +2344,11 @@ model comparison should look like.</p>
 <p>It is also far less rhetorically convenient. The deeper lesson is
 that hypothesis negation and model specification are different
 operations. From:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 H
 \]</span></p>
 <p>we can always formally construct:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \neg H.
 \]</span></p>
 <p>But probability theory does not thereby supply a generative account
@@ -2320,7 +2356,7 @@ of what happens when <span class="math inline">\(\neg H\)</span> is
 true. A complement is a logical object. A likelihood requires a
 probabilistic model. Confusing those two things makes expressions
 like</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid\neg G)
 \]</span></p>
 <p>look far more informative than they may actually be. And so both
@@ -2331,7 +2367,7 @@ we face a heterogeneous collection of alternative models over which no
 obvious probability distribution is supplied. The resulting ratio may
 therefore be formally writable without being substantively
 determined:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \boxed{
 \frac{P(E\mid G)}
 {P(E\mid\neg G)}
@@ -2355,21 +2391,21 @@ enormous range of heterogeneous alternatives. But there is a third part
 of the Bayesian framework that deserves equal scrutiny: the evidence
 itself. In philosophical arguments, evidence is often represented by a
 proposition <span class="math inline">\(E\)</span>. For example:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 E_1 = \text{The universe is fine-tuned for life},
 \]</span></p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 E_2 = \text{Consciousness exists},
 \]</span></p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 E_3 = \text{Moral experience exists},
 \]</span></p>
 <p>or</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 E_4 = \text{Reports of miracles exist}.
 \]</span></p>
 <p>The analysis then asks whether:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E_i\mid G)
 &gt;
 P(E_i\mid\neg G).
@@ -2379,17 +2415,17 @@ propositionally. The problem arises when the proposition is treated as
 though it contains everything relevant about how the evidence was
 obtained. In serious statistical reasoning, the observation process
 matters. The evidential situation is often not merely:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 E.
 \]</span></p>
 <p>It is closer to:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 E \text{ was observed through process } S,
 \]</span></p>
 <p>where <span class="math inline">\(S\)</span> represents some
 sampling, selection, measurement, or observation mechanism. More
 generally, what we actually need may be:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E,S\mid H),
 \]</span></p>
 <p>or a model in which the observation mechanism itself is conditioned
@@ -2403,18 +2439,18 @@ once, and the threshold is exceeded.</p>
 variables, time intervals, subgroups, and transformations and eventually
 discovers one unusually large value. In both cases, the final report may
 be summarized propositionally as:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 E=\text{An extraordinary value was observed}.
 \]</span></p>
 <p>But the evidential situations are not remotely equivalent. The second
 observation was selected from a much larger search process. Its
 probability must therefore be evaluated relative to that selection
 mechanism. The general point is:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid H)
 \]</span></p>
 <p>may not be the relevant quantity if the actual evidence is:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \text{I encountered }E\text{ through procedure }S.
 \]</span></p>
 <p>In that case, the evidential model must account for <span class="math inline">\(S\)</span> as well. This becomes important in
@@ -2426,25 +2462,25 @@ ourselves. But we could not have observed a universe in which our
 existence was impossible. Whatever conclusions one ultimately draws from
 anthropic reasoning, this fact means that the observation mechanism
 cannot simply be ignored. Let:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 L = \text{The universe permits observers},
 \]</span></p>
 <p>and let:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 O = \text{An observer exists who can make the observation}.
 \]</span></p>
 <p>Then our actual evidential situation is not simply the discovery of
 <span class="math inline">\(L\)</span> from some neutral position
 outside the universe. It is conditioned on something like:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 O.
 \]</span></p>
 <p>Consequently, quantities such as:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(L\mid H)
 \]</span></p>
 <p>and</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(L\mid H,O)
 \]</span></p>
 <p>need not play the same evidential role. The existence of an
@@ -2464,7 +2500,7 @@ testimony. Suppose someone argues:</p>
 unlikely if the event had not occurred.</p>
 </blockquote>
 <p>The relevant evidence is not merely:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 E=\text{A miracle report exists}.
 \]</span></p>
 <p>One must consider the process through which that report was
@@ -2484,7 +2520,7 @@ A more realistic model might contain latent variables for:</p>
 <p>The probability of the present-day evidence is therefore not simply a
 matter of asking whether people would report a miracle if a miracle
 occurred. It may look more like:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E_{\text{present}}
 \mid
 H,
@@ -2523,21 +2559,21 @@ considerations:</p>
 wrong with cumulative evidence. But multiple observations can only be
 combined correctly if their dependence structure is represented. Suppose
 we have evidence:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 E_1,E_2,\ldots,E_n.
 \]</span></p>
 <p>The relevant likelihood is:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E_1,E_2,\ldots,E_n\mid H).
 \]</span></p>
 <p>One cannot generally replace this with:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \prod_{i=1}^{n}P(E_i\mid H).
 \]</span></p>
 <p>That factorization is valid only under the appropriate conditional
 independence assumptions. In general, the joint distribution decomposes
 according to the chain rule:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E_1,\ldots,E_n\mid H)
 =
 P(E_1\mid H)
@@ -2559,13 +2595,13 @@ capable of relating to God.</li>
 <p>At first, these may look like four independent confirmations. But
 perhaps all four depend upon the same underlying theological
 assumption:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 D =
 \text{God desires creatures with rich mental and moral capacities}.
 \]</span></p>
 <p>Then the observations may be conditionally related through <span class="math inline">\(D\)</span>. A simplified structure might look
 like:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 G
 \rightarrow
 D
@@ -2579,7 +2615,7 @@ counted multiple times. This is why dependence is not a technical
 nuisance. It determines how much genuinely new information each
 additional observation provides. The earlier dialogue emphasized
 precisely this point:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E_1,\ldots,E_5\mid H)
 \neq
 \prod_i P(E_i\mid H)
@@ -2621,12 +2657,12 @@ made independently in advance. For example, consider the claim:</p>
 God.</p>
 </blockquote>
 <p>Perhaps it is. But we should distinguish:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \text{Before examining reality, }G\text{ strongly predicts mathematical
 intelligibility}
 \]</span></p>
 <p>from:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \text{Reality is mathematically intelligible, so we infer that }G\text{
 values intelligibility}.
 \]</span></p>
@@ -2647,14 +2683,14 @@ and Evidential Asymmetry</h3>
 <p>This also exposes a possible asymmetry in how favorable and
 unfavorable observations are treated. Suppose orderly features of the
 world are counted as evidence for divine rationality:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 E_{\text{order}}
 \Rightarrow
 \text{support for }G.
 \]</span></p>
 <p>But disorderly or apparently wasteful features are explained by
 appealing to unknown divine purposes:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 E_{\text{disorder}}
 \Rightarrow
 \text{no significant evidence against }G.
@@ -2671,7 +2707,7 @@ be capable of reducing its probability.</p>
 <p>The same likelihood function that allows evidence to confirm a
 hypothesis must permit evidence to disconfirm it. If no conceivable
 observation can appreciably lower:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(G\mid E),
 \]</span></p>
 <p>then the hypothesis may possess enormous explanatory flexibility but
@@ -2682,14 +2718,14 @@ features of the observed data, whether conclusions are sensitive to
 assumptions, whether predictions generalize, and whether systematic
 discrepancies reveal misspecification. That suggests an illuminating
 question for theological Bayesianism:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \boxed{
 \text{What is the theological analogue of a posterior predictive check?}
 }
 \]</span></p>
 <p>Suppose we specify a theological model <span class="math inline">\(M_G\)</span>. That model should imply some
 distribution over possible observations:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \tilde{E}\sim P(E\mid M_G).
 \]</span></p>
 <p>We can then ask whether the world we actually observe resembles the
@@ -2712,7 +2748,7 @@ favor. If every surprising feature can be accommodated by adding another
 hidden divine objective, then the model may achieve excellent
 retrospective fit while possessing little predictive discipline. That
 returns us to a distinction made earlier:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \boxed{
 \text{Probabilistic coherence}
 \neq
@@ -2725,12 +2761,12 @@ what counts as evidence, how that evidence was selected, how
 observations depend upon one another, what observation mechanism
 generated them, and whether the model is genuinely constrained by what
 it encounters. This is why simply writing:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid G)
 \]</span></p>
 <p>can hide more than it reveals. The symbol <span class="math inline">\(E\)</span> may compress an entire evidential
 pipeline:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \text{World}
 \rightarrow
 \text{Observation process}
@@ -2760,7 +2796,7 @@ they are ultimately pointing to the same missing object. Both require a
 forward model. From a systems-engineering perspective, the forward model
 explains how a designer’s goals and constraints produce an
 implementation:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \text{Designer}
 \rightarrow
 \text{Objectives}
@@ -2771,7 +2807,7 @@ implementation:</p>
 \]</span></p>
 <p>From a Bayesian perspective, the forward model determines how
 probable an observed architecture should be under a hypothesis:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \text{Hypothesis}
 \rightarrow
 \text{Generative structure}
@@ -2781,7 +2817,7 @@ P(E\mid H).
 <p>These are not merely analogous. They are two descriptions of the same
 inferential requirement. A likelihood is, in effect, a probabilistic
 forward model. To say that:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid G)
 \]</span></p>
 <p>is high is to say that a sufficiently specified model of divine
@@ -2789,7 +2825,7 @@ agency tends to generate worlds containing <span class="math inline">\(E\)</span
 assumptions about what the divine agent is trying to accomplish and how
 it chooses among possible implementations. The earlier systems
 formulation might be written as:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 A = f(G,O,R,C),
 \]</span></p>
 <p>where:</p>
@@ -2803,17 +2839,17 @@ architecture.</li>
 </ul>
 <p>A probabilistic version would replace the deterministic mapping with
 a distribution:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(A\mid G,O,R,C).
 \]</span></p>
 <p>The second expression is simply the first model generalized to allow
 uncertainty. This is the central connection. If the design advocate
 cannot specify, or at least sufficiently constrain, the variables <span class="math inline">\(O\)</span>, <span class="math inline">\(R\)</span>, and <span class="math inline">\(C\)</span>, then the quantity:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(A\mid G)
 \]</span></p>
 <p>is correspondingly underdetermined. More explicitly:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(A\mid G)
 =
 \int
@@ -2829,7 +2865,7 @@ simply be read off from the proposition that God exists. The
 systems-engineering problem therefore becomes the Bayesian problem. And
 the Bayesian problem reveals exactly why the systems-engineering problem
 matters. Without a forward model, the inverse inference:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 A
 \rightarrow
 G
@@ -2850,7 +2886,7 @@ about:</p>
 <li>typical room usage.</li>
 </ul>
 <p>These facts constrain:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(A\mid D),
 \]</span></p>
 <p>where <span class="math inline">\(D\)</span> is a human-designer
@@ -2864,7 +2900,7 @@ divine preferences should be distributed. We do not know whether
 familiar engineering tradeoffs apply. And classical omnipotence appears
 to remove many physical constraints that ordinarily help narrow a design
 space. As a result, the mapping:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 G
 \rightarrow
 A
@@ -2879,14 +2915,14 @@ be a liability.</p>
 any particular architecture follows merely from the designer’s
 existence. Suppose a human engineer is limited to a relatively narrow
 feasible design space:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \mathcal{A}_{H}
 =
 \{A_1,\ldots,A_{100}\}.
 \]</span></p>
 <p>Now suppose an omnipotent designer can instantiate an effectively
 unconstrained space:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \mathcal{A}_{G}
 =
 \{A_1,A_2,\ldots\}.
@@ -2896,11 +2932,11 @@ probability. To obtain predictive content, we need preferences or
 decision rules that concentrate probability mass. In probabilistic
 terms, omnipotence determines something like the support of the
 distribution:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 A\in\mathcal{A}_{G},
 \]</span></p>
 <p>but it does not determine the density:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(A\mid G).
 \]</span></p>
 <p>That distinction is crucial. The fact that God <em>could</em> create
@@ -2929,7 +2965,7 @@ or perfectly loving, and therefore would choose to create beings capable
 of consciousness, morality, or relationship. But this move does not
 eliminate the need for a forward model. It supplies additional structure
 to it. The hypothesis becomes something like:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 G^*
 =
 \{
@@ -2950,7 +2986,7 @@ longer peripheral theological questions. They determine the
 likelihood.</p>
 <p>This is why the argument cannot indefinitely separate natural
 theology from theology proper. The moment one asks:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid G),
 \]</span></p>
 <p>one needs enough content in <span class="math inline">\(G\)</span> to
@@ -2961,7 +2997,7 @@ theological commitments must then carry their own justificatory burden.
 And once those commitments generate predictions, they become vulnerable
 to evidence in both directions. This produces a useful tension. A highly
 flexible divine model can accommodate almost any possible world:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid G) &gt; 0
 \]</span></p>
 <p>for an enormous range of <span class="math inline">\(E\)</span>. Such
@@ -2984,7 +3020,7 @@ conceptually rather than necessarily computationally, is therefore
 another way to ask whether the result is being driven by the evidence or
 by discretionary modeling choices. That point can be expressed
 informally as:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \boxed{
 \text{The ability to accommodate an observation is not the same as
 predicting it.}
@@ -3003,7 +3039,7 @@ true. But the evidential question is whether they were independently
 constrained enough to make the observations expected before they were
 used to explain them. The engineering and Bayesian formulations
 therefore converge on a common principle:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \boxed{
 \text{Inverse inference is only as strong as the forward model that
 constrains it.}
@@ -3048,7 +3084,7 @@ stakeholders, operational objectives, requirements, constraints, and
 tradeoffs. The architecture is the downstream result of that structure.
 The theological design argument attempts to reason in the opposite
 direction:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \text{Observed universe}
 \rightarrow
 \text{Design intent}
@@ -3077,7 +3113,7 @@ universe may be compatible with divine design.</p>
 observations more expected than others. That is exactly why Bayesian
 reformulations do not automatically resolve the difficulty. The key
 quantity:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid G)
 \]</span></p>
 <p>does not derive itself from Bayes’ theorem. It requires a model. To
@@ -3102,7 +3138,7 @@ model and a weak one is not merely that the strong model can accommodate
 the data. It is that the model constrains what data should be expected.
 This is the point at which systems engineering and Bayesian reasoning
 converge:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \boxed{
 \text{Inverse inference is only as strong as the forward model that
 supports it.}
@@ -3111,23 +3147,23 @@ supports it.}
 <p>Systems engineering expresses that forward model in terms of
 objectives, requirements, constraints, and architecture. Bayesian
 reasoning expresses it as a likelihood:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid H).
 \]</span></p>
 <p>If the first is unspecified, the second is underdetermined. And the
 problem exists on both sides of the comparison. The proposition:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \neg G
 \]</span></p>
 <p>is not itself a model either. It is merely the logical complement of
 <span class="math inline">\(G\)</span>. To speak meaningfully of:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid\neg G)
 \]</span></p>
 <p>requires some distribution over the many possible non-theistic
 explanatory models contained within that complement. The appearance of a
 clean Bayes factor:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \frac{P(E\mid G)}
 {P(E\mid\neg G)}
 \]</span></p>
@@ -3151,11 +3187,11 @@ sufficiently distinctive signal. In such cases, however, the inference
 is constrained by extensive independent knowledge of materials, physical
 processes, intelligent agency, and competing causal mechanisms. The
 relevant principle is therefore not:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \text{You must already know the designer before inferring design.}
 \]</span></p>
 <p>It is:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 \boxed{
 \text{You need a sufficiently constrained model of design before
 observations can strongly identify a designer.}
@@ -3179,12 +3215,12 @@ the divine hypothesis from worlds generated by its competitors.</p>
 <p>Before claiming that an architecture is well designed, we need to
 know the requirements against which it is being evaluated. Before
 assigning a high value to:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid G),
 \]</span></p>
 <p>we need to know what model of divine agency generates that
 likelihood. And before assigning a low value to:</p>
-<p><span class="math display">\[
+<p class="math-scroll"><span class="math display">\[
 P(E\mid\neg G),
 \]</span></p>
 <p>we need to know what non-theistic model space that quantity
@@ -3200,5 +3236,42 @@ expect that purpose—and this universe—before looking at the result. That
 is the question a serious design argument has to answer.</p>
 
   </article>
+
+<script>
+  (() => {
+    const boxes = document.querySelectorAll('.ep-post .math-scroll');
+    const update = (box) => {
+      const content = box.firstElementChild;
+      const padding = parseFloat(getComputedStyle(content).paddingLeft) +
+                      parseFloat(getComputedStyle(content).paddingRight);
+      const wide = content.getBoundingClientRect().width - padding > box.clientWidth + 1;
+      box.classList.toggle('is-overflowing', wide);
+      if (wide) {
+        box.setAttribute('tabindex', '0');
+        box.setAttribute('role', 'region');
+        box.setAttribute('aria-label', 'Equation; scroll horizontally to read the full expression');
+      } else {
+        box.removeAttribute('tabindex');
+        box.removeAttribute('role');
+        box.removeAttribute('aria-label');
+      }
+    };
+    const refresh = () => boxes.forEach(update);
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(entries => {
+        const changed = new Set(entries.map(e => e.target.closest('.math-scroll')));
+        changed.forEach(update);
+      });
+      boxes.forEach(box => { observer.observe(box); observer.observe(box.firstElementChild); });
+    }
+    window.addEventListener('resize', refresh);
+    window.addEventListener('load', () => {
+      if (window.MathJax && MathJax.startup) MathJax.startup.promise.then(refresh);
+      if (document.fonts) document.fonts.ready.then(refresh);
+      refresh();
+    });
+  })();
+</script>
+
 </body>
 </html>
