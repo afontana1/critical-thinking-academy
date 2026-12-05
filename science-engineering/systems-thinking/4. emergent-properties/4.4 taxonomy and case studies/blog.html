@@ -815,6 +815,23 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
 .ep-post .ep-distinction-list ul { columns:2; column-gap:2em; }
 @media(max-width:680px){.ep-post .ep-reviewed-figure img{min-width:600px;width:100%;max-width:none;} .ep-post .ep-reviewed-figure{overflow-x:auto;} .ep-post .ep-reviewed-figure figcaption{text-align:left;} .ep-post .ep-distinction-list ul{columns:1;} .ep-post .ep-analysis-template{margin-left:.3em;padding:.8em;}}
 @media print{.ep-post .ep-reviewed-figure img{min-width:0;max-width:100%;width:auto;max-height:210mm;} .ep-post .ep-reviewed-figure{overflow:visible;break-inside:avoid;} }
+</style><style>
+.ep-post .ep-formal-model { margin:1.35em 0; padding:1em 1.15em; border:1px solid color-mix(in srgb,currentColor 25%,transparent); border-left:4px solid #5285aa; border-radius:.4rem; background:color-mix(in srgb,currentColor 3%,transparent); }
+.ep-post .ep-formal-title { font-weight:700; color:inherit; margin:0 0 .7em; }
+.ep-post .ep-formal-equation { margin:.85em 0; padding:.65em .45em; overflow-x:auto; text-align:center; }
+.ep-post .ep-formal-equation math { font-size:1.14em; margin:0 auto; }
+.ep-post .ep-formal-reference { font-size:.92em; margin:.8em 0 0; }
+.ep-post .ep-formal-model .table-wrap { margin:.8em 0; }
+.ep-post #ep-glossary-table tr:target { outline:2px solid #5285aa; outline-offset:-2px; }
+@media(max-width:680px){.ep-post .ep-formal-model{padding:.75em .65em;} .ep-post .ep-formal-equation math{font-size:1em;}}
+@media print{.ep-post .ep-formal-equation{overflow:visible;break-inside:avoid;} .ep-post .ep-formal-model{background:none;} }
+</style>
+<style id="ep-cross-reference-styles">
+.ep-post a.ep-term-link, .ep-post a.ep-reference-link { text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: .07em; }
+.ep-post .ep-row-reference { margin-top: .5em; font-size: .88em; line-height: 1.45; overflow-wrap: anywhere; }
+.ep-post .ep-context-reference { margin: .75em 0 1.2em; }
+.ep-post tr[id^="property-"], .ep-post tr[id^="dual-role-"], .ep-post tr[id^="mechanism-"], .ep-post tr[id^="def-"] { scroll-margin-top: 1.25rem; }
+.ep-post tr[id^="property-"]:target, .ep-post tr[id^="dual-role-"]:target, .ep-post tr[id^="mechanism-"]:target { outline: 2px solid #5285aa; outline-offset: -2px; }
 </style></head>
 <body><a class="ep-skip-link" href="#ep-main">Skip to article</a>
 <!-- CTA dark-mode toggle -->
@@ -896,7 +913,7 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
     document.querySelectorAll(".cta-theme-toggle-wrap").forEach(wrap => { wrap.hidden = false; });
   })();
 </script>
-<main><article class="ep-post" id="ep-main" tabindex="-1"><h1 class="ep-document-title" id="emergent-properties-guide">4.4 — Emergent Properties: Taxonomy and Case Studies</h1><p class="ep-document-dek">Uses scalability as a deep case study, then maps systemic properties into families, definitions, measures, mechanisms, and trade-offs.</p><p class="ep-series-meta">Systems Thinking · Module 4 · Essay 4.4 of five</p><nav aria-label="Emergent Properties series" class="ep-series-nav"><p><a href="../blog.html">4. Emergent Properties — series overview</a></p><p class="ep-series-nav-links"><a href="../4.1%20foundations/blog.html">4.1 Foundations</a><a href="../4.2%20how%20properties%20are%20produced/blog.html">4.2 Production</a><a href="../4.3%20how%20properties%20are%20evaluated/blog.html">4.3 Evaluation</a><a aria-current="page" href="blog.html">4.4 Taxonomy</a><a href="../4.5%20applying%20the%20framework/blog.html">4.5 Application</a><a href="../reference/blog.html">Reference</a></p></nav><nav aria-label="On this page" class="ep-reader-tools"><a href="#table-of-contents">Contents</a><a href="#ep-essay-conclusion">Conclusion</a><a href="../reference/blog.html#phase3-conceptual-contract">Shared conventions</a></nav><p class="ep-reference-note">Shared conceptual conventions: <a href="../reference/blog.html#phase3-conceptual-contract">property types, evidence, analytical roles and diagram semantics</a>.</p><section aria-label="Essay introduction" class="ep-essay-opening" id="ep-essay-introduction"><h2>Introduction</h2><p>This essay first uses scalability as a worked case, then maps the broader landscape of systemic properties. The order is intentional: an extended example demonstrates how to unpack a property before the taxonomy supplies vocabulary for other cases. Use the taxonomy as a map of analytical concerns, not a fixed classification or a list of objectives to maximize.</p><div class="ep-objectives"><p><strong>Learning objectives</strong></p><ul><li>Define scale dimensions, acceptable operating envelopes and marginal resource costs.</li><li>Distinguish structural, dynamic, dispositional and social properties within the property families.</li><li>Interpret measures and mechanisms relative to the claim, not as universal recipes.</li></ul></div></section><h2 class="ep-contents-heading" id="table-of-contents">Contents</h2><nav aria-label="Essay table of contents" class="ep-toc"><ul><li><a href="#10-scalability-as-a-case-study">11. Scalability as a Deep Case Study</a></li><li><a href="#13-core-systemic-properties-a-taxonomy-reference-table-and-mechanism-map">12. Taxonomy of Systemic Properties</a></li></ul></nav><details class="ep-recap-details"><summary>Detailed subsection navigation</summary><p><strong>11. Scalability as a Deep Case Study</strong></p><ul><li><a href="#101-the-common-engineering-mistake">11.1 The common engineering mistake</a></li><li><a href="#102-scalability-is-context-relative">11.2 Scalability is context-relative</a></li><li><a href="#103-scale-has-dimensions">11.3 Scale has dimensions</a></li><li><a href="#104-scaling-ceiling-and-scaling-gradient">11.4 Scaling ceiling and scaling gradient</a></li><li><a href="#105-architectures-as-scaling-curves">11.5 Architectures as scaling curves</a></li><li><a href="#106-scalability-has-marginal-cost">11.6 Scalability has marginal cost</a></li><li><a href="#107-scalability-trades-against-other-properties">11.7 Scalability trades against other properties</a></li><li><a href="#108-scalability-can-be-technical-organizational-or-sociotechnical">11.8 Scalability can be technical, organizational, or sociotechnical</a></li><li><a href="#109-scalability-and-lifecycle-phase">11.9 Scalability and lifecycle phase</a></li><li><a href="#1010-scalability-and-operating-context">11.10 Scalability and operating context</a></li><li><a href="#1011-can-it-scale-as-an-incomplete-question">11.11 “Can it scale?” as an incomplete question</a></li><li><a href="#1012-scalability-and-thresholds">11.12 Scalability and thresholds</a></li><li><a href="#1013-scalability-and-graceful-evolution">11.13 Scalability and graceful evolution</a></li><li><a href="#1014-scalability-outside-software">11.14 Scalability outside software</a></li><li><a href="#1015-scalability-failure-modes">11.15 Scalability failure modes</a></li><li><a href="#1016-a-practical-scalability-analysis-template">11.16 A practical scalability analysis template</a></li><li><a href="#1017-a-working-definition-of-scalability">11.17 A working definition of scalability</a></li><li><a href="#1018-checkpoint">11.18 Checkpoint</a></li></ul><p><strong>12. Taxonomy of Systemic Properties</strong></p><ul><li><a href="#131-the-compact-ontology-property-families">12.1 The compact ontology: property families</a></li><li><a href="#132-how-to-read-the-table">12.2 How to read the table</a></li><li><a href="#133-core-systemic-properties-table">12.3 Core systemic properties table</a></li><li><a href="#134-mechanisms-that-appear-as-properties">12.4 Mechanisms that appear as properties</a></li><li><a href="#135-mechanism-families">12.5 Mechanism families</a></li><li><a href="#136-core-causal-chain">12.6 Connecting causal explanation, evidence and evaluation</a></li><li><a href="#137-a-practical-property-analysis-template">12.7 A practical property-analysis template</a></li><li><a href="#138-what-this-taxonomy-is-not">12.8 What this taxonomy is not</a></li><li><a href="#139-checkpoint">12.9 Checkpoint</a></li></ul></details><header aria-label="Document part" class="ep-part-banner" id="part-iv-applying" role="group"><span class="ep-part-kicker">Part IV · Essay 4.4</span><h2 class="ep-part-title">Taxonomy and Case Studies</h2></header><h3 class="ep-doc-chapter" id="10-scalability-as-a-case-study">11. Scalability as a Deep Case Study</h3><p class="ep-chapter-jump"><a href="#table-of-contents">↑ Contents</a></p><aside class="chapter-guide"><p><strong>Chapter role: </strong>Use scalability as a sustained case study to demonstrate how the full framework changes a familiar engineering question from a slogan into a contextual property analysis.</p><p class="chapter-path"><strong>Progression: </strong>growth dimensions → metrics and bottlenecks → mechanisms and architecture → cost and maintainability trade-offs → context-sensitive working definition.</p></aside><p class="chapter-lead">
+<main><article class="ep-post" id="ep-main" tabindex="-1"><h1 class="ep-document-title" id="emergent-properties-guide">4.4 — Emergent Properties: Taxonomy and Case Studies</h1><p class="ep-document-dek">Uses scalability as a deep case study, then maps systemic properties into families, definitions, measures, mechanisms, and trade-offs.</p><p class="ep-series-meta">Systems Thinking · Module 4 · Essay 4.4 of five</p><nav aria-label="Emergent Properties series" class="ep-series-nav"><p><a href="../blog.html">4. Emergent Properties — series overview</a></p><p class="ep-series-nav-links"><a href="../4.1%20foundations/blog.html">4.1 Foundations</a><a href="../4.2%20how%20properties%20are%20produced/blog.html">4.2 Production</a><a href="../4.3%20how%20properties%20are%20evaluated/blog.html">4.3 Evaluation</a><a aria-current="page" href="blog.html">4.4 Taxonomy</a><a href="../4.5%20applying%20the%20framework/blog.html">4.5 Application</a><a href="../reference/blog.html">Reference</a></p></nav><nav aria-label="On this page" class="ep-reader-tools"><a href="#table-of-contents">Contents</a><a href="#ep-essay-conclusion">Conclusion</a><a href="../reference/blog.html#phase3-conceptual-contract">Shared conventions</a></nav><p class="ep-reference-note">Shared conceptual conventions: <a href="../reference/blog.html#phase3-conceptual-contract">property types, evidence, analytical roles and diagram semantics</a>.</p><section aria-label="Essay introduction" class="ep-essay-opening" id="ep-essay-introduction"><h2>Introduction</h2><p>This essay first uses scalability as a worked case, then maps the broader landscape of systemic properties. The order is intentional: an extended example demonstrates how to unpack a property before the taxonomy supplies vocabulary for other cases. Use the taxonomy as a map of analytical concerns, not a fixed classification or a list of objectives to maximize.</p><div class="ep-objectives"><p><strong>Learning objectives</strong></p><ul><li>Define scale dimensions, acceptable operating envelopes and marginal resource costs.</li><li>Distinguish structural, dynamic, dispositional and social properties within the property families.</li><li>Interpret measures and mechanisms relative to the claim, not as universal recipes.</li></ul></div></section><p class="ep-formal-reference ep-context-reference">Reference tables: <a href="../reference/blog.html#17-key-definitions">Key definitions (Appendix B)</a> · <a href="#133-core-systemic-properties-table">Property taxonomy (§12.3)</a> · <a href="#135-mechanism-families">Mechanism families (§12.5)</a> · <a href="../reference/blog.html#appendix-d-mathematical-notation">Formal models (Appendix D)</a></p><h2 class="ep-contents-heading" id="table-of-contents">Contents</h2><nav aria-label="Essay table of contents" class="ep-toc"><ul><li><a href="#10-scalability-as-a-case-study">11. Scalability as a Deep Case Study</a></li><li><a href="#13-core-systemic-properties-a-taxonomy-reference-table-and-mechanism-map">12. Taxonomy of Systemic Properties</a></li></ul></nav><details class="ep-recap-details"><summary>Detailed subsection navigation</summary><p><strong>11. Scalability as a Deep Case Study</strong></p><ul><li><a href="#101-the-common-engineering-mistake">11.1 The common engineering mistake</a></li><li><a href="#102-scalability-is-context-relative">11.2 Scalability is context-relative</a></li><li><a href="#103-scale-has-dimensions">11.3 Scale has dimensions</a></li><li><a href="#104-scaling-ceiling-and-scaling-gradient">11.4 Scaling ceiling and scaling gradient</a></li><li><a href="#105-architectures-as-scaling-curves">11.5 Architectures as scaling curves</a></li><li><a href="#106-scalability-has-marginal-cost">11.6 Scalability has marginal cost</a></li><li><a href="#107-scalability-trades-against-other-properties">11.7 Scalability trades against other properties</a></li><li><a href="#108-scalability-can-be-technical-organizational-or-sociotechnical">11.8 Scalability can be technical, organizational, or sociotechnical</a></li><li><a href="#109-scalability-and-lifecycle-phase">11.9 Scalability and lifecycle phase</a></li><li><a href="#1010-scalability-and-operating-context">11.10 Scalability and operating context</a></li><li><a href="#1011-can-it-scale-as-an-incomplete-question">11.11 “Can it scale?” as an incomplete question</a></li><li><a href="#1012-scalability-and-thresholds">11.12 Scalability and thresholds</a></li><li><a href="#1013-scalability-and-graceful-evolution">11.13 Scalability and graceful evolution</a></li><li><a href="#1014-scalability-outside-software">11.14 Scalability outside software</a></li><li><a href="#1015-scalability-failure-modes">11.15 Scalability failure modes</a></li><li><a href="#1016-a-practical-scalability-analysis-template">11.16 A practical scalability analysis template</a></li><li><a href="#1017-a-working-definition-of-scalability">11.17 A working definition of scalability</a></li><li><a href="#1018-checkpoint">11.18 Checkpoint</a></li></ul><p><strong>12. Taxonomy of Systemic Properties</strong></p><ul><li><a href="#131-the-compact-ontology-property-families">12.1 The compact ontology: property families</a></li><li><a href="#132-how-to-read-the-table">12.2 How to read the table</a></li><li><a href="#133-core-systemic-properties-table">12.3 Core systemic properties table</a></li><li><a href="#134-mechanisms-that-appear-as-properties">12.4 Mechanisms that appear as properties</a></li><li><a href="#135-mechanism-families">12.5 Mechanism families</a></li><li><a href="#136-core-causal-chain">12.6 Connecting causal explanation, evidence and evaluation</a></li><li><a href="#137-a-practical-property-analysis-template">12.7 A practical property-analysis template</a></li><li><a href="#138-what-this-taxonomy-is-not">12.8 What this taxonomy is not</a></li><li><a href="#139-checkpoint">12.9 Checkpoint</a></li></ul></details><header aria-label="Document part" class="ep-part-banner" id="part-iv-applying" role="group"><span class="ep-part-kicker">Part IV · Essay 4.4</span><h2 class="ep-part-title">Taxonomy and Case Studies</h2></header><h3 class="ep-doc-chapter" id="10-scalability-as-a-case-study">11. Scalability as a Deep Case Study</h3><p class="ep-chapter-jump"><a href="#table-of-contents">↑ Contents</a></p><aside class="chapter-guide"><p><strong>Chapter role: </strong>Use scalability as a sustained case study to demonstrate how the full framework changes a familiar engineering question from a slogan into a contextual property analysis.</p><p class="chapter-path"><strong>Progression: </strong>growth dimensions → metrics and bottlenecks → mechanisms and architecture → cost and maintainability trade-offs → context-sensitive working definition.</p></aside><p class="chapter-lead">
         Scalability is one of the clearest examples of why systemic properties
         must be understood in context. Engineers often ask
         <strong>“Can this system scale?”</strong> That sounds reasonable, but it
@@ -937,15 +954,16 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
         operate, and change. This is not an argument against scalability. It is
         an argument against context-free scalability. The correct question is
         not <strong>“What is the most scalable design?”</strong> It is
-        <strong>“What level and kind of scalability does the operating context
+        <strong>“What level and kind of scalability does the <a class="ep-term-link" href="../reference/blog.html#def-operating-context">operating context</a>
           justify?”</strong>
 </p><p>
         A scalable system is not one that can grow infinitely. A scalable system
         is one that can accommodate relevant growth along relevant dimensions
         while preserving acceptable levels of other properties.
-      </p><p>There are two distinct judgments to make. A forecast asks what growth is plausible over the decision horizon, while a requirement asks which level of demand the system must be able to serve. These can differ. A transit authority might expect a gradual increase in daily ridership but still need a credible plan for short-lived surges during major events.</p><p>A public agency might forecast moderate annual caseload growth while being legally required to serve applicants during a sudden policy expansion. A useful scalability assessment records the expected case, plausible stress cases, and binding requirements separately so that neither a speculative extreme nor an average forecast silently controls the entire design.</p><h4 class="ep-doc-section" id="103-scale-has-dimensions">11.3 Scale has dimensions</h4><p>“Scale” is not a single variable. A software system may need to accommodate more users, requests, reads, writes, stored data, tenants, geographic regions, teams, features, integrations, regulatory obligations, or operational responsibilities. Those dimensions can grow at different rates and place different demands on the system.</p><p>A design that handles additional reads through caching may do little for write scalability. Sharding a database can distribute storage and requests while complicating transactions, queries, and operations. Microservices can help teams deploy more independently while increasing coordination and distributed-systems complexity. Multi-region deployment can support geographic reach or availability while complicating consistency, compliance, and incident response. The number and diversity of failure scenarios, as well as organizational complexity, can also grow without a corresponding increase in user count; those are distinct pressures on a system’s capacity to operate and change.</p><p>Consequently, a claim that an architecture “scales well” must identify <em>what is growing</em> and what must remain acceptable as it grows. The relevant dimensions may be read traffic, write volume, data size, number of tenants, engineering teams, geographic coverage, or regulatory complexity; a service can perform well along one and poorly along another. Growth also changes the organization responsible for the system, not only the quantity of work performed. A technically scalable service can become organizationally unmanageable if deployment coordination, incident response, or regulatory review expands faster than the team's capacity.</p><p>The dimensions should also be examined together. More passengers may require larger vehicles, but broader geographic coverage can lengthen routes and make frequent service harder to sustain. A school district may handle a larger student population while struggling to coordinate across more campuses or languages. A software service may handle additional reads yet fail when writes, data retention, and operational complexity grow at the same time. Describing each growth dimension separately is a starting point; identifying correlated growth and interactions among dimensions is what makes the assessment useful for planning.</p><h4 class="ep-doc-section" id="104-scaling-ceiling-and-scaling-gradient">11.4 Scaling ceiling and scaling gradient</h4><p>Define the ceiling relative to a fixed architecture, operating scenario and set of service constraints. Define a gradient relative to an explicit input and output, such as additional cost per increment of supported read demand. A discrete architecture change can create discontinuities, and an estimated gradient is local to the region of the curve being examined.</p><p>
-        A useful distinction is between <strong>scaling ceiling</strong> and
-        <strong>scaling gradient</strong>.
+      </p><p>There are two distinct judgments to make. A forecast asks what growth is plausible over the decision horizon, while a requirement asks which level of demand the system must be able to serve. These can differ. A transit authority might expect a gradual increase in daily ridership but still need a credible plan for short-lived surges during major events.</p><p>A public agency might forecast moderate annual caseload growth while being legally required to serve applicants during a sudden policy expansion. A useful scalability assessment records the expected case, plausible stress cases, and binding requirements separately so that neither a speculative extreme nor an average forecast silently controls the entire design.</p><h4 class="ep-doc-section" id="103-scale-has-dimensions">11.3 Scale has dimensions</h4><p>“Scale” is not a single variable. A software system may need to accommodate more users, requests, reads, writes, stored data, tenants, geographic regions, teams, features, integrations, regulatory obligations, or operational responsibilities. Those dimensions can grow at different rates and place different demands on the system.</p><p>A design that handles additional reads through caching may do little for write scalability. Sharding a database can distribute storage and requests while complicating transactions, queries, and operations. Microservices can help teams deploy more independently while increasing coordination and distributed-systems complexity. Multi-region deployment can support geographic reach or availability while complicating consistency, compliance, and incident response. The number and diversity of failure scenarios, as well as organizational complexity, can also grow without a corresponding increase in user count; those are distinct pressures on a system’s <a class="ep-term-link" href="../reference/blog.html#def-capacity">capacity</a> to operate and change.</p><p>Consequently, a claim that an architecture “scales well” must identify <em>what is growing</em> and what must remain acceptable as it grows. The relevant dimensions may be read traffic, write volume, data size, number of tenants, engineering teams, geographic coverage, or regulatory complexity; a service can perform well along one and poorly along another. Growth also changes the organization responsible for the system, not only the quantity of work performed. A technically scalable service can become organizationally unmanageable if deployment coordination, incident response, or regulatory review expands faster than the team's capacity.</p><p>The dimensions should also be examined together. More passengers may require larger vehicles, but broader geographic coverage can lengthen routes and make frequent service harder to sustain. A school district may handle a larger student population while struggling to coordinate across more campuses or languages. A software service may handle additional reads yet fail when writes, data retention, and operational complexity grow at the same time. Describing each growth dimension separately is a starting point; identifying correlated growth and interactions among dimensions is what makes the assessment useful for planning.</p><div class="ep-formal-model" id="formal-scale-response"><p class="ep-formal-title">Formalizing the concept — Scale as a context-dependent response</p><p>Using the property profile in Chapter 10, choose a scalar growth coordinate ξ, such as peak requests per second, daily case arrivals, or number of teams. Hold the selected architecture 𝒜 and the comparison protocol fixed, and specify how operating context c(ξ) changes along that growth path.</p><div class="ep-formal-equation"><math aria-label="𝐩_𝒜(ξ) = 𝐏(𝒮_𝒜,c(ξ),H)" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>𝐩</mi><mi>𝒜</mi></msub><mo>(</mo><mi>ξ</mi><mo>)</mo><mo>=</mo><mi>𝐏</mi><mo>(</mo><msub><mi>𝒮</mi><mi>𝒜</mi></msub><mo>,</mo><mi>c</mi><mo>(</mo><mi>ξ</mi><mo>)</mo><mo>,</mo><mi>H</mi><mo>)</mo></mrow></math></div><p>The subscript 𝒜 identifies the system model and allowed incremental configuration changes within that architecture. H is the relevant horizon. For instance, the characterized response may contain latency, successful throughput, reliability, staffing effort and cost. The profile need not be numerical in every dimension. A broader study can vary several growth coordinates together; a one-dimensional curve is then a slice or specified path, not a universal description of scalability.</p><p class="ep-formal-reference"><strong>Quick reference:</strong> <a href="../reference/blog.html#appendix-d-16">Appendix D.16 — Formal model</a> · <a href="../reference/blog.html#def-scalability">Scalability</a> · <a href="../4.4%20taxonomy%20and%20case%20studies/blog.html#ep-property-family-3">Growth and scale property family</a> · <a href="../4.3%20how%20properties%20are%20evaluated/blog.html#formal-property-space">Chapter 10.4 — Property profiles</a>. · <a href="#ep-property-family-3">Growth and scale properties</a></p></div>
+<h4 class="ep-doc-section" id="104-scaling-ceiling-and-scaling-gradient">11.4 Scaling ceiling and scaling gradient</h4><p>Define the ceiling relative to a fixed architecture, operating scenario and set of service constraints. Define a gradient relative to an explicit input and output, such as additional cost per increment of supported read demand. A discrete architecture change can create discontinuities, and an estimated gradient is local to the region of the curve being examined.</p><p>
+        A useful distinction is between <strong><a class="ep-term-link" href="../reference/blog.html#def-scaling-ceiling">scaling ceiling</a></strong> and
+        <strong><a class="ep-term-link" href="../reference/blog.html#def-scaling-gradient">scaling gradient</a></strong>.
       </p><p>These concepts can be used without advanced mathematics. For a specified dimension of demand, a <strong>practical scaling ceiling</strong> is the largest demand level at which the system still meets its stated requirements. A <strong>scaling gradient</strong> describes how resources, effort, or risk change as demand rises.</p><p>For example, if moving from 1,000 to 1,500 daily cases requires ten additional staff-hours, an illustrative labor gradient over that interval is <code>10 staff-hours ÷ 500 additional cases</code>, or 0.02 staff-hours per additional case. This describes one measured interval; it does not imply that the same rate persists at every scale.</p><p>The requirements used to identify a ceiling must be explicit. A service may still process additional cases while violating its waiting-time requirement, or a platform may continue serving requests while exceeding the approved operating budget. In either situation, the relevant practical ceiling may have been reached even though the system has not stopped operating. A meaningful comparison therefore states the load dimension, quality thresholds, cost limits, and observation period.</p><div class="table-wrap">
 <table class="three-col" role="table"><caption class="ep-visually-hidden">11.4 Scaling ceiling and scaling gradient</caption>
 <thead role="rowgroup">
@@ -984,7 +1002,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
 </tr>
 </tbody>
 </table>
-</div><p>A ceiling is meaningful only together with its conditions. If a permit office can complete 120 applications per day while preserving its accuracy and turnaround requirements, that figure describes a ceiling under its present staffing, procedures, and case mix. It does not describe a timeless capacity. A policy change that doubles the time required for review may lower the ceiling even when staffing is unchanged. Conversely, improved procedures may raise it.</p><p>The gradient describes the cost of increasing demand over a specified interval, not a universal rate: training the first five additional staff members may be easier or harder than training the next five. Stating the interval and what counts as acceptable quality keeps these simple quantities interpretable.</p><p><strong>Interpretive check. </strong>Before comparing two reported scaling gradients, confirm that both use the same additional load, resource unit, quality threshold, and operating interval. A lower labor gradient does not automatically imply a lower energy gradient or lower organizational burden; they are different consequences of growth and may need separate indicators. Likewise, a scaling ceiling without stated acceptable-performance conditions is only an unqualified capacity claim.</p><h4 class="ep-doc-section" id="105-architectures-as-scaling-curves">11.5 Architectures as scaling curves</h4><p>For illustration, suppose architecture A handles a load of 1,000 requests per second at an acceptable latency, while B handles 4,000 but costs more at low demand. These are hypothetical, not benchmark results. Compare both over plausible workloads, read/write mix and failure scenarios; a single maximum throughput says little about operational suitability.</p><figure aria-label="Illustrative scaling curves for two architectures" class="ep-svg-schematic ep-reviewed-figure" tabindex="0"><img alt="Hypothetical cost curves, not measured data: A starts lower and rises steeply; B starts higher and rises more smoothly." loading="lazy" src="../assets/scaling-curves-comparison.svg"/><figcaption>Illustrative scaling curves for two architectures</figcaption></figure><p>A useful way to compare scalability is to consider how the resources, effort, cost, and risk required to support a growing load change as demand increases. A relatively simple architecture may be inexpensive and maintainable at low demand, remain workable at moderate demand through incremental optimization, and then encounter a sharp increase in cost or redesign pressure at high demand.</p><p>A more distributed architecture may impose unnecessary coordination and operating costs at low demand while accommodating larger growth more smoothly once those fixed costs are justified. The two architectures therefore describe different <em>scaling curves</em>, not a binary division between scalable and unscalable designs.</p><p>Consider two possible architectures. Architecture A may begin with lower cost and complexity but reach a lower scaling ceiling; Architecture B may demand more up-front operational effort yet support a higher ceiling and a gentler increase in resources required at large loads.</p><p>Those are illustrative possible curves, not inherent properties of “simple” and “distributed” designs. The latter is not automatically preferable: the comparison depends on likely demand, available staff, reliability requirements, and lifecycle phase. Examine the relevant load range and the full property profile rather than selecting the architecture with the highest hypothetical ceiling.</p><p>The stages of demand matter. At low demand, the simple arrangement may have particularly low cost, low complexity, and high maintainability, while the distributed alternative remains expensive to coordinate. At moderate demand, incremental optimization may keep the simple arrangement manageable even as the distributed one continues to carry its overhead.</p><p>Only at sufficiently high demand might the distributed option avoid some capacity ceilings or support growth with a smaller additional operational burden. These are possible comparative trajectories, not assured outcomes: either curve can change as staffing, architecture, environmental conditions, and the relevant service-quality thresholds change.</p><p>Consider a hypothetical neighborhood service center comparing two ways to accommodate growth. Option A keeps one centralized office, which is inexpensive and straightforward at low demand but becomes crowded once arrivals exceed its waiting-room and staffing capacity. Option B adds satellite locations and a common scheduling system. It has higher fixed coordination costs but may accommodate growth across neighborhoods without requiring every visitor to travel to the original site.</p><p>Neither option dominates everywhere. Their relative attractiveness depends on expected demand, geographic distribution, service quality, transportation access, and the time available to operate multiple sites. The “curve” metaphor is useful because the preferred arrangement can change as these conditions change; it is not a claim that cost always varies smoothly.</p><h4 class="ep-doc-section" id="106-scalability-has-marginal-cost">11.6 Scalability has marginal cost</h4><p>Scalability concerns more than whether the system can handle additional load. It also concerns what each additional unit of load requires in money, infrastructure, staff time, energy, coordination, and risk. The relevant costs may include engineering effort, debugging difficulty, consistency management, compliance burden, cognitive load, and ongoing maintenance. An apparent increase in capacity is not necessarily a good scaling outcome if maintaining acceptable service requires an unsustainable increase in these other burdens.</p><p>The accounting boundary should include recurring infrastructure and maintenance expenditure, operational staffing, incident risk, debugging and coordination effort, security and compliance work, and organizational overhead. It should also record effects that are not literally costs in the same unit, such as added latency, harder consistency guarantees, or a decline in diagnosability. These changes can limit a scaling option even when its direct financial cost appears acceptable.</p><p>
+</div><p>A ceiling is meaningful only together with its conditions. If a permit office can complete 120 applications per day while preserving its accuracy and turnaround requirements, that figure describes a ceiling under its present staffing, procedures, and case mix. It does not describe a timeless capacity. A policy change that doubles the time required for review may lower the ceiling even when staffing is unchanged. Conversely, improved procedures may raise it.</p><p>The gradient describes the cost of increasing demand over a specified interval, not a universal rate: training the first five additional staff members may be easier or harder than training the next five. Stating the interval and what counts as acceptable quality keeps these simple quantities interpretable.</p><p><strong>Interpretive check. </strong>Before comparing two reported scaling gradients, confirm that both use the same additional load, resource unit, quality threshold, and operating interval. A lower labor gradient does not automatically imply a lower energy gradient or lower organizational burden; they are different consequences of growth and may need separate indicators. Likewise, a scaling ceiling without stated acceptable-performance conditions is only an unqualified capacity claim.</p><div class="ep-formal-model" id="formal-scaling-ceiling"><p class="ep-formal-title">Formalizing the concept — Feasible growth and the scaling ceiling</p><p>Let ξ<sub>0</sub> be a feasible baseline. For the chosen architecture, let g<sub>k</sub>(ξ) be the residual for requirement k (nonpositive means satisfied), with the other operating assumptions fixed or specified by the growth path. The feasible scale set is:</p><div class="ep-formal-equation"><math aria-label="Ξ_f(𝒜) = {ξ ≥ ξ_0 : g_k(ξ) ≤ 0 for all k}" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>Ξ</mi><mi>f</mi></msub><mo>(</mo><mi>𝒜</mi><mo>)</mo><mo>=</mo><mo>{</mo><mi>ξ</mi><mo>≥</mo><msub><mi>ξ</mi><mn>0</mn></msub><mo>:</mo><msub><mi>g</mi><mi>k</mi></msub><mo>(</mo><mi>ξ</mi><mo>)</mo><mo>≤</mo><mn>0</mn><mo>,</mo><mo>∀</mo><mi>k</mi><mo>}</mo></mrow></math></div><p>A practical ceiling along a continuous growth path is the upper end of the feasible interval reachable from the baseline without crossing an infeasible region:</p><div class="ep-formal-equation"><math aria-label="ξ_max = sup {b ≥ ξ_0 : [ξ_0,b] ⊆ Ξ_f(𝒜)}" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ξ</mi><mi>max</mi></msub><mo>=</mo><mi>sup</mi><mo>{</mo><mi>b</mi><mo>≥</mo><msub><mi>ξ</mi><mn>0</mn></msub><mo>:</mo><mo>[</mo><msub><mi>ξ</mi><mn>0</mn></msub><mo>,</mo><mi>b</mi><mo>]</mo><mo>⊆</mo><msub><mi>Ξ</mi><mi>f</mi></msub><mo>(</mo><mi>𝒜</mi><mo>)</mo><mo>}</mo></mrow></math></div><p>This definition avoids calling an isolated feasible point beyond a prohibited or unserviceable interval a continuously attainable ceiling. For discrete growth, use the corresponding ordered steps rather than a continuous interval. The supremum need not itself be feasible, and an unbounded set has no finite modeled ceiling. Infeasible baseline means the model requires reassessment, not a ceiling calculation.</p><p>For example, requirements might include p95 latency ≤ 200 ms, successful throughput sufficient for demand, monthly cost ≤ budget and defined reliability ≥ its minimum. A ceiling may be imposed by any of these constraints. An observed failure at a higher load brackets the first limit only if intervening feasibility is established or monotonicity is justified; a successful last test alone establishes a tested point, not the true ceiling.</p><p class="ep-formal-reference"><strong>Quick reference:</strong> <a href="../reference/blog.html#appendix-d-16">Appendix D.16 — Formal model</a> · <a href="../reference/blog.html#def-scaling-ceiling">Scaling ceiling</a> · <a href="../reference/blog.html#def-capacity">Capacity</a> · <a href="../4.3%20how%20properties%20are%20evaluated/blog.html#98-trade-spaces-are-shaped-by-constraints">Chapter 10.8 — Feasibility</a>.</p></div>
+<h4 class="ep-doc-section" id="105-architectures-as-scaling-curves">11.5 Architectures as scaling curves</h4><p>For illustration, suppose architecture A handles a load of 1,000 requests per second at an acceptable latency, while B handles 4,000 but costs more at low demand. These are hypothetical, not benchmark results. Compare both over plausible workloads, read/write mix and failure scenarios; a single maximum throughput says little about operational suitability.</p><figure aria-label="Illustrative scaling curves for two architectures" class="ep-svg-schematic ep-reviewed-figure" tabindex="0"><img alt="Hypothetical cost curves, not measured data: A starts lower and rises steeply; B starts higher and rises more smoothly." loading="lazy" src="../assets/scaling-curves-comparison.svg"/><figcaption>Illustrative scaling curves for two architectures</figcaption></figure><p>A useful way to compare scalability is to consider how the resources, effort, cost, and risk required to support a growing load change as demand increases. A relatively simple architecture may be inexpensive and maintainable at low demand, remain workable at moderate demand through incremental optimization, and then encounter a sharp increase in cost or redesign pressure at high demand.</p><p>A more distributed architecture may impose unnecessary coordination and operating costs at low demand while accommodating larger growth more smoothly once those fixed costs are justified. The two architectures therefore describe different <em>scaling curves</em>, not a binary division between scalable and unscalable designs.</p><p>Consider two possible architectures. Architecture A may begin with lower cost and complexity but reach a lower scaling ceiling; Architecture B may demand more up-front operational effort yet support a higher ceiling and a gentler increase in resources required at large loads.</p><p>Those are illustrative possible curves, not inherent properties of “simple” and “distributed” designs. The latter is not automatically preferable: the comparison depends on likely demand, available staff, reliability requirements, and lifecycle phase. Examine the relevant load range and the full property profile rather than selecting the architecture with the highest hypothetical ceiling.</p><p>The stages of demand matter. At low demand, the simple arrangement may have particularly low cost, low complexity, and high maintainability, while the distributed alternative remains expensive to coordinate. At moderate demand, incremental optimization may keep the simple arrangement manageable even as the distributed one continues to carry its overhead.</p><p>Only at sufficiently high demand might the distributed option avoid some capacity ceilings or support growth with a smaller additional operational burden. These are possible comparative trajectories, not assured outcomes: either curve can change as staffing, architecture, environmental conditions, and the relevant service-quality thresholds change.</p><p>Consider a hypothetical neighborhood service center comparing two ways to accommodate growth. Option A keeps one centralized office, which is inexpensive and straightforward at low demand but becomes crowded once arrivals exceed its waiting-room and staffing capacity. Option B adds satellite locations and a common scheduling system. It has higher fixed coordination costs but may accommodate growth across neighborhoods without requiring every visitor to travel to the original site.</p><p>Neither option dominates everywhere. Their relative attractiveness depends on expected demand, geographic distribution, service quality, transportation access, and the time available to operate multiple sites. The “curve” metaphor is useful because the preferred arrangement can change as these conditions change; it is not a claim that cost always varies smoothly.</p><div class="ep-formal-model" id="formal-scaling-curves"><p class="ep-formal-title">Formalizing the concept — Comparing architecture-specific curves</p><p>The qualitative curves above can be made operational with simple hypothetical models. Let ξ be peak demand in thousands of requests per second, and C be monthly resource cost in thousands of dollars. Suppose Architecture A remains feasible through ξ = 2 and B through ξ = 4 under the same service requirements, with no feasible continuation beyond those limits without fundamental redesign. Within those modeled ranges, suppose:</p><div class="ep-formal-equation"><math aria-label="C_A(ξ) = 2 + 1.5ξ + 0.75ξ², 0 ≤ ξ ≤ 2" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>C</mi><mi>A</mi></msub><mo>(</mo><mi>ξ</mi><mo>)</mo><mo>=</mo><mn>2</mn><mo>+</mo><mn>1.5</mn><mi>ξ</mi><mo>+</mo><mn>0.75</mn><msup><mi>ξ</mi><mn>2</mn></msup><mo>,</mo><mn>0</mn><mo>≤</mo><mi>ξ</mi><mo>≤</mo><mn>2</mn></mrow></math></div><div class="ep-formal-equation"><math aria-label="C_B(ξ) = 5 + 1.2ξ, 0 ≤ ξ ≤ 4" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>C</mi><mi>B</mi></msub><mo>(</mo><mi>ξ</mi><mo>)</mo><mo>=</mo><mn>5</mn><mo>+</mo><mn>1.2</mn><mi>ξ</mi><mo>,</mo><mn>0</mn><mo>≤</mo><mi>ξ</mi><mo>≤</mo><mn>4</mn></mrow></math></div><div class="table-wrap"><table><caption>Illustrative resource cost, in thousands of dollars per month; dash = outside the modeled feasible range.</caption><thead><tr><th scope="col">Peak demand (thousand req/s)</th><th scope="col">Architecture A</th><th scope="col">Architecture B</th></tr></thead><tbody><tr><td data-label="Peak demand (thousand req/s)">1</td><td data-label="Architecture A">4.25</td><td data-label="Architecture B">6.20</td></tr><tr><td data-label="Peak demand (thousand req/s)">2</td><td data-label="Architecture A">8.00</td><td data-label="Architecture B">7.40</td></tr><tr><td data-label="Peak demand (thousand req/s)">3</td><td data-label="Architecture A">—</td><td data-label="Architecture B">8.60</td></tr><tr><td data-label="Peak demand (thousand req/s)">4</td><td data-label="Architecture A">—</td><td data-label="Architecture B">9.80</td></tr></tbody></table></div><figure aria-label="Quantitative scaling curves with architecture-specific ceilings and local gradients (hypothetical)" class="ep-svg-schematic ep-reviewed-figure" tabindex="0"><img alt="A starts at 2 thousand dollars per month and curves upward, stopping at 2 thousand requests per second; B starts at 5 and rises linearly, stopping at 4. The curves cross before A reaches its modeled ceiling." loading="lazy" src="../assets/scaling-curves-quantitative.svg"/><figcaption>Quantitative scaling curves with architecture-specific ceilings and local gradients (hypothetical)</figcaption></figure><p>At 1,000 requests per second A has lower modeled cost. At 2,000, B has lower cost, and at 3,000 only B is feasible among these candidates. Cost alone does not determine the architecture decision: transition expense, staff capability, reliability and other property requirements still matter. Neither curve should be extrapolated beyond its stated domain, and the assumptions about feasible ranges are illustrative, not inferred from the cost functions.</p><p class="ep-formal-reference"><strong>Quick reference:</strong> <a href="../reference/blog.html#appendix-d-16">Appendix D.16 — Formal model</a> · <a href="../reference/blog.html#def-scaling-gradient">Scaling gradient</a> · <a href="../reference/blog.html#1612-scaling-ceiling-vs-scaling-gradient">Appendix A.12 — Ceiling vs gradient</a>.</p></div>
+<h4 class="ep-doc-section" id="106-scalability-has-marginal-cost">11.6 Scalability has marginal cost</h4><p>Scalability concerns more than whether the system can handle additional load. It also concerns what each additional unit of load requires in money, infrastructure, staff time, energy, coordination, and risk. The relevant costs may include engineering effort, debugging difficulty, consistency management, compliance burden, cognitive load, and ongoing maintenance. An apparent increase in capacity is not necessarily a good scaling outcome if maintaining acceptable service requires an unsustainable increase in these other burdens.</p><p>The accounting boundary should include recurring infrastructure and maintenance expenditure, operational staffing, incident risk, debugging and coordination effort, security and compliance work, and organizational overhead. It should also record effects that are not literally costs in the same unit, such as added latency, harder consistency guarantees, or a decline in diagnosability. These changes can limit a scaling option even when its direct financial cost appears acceptable.</p><p>
         A system may be scalable in the narrow sense that it can handle more
         load, but only by imposing unacceptable costs elsewhere. For example:</p><div class="ep-following-block"><ul>
 <li>
@@ -1000,9 +1020,10 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
           become far more complex.
         </li>
 <li>A system may scale teams, but lose architectural coherence.</li>
-</ul></div><p>The right follow-up is therefore not simply <em>“Can it scale?”</em> but <em>“At what cost, along which dimension, and with what effects on other systemic properties?”</em> This prevents an increase in raw throughput from masking deteriorating maintainability, reliability, or institutional capacity.</p><p>A straightforward calculation is often sufficient. Suppose extending a service from 1,000 to 1,200 weekly appointments requires 40 additional staff-hours. Over that interval the additional labor is 40 ÷ 200 = 0.2 staff-hours per added appointment. That number does not by itself establish total efficiency or predict the next increase.</p><p>If a later expansion requires building another site, the cost pattern may change sharply. In a comparative analysis, calculate the added resource requirement for the same increment of demand under each feasible option and report the quality conditions each must preserve. This is more informative than stating that one architecture “scales better” without specifying its cost and operating envelope.</p><h4 class="ep-doc-section" id="107-scalability-trades-against-other-properties">11.7 Scalability trades against other properties</h4><p>
-        Scalability often trades against: simplicity, maintainability,
-        consistency, operability, debuggability, cost efficiency, delivery
+</ul></div><p>The right follow-up is therefore not simply <em>“Can it scale?”</em> but <em>“At what cost, along which dimension, and with what effects on other systemic properties?”</em> This prevents an increase in raw throughput from masking deteriorating maintainability, reliability, or institutional capacity.</p><p>A straightforward calculation is often sufficient. Suppose extending a service from 1,000 to 1,200 weekly appointments requires 40 additional staff-hours. Over that interval the additional labor is 40 ÷ 200 = 0.2 staff-hours per added appointment. That number does not by itself establish total efficiency or predict the next increase.</p><p>If a later expansion requires building another site, the cost pattern may change sharply. In a comparative analysis, calculate the added resource requirement for the same increment of demand under each feasible option and report the quality conditions each must preserve. This is more informative than stating that one architecture “scales better” without specifying its cost and operating envelope.</p><div class="ep-formal-model" id="formal-scaling-gradient"><p class="ep-formal-title">Formalizing the concept — Marginal resources and elasticity</p><p>For a selected numerical resource requirement C, the average gradient across a nonzero growth interval is the change in resource use divided by the change in scale. For a differentiable path, its local limit is:</p><div class="ep-formal-equation"><math aria-label="average g_C = ΔC / Δξ" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover accent="true"><msub><mi>g</mi><mi>C</mi></msub><mo>¯</mo></mover><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>C</mi></mrow><mrow><mi>Δ</mi><mi>ξ</mi></mrow></mfrac></mrow></math></div><div class="ep-formal-equation"><math aria-label="g_C(ξ) = dC/dξ" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>g</mi><mi>C</mi></msub><mo>(</mo><mi>ξ</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>d</mi><mi>C</mi></mrow><mrow><mi>d</mi><mi>ξ</mi></mrow></mfrac></mrow></math></div><p>The interval ratio is exact as an average over the interval and only approximates a local derivative when the interval and curve permit. In the appointment example above, the gradient is 0.2 staff-hours per added weekly appointment. Distinct resource dimensions have distinct gradients; staff time, money, energy and risk cannot simply be added.</p><p>For the preceding illustrative architecture curves, the local monetary gradients are 1.5 + 1.5ξ for A and 1.2 for B, in thousands of dollars per month per thousand requests per second. At ξ = 1, they are respectively 3.0 and 1.2, even though B has higher total cost at that load. A lower marginal cost does not imply a lower total cost.</p><p>An optional dimensionless comparison is cost elasticity, defined for positive ξ and C where the cost function is differentiable:</p><div class="ep-formal-equation"><math aria-label="η_C(ξ) = (ξ/C(ξ)) (dC/dξ)" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>η</mi><mi>C</mi></msub><mo>(</mo><mi>ξ</mi><mo>)</mo><mo>=</mo><mfrac><mi>ξ</mi><mrow><mi>C</mi><mo>(</mo><mi>ξ</mi><mo>)</mo></mrow></mfrac><mo>·</mo><mfrac><mrow><mi>d</mi><mi>C</mi></mrow><mrow><mi>d</mi><mi>ξ</mi></mrow></mfrac></mrow></math></div><p>For locally increasing cost, η<sub>C</sub> below one means less-than-proportional cost growth; equal to one means proportional growth; above one means more-than-proportional growth. A negative elasticity indicates locally declining cost. In the illustrative curves at ξ = 1, A has elasticity 3/4.25 ≈ 0.706, and B has 1.2/6.2 ≈ 0.194. Near the upper end of A’s feasible range, its elasticity approaches 2 × 4.5/8 = 1.125 from below the ceiling. These results concern local cost response, not the entire scalability property or an assurance about service quality.</p><p>Discrete staffing increments, site openings, partitioning and redesign cliffs can create jumps where a derivative is not defined. Report the transition cost and compare finite changes instead. When several growth dimensions vary, report directional or partial sensitivities along explicitly specified paths.</p><p class="ep-formal-reference"><strong>Quick reference:</strong> <a href="../reference/blog.html#appendix-d-17">Appendix D.17 — Formal model</a> · <a href="../reference/blog.html#def-scaling-gradient">Scaling gradient</a> · <a href="../4.3%20how%20properties%20are%20evaluated/blog.html#formal-marginal-trade-off">Chapter 10.11 — Marginal trade-offs</a> · <a href="../4.4%20taxonomy%20and%20case%20studies/blog.html#ep-property-family-6">Performance and resource-use properties</a>.</p></div>
+<h4 class="ep-doc-section" id="107-scalability-trades-against-other-properties">11.7 Scalability trades against other properties</h4><p>
+        Scalability often trades against: simplicity, <a class="ep-term-link" href="../reference/blog.html#def-maintainability">maintainability</a>,
+        consistency, operability, debuggability, cost <a class="ep-term-link" href="../reference/blog.html#def-efficiency">efficiency</a>, delivery
         speed, understandability, reliability, security, local performance, and
         organizational coherence.
       </p><p>Examples:</p><div class="ep-following-block"><ul>
@@ -1034,7 +1055,7 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
         These trade-offs are not arguments against the mechanisms. They are
         reasons to use them deliberately. A mechanism that improves scalability
         in one context may be harmful in another.
-      </p><h4 class="ep-doc-section" id="108-scalability-can-be-technical-organizational-or-sociotechnical">11.8 Scalability can be technical, organizational, or sociotechnical</h4><p>
+      </p><p class="ep-formal-reference ep-context-reference"><strong>Quick reference:</strong> <a href="#property-maintainability">Maintainability (property)</a> · <a href="#property-efficiency">Efficiency (property)</a> · <a href="../4.3%20how%20properties%20are%20evaluated/blog.html#95-trade-offs-among-systemic-properties">§10.5 Trade-offs among systemic properties</a></p><h4 class="ep-doc-section" id="108-scalability-can-be-technical-organizational-or-sociotechnical">11.8 Scalability can be technical, organizational, or sociotechnical</h4><p>
         In software discussions, scalability is often treated as technical
         scalability. But systems can also require organizational and
         sociotechnical scalability.
@@ -1417,7 +1438,7 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
 </div><p>
         Scalability is only successful if the system preserves acceptable levels
         of other relevant properties.
-      </p><h4 class="ep-doc-section" id="1016-a-practical-scalability-analysis-template">11.16 A practical scalability analysis template</h4><p>Use this template:</p><div class="ep-following-block"><ul>
+      </p><p class="ep-formal-reference ep-context-reference"><strong>Quick reference:</strong> <a href="#ep-property-family-7">Risk and failure-behavior properties</a> · <a href="#property-fragility">Fragility (property)</a> · <a href="#property-cascade-resistance">Cascade resistance (property)</a></p><h4 class="ep-doc-section" id="1016-a-practical-scalability-analysis-template">11.16 A practical scalability analysis template</h4><p>Use this template:</p><div class="ep-following-block"><ul>
 <li><strong>Property:</strong> Scalability.</li>
 <li>
 <strong>Function:</strong> What function must continue as the system
@@ -1517,8 +1538,8 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
         </li>
 </ul></div><p>
         This is much more useful than simply asking whether the system scales.
-      </p><h4 class="ep-doc-section" id="1017-a-working-definition-of-scalability">11.17 A working definition of scalability</h4><p>A compact definition:</p><p>
-        Scalability is the disposition of a system to accommodate growth along
+      </p><p class="ep-formal-reference ep-context-reference"><strong>Quick reference:</strong> <a href="../4.5%20applying%20the%20framework/blog.html#1418-the-general-worksheet">§13A.18 The general worksheet</a> · <a href="../4.5%20applying%20the%20framework/blog.html#1414-worked-example-software-platform-scalability">§13A.14 Worked example: software platform scalability</a></p><h4 class="ep-doc-section" id="1017-a-working-definition-of-scalability">11.17 A working definition of scalability</h4><p>A compact definition:</p><p>
+<a class="ep-term-link" href="../reference/blog.html#def-scalability">Scalability</a> is the disposition of a system to accommodate growth along
         specified dimensions, within a defined operating context, while
         preserving acceptable levels of other systemic properties.
       </p><p>A more detailed version:</p><p>
@@ -1583,7 +1604,7 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
         infrastructure, management, and institutional analysis all classify
         these ideas differently. The goal here is practical: to create a
         reusable map for thinking.
-      </p><h4 class="ep-doc-section" id="131-the-compact-ontology-property-families">12.1 The compact ontology: property families</h4><aside class="concept-callout"><strong>Property-type cross-index.</strong> The eight families below organize concerns by practical use; the following second axis organizes the 53 entries by their usual analytical interpretation. The groups are illustrative, not disjoint natural kinds. For example, availability can be a capacity or an observed fraction of time, diversity can be distributional, transparency can be relational, and safety and sustainability involve explicit evaluative thresholds. A term can also describe an enabling arrangement or an intervention when used in another role.<div class="table-wrap"><table class="two-col" role="table"><caption>Cross-index of property types (working classification)</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Typical interpretation</th><th role="columnheader" scope="col">Taxonomy entries</th></tr></thead><tbody role="rowgroup"><tr role="row"><td data-label="Typical interpretation" role="cell">Dispositional / capacity</td><td data-label="Taxonomy entries" role="cell">Reliability, Availability, Maintainability, Recoverability, Safety, Security, Resilience, Robustness, Adaptability, Evolvability, Viability, Sustainability, Transformability, Scalability, Elasticity, Capacity, Extensibility, Composability, Interoperability, Optionality, Controllability, Observability, Auditability, Diagnosability, Explainability, Responsiveness, Timeliness, Fragility, Brittleness, Fault tolerance, Graceful degradation, Containment, Cascade resistance, Governability, Accountability</td></tr><tr role="row"><td data-label="Typical interpretation" role="cell">Structural / relational</td><td data-label="Taxonomy entries" role="cell">Modularity, Coupling, Cohesion, Redundancy, Diversity, Vulnerability, Incentive compatibility</td></tr><tr role="row"><td data-label="Typical interpretation" role="cell">Dynamic / realized quantitative</td><td data-label="Taxonomy entries" role="cell">Throughput, Efficiency, Performance, Lifecycle efficiency</td></tr><tr role="row"><td data-label="Typical interpretation" role="cell">Social / institutional / evaluative</td><td data-label="Taxonomy entries" role="cell">Transparency, Affordability, Legitimacy, Equity, Fairness, Trustworthiness, Ethical acceptability</td></tr></tbody></table></div><p>Distributional properties (such as diversity, concentration, inequality and equity-related outcome distributions) can be described quantitatively; a judgment of equity further requires a standard of justice. For each entry below, ask whether you are describing a realized state, a capacity across scenarios, a social relation or an evaluation. Avoid treating a mechanism list as proof of the resulting property.</p></aside><p>A systemic property is a characteristic of a system that is meaningfully understood in relation to its organization, interactions, or behavior at a specified level and in a specified context. Dispositional systemic properties describe capacities or tendencies under relevant conditions; structural, relational, dynamic, distributional and socially constituted characteristics can also be systemic. The families below organize recurring concerns by analytical use, not by mutually exclusive ontological types. For example, redundancy may be a structural property and also an enabling arrangement for resilience.</p><p>The major families of systemic properties are:</p><div class="table-wrap">
+      </p><h4 class="ep-doc-section" id="131-the-compact-ontology-property-families">12.1 The compact ontology: property families</h4><aside class="concept-callout"><strong>Property-type cross-index.</strong> The eight families below organize concerns by practical use; the following second axis organizes the 53 entries by their usual analytical interpretation. The groups are illustrative, not disjoint natural kinds. For example, availability can be a capacity or an observed fraction of time, diversity can be distributional, transparency can be relational, and safety and sustainability involve explicit evaluative thresholds. A term can also describe an enabling arrangement or an intervention when used in another role.<div class="table-wrap"><table class="two-col" role="table"><caption>Cross-index of property types (working classification)</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Typical interpretation</th><th role="columnheader" scope="col">Taxonomy entries</th></tr></thead><tbody role="rowgroup"><tr role="row"><td data-label="Typical interpretation" role="cell">Dispositional / capacity</td><td data-label="Taxonomy entries" role="cell"><a class="ep-reference-link" href="#property-reliability">Reliability</a>, <a class="ep-reference-link" href="#property-availability">Availability</a>, <a class="ep-reference-link" href="#property-maintainability">Maintainability</a>, <a class="ep-reference-link" href="#property-recoverability">Recoverability</a>, <a class="ep-reference-link" href="#property-safety">Safety</a>, <a class="ep-reference-link" href="#property-security">Security</a>, <a class="ep-reference-link" href="#property-resilience">Resilience</a>, <a class="ep-reference-link" href="#property-robustness">Robustness</a>, <a class="ep-reference-link" href="#property-adaptability">Adaptability</a>, <a class="ep-reference-link" href="#property-evolvability">Evolvability</a>, <a class="ep-reference-link" href="#property-viability">Viability</a>, <a class="ep-reference-link" href="#property-sustainability">Sustainability</a>, <a class="ep-reference-link" href="#property-transformability">Transformability</a>, <a class="ep-reference-link" href="#property-scalability">Scalability</a>, <a class="ep-reference-link" href="#property-elasticity">Elasticity</a>, <a class="ep-reference-link" href="#property-capacity">Capacity</a>, <a class="ep-reference-link" href="#property-extensibility">Extensibility</a>, <a class="ep-reference-link" href="#property-composability">Composability</a>, <a class="ep-reference-link" href="#property-interoperability">Interoperability</a>, <a class="ep-reference-link" href="#property-optionality">Optionality</a>, <a class="ep-reference-link" href="#property-controllability">Controllability</a>, <a class="ep-reference-link" href="#property-observability">Observability</a>, <a class="ep-reference-link" href="#property-auditability">Auditability</a>, <a class="ep-reference-link" href="#property-diagnosability">Diagnosability</a>, <a class="ep-reference-link" href="#property-explainability">Explainability</a>, <a class="ep-reference-link" href="#property-responsiveness">Responsiveness</a>, <a class="ep-reference-link" href="#property-timeliness">Timeliness</a>, <a class="ep-reference-link" href="#property-fragility">Fragility</a>, <a class="ep-reference-link" href="#property-brittleness">Brittleness</a>, <a class="ep-reference-link" href="#property-fault-tolerance">Fault tolerance</a>, <a class="ep-reference-link" href="#property-graceful-degradation">Graceful degradation</a>, <a class="ep-reference-link" href="#property-containment">Containment</a>, <a class="ep-reference-link" href="#property-cascade-resistance">Cascade resistance</a>, <a class="ep-reference-link" href="#property-governability">Governability</a>, <a class="ep-reference-link" href="#property-accountability">Accountability</a></td></tr><tr role="row"><td data-label="Typical interpretation" role="cell">Structural / relational</td><td data-label="Taxonomy entries" role="cell"><a class="ep-reference-link" href="#property-modularity">Modularity</a>, <a class="ep-reference-link" href="#property-coupling">Coupling</a>, <a class="ep-reference-link" href="#property-cohesion">Cohesion</a>, <a class="ep-reference-link" href="#property-redundancy">Redundancy</a>, <a class="ep-reference-link" href="#property-diversity">Diversity</a>, <a class="ep-reference-link" href="#property-vulnerability">Vulnerability</a>, <a class="ep-reference-link" href="#property-incentive-compatibility">Incentive compatibility</a></td></tr><tr role="row"><td data-label="Typical interpretation" role="cell">Dynamic / realized quantitative</td><td data-label="Taxonomy entries" role="cell"><a class="ep-reference-link" href="#property-throughput">Throughput</a>, <a class="ep-reference-link" href="#property-efficiency">Efficiency</a>, <a class="ep-reference-link" href="#property-performance">Performance</a>, <a class="ep-reference-link" href="#property-lifecycle-efficiency">Lifecycle efficiency</a></td></tr><tr role="row"><td data-label="Typical interpretation" role="cell">Social / institutional / evaluative</td><td data-label="Taxonomy entries" role="cell"><a class="ep-reference-link" href="#property-transparency">Transparency</a>, <a class="ep-reference-link" href="#property-affordability">Affordability</a>, <a class="ep-reference-link" href="#property-legitimacy">Legitimacy</a>, <a class="ep-reference-link" href="#property-equity">Equity</a>, <a class="ep-reference-link" href="#property-fairness">Fairness</a>, <a class="ep-reference-link" href="#property-trustworthiness">Trustworthiness</a>, <a class="ep-reference-link" href="#property-ethical-acceptability">Ethical acceptability</a></td></tr></tbody></table></div><p>Distributional properties (such as diversity, concentration, inequality and equity-related outcome distributions) can be described quantitatively; a judgment of equity further requires a standard of justice. For each entry below, ask whether you are describing a realized state, a capacity across scenarios, a social relation or an evaluation. Avoid treating a mechanism list as proof of the resulting property.</p></aside><p>A systemic property is a characteristic of a system that is meaningfully understood in relation to its organization, interactions, or behavior at a specified level and in a specified context. Dispositional systemic properties describe capacities or tendencies under relevant conditions; structural, relational, dynamic, distributional and socially constituted characteristics can also be systemic. The families below organize recurring concerns by analytical use, not by mutually exclusive ontological types. For example, redundancy may be a structural property and also an enabling arrangement for resilience.</p><p>The major families of systemic properties are:</p><div class="table-wrap">
 <table class="two-col" role="table"><caption class="ep-visually-hidden">12.1 The compact ontology: property families</caption>
 <thead role="rowgroup">
 <tr role="row">
@@ -1593,61 +1614,59 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
 </thead>
 <tbody role="rowgroup">
 <tr role="row">
-<td data-label="Property family" role="cell">Dependability</td>
+<td data-label="Property family" role="cell"><a href="#ep-property-family-1">Dependability</a></td>
 <td class="long" data-label="Members" role="cell">
-                reliability, availability, maintainability, recoverability,
-                safety, security
-              </td>
+<a class="ep-reference-link" href="#property-reliability">reliability</a>, <a class="ep-reference-link" href="#property-availability">availability</a>, <a class="ep-reference-link" href="#property-maintainability">maintainability</a>, <a class="ep-reference-link" href="#property-recoverability">recoverability</a>,
+                <a class="ep-reference-link" href="#property-safety">safety</a>, <a class="ep-reference-link" href="#property-security">security</a>
+</td>
 </tr>
 <tr role="row">
-<td data-label="Property family" role="cell">Adaptation and persistence</td>
+<td data-label="Property family" role="cell"><a href="#ep-property-family-2">Adaptation and persistence</a></td>
 <td class="long" data-label="Members" role="cell">
-                resilience, robustness, adaptability, evolvability, viability,
-                sustainability, transformability
-              </td>
+<a class="ep-reference-link" href="#property-resilience">resilience</a>, <a class="ep-reference-link" href="#property-robustness">robustness</a>, <a class="ep-reference-link" href="#property-adaptability">adaptability</a>, <a class="ep-reference-link" href="#property-evolvability">evolvability</a>, <a class="ep-reference-link" href="#property-viability">viability</a>,
+                <a class="ep-reference-link" href="#property-sustainability">sustainability</a>, <a class="ep-reference-link" href="#property-transformability">transformability</a>
+</td>
 </tr>
 <tr role="row">
-<td data-label="Property family" role="cell">Growth and scale</td>
+<td data-label="Property family" role="cell"><a href="#ep-property-family-3">Growth and scale</a></td>
 <td class="long" data-label="Members" role="cell">
-                scalability, elasticity, capacity, throughput, extensibility
-              </td>
+<a class="ep-reference-link" href="#property-scalability">scalability</a>, <a class="ep-reference-link" href="#property-elasticity">elasticity</a>, <a class="ep-reference-link" href="#property-capacity">capacity</a>, <a class="ep-reference-link" href="#property-throughput">throughput</a>, <a class="ep-reference-link" href="#property-extensibility">extensibility</a>
+</td>
 </tr>
 <tr role="row">
-<td data-label="Property family" role="cell">Structure and architecture</td>
+<td data-label="Property family" role="cell"><a href="#ep-property-family-4">Structure and architecture</a></td>
 <td class="long" data-label="Members" role="cell">
-                modularity, coupling, cohesion, composability, interoperability,
-                redundancy, diversity, optionality
-              </td>
+<a class="ep-reference-link" href="#property-modularity">modularity</a>, <a class="ep-reference-link" href="#property-coupling">coupling</a>, <a class="ep-reference-link" href="#property-cohesion">cohesion</a>, <a class="ep-reference-link" href="#property-composability">composability</a>, <a class="ep-reference-link" href="#property-interoperability">interoperability</a>,
+                <a class="ep-reference-link" href="#property-redundancy">redundancy</a>, <a class="ep-reference-link" href="#property-diversity">diversity</a>, <a class="ep-reference-link" href="#property-optionality">optionality</a>
+</td>
 </tr>
 <tr role="row">
-<td data-label="Property family" role="cell">Control and knowledge</td>
+<td data-label="Property family" role="cell"><a href="#ep-property-family-5">Control and knowledge</a></td>
 <td class="long" data-label="Members" role="cell">
-                controllability, observability, transparency, auditability,
-                diagnosability, explainability
-              </td>
+<a class="ep-reference-link" href="#property-controllability">controllability</a>, <a class="ep-reference-link" href="#property-observability">observability</a>, <a class="ep-reference-link" href="#property-transparency">transparency</a>, <a class="ep-reference-link" href="#property-auditability">auditability</a>,
+                <a class="ep-reference-link" href="#property-diagnosability">diagnosability</a>, <a class="ep-reference-link" href="#property-explainability">explainability</a>
+</td>
 </tr>
 <tr role="row">
-<td data-label="Property family" role="cell">Performance and resource use</td>
+<td data-label="Property family" role="cell"><a href="#ep-property-family-6">Performance and resource use</a></td>
 <td class="long" data-label="Members" role="cell">
-                efficiency, performance, responsiveness, timeliness,
-                affordability, lifecycle efficiency
-              </td>
+<a class="ep-reference-link" href="#property-efficiency">efficiency</a>, <a class="ep-reference-link" href="#property-performance">performance</a>, <a class="ep-reference-link" href="#property-responsiveness">responsiveness</a>, <a class="ep-reference-link" href="#property-timeliness">timeliness</a>,
+                <a class="ep-reference-link" href="#property-affordability">affordability</a>, <a class="ep-reference-link" href="#property-lifecycle-efficiency">lifecycle efficiency</a>
+</td>
 </tr>
 <tr role="row">
-<td data-label="Property family" role="cell">Risk and failure behavior</td>
+<td data-label="Property family" role="cell"><a href="#ep-property-family-7">Risk and failure behavior</a></td>
 <td class="long" data-label="Members" role="cell">
-                fragility, brittleness, vulnerability, fault tolerance, graceful
-                degradation, containment, cascade resistance
-              </td>
+<a class="ep-reference-link" href="#property-fragility">fragility</a>, <a class="ep-reference-link" href="#property-brittleness">brittleness</a>, <a class="ep-reference-link" href="#property-vulnerability">vulnerability</a>, <a class="ep-reference-link" href="#property-fault-tolerance">fault tolerance</a>, graceful
+                degradation, <a class="ep-reference-link" href="#property-containment">containment</a>, <a class="ep-reference-link" href="#property-cascade-resistance">cascade resistance</a>
+</td>
 </tr>
 <tr role="row">
-<td data-label="Property family" role="cell">
-                Sociotechnical and institutional properties
-              </td>
+<td data-label="Property family" role="cell"><a href="#ep-property-family-8">Sociotechnical and institutional properties</a></td>
 <td class="long" data-label="Members" role="cell">
-                legitimacy, equity, fairness, accountability, governability,
-                trustworthiness, incentive compatibility, ethical acceptability
-              </td>
+<a class="ep-reference-link" href="#property-legitimacy">legitimacy</a>, <a class="ep-reference-link" href="#property-equity">equity</a>, <a class="ep-reference-link" href="#property-fairness">fairness</a>, <a class="ep-reference-link" href="#property-accountability">accountability</a>, <a class="ep-reference-link" href="#property-governability">governability</a>,
+                <a class="ep-reference-link" href="#property-trustworthiness">trustworthiness</a>, <a class="ep-reference-link" href="#property-incentive-compatibility">incentive compatibility</a>, <a class="ep-reference-link" href="#property-ethical-acceptability">ethical acceptability</a>
+</td>
 </tr>
 </tbody>
 </table>
@@ -1656,7 +1675,7 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
         Some concern growth. Some concern architecture. Some concern knowledge
         and control. Some concern risk and failure. Some concern institutions,
         values, legitimacy, and governance. The families overlap. That is
-        expected. For example, the families overlap because the same characteristic can play different roles in different analyses. <strong>Observability</strong> is a systemic capacity to infer relevant states, yet it may also support diagnosis, maintainability, or institutional oversight. <strong>Modularity</strong> can be assessed as a structural property of a system and can operate as a mechanism limiting change propagation. <strong>Redundancy</strong> can describe an arrangement and explain why an otherwise fragile function remains available after a component fails. None of these dual roles requires deleting the concept from the taxonomy or forcing it into only one family.</p><p>To use a taxonomy entry precisely, ask what is being attributed to the system, which functions and conditions determine its expression, what evidence would support the claim, and which arrangements or processes might explain it. Related terms should be cross-referenced, not treated as synonyms merely because they are associated. The taxonomy is deliberately non-exclusive; its usefulness depends on making the role of each term explicit in the analysis at hand.</p><h4 class="ep-doc-section" id="132-how-to-read-the-table">12.2 How to read the table</h4><p><strong>Interpretation rule for every row:</strong> mechanisms and trade-offs are candidate pathways, not guaranteed effects. Check the baseline, context, implementation, shared dependencies, externalities, alternative mechanisms, and evidential confidence. For a measure listed under a property, distinguish direct characterization, proxy, contextual variable and related property. The table is a reference map for inquiry, not a validated causal model.</p><p>Read each row as a set of candidate questions: what is the property type, which entity bears it, what evidence is appropriate, and which mechanism might explain or change it? Structural metrics may calculate an arrangement directly; capacity claims need scenario evidence; normative judgments need stated criteria. A metric listed in one row may also inform another.</p><p>The table below uses four columns:</p><div class="table-wrap">
+        expected. For example, the families overlap because the same characteristic can play different roles in different analyses. <strong>Observability</strong> is a systemic capacity to infer relevant states, yet it may also support diagnosis, maintainability, or institutional oversight. <strong>Modularity</strong> can be assessed as a structural property of a system and can operate as a mechanism limiting change propagation. <strong>Redundancy</strong> can describe an arrangement and explain why an otherwise fragile function remains available after a component fails. None of these dual roles requires deleting the concept from the taxonomy or forcing it into only one family.</p><p>To use a taxonomy entry precisely, ask what is being attributed to the system, which functions and conditions determine its expression, what evidence would support the claim, and which arrangements or processes might explain it. Related terms should be cross-referenced, not treated as synonyms merely because they are associated. The taxonomy is deliberately non-exclusive; its usefulness depends on making the role of each term explicit in the analysis at hand.</p><h4 class="ep-doc-section" id="132-how-to-read-the-table">12.2 How to read the table</h4><p><strong>Interpretation rule for every row:</strong> <a class="ep-term-link" href="../reference/blog.html#def-mechanism">mechanisms</a> and trade-offs are candidate pathways, not guaranteed effects. Check the baseline, context, implementation, shared dependencies, externalities, alternative mechanisms, and evidential confidence. For a measure listed under a property, distinguish direct characterization, proxy, contextual variable and related property. The table is a reference map for inquiry, not a validated causal model.</p><p>Read each row as a set of candidate questions: what is the property type, which entity bears it, what evidence is appropriate, and which mechanism might explain or change it? Structural <a class="ep-term-link" href="../reference/blog.html#def-metric">metrics</a> may calculate an arrangement directly; capacity claims need scenario evidence; normative judgments need stated criteria. A metric listed in one row may also inform another.</p><p>The table below uses four columns:</p><div class="table-wrap">
 <table class="two-col" role="table"><caption class="ep-visually-hidden">12.2 How to read the table</caption>
 <thead role="rowgroup">
 <tr role="row">
@@ -1695,7 +1714,7 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
 </div><p>The four columns correspond to different analytical jobs. The property name and core meaning identify what the analyst is trying to understand. Common measures name evidence that may reveal facets of that property under chosen scenarios; they do not define it exhaustively. Mechanisms describe potential explanations or interventions, not guarantees. The trade-offs column reminds the reader to examine what else might change. Confusion arises when these roles are collapsed—for instance, when high monitoring coverage is equated with reliability, or when redundancy is taken as proof of resilience.</p><p>Where two entries overlap, the appropriate response is to sharpen the question rather than insist on a unique label. Reliability, availability, and recoverability form a useful example: they may be examined in one dependability assessment while retaining distinct meanings. The taxonomy is a reference map for analysis, not a claim that every property is independent, exhaustive, or mathematically commensurable.</p><p><strong>Distinguishing related property families.</strong> Some overlaps concern the <em>stage of response</em> being assessed: robustness asks whether a function persists under variation, while resilience also asks how essential functions withstand, recover from, or adapt after disturbances. Adaptability concerns adjustment to changed conditions; evolvability emphasizes longer-term structural change, and transformability emphasizes the possibility of becoming a substantially different system. These distinctions are analytical aids, not claims that an actual system cleanly separates its response stages.</p><p>Other overlaps concern the <em>quantity or capability</em> under study. Capacity names an amount of load that can be supported under stated conditions, throughput describes a rate of completed work, elasticity concerns changing capacity as demand varies, and scalability concerns the ability to accommodate growth while maintaining acceptable properties.</p><p>In the knowledge and governance families, observability concerns inference from signals; transparency concerns visibility and intelligibility to relevant observers; auditability concerns retrospective inspection; explainability concerns understandable reasons; and diagnosability concerns locating and understanding problems. These are related capacities, but success on one does not demonstrate success on all of them.</p><p>Normative and institutional terms require equal care. Equity concerns the distribution of benefits, burdens, risks, and opportunities; fairness concerns the justification and consistency of procedures or outcomes; legitimacy concerns whether an institution or decision is regarded as rightful or justified; accountability concerns responsibilities and the ability to demand explanation and correction; and trustworthiness concerns whether trust is merited. One analysis may examine these together without treating their meanings or evidence as equivalent. The goal is to sharpen questions and cross-reference terms, not to prune the taxonomy.</p><p>
         This table should not be read as a checklist of virtues to maximize. It
         is a map of trade-space dimensions. For every property, ask:
-      </p><div class="ep-following-block"><ul class="question-grid"><li>Under what context?</li><li>For which function?</li><li>For which stakeholders?</li><li>Under which disturbance, growth pattern, or lifecycle phase?</li><li>Measured how?</li><li>Produced by which mechanisms?</li><li>At what cost to other properties?</li></ul></div><h4 class="ep-doc-section" id="133-core-systemic-properties-table">12.3 Core systemic properties table</h4><p class="ep-table-label">Jump to a property family:</p><div class="ep-following-block"><ul class="ep-family-index"><li><a href="#ep-property-family-1">Dependability properties</a></li><li><a href="#ep-property-family-2">Adaptation and persistence properties</a></li><li><a href="#ep-property-family-3">Growth and scale properties</a></li><li><a href="#ep-property-family-4">Structure and architecture properties</a></li><li><a href="#ep-property-family-5">Control and knowledge properties</a></li><li><a href="#ep-property-family-6">Performance and resource-use properties</a></li><li><a href="#ep-property-family-7">Risk and failure-behavior properties</a></li><li><a href="#ep-property-family-8">Sociotechnical and institutional properties</a></li></ul></div><h5 class="ep-family-heading" id="ep-property-family-1"><strong>Dependability properties.</strong></h5><div class="table-wrap">
+      </p><div class="ep-following-block"><ul class="question-grid"><li>Under what context?</li><li>For which function?</li><li>For which stakeholders?</li><li>Under which disturbance, growth pattern, or lifecycle phase?</li><li>Measured how?</li><li>Produced by which mechanisms?</li><li>At what cost to other properties?</li></ul></div><p class="ep-formal-reference ep-context-reference"><strong>Quick reference:</strong> <a href="../reference/blog.html#def-systemic-property">Systemic property (definition)</a> · <a href="../reference/blog.html#def-mechanism">Mechanism (definition)</a> · <a href="../4.3%20how%20properties%20are%20evaluated/blog.html#113-the-measurement-chain">§9.3 The measurement chain</a></p><h4 class="ep-doc-section" id="133-core-systemic-properties-table">12.3 Core systemic properties table</h4><p class="ep-table-label">Jump to a property family:</p><div class="ep-following-block"><ul class="ep-family-index"><li><a href="#ep-property-family-1">Dependability properties</a></li><li><a href="#ep-property-family-2">Adaptation and persistence properties</a></li><li><a href="#ep-property-family-3">Growth and scale properties</a></li><li><a href="#ep-property-family-4">Structure and architecture properties</a></li><li><a href="#ep-property-family-5">Control and knowledge properties</a></li><li><a href="#ep-property-family-6">Performance and resource-use properties</a></li><li><a href="#ep-property-family-7">Risk and failure-behavior properties</a></li><li><a href="#ep-property-family-8">Sociotechnical and institutional properties</a></li></ul></div><h5 class="ep-family-heading" id="ep-property-family-1"><strong>Dependability properties.</strong></h5><div class="table-wrap">
 <table class="wide-table" role="table"><caption>Dependability properties — definitions, measures, mechanisms and trade-offs</caption>
 <thead role="rowgroup">
 <tr role="row">
@@ -1706,7 +1725,7 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
 </tr>
 </thead>
 <tbody role="rowgroup">
-<tr role="row">
+<tr id="property-reliability" role="row">
 <td data-label="Property" role="cell">Reliability</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Tendency to perform intended functions without failure over time
@@ -1718,9 +1737,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 monitoring, safe deployment, clear interfaces, incident
                 response. Trade-offs: cost, speed of change, experimentation,
                 complexity, feature velocity
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-reliability">Glossary definition</a> · <a href="../4.3%20how%20properties%20are%20evaluated/blog.html#114-reliability-as-a-measurement-case-study">9.4 discussion</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-availability" role="row">
 <td data-label="Property" role="cell">Availability</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ability for the system or function to be usable when needed
@@ -1731,9 +1750,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 health checks, graceful degradation, disaster recovery.
                 Trade-offs: cost, consistency, simplicity, operational
                 complexity
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-availability">Glossary definition</a> · <a href="../4.3%20how%20properties%20are%20evaluated/blog.html#118-availability-reliability-and-recoverability">9.8 discussion</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-maintainability" role="row">
 <td data-label="Property" role="cell">Maintainability</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ease of diagnosing, repairing, modifying, updating, and
@@ -1749,9 +1768,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 interfaces, observability, ownership boundaries, refactoring.
                 Trade-offs: short-term delivery speed, local optimization,
                 premature abstraction
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-maintainability">Glossary definition</a> · <a href="../4.5%20applying%20the%20framework/blog.html#1417-worked-example-organizational-maintainability">13A.17 discussion</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-recoverability" role="row">
 <td data-label="Property" role="cell">Recoverability</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ability to restore function after failure, disruption, or
@@ -1763,9 +1782,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 recovery plans, restore drills, idempotent operations, runbooks.
                 Trade-offs: cost, operational burden, data consistency,
                 complexity
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-recoverability">Glossary definition</a> · <a href="../4.3%20how%20properties%20are%20evaluated/blog.html#118-availability-reliability-and-recoverability">9.8 discussion</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-safety" role="row">
 <td data-label="Property" role="cell">Safety</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ability to avoid unacceptable harm to people, environment,
@@ -1781,9 +1800,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 margins, hazard analysis, inspections, training, independent
                 review, regulation. Trade-offs: speed, cost, convenience,
                 throughput, autonomy
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-safety">Glossary definition</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-security" role="row">
 <td data-label="Property" role="cell">Security</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ability to protect assets, users, functions, and institutions
@@ -1800,7 +1819,7 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 privilege, segmentation, monitoring, patch management, threat
                 modeling, audit logs. Trade-offs: usability, openness,
                 flexibility, delivery speed, performance
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-security">Glossary definition</a></div></td>
 </tr>
 </tbody>
 </table>
@@ -1815,7 +1834,7 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
 </tr>
 </thead>
 <tbody role="rowgroup">
-<tr role="row">
+<tr id="property-resilience" role="row">
 <td data-label="Property" role="cell">Resilience</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ability to absorb disturbance, preserve essential functions,
@@ -1830,9 +1849,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: redundancy, slack, buffers, diversity, modularity,
                 loose coupling, graceful degradation, local autonomy, learning
                 loops. Trade-offs: efficiency, utilization, cost, simplicity
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-resilience">Glossary definition</a> · <a href="../4.5%20applying%20the%20framework/blog.html#1415-worked-example-supply-chain-resilience">13A.15 discussion</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-robustness" role="row">
 <td data-label="Property" role="cell">Robustness</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ability to maintain function across variation, uncertainty, or
@@ -1848,9 +1867,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 validation, robust control, standardization, environmental
                 hardening. Trade-offs: efficiency, specialization, sensitivity,
                 cost
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-robustness">Glossary definition</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-adaptability" role="row">
 <td data-label="Property" role="cell">Adaptability</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ability to adjust behavior, configuration, process, or strategy
@@ -1866,9 +1885,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 modularity, experimentation, flexible governance, diverse
                 capabilities. Trade-offs: consistency, standardization,
                 predictability, centralized control
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-adaptability">Glossary definition</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-evolvability" role="row">
 <td data-label="Property" role="cell">Evolvability</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ability to undergo longer-term structural change without
@@ -1884,9 +1903,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 abstraction, versioning, refactoring, open standards, migration
                 paths. Trade-offs: short-term simplicity, immediate performance,
                 design cost
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-evolvability">Glossary definition</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-viability" role="row">
 <td data-label="Property" role="cell">Viability</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ability to continue existing and functioning in an environment
@@ -1902,9 +1921,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 governance, environmental sensing, requisite variety,
                 institutional memory. Trade-offs: rapid growth, short-term
                 extraction, narrow efficiency
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-viability">Glossary definition</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-sustainability" role="row">
 <td data-label="Property" role="cell">Sustainability</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ability to continue without degrading the ecological, social,
@@ -1921,9 +1940,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 investment, lifecycle planning, externality accounting,
                 regenerative practices. Trade-offs: short-term growth, immediate
                 profit, convenience, political feasibility
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-sustainability">Glossary definition</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-transformability" role="row">
 <td data-label="Property" role="cell">Transformability</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ability to become a substantially different kind of system when
@@ -1939,7 +1958,7 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 architecture, sunset mechanisms, retraining, legal reform,
                 infrastructure conversion. Trade-offs: stability, continuity,
                 predictability, incumbent interests
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-transformability">Glossary definition</a></div></td>
 </tr>
 </tbody>
 </table>
@@ -1954,7 +1973,7 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
 </tr>
 </thead>
 <tbody role="rowgroup">
-<tr role="row">
+<tr id="property-scalability" role="row">
 <td data-label="Property" role="cell">Scalability</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ability to accommodate growth along specified dimensions while
@@ -1970,9 +1989,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 scaling, modularity, queues, automation, team boundaries.
                 Trade-offs: simplicity, consistency, debuggability,
                 maintainability, cost
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-scalability">Glossary definition</a> · <a href="#1017-a-working-definition-of-scalability">11.17 discussion</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-elasticity" role="row">
 <td data-label="Property" role="cell">Elasticity</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ability to expand or contract capacity in response to changing
@@ -1987,9 +2006,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: autoscaling, flexible staffing, dynamic pricing,
                 modular capacity, queues, temporary reserves. Trade-offs:
                 predictability, cost control, workforce continuity, complexity
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-elasticity">Glossary definition</a> · <a href="#103-scale-has-dimensions">11.3 discussion</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-capacity" role="row">
 <td data-label="Property" role="cell">Capacity</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Maximum amount of demand, work, load, flow, population, or
@@ -2004,9 +2023,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: provisioning, infrastructure investment, staffing,
                 equipment, parallelization, process redesign, demand management.
                 Trade-offs: cost, utilization, flexibility, environmental impact
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-capacity">Glossary definition</a> · <a href="#103-scale-has-dimensions">11.3 discussion</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-throughput" role="row">
 <td data-label="Property" role="cell">Throughput</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Rate at which a system processes work, transactions, materials,
@@ -2020,9 +2039,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: parallel processing, bottleneck removal, automation,
                 batching, queue management, specialization. Trade-offs: quality,
                 safety, fairness, latency, worker well-being
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-throughput">Glossary definition</a> · <a href="#103-scale-has-dimensions">11.3 discussion</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-extensibility" role="row">
 <td data-label="Property" role="cell">Extensibility</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ease of adding new functions, capabilities, integrations, use
@@ -2037,7 +2056,7 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 standards, abstraction, versioning, extension points.
                 Trade-offs: simplicity, security, performance, governance,
                 coherence
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-extensibility">Glossary definition</a></div></td>
 </tr>
 </tbody>
 </table>
@@ -2052,7 +2071,7 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
 </tr>
 </thead>
 <tbody role="rowgroup">
-<tr role="row">
+<tr id="property-modularity" role="row">
 <td data-label="Property" role="cell">Modularity</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Degree to which a system is decomposed into parts with clear
@@ -2067,9 +2086,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: encapsulation, stable interfaces, bounded contexts,
                 service boundaries, separation of concerns. Trade-offs:
                 interface overhead, integration complexity, local performance
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-modularity">Glossary definition</a> · <a href="#dual-role-modularity">As property / mechanism</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-coupling" role="row">
 <td data-label="Property" role="cell">Coupling</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Degree of dependency among components, agents, processes, or
@@ -2085,9 +2104,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 communication, buffers, contracts, circuit breakers. Trade-offs:
                 loose coupling may reduce consistency, immediacy, and global
                 optimization
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-coupling">Glossary definition</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-cohesion" role="row">
 <td data-label="Property" role="cell">Cohesion</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Degree to which grouped elements belong together because they
@@ -2102,9 +2121,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: domain modeling, bounded contexts, clear purpose,
                 responsibility assignment, organizational design. Trade-offs:
                 high cohesion can create silos or duplication if overdone
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-cohesion">Glossary definition</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-composability" role="row">
 <td data-label="Property" role="cell">Composability</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ease with which parts can be combined to create larger functions
@@ -2119,9 +2138,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: standard interfaces, modular design, protocols,
                 APIs, schemas, documentation, platform governance. Trade-offs:
                 security, testing burden, performance, accountability
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-composability">Glossary definition</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-interoperability" role="row">
 <td data-label="Property" role="cell">Interoperability</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ability of systems, organizations, components, or institutions
@@ -2135,9 +2154,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: standards, protocols, shared schemas, APIs, legal
                 agreements, conformance testing, governance bodies. Trade-offs:
                 local optimization, autonomy, privacy, innovation
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-interoperability">Glossary definition</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-redundancy" role="row">
 <td data-label="Property" role="cell">Redundancy</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Presence of duplicate, spare, overlapping, or substitutable
@@ -2151,9 +2170,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: backup systems, alternate suppliers, cross-training,
                 mirrored data, reserve funds, spare capacity. Trade-offs:
                 efficiency, cost, simplicity, coordination burden
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-redundancy">Glossary definition</a> · <a href="#dual-role-redundancy">As property / mechanism</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-diversity" role="row">
 <td data-label="Property" role="cell">Diversity</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Degree of variation among components, agents, strategies,
@@ -2169,9 +2188,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 architectures, portfolio design, decentralized experimentation,
                 inclusive governance. Trade-offs: standardization,
                 interoperability, efficiency, coordination
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-diversity">Glossary definition</a> · <a href="#dual-role-diversity">As property / mechanism</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-optionality" role="row">
 <td data-label="Property" role="cell">Optionality</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Availability of future choices under uncertainty
@@ -2186,7 +2205,7 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 staged investment, abstraction, preserved rights-of-way,
                 diversified capabilities. Trade-offs: short-term efficiency,
                 immediate optimization, design complexity
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-optionality">Glossary definition</a> · <a href="#dual-role-optionality">As property / mechanism</a> · <a href="../4.3%20how%20properties%20are%20evaluated/blog.html#910-trade-space-reasoning-and-optionality">10.10 discussion</a></div></td>
 </tr>
 </tbody>
 </table>
@@ -2201,7 +2220,7 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
 </tr>
 </thead>
 <tbody role="rowgroup">
-<tr role="row">
+<tr id="property-controllability" role="row">
 <td data-label="Property" role="cell">Controllability</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ability to steer a system toward desired states or away from
@@ -2216,9 +2235,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: control loops, actuators, policy levers, incentives,
                 emergency powers, escalation paths. Trade-offs: autonomy, local
                 adaptation, legitimacy, robustness to central failure
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-controllability">Glossary definition</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-observability" role="row">
 <td data-label="Property" role="cell">Observability</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ability to infer internal state and behavior from available
@@ -2232,9 +2251,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: logs, metrics, traces, sensors, inspections, audits,
                 dashboards, reporting systems. Trade-offs: privacy, cost,
                 security exposure, information overload
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-observability">Glossary definition</a> · <a href="#dual-role-observability">As property / mechanism</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-transparency" role="row">
 <td data-label="Property" role="cell">Transparency</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Degree to which rules, behavior, decisions, or processes are
@@ -2248,9 +2267,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: open data, disclosure rules, public documentation,
                 accessible communication, visible criteria. Trade-offs: privacy,
                 security, strategic confidentiality, cognitive burden
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-transparency">Glossary definition</a> · <a href="#dual-role-transparency">As property / mechanism</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-auditability" role="row">
 <td data-label="Property" role="cell">Auditability</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ability to reconstruct, inspect, verify, and evaluate behavior
@@ -2264,9 +2283,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: audit logs, version history, event sourcing,
                 documentation, access records, independent review. Trade-offs:
                 privacy, storage cost, performance, administrative burden
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-auditability">Glossary definition</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-diagnosability" role="row">
 <td data-label="Property" role="cell">Diagnosability</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ability to determine what is wrong, why it is wrong, and where
@@ -2280,9 +2299,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: observability, modularity, clear interfaces, traces,
                 tests, documentation, runbooks, fault isolation. Trade-offs:
                 instrumentation cost, design discipline, training burden
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-diagnosability">Glossary definition</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-explainability" role="row">
 <td data-label="Property" role="cell">Explainability</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ability to provide understandable reasons for system behavior or
@@ -2297,7 +2316,7 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: interpretable models, reason codes, decision logs,
                 model cards, human review, appeal processes. Trade-offs:
                 predictive performance, secrecy, automation speed, complexity
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-explainability">Glossary definition</a></div></td>
 </tr>
 </tbody>
 </table>
@@ -2312,7 +2331,7 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
 </tr>
 </thead>
 <tbody role="rowgroup">
-<tr role="row">
+<tr id="property-efficiency" role="row">
 <td data-label="Property" role="cell">Efficiency</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Relationship between useful output and required input
@@ -2325,9 +2344,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: optimization, standardization, automation,
                 specialization, process improvement, load balancing. Trade-offs:
                 resilience, slack, redundancy, adaptability, safety, equity
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-efficiency">Glossary definition</a> · <a href="../4.3%20how%20properties%20are%20evaluated/blog.html#119-efficiency-as-a-measurement-case-study">9.9 discussion</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-performance" role="row">
 <td data-label="Property" role="cell">Performance</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Degree to which a system achieves desired operational outcomes
@@ -2341,9 +2360,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: optimization, caching, parallelization, resource
                 allocation, bottleneck removal, prioritization. Trade-offs:
                 maintainability, simplicity, cost, safety, energy use
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-performance">Glossary definition</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-responsiveness" role="row">
 <td data-label="Property" role="cell">Responsiveness</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ability to react quickly and appropriately to inputs, needs,
@@ -2357,9 +2376,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: decentralized authority, automation, staffing,
                 escalation paths, real-time information, flexible capacity.
                 Trade-offs: deliberation, consistency, accuracy, coordination
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-responsiveness">Glossary definition</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-timeliness" role="row">
 <td data-label="Property" role="cell">Timeliness</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ability to act, decide, produce, or respond within relevant time
@@ -2373,9 +2392,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: scheduling, prioritization, buffers, automation,
                 parallel work, capacity planning, early-warning systems.
                 Trade-offs: quality, safety, inclusiveness, completeness
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-timeliness">Glossary definition</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-affordability" role="row">
 <td data-label="Property" role="cell">Affordability</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Degree to which stakeholders can bear the cost of accessing,
@@ -2391,9 +2410,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 pricing design, financing mechanisms, public provision.
                 Trade-offs: quality, resilience, wages, sustainability,
                 redundancy
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-affordability">Glossary definition</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-lifecycle-efficiency" role="row">
 <td data-label="Property" role="cell">Lifecycle efficiency</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Efficiency measured across design, build, operation,
@@ -2407,7 +2426,7 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: durable design, preventive maintenance, modular
                 replacement, lifecycle planning, adaptive reuse, decommissioning
                 plans. Trade-offs: initial cost, initial delivery speed, novelty
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-lifecycle-efficiency">Glossary definition</a></div></td>
 </tr>
 </tbody>
 </table>
@@ -2422,7 +2441,7 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
 </tr>
 </thead>
 <tbody role="rowgroup">
-<tr role="row">
+<tr id="property-fragility" role="row">
 <td data-label="Property" role="cell">Fragility</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Tendency to suffer disproportionate harm from stress, variation,
@@ -2433,9 +2452,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 recovery difficulty, tail-risk exposure, common-mode failure
                 risk
               </td>
-<td class="long" data-label="Common mechanisms and trade-offs" role="cell">May increase with tight coupling, high utilization, monoculture or hidden complexity, and decrease with slack, diversity, modularity or redundancy, depending on stress and shared dependencies. Trade-offs can include short-term efficiency and specialization.</td>
+<td class="long" data-label="Common mechanisms and trade-offs" role="cell">May increase with tight coupling, high utilization, monoculture or hidden complexity, and decrease with slack, diversity, modularity or redundancy, depending on stress and shared dependencies. Trade-offs can include short-term efficiency and specialization.<div class="ep-row-reference">See also: <a href="../reference/blog.html#def-fragility">Glossary definition</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-brittleness" role="row">
 <td data-label="Property" role="cell">Brittleness</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Tendency to function within a narrow range but fail abruptly
@@ -2445,9 +2464,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Narrow operating envelope, abrupt failure threshold, lack of
                 graceful degradation, edge-case failure frequency
               </td>
-<td class="long" data-label="Common mechanisms and trade-offs" role="cell">May increase with rigid assumptions, hard-coded rules or overspecialization, and decrease with fallbacks, graceful degradation or broader testing; effects depend on the disturbance and implementation. Possible trade-offs: complexity and less aggressive optimization.</td>
+<td class="long" data-label="Common mechanisms and trade-offs" role="cell">May increase with rigid assumptions, hard-coded rules or overspecialization, and decrease with fallbacks, graceful degradation or broader testing; effects depend on the disturbance and implementation. Possible trade-offs: complexity and less aggressive optimization.<div class="ep-row-reference">See also: <a href="../reference/blog.html#def-brittleness">Glossary definition</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-vulnerability" role="row">
 <td data-label="Property" role="cell">Vulnerability</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Exposure to harm from specific threats, disturbances,
@@ -2461,9 +2480,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: shielding, diversification, access control,
                 hardening, monitoring, contingency plans. Trade-offs: cost,
                 openness, convenience, flexibility
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-vulnerability">Glossary definition</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-fault-tolerance" role="row">
 <td data-label="Property" role="cell">Fault tolerance</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ability to continue operating despite faults in components,
@@ -2477,9 +2496,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: redundancy, replication, retries, error correction,
                 circuit breakers, bulkheads, fault isolation. Trade-offs: cost,
                 complexity, latency, consistency
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-fault-tolerance">Glossary definition</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-graceful-degradation" role="row">
 <td data-label="Property" role="cell">Graceful degradation</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ability to lose some capability while preserving essential
@@ -2494,9 +2513,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: fallback modes, prioritization, load shedding,
                 feature flags, read-only modes, emergency operations.
                 Trade-offs: implementation complexity, feature completeness
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-graceful-degradation">Glossary definition</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-containment" role="row">
 <td data-label="Property" role="cell">Containment</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ability to limit spread of failure, harm, compromise, or
@@ -2510,9 +2529,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: segmentation, modularity, firebreaks, bulkheads,
                 access boundaries, quarantine, rate limits. Trade-offs:
                 interoperability, efficiency, openness, global optimization
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-containment">Glossary definition</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-cascade-resistance" role="row">
 <td data-label="Property" role="cell">Cascade resistance</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ability to prevent local failures from becoming systemic
@@ -2527,7 +2546,7 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: loose coupling, buffers, circuit breakers,
                 modularity, diversity, risk limits, network segmentation.
                 Trade-offs: connectivity, efficiency, speed, integration
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-cascade-resistance">Glossary definition</a></div></td>
 </tr>
 </tbody>
 </table>
@@ -2542,7 +2561,7 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
 </tr>
 </thead>
 <tbody role="rowgroup">
-<tr role="row">
+<tr id="property-legitimacy" role="row">
 <td data-label="Property" role="cell">Legitimacy</td>
 <td class="long" data-label="Core meaning" role="cell">Descriptive: perceived rightfulness of authority or decisions among specified groups. Normative: justification of authority under an explicit standard. Distinguish acceptance from justification.</td>
 <td class="long" data-label="Common measures" role="cell">Descriptive evidence: group-specific perceived rightfulness, trust, public acceptance, compliance willingness, protest and complaints (not equivalent indicators). Normative assessment: articulated justification criteria and evidence about procedures, rights and outcomes.</td>
@@ -2550,9 +2569,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: procedural fairness, representation, transparency,
                 accountability, appeal processes, responsiveness. Trade-offs:
                 decision speed, administrative simplicity, centralized control
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-legitimacy">Glossary definition</a> · <a href="../4.5%20applying%20the%20framework/blog.html#1416-worked-example-institutional-legitimacy">13A.16 discussion</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-equity" role="row">
 <td data-label="Property" role="cell">Equity</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Degree to which benefits, burdens, access, risks, and
@@ -2568,9 +2587,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 accessibility requirements, representation, impact analysis.
                 Trade-offs: uniformity, simplicity, political feasibility,
                 short-term efficiency
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-equity">Glossary definition</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-fairness" role="row">
 <td data-label="Property" role="cell">Fairness</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Degree to which decisions, procedures, or outcomes are just,
@@ -2584,9 +2603,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: due process, consistent rules, bias audits, appeals,
                 human review, transparent criteria. Trade-offs: speed,
                 automation, simplicity, predictive performance
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-fairness">Glossary definition</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-accountability" role="row">
 <td data-label="Property" role="cell">Accountability</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ability to assign responsibility, require explanation, review
@@ -2602,9 +2621,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 bodies, appeal channels, sanctions, independent review.
                 Trade-offs: speed, informality, flexibility, administrative
                 burden
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-accountability">Glossary definition</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-governability" role="row">
 <td data-label="Property" role="cell">Governability</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Ability of a system to be steered, coordinated, regulated,
@@ -2618,9 +2637,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: governance structures, decision rights, regulation,
                 standards, incentives, monitoring, sanctions. Trade-offs:
                 autonomy, decentralization, innovation, local adaptation
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-governability">Glossary definition</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-trustworthiness" role="row">
 <td data-label="Property" role="cell">Trustworthiness</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Degree to which a system deserves trust because it is competent,
@@ -2636,9 +2655,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 security, safety controls, independent audits, correction
                 mechanisms. Trade-offs: speed, secrecy, short-term profit,
                 unrestricted autonomy
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-trustworthiness">Glossary definition</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-incentive-compatibility" role="row">
 <td data-label="Property" role="cell">Incentive compatibility</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Degree to which local incentives align with desired system-level
@@ -2653,9 +2672,9 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: pricing, contracts, regulation, rewards, sanctions,
                 market design, reputation systems, metric alignment. Trade-offs:
                 simplicity, autonomy, administrative cost, flexibility
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-incentive-compatibility">Glossary definition</a></div></td>
 </tr>
-<tr role="row">
+<tr id="property-ethical-acceptability" role="row">
 <td data-label="Property" role="cell">Ethical acceptability</td>
 <td class="long" data-label="Core meaning" role="cell">
                 Degree to which purposes, methods, outcomes, risks, and
@@ -2670,7 +2689,7 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 Mechanisms: ethical review, stakeholder participation, rights
                 protections, consent mechanisms, oversight, redress. Trade-offs:
                 speed, profit, convenience, surveillance capability
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-ethical-acceptability">Glossary definition</a></div></td>
 </tr>
 </tbody>
 </table>
@@ -2682,7 +2701,7 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
         Are we describing a property of the system, or are we describing a
         mechanism used to influence another property?
       </p><div class="table-wrap">
-<table class="three-col" role="table"><caption class="ep-visually-hidden">12.4 Mechanisms that appear as properties</caption>
+<table class="three-col" id="ep-dual-role-table" role="table"><caption class="ep-visually-hidden">12.4 Mechanisms that appear as properties</caption>
 <thead role="rowgroup">
 <tr role="row">
 <th role="columnheader" scope="col">Concept</th>
@@ -2691,83 +2710,83 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
 </tr>
 </thead>
 <tbody role="rowgroup">
-<tr role="row">
+<tr id="dual-role-redundancy" role="row">
 <td data-label="Concept" role="cell">Redundancy</td>
 <td data-label="As property" role="cell">
                 Degree of duplicate or spare capacity
               </td>
 <td data-label="As mechanism" role="cell">
                 Improves availability, resilience, fault tolerance
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-redundancy">Glossary definition</a> · <a href="#property-redundancy">Property entry</a> · <a href="#mechanism-redundancy">Related mechanism family</a></div></td>
 </tr>
-<tr role="row">
+<tr id="dual-role-modularity" role="row">
 <td data-label="Concept" role="cell">Modularity</td>
 <td data-label="As property" role="cell">Degree of decomposability</td>
 <td data-label="As mechanism" role="cell">
                 Improves maintainability, evolvability, containment
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-modularity">Glossary definition</a> · <a href="#property-modularity">Property entry</a> · <a href="#mechanism-modularity">Related mechanism family</a></div></td>
 </tr>
-<tr role="row">
+<tr id="dual-role-diversity" role="row">
 <td data-label="Concept" role="cell">Diversity</td>
 <td data-label="As property" role="cell">Degree of variation</td>
 <td data-label="As mechanism" role="cell">
                 Improves robustness, resilience, adaptability
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-diversity">Glossary definition</a> · <a href="#property-diversity">Property entry</a> · <a href="#mechanism-diversity">Related mechanism family</a></div></td>
 </tr>
-<tr role="row">
+<tr id="dual-role-slack" role="row">
 <td data-label="Concept" role="cell">Slack</td>
 <td data-label="As property" role="cell">
                 Degree of unused or reserve capacity
               </td>
 <td data-label="As mechanism" role="cell">
                 Improves shock absorption and resilience
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-slack">Glossary definition</a> · <a href="#mechanism-buffer-and-slack">Related mechanism family</a></div></td>
 </tr>
-<tr role="row">
+<tr id="dual-role-observability" role="row">
 <td data-label="Concept" role="cell">Observability</td>
 <td data-label="As property" role="cell">Ability to infer state</td>
 <td data-label="As mechanism" role="cell">
                 Improves diagnosability, reliability, governability
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-observability">Glossary definition</a> · <a href="#property-observability">Property entry</a> · <a href="#mechanism-observability">Related mechanism family</a></div></td>
 </tr>
-<tr role="row">
+<tr id="dual-role-standardization" role="row">
 <td data-label="Concept" role="cell">Standardization</td>
 <td data-label="As property" role="cell">Degree of commonality</td>
 <td data-label="As mechanism" role="cell">
                 Improves interoperability, predictability, efficiency
-              </td>
+              <div class="ep-row-reference">See also: <a href="#mechanism-standardization">Related mechanism family</a></div></td>
 </tr>
-<tr role="row">
+<tr id="dual-role-decentralization" role="row">
 <td data-label="Concept" role="cell">Decentralization</td>
 <td data-label="As property" role="cell">
                 Distribution of authority or control
               </td>
 <td data-label="As mechanism" role="cell">
                 Improves local responsiveness and adaptation
-              </td>
+              <div class="ep-row-reference">See also: <a href="../4.2%20how%20properties%20are%20produced/blog.html#123-mechanisms-can-improve-one-property-while-degrading-another">§7.3 Mechanism trade-offs</a></div></td>
 </tr>
-<tr role="row">
+<tr id="dual-role-transparency" role="row">
 <td data-label="Concept" role="cell">Transparency</td>
 <td data-label="As property" role="cell">
                 Visibility of process, state, or decision logic
               </td>
 <td data-label="As mechanism" role="cell">
                 Improves legitimacy, accountability, trust
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-transparency">Glossary definition</a> · <a href="#property-transparency">Property entry</a> · <a href="#mechanism-observability">Related mechanism family</a></div></td>
 </tr>
-<tr role="row">
+<tr id="dual-role-automation" role="row">
 <td data-label="Concept" role="cell">Automation</td>
 <td data-label="As property" role="cell">Degree of machine execution</td>
 <td data-label="As mechanism" role="cell">
                 Improves speed, consistency, efficiency
-              </td>
+              <div class="ep-row-reference">See also: <a href="../4.2%20how%20properties%20are%20produced/blog.html#123-mechanisms-can-improve-one-property-while-degrading-another">§7.3 Mechanism trade-offs</a></div></td>
 </tr>
-<tr role="row">
+<tr id="dual-role-optionality" role="row">
 <td data-label="Concept" role="cell">Optionality</td>
 <td data-label="As property" role="cell">Availability of future choices</td>
 <td data-label="As mechanism" role="cell">
                 Improves adaptability and evolvability under uncertainty
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-optionality">Glossary definition</a> · <a href="#property-optionality">Property entry</a></div></td>
 </tr>
 </tbody>
 </table>
@@ -2775,7 +2794,7 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
         The previous table lists mechanisms property by property. We can also
         group mechanisms into recurring families.
       </p><div class="table-wrap">
-<table class="wide-table extra-wide-table" role="table"><caption class="ep-visually-hidden">12.5 Mechanism families</caption>
+<table class="wide-table extra-wide-table" id="ep-mechanism-family-table" role="table"><caption class="ep-visually-hidden">12.5 Mechanism families</caption>
 <thead role="rowgroup">
 <tr role="row">
 <th role="columnheader" scope="col">Family</th>
@@ -2786,7 +2805,7 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
 </tr>
 </thead>
 <tbody role="rowgroup">
-<tr role="row">
+<tr id="mechanism-redundancy" role="row">
 <td data-label="Family" role="cell">Redundancy mechanisms</td>
 <td data-label="Purpose" role="cell">
                 Provide backup capacity, alternative pathways, or substitutable
@@ -2798,15 +2817,15 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 funds, and parallel institutions.
               </td>
 <td class="long" data-label="Properties influenced" role="cell">
-                availability, resilience, fault tolerance, recoverability, and
+<a class="ep-reference-link" href="#property-availability">availability</a>, <a class="ep-reference-link" href="#property-resilience">resilience</a>, <a class="ep-reference-link" href="#property-fault-tolerance">fault tolerance</a>, <a class="ep-reference-link" href="#property-recoverability">recoverability</a>, and
                 survivability.
               </td>
 <td class="long" data-label="Trade-offs" role="cell">
                 cost, efficiency, simplicity, coordination burden, and
                 common-mode failure risk.
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-redundancy">Redundancy</a> · <a href="../4.2%20how%20properties%20are%20produced/blog.html#127-mechanism-families">§7.7 Mechanism families</a></div></td>
 </tr>
-<tr role="row">
+<tr id="mechanism-buffer-and-slack" role="row">
 <td data-label="Family" role="cell">Buffer and slack mechanisms</td>
 <td data-label="Purpose" role="cell">
                 Absorb variation, shocks, delays, and uncertainty.
@@ -2817,14 +2836,14 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 margins, and ecological buffers.
               </td>
 <td class="long" data-label="Properties influenced" role="cell">
-                resilience, stability, robustness, recoverability, and
-                adaptability.
+<a class="ep-reference-link" href="#property-resilience">resilience</a>, stability, <a class="ep-reference-link" href="#property-robustness">robustness</a>, <a class="ep-reference-link" href="#property-recoverability">recoverability</a>, and
+                <a class="ep-reference-link" href="#property-adaptability">adaptability</a>.
               </td>
 <td class="long" data-label="Trade-offs" role="cell">
                 short-term efficiency, utilization, apparent productivity, cost
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-buffer">Buffer</a> · <a href="../reference/blog.html#def-slack">Slack</a> · <a href="../4.2%20how%20properties%20are%20produced/blog.html#127-mechanism-families">§7.7 Mechanism families</a></div></td>
 </tr>
-<tr role="row">
+<tr id="mechanism-modularity" role="row">
 <td data-label="Family" role="cell">Modularity mechanisms</td>
 <td data-label="Purpose" role="cell">
                 Separate the system into parts that can change, fail, or be
@@ -2836,15 +2855,15 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 and policy modules.
               </td>
 <td class="long" data-label="Properties influenced" role="cell">
-                maintainability, evolvability, containment, scalability,
+<a class="ep-reference-link" href="#property-maintainability">maintainability</a>, <a class="ep-reference-link" href="#property-evolvability">evolvability</a>, <a class="ep-reference-link" href="#property-containment">containment</a>, <a class="ep-reference-link" href="#property-scalability">scalability</a>,
                 replaceability, and testability.
               </td>
 <td class="long" data-label="Trade-offs" role="cell">
                 interface complexity, integration overhead, local performance,
                 coordination cost
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-modularity">Modularity</a> · <a href="../4.2%20how%20properties%20are%20produced/blog.html#127-mechanism-families">§7.7 Mechanism families</a></div></td>
 </tr>
-<tr role="row">
+<tr id="mechanism-coupling-management" role="row">
 <td data-label="Family" role="cell">Coupling-management mechanisms</td>
 <td data-label="Purpose" role="cell">
                 Control the strength and consequences of dependencies among
@@ -2856,15 +2875,15 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 and firebreaks.
               </td>
 <td class="long" data-label="Properties influenced" role="cell">
-                resilience, containment, evolvability, flexibility, and cascade
+<a class="ep-reference-link" href="#property-resilience">resilience</a>, <a class="ep-reference-link" href="#property-containment">containment</a>, <a class="ep-reference-link" href="#property-evolvability">evolvability</a>, flexibility, and cascade
                 resistance.
               </td>
 <td class="long" data-label="Trade-offs" role="cell">
                 consistency, latency, coordination, immediate feedback, and
                 transaction simplicity.
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-coupling">Coupling</a> · <a href="../4.2%20how%20properties%20are%20produced/blog.html#127-mechanism-families">§7.7 Mechanism families</a></div></td>
 </tr>
-<tr role="row">
+<tr id="mechanism-feedback" role="row">
 <td data-label="Family" role="cell">Feedback mechanisms</td>
 <td data-label="Purpose" role="cell">
                 Allow the system to sense, compare, learn, regulate, and adapt.
@@ -2875,15 +2894,15 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 environmental monitoring.
               </td>
 <td class="long" data-label="Properties influenced" role="cell">
-                adaptability, controllability, learning capacity, stability,
-                accountability, and legitimacy.
+<a class="ep-reference-link" href="#property-adaptability">adaptability</a>, <a class="ep-reference-link" href="#property-controllability">controllability</a>, learning <a class="ep-reference-link" href="#property-capacity">capacity</a>, stability,
+                <a class="ep-reference-link" href="#property-accountability">accountability</a>, and <a class="ep-reference-link" href="#property-legitimacy">legitimacy</a>.
               </td>
 <td class="long" data-label="Trade-offs" role="cell">
                 noise, delay, metric gaming, surveillance concerns, and
                 information overload.
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-feedback-loop">Feedback loop</a> · <a href="../4.2%20how%20properties%20are%20produced/blog.html#127-mechanism-families">§7.7 Mechanism families</a></div></td>
 </tr>
-<tr role="row">
+<tr id="mechanism-diversity" role="row">
 <td data-label="Family" role="cell">Diversity mechanisms</td>
 <td data-label="Purpose" role="cell">
                 Reduce common-mode failure and increase response variety.
@@ -2895,15 +2914,15 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 institutional forms.
               </td>
 <td class="long" data-label="Properties influenced" role="cell">
-                resilience, robustness, adaptability, innovation, and
+<a class="ep-reference-link" href="#property-resilience">resilience</a>, <a class="ep-reference-link" href="#property-robustness">robustness</a>, <a class="ep-reference-link" href="#property-adaptability">adaptability</a>, innovation, and
                 antifragility.
               </td>
 <td class="long" data-label="Trade-offs" role="cell">
                 standardization, efficiency, interoperability, training
                 simplicity, and coordination.
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-diversity">Diversity</a> · <a href="../4.2%20how%20properties%20are%20produced/blog.html#127-mechanism-families">§7.7 Mechanism families</a></div></td>
 </tr>
-<tr role="row">
+<tr id="mechanism-standardization" role="row">
 <td data-label="Family" role="cell">Standardization mechanisms</td>
 <td data-label="Purpose" role="cell">
                 Make parts, processes, interfaces, or meanings consistent.
@@ -2914,15 +2933,15 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 certification processes, and shared APIs.
               </td>
 <td class="long" data-label="Properties influenced" role="cell">
-                interoperability, efficiency, maintainability, predictability,
-                safety, and compliance.
+<a class="ep-reference-link" href="#property-interoperability">interoperability</a>, <a class="ep-reference-link" href="#property-efficiency">efficiency</a>, <a class="ep-reference-link" href="#property-maintainability">maintainability</a>, predictability,
+                <a class="ep-reference-link" href="#property-safety">safety</a>, and compliance.
               </td>
 <td class="long" data-label="Trade-offs" role="cell">
                 local adaptation, diversity, flexibility, innovation, and
                 contextual fit.
-              </td>
+              <div class="ep-row-reference">See also: <a href="../4.2%20how%20properties%20are%20produced/blog.html#127-mechanism-families">§7.7 Mechanism families</a></div></td>
 </tr>
-<tr role="row">
+<tr id="mechanism-observability" role="row">
 <td data-label="Family" role="cell">Observability mechanisms</td>
 <td data-label="Purpose" role="cell">
                 Make system state, behavior, and failure modes visible.
@@ -2933,15 +2952,15 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 transparency reports.
               </td>
 <td class="long" data-label="Properties influenced" role="cell">
-                diagnosability, maintainability, reliability, safety,
-                accountability, and governability.
+<a class="ep-reference-link" href="#property-diagnosability">diagnosability</a>, <a class="ep-reference-link" href="#property-maintainability">maintainability</a>, <a class="ep-reference-link" href="#property-reliability">reliability</a>, <a class="ep-reference-link" href="#property-safety">safety</a>,
+                <a class="ep-reference-link" href="#property-accountability">accountability</a>, and <a class="ep-reference-link" href="#property-governability">governability</a>.
               </td>
 <td class="long" data-label="Trade-offs" role="cell">
                 cost, privacy, information overload, security exposure, and
                 instrumentation complexity.
-              </td>
+              <div class="ep-row-reference">See also: <a href="../reference/blog.html#def-observability">Observability</a> · <a href="../4.2%20how%20properties%20are%20produced/blog.html#127-mechanism-families">§7.7 Mechanism families</a></div></td>
 </tr>
-<tr role="row">
+<tr id="mechanism-governance" role="row">
 <td data-label="Family" role="cell">Governance mechanisms</td>
 <td data-label="Purpose" role="cell">
                 Steer, constrain, legitimize, and coordinate behavior.
@@ -2953,13 +2972,13 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
                 institutions.
               </td>
 <td class="long" data-label="Properties influenced" role="cell">
-                governability, legitimacy, accountability, compliance, safety,
-                equity, and institutional resilience.
+<a class="ep-reference-link" href="#property-governability">governability</a>, <a class="ep-reference-link" href="#property-legitimacy">legitimacy</a>, <a class="ep-reference-link" href="#property-accountability">accountability</a>, compliance, <a class="ep-reference-link" href="#property-safety">safety</a>,
+                <a class="ep-reference-link" href="#property-equity">equity</a>, and institutional <a class="ep-reference-link" href="#property-resilience">resilience</a>.
               </td>
 <td class="long" data-label="Trade-offs" role="cell">
                 speed, autonomy, flexibility, administrative burden, and
                 political conflict.
-              </td>
+              <div class="ep-row-reference">See also: <a href="../4.2%20how%20properties%20are%20produced/blog.html#127-mechanism-families">§7.7 Mechanism families</a></div></td>
 </tr>
 </tbody>
 </table>
@@ -2986,7 +3005,7 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
 <strong>Fragility in a supply chain:</strong> may be accidentally
           produced by local efficiency optimization.
         </li>
-</ul></div><h4 class="ep-doc-section" id="137-a-practical-property-analysis-template">12.7 A practical property-analysis template</h4><p>Return to the same network: alternate paths describe redundancy, restoration describes recoverability, and retained access under disruption contributes to resilience. These terms answer different analytical questions about one system.</p><p>For any property in the table, use this template:</p><div class="ep-following-block"><ul>
+</ul></div><p class="ep-formal-reference ep-context-reference"><strong>Quick reference:</strong> <a href="../4.1%20foundations/blog.html#511-emergence-and-observer-frame">§4.11 Emergence and observer frame</a> · <a href="../4.2%20how%20properties%20are%20produced/blog.html#122-mechanisms-are-not-guarantees">§7.2 Mechanisms are not guarantees</a> · <a href="../4.3%20how%20properties%20are%20evaluated/blog.html#113-the-measurement-chain">§9.3 The measurement chain</a></p><h4 class="ep-doc-section" id="137-a-practical-property-analysis-template">12.7 A practical property-analysis template</h4><p>Return to the same network: alternate paths describe redundancy, restoration describes recoverability, and retained access under disruption contributes to resilience. These terms answer different analytical questions about one system.</p><p>For any property in the table, use this template:</p><div class="ep-following-block"><ul>
 <li>
 <strong>Property:</strong> Which systemic property are we analyzing?
         </li>
@@ -3075,7 +3094,7 @@ html[data-cta-theme="dark"] .ep-post :is(a,button,summary,input):focus-visible {
           shared upstream dependencies; reserves may be insufficient, expired,
           or poorly distributed.
         </li>
-</ul></div><h4 class="ep-doc-section" id="138-what-this-taxonomy-is-not">12.8 What this taxonomy is not</h4><p>Do not interpret the taxonomy as a universal scientific ontology. Terms can overlap by role, level and context. A future revision can add cross-indexes by property type without displacing the existing families.</p><p class="ep-inline-example">This taxonomy is not a list of universally good things. It is not saying
+</ul></div><p class="ep-formal-reference ep-context-reference"><strong>Quick reference:</strong> <a href="../4.5%20applying%20the%20framework/blog.html#1418-the-general-worksheet">§13A.18 The general worksheet</a> · <a href="../4.5%20applying%20the%20framework/blog.html#141-the-basic-analysis-pattern">§13A.1 The basic analysis pattern</a></p><h4 class="ep-doc-section" id="138-what-this-taxonomy-is-not">12.8 What this taxonomy is not</h4><p>Do not interpret the taxonomy as a universal scientific ontology. Terms can overlap by role, level and context. A future revision can add cross-indexes by property type without displacing the existing families.</p><p class="ep-inline-example">This taxonomy is not a list of universally good things. It is not saying
         every system should maximize every property. That would be impossible.
         For example, Pursuing greater efficiency by removing reserve capacity can reduce resilience, just as pursuing extreme scalability through elaborate infrastructure can make an otherwise adequate system less simple or maintainable. Extensive standardization may restrict local adaptability; extensive decentralization may make coordination more difficult.</p><p>Security measures can impose usability costs, while transparency without appropriate boundaries can compromise privacy or security. Stability, when it protects an arrangement that ought to change, can preserve injustice or obstruct transformation. These are <em>possible, context-dependent relationships</em> to investigate, not universal rules that improvement in one property must always damage another.</p><p>
         The taxonomy is a map of dimensions. A good system is not one that
