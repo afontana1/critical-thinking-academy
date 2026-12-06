@@ -13,6 +13,9 @@ SKIP_PARTS = {".git"}
 # Supporting essays are reached through their series' main post.
 LINKED_ESSAY_DIRS = {Path("policy-politics/trump/html")}
 SERIES_MAIN_POSTS = {
+    Path("religion/agnosticism/part4/blog.html"),
+    Path("religion/naturalism-against-religion/blog.html"),
+    Path("science-engineering/science-basics/blog.html"),
     Path("science-engineering/systems-analysis/blog.html"),
     Path("science-engineering/systems-thinking/4. emergent-properties/blog.html"),
     Path("science-engineering/thoughtless-engineering/blog.html"),
