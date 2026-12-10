@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="A learning project connecting concepts shared across economics with empirical methods, causal inference, and an applied study of inequality." />
+    <title>Core Concepts in Economics</title>
+    <style>
+      body { margin: 0; }
+      .ep-post {
+        box-sizing: border-box;
+        width: min(100%, 980px);
+        margin: 0 auto;
+        padding: 1rem 1rem 3rem;
+        color: inherit;
+        background: transparent;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 1.075rem;
+        line-height: 1.72;
+        overflow-wrap: break-word;
+      }
+      .ep-post * { box-sizing: border-box; }
+      .ep-post h1, .ep-post h2 { line-height: 1.25; margin: 1.8em 0 .65em; }
+      .ep-post h1 { font-size: 2rem; margin-top: .5em; }
+      .ep-post h2 {
+        font-size: 1.45rem;
+        border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+        padding-bottom: .25em;
+      }
+      .ep-post p { margin: .75em 0; }
+      .ep-post ul { margin: .65em 0 .9em; padding-left: 1.4em; }
+      .ep-post li { margin: .75em 0; }
+      .ep-post a { color: inherit; text-underline-offset: .16em; }
+      .ep-post a:focus-visible { outline: 3px solid #60a5fa; outline-offset: 3px; }
+      @media (max-width: 720px) {
+        .ep-post { font-size: 1.04rem; padding-inline: .85rem; }
+        .ep-post h1 { font-size: 1.65rem; }
+        .ep-post h2 { font-size: 1.28rem; }
+      }
+      @media print {
+        .cta-theme-toggle-wrap { display: none; }
+        .ep-post { width: 100%; padding: 0; }
+      }
+
+  :root { color-scheme: light dark; }
+  .cta-theme-toggle-wrap {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-end;
+    width: min(100%, 980px);
+    margin: 0 auto;
+    padding: 0.75rem 1rem 0.25rem;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .cta-theme-toggle {
+    appearance: none;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 650;
+    line-height: 1;
+    padding: 0.6rem 0.85rem;
+  }
+  .cta-theme-toggle:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+  .cta-theme-toggle:focus-visible { outline: 3px solid #60a5fa; outline-offset: 3px; }
+  html[data-cta-theme="light"] { color-scheme: light; background: #ffffff; }
+  html[data-cta-theme="light"] body,
+  html[data-cta-theme="light"] .ep-post,
+  html[data-cta-theme="light"] article { background-color: #ffffff; color: #1f2937; }
+  html[data-cta-theme="dark"] { color-scheme: dark; background: #111827; }
+  html[data-cta-theme="dark"] body,
+  html[data-cta-theme="dark"] .ep-post,
+  html[data-cta-theme="dark"] article { background-color: #111827; color: #e5e7eb; }
+  html[data-cta-theme="dark"] a { color: #93c5fd; }
+  html[data-cta-theme="dark"] :where(table, th, td, pre, code, blockquote) {
+    border-color: #4b5563;
+  }
+  html[data-cta-theme="dark"] :where(th, td, pre, blockquote) { background-color: #1f2937; }
+  @media (max-width: 720px) {
+    .cta-theme-toggle-wrap { width: 100%; padding: 0.6rem 0.85rem 0.15rem; }
+    .cta-theme-toggle { min-height: 44px; }
+  }
+    </style>
+  </head>
+  <body>
+    <div class="cta-theme-toggle-wrap">
+      <button class="cta-theme-toggle" type="button">Dark mode</button>
+    </div>
+    <main>
+      <article class="ep-post">
+        <h1>Core Concepts in Economics</h1>
+        <p>This project develops a shared conceptual toolkit for understanding economic questions and evaluating economic claims. Begin with the introduction to cross-cutting concepts such as models, systems, optimization, incentives, and assumptions, then explore how empirical economics uses data and causal inference. The inequality essay applies a systems perspective to distribution and economic outcomes.</p>
+        <nav aria-label="Project essays">
+          <h2>Introduction</h2>
+          <ul>
+          <li><a href="intro/core-concepts.html">Core Concepts Across Economic Disciplines</a></li>
+          </ul>
+          <h2>Empirics</h2>
+          <ul>
+          <li><a href="empirical-part-1/empirical-concepts-blog-part1.html">Core Concepts in Economics: Empirics Part 1</a></li>
+          <li><a href="empirical-part-2/empirical-concepts-blog-part2.html">Core Concepts in Economics: Empirics Part 2</a></li>
+          <li><a href="empirical-part-3/empirical-concepts-blog-part3.html">Core Concepts in Economics: Empirics Part 3</a></li>
+          <li><a href="empirical-part-4/empirical-concepts-blog-part4.html">Core Concepts in Economics: Empirics Part 4</a></li>
+          </ul>
+          <h2>Applied example</h2>
+          <ul>
+          <li><a href="inequality/inequality-research.html">Inequality as System Architecture: A Learning Guide for Studying Distribution in Economic Systems</a></li>
+          </ul>
+        </nav>
+      </article>
+    </main>
+    <script data-cta-theme-toggle-script>
+  (() => {
+    const root = document.documentElement;
+    const key = "cta-color-theme";
+    let saved = null;
+    try { saved = localStorage.getItem(key); } catch (_) {}
+    const preferred = saved === "dark" || saved === "light"
+      ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    root.dataset.ctaTheme = preferred;
+
+    const updateButtons = () => {
+      const dark = root.dataset.ctaTheme === "dark";
+      document.querySelectorAll(".cta-theme-toggle").forEach((button) => {
+        button.textContent = dark ? "Light mode" : "Dark mode";
+        button.setAttribute("aria-pressed", String(dark));
+      });
+    };
+
+    document.querySelectorAll(".cta-theme-toggle").forEach((button) => {
+      button.addEventListener("click", () => {
+        const next = root.dataset.ctaTheme === "dark" ? "light" : "dark";
+        root.dataset.ctaTheme = next;
+        try { localStorage.setItem(key, next); } catch (_) {}
+        updateButtons();
+      });
+    });
+    updateButtons();
+  })();
+    </script>
+  </body>
+</html>

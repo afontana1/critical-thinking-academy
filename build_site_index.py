@@ -13,11 +13,13 @@ SKIP_PARTS = {".git"}
 # Supporting essays are reached through their series' main post.
 LINKED_ESSAY_DIRS = {Path("policy-politics/trump/html")}
 SERIES_MAIN_POSTS = {
-    Path("religion/agnosticism/part4/blog.html"),
+    Path("economics/core-concepts/blog.html"),
+    Path("philosophy/explanation/blog.html"),
+    Path("religion/agnosticism/blog.html"),
     Path("religion/naturalism-against-religion/blog.html"),
     Path("science-engineering/science-basics/blog.html"),
     Path("science-engineering/systems-analysis/blog.html"),
-    Path("science-engineering/systems-thinking/4. emergent-properties/blog.html"),
+    Path("science-engineering/systems-thinking/blog.html"),
     Path("science-engineering/thoughtless-engineering/blog.html"),
 }
 TITLE_RE = re.compile(r"<title\b[^>]*>(.*?)</title>", re.I | re.S)
