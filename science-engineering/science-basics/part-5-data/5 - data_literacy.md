@@ -2,13 +2,25 @@
 
 ## From Measurement to Data
 
-### Bridging from the previous section
+### From a measurement result to a scientific claim
 
-So far, we have treated measurement as the disciplined act of assigning values to features of the world. We have asked what is being measured, how it is being measured, what instruments and units are involved, and how metrology gives measurement its structure. Those questions are essential because measurement is where scientific evidence first begins to take form. But a measurement by itself is rarely the final object of scientific reasoning. Most scientific claims are not built from a single reading, a single observation, or a single classification. They are built from collections of measurements assembled into what we call data.
+In the [previous essay on measurement](../part-4-measurement/blog.html), we considered measurement as more than the assignment of a number to an object. We distinguished the property a scientist intends to measure from the property that the measurement procedure actually captures. We also distinguished the indication produced by an instrument from the measurement result inferred from that indication. Calibration, traceability, uncertainty, and validity all matter to the strength of that inference.
 
-This shift from measurement to data can seem simple: take many measurements, arrange them in a table, and begin analysis. But that simplicity is deceptive. A dataset is not a transparent window onto reality. It is a constructed artifact, produced through many decisions about what counts as an observation, which properties are worth recording, how those properties should be represented, and which measurements are included or excluded. Data are not “the world” in raw form. They are the world after it has passed through concepts, instruments, protocols, sampling schemes, coding rules, database structures, and cleaning decisions.
+I want to carry this distinction into the present discussion. Suppose we are interested in understanding how urban heat affects people's lives. A thermometer may give us a well-calibrated measure of the outdoor temperature at a particular location. But if the property we are interested in is an individual's exposure to heat, that temperature is only one component of what we need to know. Where is the person during the day? Do they work outdoors? Do they have air conditioning? What is the temperature inside their home at night? We might have a very reliable measure of outdoor temperature without having a particularly valid measure of personal heat exposure.
 
-This matters because every later statistical result inherits the consequences of those earlier choices. A mean, a regression coefficient, a confidence interval, or a model prediction can only summarize the data that were actually produced. If the data were shaped by narrow definitions, inaccessible populations, inconsistent measurements, or undocumented cleaning decisions, then the statistical conclusions will reflect those limitations. Statistics begins long before calculation. It begins when we decide how the world will be allowed to appear in our data.
+Now suppose we use readings from several weather stations, link them to residential addresses, and combine them with hospital records. We have moved from the problem of producing a single measurement to the problem of constructing a dataset. In the process we acquire additional questions. Which neighborhoods have weather stations? Are residential addresses good proxies for people's whereabouts? Who visits a hospital when they experience heat stress, and who never shows up in the records? Are temperatures and visits aligned in time? These questions concern the population, sampling frame, design, linkage, and operational definitions of the study, not just the accuracy of a thermometer.
+
+The movement from the phenomenon to a scientific conclusion can be thought of as a chain:
+
+> Phenomenon of interest → conceptual definition → measurement procedure and indication → measurement result → recorded observations → constructed dataset → statistical inference.
+
+Each link in the chain has its own success criteria and sources of uncertainty. Even impeccable individual measurements may produce an uninformative or misleading dataset if the units measured, the times of measurement, or the properties recorded are inappropriate for the question. And a beautifully executed statistical analysis cannot by itself establish whether the effective property captured by a column is the intended property discussed in the conclusion.
+
+### A dataset as a collection of measurements in context
+
+A dataset is not a transparent window onto reality. It is a constructed artifact, produced through decisions about what counts as an observation, which properties are worth recording, how those properties should be represented, and which measurements are included or excluded. Data are not “the world” in raw form. They are the world after it has passed through concepts, instruments, protocols, sampling schemes, coding rules, database structures, and cleaning decisions.
+
+This is where the measurement discussion becomes a discussion of statistics. Measurement concerns how we obtain information about particular objects and their properties. Statistical reasoning concerns, among other things, what can be learned about patterns, populations, or processes by combining such information. A mean, a regression coefficient, a confidence interval, or a model prediction inherits the consequences of all the preceding choices. Statistics begins long before calculation. It begins when we decide how the world will be allowed to appear in our data.
 
 ### Records, variables, and units of analysis
 
@@ -42,7 +54,7 @@ The target population is the full set of units to which we want our conclusions 
 
 The accessible population is the subset of the target population that can realistically be reached or observed. This distinction is crucial. A researcher may care about all adults, but only be able to recruit adults who live near a clinic, speak a particular language, have internet access, or are enrolled in a health system. A biologist may care about a wild species broadly, but can only sample accessible sites. A social scientist may care about political attitudes across a country, but can only reach people listed in certain contact databases or willing to answer surveys.
 
-The sample is the set of units actually observed. It is the concrete data-bearing subset. Inference is the bridge from sample to population. Every inferential claim therefore depends on how sturdy that bridge is. If the sample resembles the target population in relevant ways, the bridge may be strong. If the sample differs systematically from the target population, the bridge becomes fragile. Statistical tools can estimate some forms of uncertainty in crossing from sample to population, but they cannot magically erase a mismatch between the people, organisms, places, or events observed and the ones we ultimately want to understand.
+The sample is the set of units actually observed. It is the concrete data-bearing subset. Inference is the bridge from sample to population. Every inferential claim therefore depends on how sturdy that bridge is. If the sampling design or well-supported assumptions justify treating the sample as informative about the target population in relevant ways, the bridge may be strong. If the sample differs systematically from the target population, the bridge becomes fragile. Statistical tools can estimate some forms of uncertainty in crossing from sample to population, but they cannot magically erase a mismatch between the people, organisms, places, or events observed and the ones we ultimately want to understand.
 
 ### Units, aggregation, and level problems
 
@@ -82,13 +94,59 @@ The sampling frame silently defines the doorway into the dataset. Units outside 
 
 Probability sampling refers to designs in which units are selected according to known or specifiable probabilities. The technical details can become sophisticated, but the central idea is simple: the selection process is deliberately structured so that sampling uncertainty can be understood.
 
-In simple random sampling, every unit in the frame has an equal chance of selection. If we have a complete list of 10,000 eligible units and randomly select 1,000, then chance determines which units enter the sample. This does not guarantee a perfect miniature of the population in every sample, but it makes the process transparent. We can reason about the variability we would expect if the sampling were repeated.
+In simple random sampling without replacement, every possible subset of a given size has the same chance of selection, so every unit in the frame has an equal chance of selection. If we have a complete list of 10,000 eligible units and randomly select 1,000, then chance determines which units enter the sample. This does not guarantee a perfect miniature of the population in every sample, but it makes the process transparent. We can reason about the variability we would expect if the sampling were repeated.
 
 In stratified sampling, the population is divided into meaningful subgroups, or strata, and samples are drawn within each stratum. For example, a health survey might stratify by age group, region, or sex to ensure that key subgroups are represented. Stratification is useful when some groups are small but scientifically important, or when researchers want more precise estimates within subgroups.
 
 In cluster sampling, groups are sampled first, and then units within those groups are measured. A researcher might sample schools and then students within schools, villages and then households within villages, hospitals and then patients within hospitals. Cluster sampling is often practical and cost-effective, especially when a complete list of individuals is unavailable but a list of groups exists. However, units within clusters may be similar to each other, so cluster designs usually carry different uncertainty than simple random samples of the same size.
 
-Randomization in sampling is not magic. It does not ensure that every sample is representative in every respect. Rather, it gives us a principled way to control selection bias and quantify sampling variability. Because the selection process is known, we can ask how much estimates would vary across imaginary repetitions of the same design.
+Randomization in sampling is not magic. It does not ensure that every sample is representative in every respect. Rather, within a suitable sampling frame, it prevents the researcher from systematically favoring particular units and gives us a principled way to quantify sampling variability. Because the selection process is known, we can ask how estimates would vary across imaginary repetitions of the same design.
+
+### What random sampling buys us
+
+Consider a finite population with $N$ units, each of which has a value $y_i$ for a property of interest. To keep matters simple, suppose the frame covers this population, and that our measurements are exact and every selected unit responds. The population mean is
+
+$$
+\mu = \frac{1}{N}\sum_{i=1}^{N} y_i.
+$$
+
+We want to know $\mu$, but we can only measure a sample of $n$ units. Let $S_i=1$ if unit $i$ is selected and $S_i=0$ otherwise. Under simple random sampling without replacement, every unit has the same inclusion probability:
+
+$$
+P(S_i=1)=\frac{n}{N}.
+$$
+
+The sample mean is an estimator of the population mean:
+
+$$
+\bar y = \frac{1}{n}\sum_{i=1}^{N} S_i y_i.
+$$
+
+Before drawing our sample, the $y_i$ values are fixed and the indicators $S_i$ are random. We can therefore take an expectation over the sampling procedure:
+
+$$
+\begin{aligned}
+\mathbb{E}_S[\bar y]
+&=\frac{1}{n}\sum_{i=1}^{N} y_i\,\mathbb{E}_S[S_i]\\
+&=\frac{1}{n}\sum_{i=1}^{N} y_i\frac{n}{N}\\
+&=\mu.
+\end{aligned}
+$$
+
+The subscript $S$ means that the expectation is taken over repeated random selections. This is what it means for the sample mean to be **design-unbiased**: if we repeatedly drew samples by the same procedure and averaged their means, that average would approach the population mean. It does not mean any one sample is perfectly representative, or that its mean necessarily equals $\mu$.
+
+Randomization also makes the extent of sampling variation mathematically tractable. If $s^2$ is the sample variance, an estimate of the standard error of the sample mean is
+
+$$
+\widehat{\operatorname{SE}}(\bar y)
+=\sqrt{\left(1-\frac{n}{N}\right)\frac{s^2}{n}}.
+$$
+
+When the sample is small relative to the population, the finite-population correction $1-n/N$ is close to one, and this reduces approximately to $s/\sqrt{n}$. If individual values have a standard deviation of roughly 20 units, samples of size 100 and 400 have approximate standard errors of 2 and 1 unit, respectively. Quadrupling the sample size cuts this source of uncertainty in half. It does not cut systematic bias in half.
+
+There are other probability designs where inclusion probabilities differ. A stratified survey might deliberately sample a higher proportion of a small subgroup. Known probabilities give us a way to account for the unequal representation, for example by weighting units inversely to their inclusion probabilities. The appropriate variance calculation must also reflect the design.
+
+The crucial point is that randomization makes the selection mechanism something we can reason about mathematically instead of something we have to guess at. If the frame systematically excludes units, if selected people refuse to respond in a nonrandom way, or if measurements are systematically distorted, the calculation above does not repair those problems. It tells us exactly which part of uncertainty has been brought under control.
 
 ### Non-probability sampling and found data
 
@@ -102,15 +160,40 @@ Big data can make this problem harder to see. A dataset with millions of records
 
 ### Sources of sampling bias
 
-Sampling bias arises when the observed units differ systematically from the population about which we want to make claims. Several forms are especially important.
+Sampling bias arises when the way observations enter the data systematically distorts the estimate of a quantity or relationship of interest. The underlying question in each case is not merely whether the data are accurate, but whether the units we observe support the inference we intend to draw. The following mechanisms can overlap.
 
-Coverage bias occurs when parts of the population cannot appear in the sampling frame. If a survey frame excludes people without internet access, then internet access becomes a condition for being represented. If a wildlife study samples only accessible areas near roads, then animals in remote habitats may be missing. If a genomic database consists mainly of participants from certain ancestries, findings may not generalize to underrepresented populations.
+**Coverage bias.** Parts of the intended population cannot appear in the sampling frame. A survey distributed through an online app cannot reach people who never use the app. A study of tree health that samples exclusively alongside roads may give a distorted picture of the forest interior. Both may measure the included units accurately while misrepresenting the larger population.
 
-Selection bias occurs when the process of participation or inclusion is related to the variables of interest. People who volunteer for a nutrition study may be more health-conscious than those who do not. Patients who receive a particular treatment may differ from those who do not in disease severity, insurance status, physician access, or personal preferences. Users who remain active on a platform may differ from those who leave.
+**Voluntary-response or self-selection bias.** The people who choose to participate may differ systematically from those who do not. Suppose a city publishes an open poll asking residents to rate local transit. People with especially good or bad experiences may be more motivated to answer than occasional riders. The poll measures the views of those who chose to respond, not necessarily the distribution of views among all residents.
 
-Nonresponse bias occurs when units are invited or eligible but do not respond, and when their nonresponse is systematically related to the study topic. A survey about financial stress may miss people under the greatest stress if they lack time, stability, or trust to participate. A follow-up study may lose participants who experienced adverse outcomes. In these cases, the missing responses are not simply empty cells; they are clues about the social and practical conditions of data production.
+**Nonresponse bias.** Units are selected or invited, but some do not provide information, and their likelihood of responding is related to the quantity being estimated. In a survey about working hours, employees working the longest shifts may be the least available to answer. Even if the original invitations were randomized, the completed responses may systematically underestimate hours worked.
 
-These biases are not merely random noise. Random sampling error may make an estimate fluctuate around a target. Systematic sampling bias can move the target itself. A large biased sample can produce a result that is stable, precise, and wrong. This is why sampling is a generative act: it helps create the dataset and shapes the uncertainty attached to every later claim.
+**Survivorship bias.** We observe the units that survived a process and omit those that did not. Imagine studying 100 businesses established in the same year. Five years later, 60 are still operating and only those 60 appear in a current business directory. Suppose 30 businesses are expanding. The proportion expanding is 50% among surviving businesses, but just 30% among the original cohort if the other 40 have closed. If our goal is to estimate the success of new businesses, studying the surviving firms selects on an outcome closely related to success. Their practices may also look more effective than they are if firms that used similar practices and failed are invisible. We need information about the original cohort, including exits.
+
+**Attrition bias.** In a longitudinal study, some of the original participants may become unavailable or stop providing measurements. Imagine assessing the difficulty of a training program by following participants' progress over six months. Those who struggle most may be more likely to stop attending. The mean score of the remaining participants can improve because the composition of the sample has changed, even in the absence of improvement among individual participants. This is closely related to survivorship bias, though a participant need not literally cease to exist or fail in order to disappear from follow-up.
+
+**Length-biased sampling.** How long a unit remains observable can affect its chance of being sampled. If we interview people passing through a service center at a single moment, people who wait for a long time are more likely to be present than people whose visits are brief. A survey taken from a snapshot of visitors can therefore overrepresent long waits compared with a sample of all visits. To learn about a typical visit, we might instead sample arrivals over an appropriate period.
+
+**Detection or ascertainment bias.** Some phenomena are more likely to be noticed, tested, or recorded than others. Suppose two nature reserves contain the same mix of species, but one has much more intensive wildlife monitoring. Rare species may appear more abundant in its records simply because observers are more likely to encounter them. The same logic applies when comparing incidents detected by two different reporting systems.
+
+**Selection through an institution.** An administrative database represents people or events that pass through a particular institution. Hospital visits are not a sample of everyone experiencing a symptom, complaints are not a sample of all unsatisfactory experiences, and recorded transactions are not necessarily a sample of all economic activity. If access to that institution depends on resources, location, or the severity of an event, then the data describe the institution's contact with the world, not the entire world of interest.
+
+One way to formalize the intuition is to let $S=1$ mean that a unit appears in our data, and let $Y$ be the outcome we care about. For a population mean, the quantity we want is $\mathbb{E}[Y]$. A mean of the observed records is instead estimating $\mathbb{E}[Y\mid S=1]$ under appropriate sampling assumptions. These need not be the same:
+
+$$
+\mathbb{E}[Y\mid S=1] \ne \mathbb{E}[Y].
+$$
+
+The discrepancy can even be expressed in terms of how inclusion and the outcome covary. When $P(S=1)>0$,
+
+$$
+\mathbb{E}[Y\mid S=1]-\mathbb{E}[Y]
+=\frac{\operatorname{Cov}(Y,S)}{P(S=1)}.
+$$
+
+If larger values of $Y$ tend to make units more likely to be included, the observed mean will be shifted upward; if they make inclusion less likely, it can be shifted downward. The same general problem extends beyond means to relationships: selection may change the associations we observe between variables.
+
+These examples illustrate why it is often productive to work backward from the dataset. Start with the target population and ask which units have a chance of being observed, which ones actually make it into the sample, and what must happen for their records to be retained. In some situations weighting, additional data, a different sampling frame, or revised follow-up can help. But the observed records alone may not tell us enough about the unobserved units to correct the problem. A very large biased sample can produce a result that is stable, precise, and wrong.
 
 ## Data Collection as a Process, Not an Event
 
@@ -126,6 +209,37 @@ Cross-sectional designs measure units at one point in time or over a short inter
 
 In biomedical contexts, case-control studies begin with outcome status: researchers compare units with a condition to units without it and look backward for exposures or risk factors. Case series describe a set of cases, often useful for identifying new phenomena, rare conditions, or clinical patterns. Each design produces a different kind of evidence. The statistical analysis must respect the design rather than pretending all datasets are interchangeable tables.
 
+### Random assignment and the logic of comparison
+
+It is worth distinguishing random sampling from another use of randomization: random assignment. When we randomly sample, we determine **who enters the study**. When we randomly assign, we determine **which condition those already in the study experience**. The former helps us reason about a population; the latter helps us reason about causal comparisons.
+
+Suppose we recruit $N$ plants and want to study the effect of a fertilizer on growth. For plant $i$, let $Y_i(1)$ be the growth that would occur with fertilizer and $Y_i(0)$ the growth that would occur without it. The average causal effect among the plants in our experiment is
+
+$$
+\tau=\frac{1}{N}\sum_{i=1}^{N}
+\left(Y_i(1)-Y_i(0)\right).
+$$
+
+The difficulty is that we can observe only one of these two potential outcomes for each plant. We cannot watch precisely the same plant grow under both conditions at the same time. Suppose, however, we randomly assign a fixed number $n_1$ to receive fertilizer and the remaining $n_0=N-n_1$ to the control condition. Write $A_i=1$ for assignment to fertilizer and $A_i=0$ for control. Under complete random assignment, the assignment is independent of the plants' potential outcomes in the design.
+
+We can estimate the average effect using the difference in observed group means:
+
+$$
+\widehat{\tau}
+=\frac{1}{n_1}\sum_{i:A_i=1}Y_i
+-\frac{1}{n_0}\sum_{i:A_i=0}Y_i.
+$$
+
+Under the specified randomization, with the assigned treatment actually received, consistent outcome measurement, and no interference between plants, the expected difference across possible assignments is the average causal effect:
+
+$$
+\mathbb{E}_A[\widehat{\tau}]=\tau.
+$$
+
+Random assignment does not guarantee exact balance in soil quality, initial plant size, or any other property in a particular experiment. It makes systematic differences in these properties due to the assignment procedure vanish in expectation, even for properties we did not measure. It also lets us reason about chance imbalances. In a nonrandom experiment, perhaps the healthiest plants are deliberately given fertilizer; the resulting group difference could reflect pre-existing health rather than the treatment.
+
+Random assignment cannot solve all problems: differential dropout, interference between plants, poor measurements, and departures from the treatment protocol can still compromise the interpretation. Nor does random assignment of a convenience sample make that sample representative of all plants. These are distinct problems. We will return to the logic of potential outcomes, causal assumptions, and experimental design in the later essay on causality.
+
 ### Protocols, standardization, and field or lab practice
 
 A protocol defines how data should be collected. It specifies when measurements are taken, where they are taken, who takes them, which instruments are used, how those instruments are calibrated, how specimens are handled, how observers are trained, how questions are asked, and how deviations are documented. Protocols are an attempt to make data collection stable enough that observations can be compared.
@@ -135,6 +249,36 @@ Standardization matters because variation in procedure can masquerade as variati
 But reality is messier than protocols. Field sites are inaccessible. Instruments drift. Participants misunderstand questions. Biological specimens degrade. Observers are tired. Software updates change defaults. Laboratories replace equipment. A protocol may say that measurements are taken under identical conditions, while actual practice involves compromises.
 
 These deviations are not always catastrophic. Science routinely operates under imperfect conditions. The problem arises when deviations are invisible. If we do not know that one batch of samples was processed differently, one interviewer paraphrased questions, one sensor was miscalibrated, or one site changed its procedure midway through the study, we may interpret procedural artifacts as scientific findings. Documentation is therefore not administrative overhead. It is part of the evidential structure of the data.
+
+### Defining and operationalizing what we count
+
+This is a continuation of the issue of validity from Part 4. Before a concept can appear as a variable in a dataset, it needs an operational definition: a procedure or set of rules linking the concept to observable indications. This includes decisions about particular indicators, thresholds, categories, units, observation periods, and the rules by which observations count as instances of a concept. Operationalization is not just the final act of labeling a row. It can determine which events we go looking for in the first place.
+
+Consider the statement that “crime increased by 20%.” What would that statement mean? Are we referring to offenses that occurred, offenses reported by victims, incidents recorded by authorities, arrests, or convictions? Are we counting events or people? Are we using the same categories and counting rules each year? Are we comparing counts or rates relative to the population at risk? Each of these questions matters to what the number means.
+
+Imagine a jurisdiction whose reporting system initially counts only a narrow set of offenses within a particular category. Suppose it records 1,000 incidents in year one. In year two, the definition expands to include another class of conduct. Under the old definition there are still 1,000 incidents, but 200 additional incidents meet the new definition.
+
+| Component | Year 1 | Year 2 |
+|---|---:|---:|
+| Incidents under the old definition | 1,000 | 1,000 |
+| Additional incidents counted under the expanded definition | Not counted | 200 |
+| Published count under each year's definition | 1,000 | 1,200 |
+
+This is a hypothetical example, not a claim about any particular crime statistic. The published count rises by 20%, yet the number of incidents under the original definition has not risen. We have changed **categorical membership**: a different set of events now counts as an instance of the category. If we naively compare the two published numbers, we confound a change in the definition with a possible change in the phenomenon. A genuine change in the broader phenomenon cannot be inferred without applying a comparable definition to both years.
+
+Now imagine that the definition stays the same, but a better reporting system is introduced. Suppose there are actually 1,000 relevant events each year; initially 60% are captured, and after a reporting improvement 80% are captured. The expected recorded counts change from 600 to 800, an increase of roughly 33%, despite no change in the actual number of events. A more accessible reporting process, improved detection technology, better-trained observers, or better identification rules can all increase the proportion of real events that become data.
+
+For a simple illustration, let $T_t$ be the number of true events under a fixed definition during period $t$, and $p_t$ be the probability that each event is captured. If there are no duplicate or falsely recorded events, the expected recorded count, $C_t$, is
+
+$$
+\mathbb{E}[C_t\mid T_t,p_t]=p_t T_t.
+$$
+
+The recorded count depends on both the frequency of the phenomenon and the mechanism through which we observe it. Neither can generally be inferred from the count alone. A change in recorded events could be due to changes in $T_t$, changes in $p_t$, or both. If the definition itself changes, even the meaning of $T_t$ may no longer be constant.
+
+This distinction is not unique to crime. Better sensors may detect pollution at concentrations that older sensors could not reliably distinguish; a new survey question may reveal experiences missed by an earlier question; a revised eligibility threshold may cause a larger number of people to be classified as belonging to a category even if the underlying distribution has not changed. Sometimes a rise in a number is evidence of a worsening problem. Sometimes it is evidence that a problem we previously failed to capture has become more visible. Both possibilities must be taken seriously.
+
+**Comparability is something we have to establish.** When faced with a change in a numerical indicator, look for changes in definitions, methods of detection, incentives to report, population denominators, and record-keeping practices. We may need to reconstruct a historical series using a consistent definition, apply both old and new classifications to an overlap period, compare against an independent measurement system, or explicitly mark a break in the series. These practices do not require us to assume that operational definitions are arbitrary. They allow us to assess whether measurements are valid for our intended concepts and transferable across different contexts.
 
 ### From events to data entries: coding, classification, and judgment
 
@@ -160,11 +304,11 @@ Cleaning decisions can change estimates, associations, and uncertainty. Excludin
 
 The key is not to avoid cleaning. Uncleaned data can be unusable. The key is to treat cleaning as part of the generative story and document it accordingly. A final dataset is not simply collected; it is produced.
 
-## Conceptualizing Data-Generating Processes Without Heavy Math
+## Conceptualizing Data-Generating Processes
 
 ### The data-generating process as a narrative
 
-A data-generating process, or DGP, is a story about how the world produces the data we observe. In formal statistics, DGPs can be expressed mathematically. But before equations, they can be understood narratively.
+A data-generating process, or DGP, encompasses the mechanisms that produce the phenomena of interest and the processes that make those phenomena observable in a particular dataset. In formal statistics, we often represent aspects of a DGP using a probability model. But before equations, we can try to understand it narratively. A proposed data-generating story is not the actual process itself; it is an attempt to represent what may have happened.
 
 A DGP begins with the world state: the true properties of units, many of which we may never observe directly. People have health statuses, preferences, histories, exposures, and constraints. Cells have molecular states. Ecosystems have species interactions. Galaxies have masses, distances, and histories. These properties exist whether or not our instruments capture them well.
 
@@ -184,7 +328,7 @@ Aleatory uncertainty is variability inherent in a system. Even if we knew a grea
 
 Epistemic uncertainty comes from limited knowledge. It reflects what we do not know but might learn. A small sample creates epistemic uncertainty because more observations could sharpen our estimate. Unknown mechanisms create epistemic uncertainty because better theory or measurement could clarify the process. Missing covariates, poor instrumentation, limited follow-up, and incomplete records all contribute to epistemic uncertainty.
 
-A simple way to express the distinction is this: aleatory uncertainty is variation that would remain even if we knew everything relevant; epistemic uncertainty is uncertainty that could be reduced if we knew more. In practice, the boundary is not always sharp. What seems random at one level may become explainable at another. Still, the distinction helps clarify what kind of uncertainty we are facing and what kind of response is appropriate.
+A simple way to express the distinction is this: aleatory uncertainty is variability treated as intrinsic to the process at the level we are modeling; epistemic uncertainty arises from limited knowledge about that process, its parameters, or its conditions. In practice, the boundary is not always sharp. What seems random at one level may become explainable at another. Still, the distinction helps clarify what kind of uncertainty we are facing and what kind of response is appropriate.
 
 More data may reduce epistemic uncertainty, especially when the data are relevant and well measured. But more data cannot eliminate aleatory variability. Better design, better theory, better measurement, and better documentation may reduce epistemic uncertainty in ways that mere sample size cannot.
 
@@ -197,6 +341,16 @@ This thought experiment motivates sampling variability. If we sample 1,000 peopl
 Confidence intervals, p-values, error bars, standard errors, and related tools are ways of reasoning about this imaginary repetition. They do not eliminate uncertainty. They organize it. They ask: how much would our estimate tend to move around if the study were repeated under the same design? How surprising would a result like this be under a specified assumption? How precisely have we estimated the quantity of interest?
 
 This is why uncertainty is not a sign that a study failed. Uncertainty is a normal feature of learning from samples. The goal is not to pretend it is absent, but to characterize it honestly.
+
+### Why uncertainty is central to inference
+
+Recall the discussion of evidence in Part 3: observations can be compatible with different explanations. Data are valuable because they constrain which accounts of the world are plausible, not because they automatically select one account as the truth. A dataset may support some conclusions quite strongly and leave others largely unresolved.
+
+There is an important distinction between the variability of a phenomenon and our uncertainty about a claim concerning that phenomenon. Suppose temperatures in a city fluctuate from day to day. That variability is a feature of the weather. Our uncertainty about its long-run mean temperature is a different matter. If we estimate the mean from a short series, we are unsure how close the estimate is to the long-run mean. A long, comparable series may sharpen that estimate, while tomorrow's temperature remains variable and difficult to predict.
+
+Uncertainty is also relative to the question and to the information available to us. If we observe 800 recorded incidents, we might know that recorded count exactly. We are not therefore certain how many qualifying incidents actually occurred. The uncertainty enters when we infer the intended property from our indicator. If several plausible combinations of event frequency and detection produce the same observed count, the data cannot tell us which is correct without additional information or assumptions.
+
+This is why it is so important to state what quantity we are trying to learn about, sometimes called the **estimand**. Is the object of uncertainty a population mean, a difference between groups, a causal effect, a future observation, a latent property, or a model parameter? The same data can leave us with very different degrees of uncertainty about each. Nor does uncertainty imply that all answers are equally credible. The point of evidential reasoning is to distinguish between answers with varying degrees of support.
 
 ## Data Quality and the Anatomy of Uncertainty
 
@@ -218,7 +372,22 @@ Bias and variability are two different ways results can be uncertain or wrong.
 
 Variability refers to how much estimates would spread across imaginary repetitions of a study. If a study were repeated many times and the estimates bounced widely from one repetition to another, the estimate is noisy. High variability means low precision. The result may be centered on the right target but difficult to pin down.
 
-Bias refers to a systematic tendency to miss the target in a particular direction. If an instrument is miscalibrated, a sampling frame excludes a relevant group, or a survey question consistently pushes respondents toward one answer, results may be biased. Low variability does not protect against bias. A biased process can produce highly consistent wrong answers.
+Bias refers to a systematic tendency to miss the inferential target. For an estimator $\widehat\theta$ of a quantity $\theta$, we can express this difference mathematically:
+
+$$
+\operatorname{Bias}(\widehat\theta)
+=\mathbb{E}[\widehat\theta]-\theta.
+$$
+
+Variability is described by $\operatorname{Var}(\widehat\theta)$, the variance of the estimator across repetitions. A useful summary of both is mean squared error:
+
+$$
+\mathbb{E}[(\widehat\theta-\theta)^2]
+=\operatorname{Var}(\widehat\theta)
++\operatorname{Bias}(\widehat\theta)^2.
+$$
+
+Reducing the variance alone need not substantially reduce overall error if bias remains large. If an instrument is miscalibrated, a sampling frame excludes a relevant group, or a survey question consistently pushes respondents toward one answer, results may be biased. Low variability does not protect against bias. A biased process can produce highly consistent wrong answers.
 
 Consider two bathroom scales. One scale gives slightly different readings each time you step on it: 160, 163, 158, 162. It is noisy, but perhaps centered near the truth. Another scale gives the same reading every time, but it is always ten pounds too high. It is precise but biased. The second scale may look more reliable because it is consistent, but consistency alone is not truth.
 
@@ -250,6 +419,57 @@ Confusing the two leads to conceptual mistakes. A population can have high indiv
 
 Descriptive summaries should be used early and often, not as a mechanical prelude but as a way of learning what kind of uncertainty the data contain. They can reveal implausible values, unexpected clusters, missingness patterns, subgroup differences, and distributions that challenge later modeling assumptions.
 
+### What is uncertainty quantification?
+
+Uncertainty quantification is the attempt to characterize how uncertain we are about quantities and predictions of interest, given our information, measurement procedures, design, and modeling assumptions. It can involve assigning probability distributions, calculating intervals, propagating uncertainty through a model, or examining plausible alternatives when probabilities are difficult to justify.
+
+A useful first step is to inventory the uncertainties along the measurement-to-inference chain. They need not all have the same remedy.
+
+| Source of uncertainty | Question it raises | Ways to investigate it |
+|---|---|---|
+| Measurement | How well do the recorded values represent the intended property? | Calibration, repeat measurements, validation studies |
+| Sampling | How much would we learn differently from another sample? | Design-based standard errors, confidence intervals, appropriate resampling |
+| Parameter estimation | How precisely have we learned the parameters of a model? | Sampling distributions, likelihood or posterior summaries |
+| Structural or model uncertainty | Would a different plausible account of the process change the answer? | Alternative models, diagnostic checks, sensitivity analysis |
+| Selection or missingness | What might unseen units or absent values change? | Additional follow-up, weighting, explicit missingness assumptions and bounds |
+| Prediction | How uncertain is a future or previously unobserved outcome? | Predictive distributions, prediction intervals and out-of-sample evaluation |
+
+These sources overlap. Sometimes measurement or selection mechanisms are represented explicitly inside a model; sometimes they must be investigated outside it. We should not expect a single interval to capture all sources automatically.
+
+#### A worked example: from a point estimate to an interval
+
+Suppose in an illustrative simple random sample of 400 people from a much larger population, 160 answer “yes” to a survey question. Assume complete response and consistent, error-free coding of the responses. The estimated population proportion is $\widehat p=160/400=0.40$. Under an independent Bernoulli approximation (reasonable here when the sampling fraction is negligible), its estimated standard error is
+
+$$
+\widehat{\operatorname{SE}}(\widehat p)
+=\sqrt{\frac{\widehat p(1-\widehat p)}{n}}
+=\sqrt{\frac{0.40(0.60)}{400}}
+\approx 0.0245.
+$$
+
+A normal-approximation 95% confidence interval is
+
+$$
+0.40\;\pm\;1.96(0.0245)
+\approx [0.352,\;0.448].
+$$
+
+Under the specified assumptions, a result of 40% is better communicated alongside the approximate interval of 35.2% to 44.8%. The interval describes sampling uncertainty using a procedure designed to cover the true proportion approximately 95% of the time over repeated samples, not a guarantee about where the true proportion lies in this particular interval.
+
+Now suppose the question was ambiguous, or that a substantial portion of the eligible population was excluded from the sampling frame. Those problems are not represented in the standard error calculation. If the assumptions fail, a narrow interval can convey a misleading impression of our knowledge. The interval is conditional on the inferential procedure and its justification.
+
+#### Different intervals answer different questions
+
+A confidence interval is concerned with the performance of an estimation procedure over repeated samples. A Bayesian credible interval describes posterior probability for an unknown quantity, conditional on the observed data, the likelihood, and the prior. A prediction interval concerns the value of a new observation; it usually needs to incorporate both uncertainty about estimated quantities and the variability of the process. A prediction interval for one individual's outcome is not interchangeable with an interval for the population mean. Error bars may encode any of these or other quantities, so always find out what they represent.
+
+#### Propagating uncertainty and examining assumptions
+
+Consider again the example of recorded incidents. If an independent audit cannot pin down the capture probability but suggests that $p$ is somewhere between 0.60 and 0.80, then 800 recorded incidents would correspond to a simple adjusted estimate $\widehat T=800/p$ ranging from 1,000 to about 1,333 incidents. We are deliberately holding the recorded count fixed and varying a plausible detection assumption. This range is a **sensitivity analysis**, not a 95% confidence interval or a full probabilistic estimate of the true count. It does not account for chance variation in capture, false reports, or unequal capture probabilities.
+
+If we can justify probability distributions for uncertain inputs, we can propagate uncertainty by repeatedly drawing plausible inputs and calculating the resulting output, a technique we will encounter again in the essay on simulation. When such distributions cannot be justified, scenarios, plausible ranges, or partial identification bounds may be more informative than imposing a precise probability distribution.
+
+The objective is not to quantify uncertainty at any cost. It is to be clear about which uncertainties we can quantify, which depend critically on assumptions, and which remain unresolved. When two credible assumptions yield substantially different conclusions, that is itself an important scientific finding: it tells us what additional measurements, designs, or evidence would be most valuable.
+
 ## Statistics as Organized Reasoning from Samples
 
 ### Descriptive versus inferential statistics
@@ -266,7 +486,7 @@ This is why descriptive and inferential statistics should not be treated as mere
 
 Two major traditions offer different ways to organize statistical uncertainty: frequentist and Bayesian reasoning. At this stage, the distinction can be introduced lightly.
 
-In a frequentist lens, probability is connected to long-run behavior under repeated procedures. A confidence interval is not usually interpreted as the probability that this particular interval contains the true value. Rather, it is tied to a procedure that, if repeated many times under specified conditions, would produce intervals that contain the true value a certain proportion of the time. A p-value summarizes how unusual the observed data, or more extreme data, would be under a specified null model.
+In a frequentist lens, probability is connected to long-run behavior under repeated procedures. A confidence interval is not usually interpreted as the probability that this particular interval contains the true value. Rather, it is tied to a procedure that, if repeated many times under specified conditions, would produce intervals that contain the true value a certain proportion of the time. A p-value is the probability, under a specified null model and testing procedure, of obtaining a test statistic at least as extreme as the observed one. It is not the probability that the null hypothesis is true.
 
 Frequentist reasoning fits naturally with the imaginary repetition idea. What would happen if we repeated the sampling, experiment, or estimation procedure again and again? How often would a method make errors? How variable is an estimator across repetitions?
 
@@ -296,6 +516,70 @@ This connection to the DGP is crucial. A model does not only describe the one da
 
 Models can summarize, estimate, predict, explain, and simulate. But they always simplify. They leave things out. They impose structure. They translate messy reality into a system that can be reasoned with. That simplification is both their power and their danger.
 
+### From a generative story to a probability model
+
+Let us express the relationship between the DGP and a statistical model a little more formally. Imagine units in a target population indexed by $i$. Let $Y_i^*$ represent the underlying quantity we care about, $X_i$ other relevant properties, and $S_i$ an indicator of whether the unit enters the data. For a numerical measurement, a simple representation is
+
+$$
+\begin{aligned}
+Y_i^*&=f(X_i,U_i),\\
+S_i&\sim\operatorname{Bernoulli}(\pi_i),\\
+Y_i&=g(Y_i^*,X_i)+\varepsilon_i,
+\qquad\text{observed when }S_i=1.
+\end{aligned}
+$$
+
+The first line represents a hypothesized mechanism in the world: $U_i$ includes influences we have not explicitly modeled. The second represents an observation or selection mechanism, with inclusion probability $\pi_i$ potentially depending on properties of the unit. The third represents a measurement mechanism: $g$ maps the intended quantity to an effective measured property, and $\varepsilon_i$ represents additive measurement error in this simplified example. Recorded values may subsequently be rounded, coded, censored, linked, or transformed. This is only one possible representation of a DGP, but it makes explicit how a process in the world and the process of obtaining data about it are distinct.
+
+In practice, we cannot model every component. Statistical models typically specify probability distributions for some relevant aspect of the observed data, indexed by unknown quantities called parameters. The choice of distribution is itself part of the generative story.
+
+#### Modeling the process that generates a recorded count
+
+Return to our illustrative incident-count example. Suppose the defined events are correctly classified, each real event is independently captured with the same probability $p$, and false or duplicate reports are absent. If $T$ is the number of events, one possible model for the recorded count $C$ is
+
+$$
+C\mid T,p\sim\operatorname{Binomial}(T,p).
+$$
+
+That expression says considerably more than $C\approx pT$. It specifies a distribution over possible recorded counts. The model's mean is $Tp$ and its variance is $Tp(1-p)$. Even if the true event count and observation probability stay the same, imaginary repetitions of the observation process could generate different counts.
+
+Suppose $T=1{,}000$ and $p=0.80$. The expected count is 800 and the standard deviation is $\sqrt{1{,}000(0.80)(0.20)}\approx 12.65$. If the capture rate falls to 0.60, the model predicts a recorded count centered at 600. Conversely, suppose all we see is a single count of 800. The data alone do not generally pin down both the true number of incidents and the probability of capturing them. We need information about the measurement or reporting mechanism: perhaps an independent survey, an audit, or defensible restrictions on $p$.
+
+This illustrates a problem known as identification. Can the quantity we care about be distinguished from competing possibilities using the available evidence and assumptions? Even a correctly specified mathematical procedure for analyzing the observed count may leave the underlying phenomenon poorly determined.
+
+#### A simple statistical model for a relationship
+
+Suppose we want to model the relationship between daily outdoor temperature and electricity use in comparable households. Let $x_i$ be the recorded temperature and $y_i$ the electricity use. One possible statistical model is
+
+$$
+\begin{aligned}
+Y_i\mid x_i,\alpha,\beta,\sigma
+&\sim\mathcal{N}(\alpha+\beta x_i,\sigma^2),\\
+\mu_i&=\alpha+\beta x_i.
+\end{aligned}
+$$
+
+For a fixed temperature, this model imagines a distribution of possible electricity-use values centered at $\mu_i$. The intercept $\alpha$ is the model's mean at $x=0$ in the chosen temperature units, the slope $\beta$ expresses the expected change in electricity use per unit of temperature, and $\sigma$ expresses the residual variability around that mean. A large $\sigma$ implies a wider range of plausible outcomes for a given temperature. This model assumes a linear conditional mean and constant residual variance; neither is automatically reasonable. Temperature might have a nonlinear relationship with electricity use, and building size, heating and cooling systems, occupancy, and repeated observations of the same household might matter.
+
+We can think of the model as a recipe for generating hypothetical datasets: for each temperature $x_i$, calculate the expected mean and then draw a value from the specified distribution around that mean. If errors are conditionally independent, the likelihood for the model parameters $\theta=(\alpha,\beta,\sigma)$ is
+
+$$
+L(\theta;\mathbf y,\mathbf x)
+=\prod_{i=1}^{n}
+p(y_i\mid x_i,\theta).
+$$
+
+Here $p$ is the conditional probability density for each recorded value. Fitting the model is a way of learning which parameter values are better supported by the observed data under this generative story. In Bayesian analysis, for instance, the likelihood is combined with a prior distribution to produce a posterior distribution:
+
+$$
+p(\theta\mid\mathbf y,\mathbf x)
+\propto L(\theta;\mathbf y,\mathbf x)\,p(\theta).
+$$
+
+The resulting parameter estimates, uncertainty intervals, and predictions are not context-free facts: they depend on the model and the conditions under which we obtained the data. Even if the model fits our observations well, the slope is not automatically a causal effect. It describes a modeled association unless additional causal assumptions and an appropriate design support a stronger interpretation.
+
+We can also work in the opposite direction. Using fitted parameter values or draws from their estimated distributions, simulate new datasets and compare their patterns to the observed data. Do the model-generated data exhibit a similar range of electricity use, a similar relationship with temperature, and similar variability? If not, the model may be missing important aspects of the process. This is one way statistical modeling becomes an iterative activity of proposing, fitting, checking, and revising a generative story instead of treating an equation as the last word.
+
 ### Models as golems
 
 Richard McElreath’s metaphor of statistical models as golems is useful because it captures their strange combination of power and mindlessness. In folklore, a golem is a creature animated to perform tasks. It can be strong and useful, but it does not understand the world in the way a person does. It follows instructions.
@@ -322,7 +606,7 @@ Knowing where data came from is not a side issue. It is statistical. Provenance 
 
 Provenance describes the origin and history of data: who collected them, under what conditions, using which instruments, from which sampling frame, according to what protocol, and through what transformations. Metadata describe the structure and meaning of the data: variable definitions, units, coding schemes, thresholds, missing value conventions, cleaning steps, linkage procedures, and version histories.
 
-These details matter because uncertainty is not attached only to final estimates. It is embedded throughout the path from world to measurement to dataset to analysis. A confidence interval may quantify sampling variability under a model, but it does not by itself tell us whether the sampling frame excluded key groups. A p-value may summarize incompatibility with a null model, but it does not tell us whether the outcome was misclassified. A model coefficient may look precise, but it does not reveal undocumented cleaning choices.
+These details matter because uncertainty is not attached only to final estimates. It is embedded throughout the path from world to measurement to dataset to analysis. A confidence interval may quantify sampling variability under a model, but it does not by itself tell us whether the sampling frame excluded key groups. A p-value may summarize incompatibility with a null model under the specified testing procedure, but it does not tell us whether the outcome was misclassified. A model coefficient may look precise, but it does not reveal undocumented cleaning choices.
 
 Trustworthy statistical reasoning therefore begins by asking where the data came from. What population was accessible? What sample was observed? What measurements were taken? What protocols governed them? What coding decisions were made? What values are missing, and why? What transformations occurred between collection and analysis? What assumptions connect the observed data to the claim being made?
 

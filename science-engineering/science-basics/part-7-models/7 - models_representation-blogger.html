@@ -1,3 +1,4 @@
+<meta charset="utf-8" />
 <title>Scientific Representation, Models, and Mathematical Modeling</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <style>
@@ -588,7 +589,6 @@
         tex: {
           inlineMath: [
             ["\\(", "\\)"],
-            ["$", "$"],
           ],
           displayMath: [
             ["\\[", "\\]"],
@@ -697,12 +697,28 @@
   })();
 </script><article class="ep-post">
 <div class="blog-post">
+
+<style id="part7-model-examples">
+  .ep-post .blog-post .table-wrap { overflow-x: auto; overflow-y: hidden; }
+  .ep-post .blog-post .table-wrap table { width: 100%; min-width: 560px; display: table; table-layout: auto; }
+  .ep-post .blog-post .table-wrap thead { display: table-header-group; position: static; clip: auto; height: auto; width: auto; }
+  .ep-post .blog-post .table-wrap tbody { display: table-row-group; width: auto !important; }
+  .ep-post .blog-post .table-wrap tr { display: table-row; width: auto !important; border: 0; border-radius: 0; margin: 0; overflow: visible; background: transparent !important; }
+  .ep-post .blog-post .table-wrap th, .ep-post .blog-post .table-wrap td { display: table-cell; width: auto !important; padding: .6em; border: 1px solid color-mix(in srgb,currentColor 22%,transparent); }
+  .ep-post .blog-post .table-wrap td::before { content: none; display: none; }
+  .ep-post .blog-post figure { margin: 1.35em 0; }
+  .ep-post .blog-post figure img { display: block; max-width: 100%; height: auto; border-radius: .4rem; margin: 0 auto; }
+  .ep-post .blog-post figcaption { font-size: .9em; color: inherit; margin-top: .65em; }
+  .ep-post mjx-container[display="true"] { max-width:100%; overflow-x:auto; overflow-y:hidden; padding:.25rem 0; }
+</style>
 <h1>Scientific Representation, Models, and Mathematical Modeling</h1>
 <p>Science is often described as a way of discovering facts about the world. That is true, but it leaves out something essential. Science does not usually encounter the world in its full, overwhelming complexity. It studies the world through <strong>representations</strong>.</p>
 <p>A measurement is a representation. A dataset is a representation. A graph is a representation. A theory is a representation. A map, a diagram, a scale model, an equation, a simulation, a causal diagram, and a statistical estimate are all representations in different forms.</p>
 <p>This matters because scientific knowledge is not simply a pile of observations. It is built by deciding which features of the world to pay attention to, how to describe them, how to relate them to one another, and how to reason from those descriptions. In other words, science advances not only by collecting more information, but by finding better ways to represent what is going on.</p>
 <p>A useful way to put it is this:</p>
-<blockquote><p>Scientific knowledge often advances by building representations of the world that are simpler, more structured, and more usable than the world itself.</p></blockquote>
+<blockquote>
+<p>Scientific knowledge often advances by building representations of the world that are simpler, more structured, and more usable than the world itself.</p>
+</blockquote>
 <p>That sentence contains both the power and the danger of scientific modeling. A good representation can make a confusing system understandable. It can reveal a pattern that was not obvious before. It can let us make predictions, test explanations, explore alternatives, and ask “what would happen if…” questions. But every representation is also selective. It includes some things and leaves others out. It emphasizes some relationships and ignores others. It may clarify one part of reality while distorting another.</p>
 <p>This is why models are so central to science, and why they are so easy to misunderstand.</p>
 <p>A model is not a tiny version of the world. It is not reality compressed into an equation, diagram, or computer program. A model is a tool for thinking about the world. Its value depends not on whether it includes everything, but on whether it represents the right things in the right way for the question being asked.</p>
@@ -753,19 +769,66 @@
 <p>A model of the atom is not a tiny photograph of an atom. It is a way of representing atomic structure so that we can reason about chemical behavior. A model of the heart is not a living organ. It is a representation that helps us understand anatomy and function. A statistical model of income and education is not society itself. It is a way of estimating a relationship within data, under certain assumptions. A climate model is not Earth inside a computer. It is a formal representation of selected physical processes, interactions, and feedbacks.</p>
 <p>Models are instruments for thinking. Like other instruments, they must be chosen and used well. A microscope is powerful for looking at cells but useless for measuring unemployment. A telescope is powerful for looking at distant galaxies but useless for diagnosing a broken bone. A model can be excellent for one purpose and inappropriate for another.</p>
 <p>This is one of the most important habits for understanding scientific claims: do not ask only whether a model is impressive, complex, mathematical, or widely cited. Ask what job it is supposed to do.</p>
-<p>A model is a tool for doing something:</p>
-<ul>
-<li>explaining,</li>
-<li>predicting,</li>
-<li>estimating,</li>
-<li>classifying,</li>
-<li>comparing,</li>
-<li>exploring possibilities,</li>
-<li>testing assumptions,</li>
-<li>identifying mechanisms,</li>
-<li>communicating ideas,</li>
-<li>deciding what to measure next.</li>
-</ul>
+<h3 id="why-build-an-explicit-model">Why build an explicit model?</h3>
+<p>Joshua Epstein addresses a persistent misunderstanding in <a href="https://www.jasss.org/11/4/12.html"><em>Why Model?</em> (2008)</a>: we already reason using tacit models when we imagine what might happen in a system. Formalizing those models lets us inspect their assumptions, check their implications, vary uncertain inputs, and communicate the resulting reasoning. Forecasting is only one of their uses. They can also frame questions, guide observation, isolate dynamics, and help people deliberate.</p>
+<p>Consider a library manager who believes that adding insulation will reduce electricity consumption. There are already assumptions embedded in that belief: that much of the present usage is attributable to heating or cooling, that insulation can change that usage, that the installation is feasible, and that other conditions will remain sufficiently comparable. These assumptions exist whether or not the manager writes an equation. Putting them into an explicit model gives us something we can interrogate. Which measurements could distinguish competing accounts of the building’s electricity usage? What if the insulation has a much smaller effect than expected? Does the conclusion depend on an assumed relationship between outdoor temperature and the heating system?</p>
+<p>An explicit model allows disagreement to be investigated, rather than remaining buried inside people’s intuitions. It also makes it easier to identify precisely what we do not know. If a conclusion turns on an uncertain quantity, collecting information about that quantity may be more valuable than indiscriminately collecting additional data.</p>
+<h3 id="different-modeling-purposes-imply-different-standards">Different modeling purposes imply different standards</h3>
+<p>In <a href="https://www.jasss.org/22/3/6.html"><em>Different Modelling Purposes</em> (2019)</a>, Bruce Edmonds and colleagues distinguish seven purposes in social simulation. Their approach is useful more generally: evaluate a representation according to the purpose it claims to fulfill, rather than treating the resemblance of the model to reality as the sole measure of quality.</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Purpose</th>
+<th>What the model helps us do</th>
+<th>What would make its use convincing?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Description</td>
+<td>Characterize observed cases.</td>
+<td>Faithfulness to relevant observations.</td>
+</tr>
+<tr class="even">
+<td>Explanation</td>
+<td>Account for an observed phenomenon.</td>
+<td>Credible mechanisms and empirical support.</td>
+</tr>
+<tr class="odd">
+<td>Prediction</td>
+<td>Anticipate evidence not yet known.</td>
+<td>Reliable performance on genuinely new observations.</td>
+</tr>
+<tr class="even">
+<td>Theoretical exploration</td>
+<td>Investigate implications of stipulated mechanisms.</td>
+<td>Sound derivations and systematic exploration.</td>
+</tr>
+<tr class="odd">
+<td>Illustration</td>
+<td>Make an idea or possibility understandable.</td>
+<td>A clear and correct example.</td>
+</tr>
+<tr class="even">
+<td>Analogy</td>
+<td>See an unfamiliar problem through a familiar structure.</td>
+<td>Useful insights, without assuming equivalence.</td>
+</tr>
+<tr class="odd">
+<td>Social learning</td>
+<td>Help participants articulate and examine differing perspectives.</td>
+<td>Meaningful engagement and improved understanding.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The authors treat description, explanation, and prediction as empirically grounded purposes, in contrast to the other four, whose immediate aims may be theoretical, heuristic, or communicative. Their broader warning is against repurposing a model without establishing its adequacy for the new task.</p>
+<p>A useful illustration of our library’s electricity usage, for example, might demonstrate why the relationship between insulation and heating costs is plausible. That alone would not establish how many kilowatt-hours this particular library saves, or explain all of its observed energy usage. We would need an empirically grounded model of the building, supported by suitable observations. Even then, fitting historic electricity bills would not automatically establish predictive performance in another building or under new conditions.</p>
+<p>This also helps explain why people can disagree about whether a simple or complex model is preferable. If we are teaching a general principle, a model with few moving parts may be more useful. If we are estimating a particular building’s energy consumption, the details of its construction, occupancy, climate, and equipment may matter considerably. Simplicity and realism are modeling strategies, not independent guarantees of scientific merit. We have to ask what they contribute to the intended task.</p>
 <h2 id="different-kinds-of-scientific-models">Different kinds of scientific models</h2>
 <p>Because the word “model” is used so broadly, it helps to distinguish several kinds.</p>
 <p>A <strong>conceptual model</strong> represents how something works using words, concepts, categories, or diagrams. For example, a diagram of the carbon cycle is a conceptual model. It shows major reservoirs of carbon and the processes that move carbon among the atmosphere, oceans, plants, soils, and fossil fuels. It does not calculate every carbon atom’s movement. It organizes the main parts of a system so we can understand their relationships.</p>
@@ -786,7 +849,9 @@
 <p>Assumptions specify what the model takes for granted. A model may assume that a population is closed, that individuals mix randomly, that effects are linear, that measurement errors are independent, that a system is at equilibrium, or that conditions remain stable over time.</p>
 <p>Initial conditions specify where the model starts. In many dynamic models, especially those involving change over time, the starting point matters. A disease outbreak beginning with one infected person may unfold differently from an outbreak beginning with thousands. A weather model depends heavily on current atmospheric conditions. A model of savings and debt may depend on the initial balance.</p>
 <p>In compact form, a mathematical model says:</p>
-<blockquote><p>Given these assumptions, if these quantities relate in this way, then these consequences follow.</p></blockquote>
+<blockquote>
+<p>Given these assumptions, if these quantities relate in this way, then these consequences follow.</p>
+</blockquote>
 <p>That is the great strength of mathematical modeling. It allows scientists to examine the consequences of a set of assumptions with more precision than ordinary language usually allows.</p>
 <p>But this strength is also why mathematical models need careful interpretation. The math may be valid while the assumptions are questionable. The equation may be solved correctly while the representation is poorly matched to the real-world system. The model may be internally rigorous but externally inappropriate.</p>
 <p>Mathematics does not make a claim scientific by itself. It clarifies the structure of the claim. It shows what follows if the representation is appropriate.</p>
@@ -812,6 +877,178 @@
 <li>discover when intuition fails.</li>
 </ul>
 <p>That does not mean mathematical models remove judgment. They do the opposite: they make judgment more visible.</p>
+<h2 id="three-ways-of-reasoning-with-mathematical-models">Three ways of reasoning with mathematical models</h2>
+<p>Let us make this discussion more concrete. The next three examples concern a hypothetical public library that is considering building improvements. All the coefficients, costs, savings, and probabilities are invented for illustration; they are not estimates of an actual library’s circumstances. The point is not to give an engineering prescription. It is to show different tasks one can perform with a mathematical representation of a system.</p>
+<h3 id="example-1-optimization-representing-a-goal-and-its-constraints">Example 1: Optimization — representing a goal and its constraints</h3>
+<p>Suppose the library has a limited budget for energy-efficiency retrofits and is considering two kinds of installation packages: lighting upgrades and insulation upgrades. For the sake of this example, assume the cost and estimated monthly electricity savings of each package are as follows.</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Installation package</th>
+<th style="text-align: right;">Cost per package (thousands of dollars)</th>
+<th style="text-align: right;">Electricity saved per month (kWh)</th>
+<th style="text-align: right;">Maximum available</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lighting</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td>Insulation</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table></div>
+<p>The library can spend up to $12,000. Let <span class="math inline">\(x\)</span> be the number of lighting packages and <span class="math inline">\(y\)</span> the number of insulation packages. These are <strong>decision variables</strong>: quantities the decision-maker can choose. The costs, estimated savings, budget, and installation limits are inputs or parameters of the model.</p>
+<p>Under the simplifying assumption that costs and electricity savings are additive, we can write two relationships:</p>
+<p><span class="math display">\[
+\begin{aligned}
+C(x,y)&amp;=2x+3y,\\
+S(x,y)&amp;=300x+500y.
+\end{aligned}
+\]</span></p>
+<p>Here <span class="math inline">\(C\)</span> represents installation cost in thousands of dollars and <span class="math inline">\(S\)</span> represents estimated monthly electricity savings in kWh. If the goal is to maximize monthly energy savings subject to the budget and the available installation locations, the optimization problem becomes</p>
+<p><span class="math display">\[
+\begin{aligned}
+\max_{x,y}\quad &amp;S(x,y)=300x+500y\\
+\text{subject to}\quad &amp;2x+3y\le12,\\
+&amp;0\le x\le4,\quad 0\le y\le3,\\
+&amp;x,y\in\mathbb{Z}.
+\end{aligned}
+\]</span></p>
+<p>The expression we maximize is the <strong>objective function</strong>. It gives us a formal criterion for comparing decisions. The remaining conditions specify the <strong>feasible set</strong>: those decisions that satisfy the model’s constraints. Here the variables have to be integers because packages cannot be installed fractionally.</p>
+<p>We do not need a sophisticated optimization algorithm to solve this little problem. For each allowable number of insulation packages, determine the largest feasible number of lighting packages. Since both types have positive modeled savings, this gives the best solution for each fixed value of <span class="math inline">\(y\)</span>.</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Insulation packages (<span class="math inline">\(y\)</span>)</th>
+<th style="text-align: right;">Best feasible lighting packages (<span class="math inline">\(x\)</span>)</th>
+<th style="text-align: right;">Total cost (thousands of dollars)</th>
+<th style="text-align: right;">Monthly savings (kWh)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1,200</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">1,700</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;"><strong>1,900</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">1,800</td>
+</tr>
+</tbody>
+</table></div>
+<p>The model recommends <span class="math inline">\(x=3\)</span>, <span class="math inline">\(y=2\)</span> <strong>given the specified objective and constraints</strong>. The combination produces the highest modeled monthly savings of 1,900 kWh while satisfying the budget. This is not something we had to guess: we could derive it by representing the problem precisely.</p>
+<p>Notice that identifying the optimum does not tell us whether it is a good decision in every respect. If we change the objective to minimizing the cost of achieving at least 1,500 kWh of monthly savings, the optimal decision changes. Three insulation packages and no lighting packages achieve 1,500 kWh at a cost of $9,000. The physical assumptions of the model are unchanged, but we asked it to do a different job.</p>
+<p>Nor does mathematical optimization establish the accuracy of the relationships used. Does insulation really save 500 kWh per package, regardless of which rooms have efficient lighting? Might energy savings depend on the season or on how the building is used? Is there additional installation labor not accounted for in the cost? These are empirical questions about the adequacy of the representation. The optimizer does not answer them.</p>
+<p>This is an important distinction: a mathematical objective expresses <strong>what counts as a good outcome for a particular modeling task</strong>, and the modeled relationships express <strong>how our choices contribute to that outcome</strong>. Neither is automatically supplied by the real world. Readers should be able to inspect both.</p>
+<h3 id="example-2-trade-space-exploration-reasoning-about-alternative-designs">Example 2: Trade-space exploration — reasoning about alternative designs</h3>
+<p>Instead of asking the optimization model for one best answer, we might want to learn about all of the feasible designs and the compromises between them. This is the idea behind trade-space exploration. A design space consists of available configurations or choices; a performance space represents the consequences of those choices along dimensions of interest.</p>
+<p>In the library example, the set of feasible pairs <span class="math inline">\((x,y)\)</span> is our design space. The corresponding cost and electricity savings give the two-dimensional performance space:</p>
+<p><span class="math display">\[
+(x,y)\longmapsto\big(C(x,y),S(x,y)\big).
+\]</span></p>
+<p>We could evaluate every feasible combination to see how the outcomes relate to one another. For instance, five of the many configurations are:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 28%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Design</th>
+<th>Packages <span class="math inline">\((x,y)\)</span></th>
+<th style="text-align: right;">Cost (thousands of dollars)</th>
+<th style="text-align: right;">Monthly savings (kWh)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>(2, 0)</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">600</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>(3, 0)</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">900</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>(0, 2)</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1,000</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>(0, 3)</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">1,500</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>(3, 2)</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">1,900</td>
+</tr>
+</tbody>
+</table>
+<p>Each point in the following trade-space plot is one feasible configuration under the original budget. We prefer more savings and less cost, which means we would like to move upward and to the left. No single point simultaneously minimizes cost and maximizes savings.</p>
+<figure>
+<img src="img/library-tradespace.png" alt="Trade-space plot of feasible retrofit designs. Design B is dominated by C at the same cost; A, C, D, and E are labeled nondominated examples." />
+<figcaption aria-hidden="true">Trade-space plot of feasible retrofit designs. Design B is dominated by C at the same cost; A, C, D, and E are labeled nondominated examples.</figcaption>
+</figure>
+<p>The concept of <strong>Pareto dominance</strong> gives us a way to reason about such a plot. For two designs, <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>, we say that <span class="math inline">\(a\)</span> dominates <span class="math inline">\(b\)</span> relative to these two objectives if</p>
+<p><span class="math display">\[
+C(a)\le C(b),\qquad S(a)\ge S(b),
+\]</span></p>
+<p>and at least one of the inequalities is strict. Design C dominates design B because both cost $6,000, but C has greater modeled electricity savings. By contrast, C and D represent a trade-off: D saves more electricity but costs more.</p>
+<p>The nondominated designs (the highlighted points) form a <strong>Pareto frontier</strong> within this finite set of alternatives. We cannot improve one of the modeled performance dimensions from a frontier point without worsening the other. That does not mean all frontier designs are equally desirable, nor does it select one for us.</p>
+<p>Now imagine the library wants to minimize disruption to its visitors as well. Suppose our estimate of installation disruption, in hours, is</p>
+<p><span class="math display">\[
+D(x,y)=x+3y.
+\]</span></p>
+<p>Lighting upgrades are modeled as disrupting operations for one hour per package, insulation for three hours per package. Now design B has three hours of disruption and C has six, despite the two having the same cost. B is no longer dominated by C when we consider all three performance dimensions. If the library sets a maximum of four hours of disruption, the feasible set changes, and the previous energy-savings optimum E is not even allowed. Under this new constraint, four lighting packages and no insulation packages yield the highest modeled energy savings (1,200 kWh).</p>
+<p>This is why the word trade-space is useful. We are not merely producing an answer; we are using the representation to reason about a system of objectives, constraints, and alternatives. Different stakeholders can see where their preferences conflict. A facilities manager may prioritize energy savings, a finance manager may want to conserve budget, and a librarian may want to protect access during installation. Models can make these competing goals visible without deciding on everyone’s behalf how important each one is.</p>
+<p>In practice, model-based trade-space analysis can help us find options worth considering, identify inefficient alternatives, explore constraints, and discover where better measurements might change a decision. But the frontier itself is conditional on the assumptions and dimensions included. If the estimated costs or energy savings are wrong, or a relevant performance dimension is missing, apparent dominance may disappear.</p>
 <h2 id="fit-validity-and-usefulness">Fit, validity, and usefulness</h2>
 <p>Once we understand that models are representations, we can ask how they should be evaluated.</p>
 <p>One common question is whether a model fits the data. This matters, but it is not the whole story. A model can fit existing data well and still fail to explain what is happening. It may be overfitted, meaning it captures noise or accidental patterns rather than a stable relationship. It may fit one dataset but fail in a new context. It may predict accurately while relying on variables that are not causally meaningful.</p>
@@ -833,6 +1070,10 @@
 <li>Is it useful for the decision or explanation at hand?</li>
 </ul>
 <p>A model is not automatically good because it is realistic in every detail. Sometimes adding detail makes a model harder to understand, harder to test, and easier to manipulate. The best model is not always the most complex one. The best model is the one that serves the scientific purpose responsibly.</p>
+<h3 id="verification-and-validation-are-not-the-same-task">Verification and validation are not the same task</h3>
+<p>It is useful to distinguish checking whether we implemented the intended model correctly (<strong>verification</strong>) from determining whether its representation is adequate for a particular empirical or practical use (<strong>validation</strong>). For the library optimization model, verifying the arithmetic tells us the maximum permitted by our equations. It does not tell us whether the electricity savings estimated by those equations are credible.</p>
+<p>Edmonds and colleagues emphasize that the relative importance of such checks changes with the modeling purpose. Exploring the consequences of formal assumptions requires especially careful verification; claiming predictive skill requires empirical evaluation using observations genuinely unknown to the modeler. I can verify the toy problems in this essay without validating their inputs against a real building. That is appropriate for their illustrative purpose, but not for an actual procurement decision.</p>
+<p>If we wished to apply the retrofit model empirically, we could compare energy usage before and after upgrades under comparable occupancy and environmental conditions, use independent measurements or experiments to test its assumed effects, and investigate the range of conditions under which it works. These would be new tasks, not properties automatically inherited from the original calculation.</p>
 <h2 id="when-models-mislead">When models mislead</h2>
 <p>Because models are selective, they can mislead. They can mislead not only when they are mathematically wrong, but when they represent the wrong things, hide important assumptions, or are used outside their proper domain.</p>
 <p>One common problem is omitted variables. A model may leave out something that matters. For example, a model estimating the relationship between education and income might mislead if it ignores family background, geography, discrimination, health, or labor market conditions. A model of student achievement might mislead if it ignores school funding, neighborhood conditions, prior preparation, or language background.</p>
@@ -854,13 +1095,13 @@
 <p>This is why asking whether a model is “right” is often too blunt. Better questions are: right enough for what, under which conditions, for which population, over what time scale, and for what decision?</p>
 <p>Scientific maturity often involves knowing not only what a model can do, but where it stops being trustworthy.</p>
 <h2 id="explanation-and-prediction">Explanation and prediction</h2>
-<p>Models can be used for explanation, prediction, or both. These goals are related, but they are not identical.</p>
+<p>Models can be used for explanation, prediction, or both. These goals are related, but they are not identical. Epstein’s discussion is particularly helpful here: knowing a mechanism can illuminate a phenomenon without allowing us to forecast individual realizations of it. In addition, simply computing an outcome from a model should not be confused with demonstrating predictive skill.</p>
 <p>An explanatory model aims to show why or how something happens. It tries to represent mechanisms, causes, structures, or processes. For example, a model explaining how smoking increases lung cancer risk would involve biological mechanisms: exposure to carcinogens, cellular damage, mutation, tumor development, and so on. A model explaining why a bridge collapsed would involve materials, load, design, stress, maintenance, and environmental conditions.</p>
 <p>A predictive model aims to forecast or classify. It may not explain the underlying mechanism in a deep way. A model might predict which customers are likely to cancel a subscription without explaining the social or psychological reasons for cancellation. A medical algorithm might predict hospital readmission risk without identifying the causal mechanisms that would reduce that risk. A machine-learning model might classify images accurately without representing the world in concepts that humans find meaningful.</p>
 <p>This distinction is increasingly important. In the age of big data and machine learning, many models are optimized for prediction. They find patterns that help forecast outcomes. That can be useful. But prediction is not the same as understanding.</p>
 <p>A model can predict well without explaining well. It can use surface patterns, proxies, or correlations that are stable enough for prediction but not meaningful as causes. Conversely, a model can explain an important mechanism without predicting every individual case accurately. Evolutionary theory explains patterns of adaptation and descent, but it does not predict every mutation in every organism. A causal model of disease may explain risk factors even if it cannot predict exactly who will become ill.</p>
 <p>Problems arise when we confuse these goals. If we need to intervene, explanation and causality matter. If we simply need to forecast, prediction may be enough. If we need to understand responsibility, fairness, or mechanism, prediction alone is usually insufficient.</p>
-<p>Suppose a model predicts that certain students are at risk of dropping out. That may be useful for identifying who needs support. But if the model does not explain why they are at risk, intervention remains difficult. Are students struggling academically? Financially? Socially? Are they facing transportation problems, family obligations, discrimination, health issues, or institutional barriers? Prediction can point to a problem. Explanation helps us decide what to do.</p>
+<p>Suppose a model predicts that certain students are at risk of dropping out. That may be useful for identifying who needs support, provided the model is reliable for that use. But if the model does not explain why they are at risk, intervention remains difficult. Are students struggling academically? Financially? Socially? Are they facing transportation problems, family obligations, discrimination, health issues, or institutional barriers? Prediction can point to a problem. Explanation helps us understand what might be changed, but evidence about interventions is also needed. In the next essay on causality, we will distinguish predicting an outcome from estimating what would happen if we intervened.</p>
 <h2 id="models-and-uncertainty">Models and uncertainty</h2>
 <p>Models do not eliminate uncertainty. They organize it. This is another common misunderstanding. A model may produce a number, a line, a probability, a projection, or a ranking. The output can look clean and precise. But beneath that output may be many layers of uncertainty.</p>
 <p>There may be measurement uncertainty. The data going into the model may be noisy, incomplete, biased, or imprecise. A thermometer has limits. A survey has sampling error. A diagnostic test may produce false positives or false negatives. Administrative records may reflect human decisions and institutional habits, not just the phenomenon of interest.</p>
@@ -870,11 +1111,112 @@
 <p>Models may also involve uncertainty about future conditions. A model of future energy demand depends on technology, policy, prices, behavior, population growth, and economic conditions. A model of disease spread depends on public behavior, immunity, interventions, viral evolution, and social structure. A model of migration depends on conflict, climate, labor markets, law, and family networks.</p>
 <p>Good modeling does not pretend these uncertainties disappear. It tries to make them visible. This may involve confidence intervals, uncertainty ranges, sensitivity analyses, scenario comparisons, or explicit discussion of assumptions.</p>
 <p>For non-experts, uncertainty can be frustrating. It may sound like weakness. But in science, openly representing uncertainty is a strength. The real danger is not uncertainty. The danger is false certainty.</p>
+<h3 id="example-3-risk-analysis-connecting-possible-decisions-to-uncertain-outcomes">Example 3: Risk analysis — connecting possible decisions to uncertain outcomes</h3>
+<p>The optimization and trade-space examples treated inputs such as installation cost and energy savings as if they were known. Often, however, we have to make decisions before we know which conditions will occur or how well an intervention will work. A model of risk can help us reason about decisions in those circumstances. This connects back to the <a href="../part-5-data/5%20-%20data_literacy-blogger.html">data and uncertainty discussion in Part 5</a>, where we distinguished variability in a process, uncertainty about parameters, and uncertainty about the structure of the model itself.</p>
+<p>Suppose that after considering building upgrades, our hypothetical library is assessing an optional annual maintenance arrangement for its equipment. It wants to understand the financial consequences of a significant equipment breakdown over the next year. We will represent a very simplified version of the decision.</p>
+<p>There are two available actions, <span class="math inline">\(a\)</span>: operate without the arrangement (A) or pay $900 for it (B). There are also two mutually exclusive states of the world, <span class="math inline">\(s\)</span>: no breakdown during the year or a breakdown. Suppose the probability of a breakdown, denoted <span class="math inline">\(p\)</span>, is the same under both decisions; in this example the arrangement helps lower recovery costs rather than prevent the event.</p>
+<p>We can then map each combination of decision and uncertain event to a consequence. The loss function <span class="math inline">\(L(a,s)\)</span> represents total monetary cost, including the initial arrangement cost and any subsequent repair costs.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Action</th>
+<th style="text-align: right;">No breakdown</th>
+<th style="text-align: right;">Breakdown</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A: No arrangement</td>
+<td style="text-align: right;">$0</td>
+<td style="text-align: right;">$8,000</td>
+</tr>
+<tr class="even">
+<td>B: Maintenance arrangement</td>
+<td style="text-align: right;">$900</td>
+<td style="text-align: right;">$2,900</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are assumptions about a hypothetical situation, not measured repair costs. In B we incur $900 regardless of the outcome and an additional $2,000 if a breakdown occurs.</p>
+<p>For any action, we can characterize the probability distribution of its loss, given a specified <span class="math inline">\(p\)</span>. One way to summarize this distribution is the expected loss:</p>
+<p><span class="math display">\[
+\mathbb{E}[L(a,S)]
+=\sum_s P(S=s\mid a)L(a,s).
+\]</span></p>
+<p>Here capital <span class="math inline">\(S\)</span> denotes the uncertain event, and lower-case <span class="math inline">\(s\)</span> denotes one of its possible realizations. The conditional probability notation permits actions to change event probabilities in more general models. In our example the probability stays the same, so</p>
+<p><span class="math display">\[
+\begin{aligned}
+R_A(p)&amp;=8{,}000p,\\
+R_B(p)&amp;=900+2{,}000p.
+\end{aligned}
+\]</span></p>
+<p>The <span class="math inline">\(R\)</span> functions represent modeled risk in the specific sense of expected monetary loss. Risk can be characterized in other ways, which we will see shortly. If <span class="math inline">\(p=0.20\)</span>, then A has expected loss $1,600 and B has expected loss $1,300. If our decision rule is to minimize expected monetary loss, B would be preferred under those assumptions.</p>
+<p>But we do not know the future, and the value of <span class="math inline">\(p\)</span> may itself be uncertain. We can examine what the model says under alternative estimates:</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Assumed breakdown probability</th>
+<th style="text-align: right;">Expected loss: A</th>
+<th style="text-align: right;">Expected loss: B</th>
+<th>Lower expected loss</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">$800</td>
+<td style="text-align: right;">$1,100</td>
+<td>A</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">15%</td>
+<td style="text-align: right;">$1,200</td>
+<td style="text-align: right;">$1,200</td>
+<td>Tie</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">$1,600</td>
+<td style="text-align: right;">$1,300</td>
+<td>B</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">$2,400</td>
+<td style="text-align: right;">$1,500</td>
+<td>B</td>
+</tr>
+</tbody>
+</table></div>
+<p>The threshold at which the modeled preference changes is particularly informative:</p>
+<p><span class="math display">\[
+8{,}000p=900+2{,}000p
+\quad\Longrightarrow\quad p=0.15.
+\]</span></p>
+<p>Rather than reporting a single preferred decision, we can say that the preference under this expected-loss criterion depends on whether the breakdown probability is above or below 15%. If our evidence cannot reliably establish which side of that threshold we are on, the model has identified something important to investigate. This is an example of sensitivity analysis: it tells us which uncertainties are consequential for a particular decision.</p>
+<h4 id="uncertainty-about-the-outcome-and-uncertainty-about-the-model">Uncertainty about the outcome and uncertainty about the model</h4>
+<p>We can now distinguish several different uncertainties that arise in this example.</p>
+<ul>
+<li><strong>Aleatory variability:</strong> even if the breakdown probability were known exactly to be 20%, the actual event would remain uncertain. Most years may have no breakdown, while some have a breakdown.</li>
+<li><strong>Parameter uncertainty:</strong> we may be unsure whether <span class="math inline">\(p\)</span> is 10%, 20%, or 30%, or whether a breakdown usually costs the amount assumed.</li>
+<li><strong>Measurement and sampling uncertainty:</strong> the estimate of <span class="math inline">\(p\)</span> may have come from incomplete maintenance logs, a small number of comparable buildings, or a definition of breakdown that changed over time.</li>
+<li><strong>Structural uncertainty:</strong> the one-breakdown-or-none model may be inadequate. Multiple failures, changing equipment reliability, different severities of damage, or dependencies among events could matter.</li>
+</ul>
+<p>Knowing the estimated probability is therefore not the same as knowing the event, or even knowing whether the probability model is appropriate. If good evidence supports a distribution over the unknown inputs, we can propagate those uncertainties through the model and examine the resulting loss distribution, perhaps by repeated simulation. If only a plausible range of values is justified, the threshold calculation and scenario table can remain useful without inventing a probability distribution over those values.</p>
+<p>Nor is expected monetary loss the only sensible way to evaluate these decisions. At <span class="math inline">\(p=0.20\)</span>, action A has a 20% modeled probability of costing more than $4,000 during the year; action B has zero probability of doing so under the two-outcome model. The expected losses and the likelihood of exceeding a tolerable cost are distinct risk measures. A model fitted to a longer list of more severe scenarios may yield a different result. A low expected loss can conceal unacceptable worst cases, harms to particular groups, or outcomes not represented by money.</p>
+<p>In Part 6 we distinguished the support for a proposition from the standard required to accept it for some purpose. The same issue emerges here. Empirical evidence and models characterize uncertain consequences; the decision-maker has to establish which consequences, risks, and trade-offs are acceptable. Making this explicit helps avoid disguising value judgments as scientific facts.</p>
+<p>In this example, the model could guide data collection toward equipment reliability and the actual coverage of the maintenance arrangement. It could reveal assumptions that warrant testing, suggest the need for a more detailed analysis, and help participants understand why their recommendations differ. We have not made a validated forecast about any actual library. We have used a model to make a conditional decision problem intelligible.</p>
 <h2 id="multiple-models-and-model-pluralism">Multiple models and model pluralism</h2>
-<p>For complex phenomena, scientists often use more than one model. This is not necessarily a sign of failure. It may be the responsible thing to do. Different models can represent different aspects of the same system. A simple model may reveal a core mechanism. A more complex model may include additional realism. A statistical model may estimate relationships from data. A causal model may clarify assumptions about intervention. A simulation may explore how interactions unfold over time.</p>
+<p>For complex phenomena, scientists often use more than one model. The three illustrative library models already show why: an energy-savings model, a trade-space model, and a breakdown-loss model each answer distinct questions about the same system. This is not necessarily a sign of failure. It may be the responsible thing to do. Different models can represent different aspects of the same system. A simple model may reveal a core mechanism. A more complex model may include additional realism. A statistical model may estimate relationships from data. A causal model may clarify assumptions about intervention. A simulation may explore how interactions unfold over time.</p>
 <p>Climate science, epidemiology, economics, ecology, neuroscience, and social science all use multiple models. This is partly because the systems are complex and partly because no single representation captures everything worth knowing.</p>
 <p>Consider an epidemic. One model might divide the population into compartments: susceptible, infected, recovered. This can show the basic logic of transmission. Another model might represent contact networks, showing how social structure affects spread. Another might represent households, schools, and workplaces. Another might focus on geography and mobility. Another might estimate parameters from observed case data. Each model leaves things out. Each may reveal something different.</p>
-<p>When multiple models with different assumptions point in the same direction, confidence may increase. If several models disagree, that disagreement can be informative too. It can show which assumptions matter, which data are needed, or which parts of the system are poorly understood.</p>
+<p>When multiple independently justified models with substantially different assumptions point in the same direction, confidence may increase. Agreement is less informative if the models share the same flawed input, assumption, or measurement process. If several models disagree, that disagreement can be informative too. It can show which assumptions matter, which data are needed, or which parts of the system are poorly understood.</p>
 <p>Model pluralism is especially important when models influence decisions. A policymaker should be cautious about relying on one model as if it were the only possible representation. Comparing models can reveal hidden assumptions and prevent overconfidence.</p>
 <p>This does not mean “anything goes.” Some models are better than others. Some are poorly designed, poorly fitted, or inappropriate for the question. But in complex domains, the goal is often not to find the one perfect model. The goal is to use multiple imperfect models intelligently.</p>
 <h2 id="how-non-experts-can-read-scientific-models-critically">How non-experts can read scientific models critically</h2>
@@ -882,7 +1224,7 @@
 <p>The second question is: What is the model for? A model built for prediction should not automatically be treated as an explanation. A model built to explore possibilities should not be treated as a precise forecast. A model built for one population may not apply to another.</p>
 <p>Then ask what the model includes and what it leaves out. Every model leaves things out, but omissions matter differently depending on the purpose. Leaving out eye color in a model of income is probably harmless. Leaving out discrimination, geography, or inherited wealth may not be.</p>
 <p>Ask what assumptions the model makes. Are people assumed to act independently? Are effects assumed to be linear? Is the future assumed to resemble the past? Are categories treated as fixed? Are measurements treated as accurate? Are missing data ignored? Are social conditions treated as natural rather than institutional?</p>
-<p>Ask what data the model uses. Data is not raw reality. It comes from instruments, surveys, records, platforms, experiments, or institutions. Each source has limitations. A model is only as trustworthy as the measurement and data practices behind it.</p>
+<p>Ask what data the model uses. Data is not raw reality. It comes from instruments, surveys, records, platforms, experiments, or institutions. Each source has limitations. For a model making empirical claims, the measurement and data practices behind it impose important limits on how much trust we can place in its outputs.</p>
 <p>Ask how success is judged. Does the model fit past data? Predict new data? Explain a mechanism? Support a decision? Clarify uncertainty? Different standards apply to different goals.</p>
 <p>Ask where the model applies. What is its domain? Does it apply to this population, time period, place, scale, and decision? Has it been tested outside the setting where it was built?</p>
 <p>Finally, ask what uncertainty remains. Are the results presented as a single number when they should be a range? Are alternative models considered? Are the assumptions visible? Are limitations acknowledged?</p>
@@ -895,5 +1237,10 @@
 <h2 id="closing-thoughts">Closing Thoughts</h2>
 <p>Scientific models are not failed copies of reality. They are selective representations built for particular purposes. They simplify, abstract, idealize, and organize. They help us explain, predict, estimate, compare, and explore. They can reveal patterns we would not otherwise see and consequences we could not easily reason through on our own.</p>
 <p>But models can also mislead when their assumptions are hidden, their limits are ignored, their uncertainty is understated, or their outputs are mistaken for reality itself. The question is not whether a model includes everything. No model does. The question is whether it represents the right things, in the right way, for the purpose at hand. That is the habit of mind scientific literacy requires: not blind trust in models, and not cynical dismissal of them, but careful attention to what they represent, how they simplify, where they apply, and what they allow us to understand.</p>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul>
+<li><a href="https://www.jasss.org/11/4/12.html">Epstein, Joshua M. (2008). <em>Why Model?</em> Journal of Artificial Societies and Social Simulation, 11(4), 12.</a></li>
+<li><a href="https://www.jasss.org/22/3/6.html">Edmonds, Bruce, et al. (2019). <em>Different Modelling Purposes</em>. Journal of Artificial Societies and Social Simulation, 22(3), 6. DOI: 10.18564/jasss.3993.</a></li>
+</ul>
 </div>
 </article>

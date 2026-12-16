@@ -1,3 +1,4 @@
+<meta charset="utf-8" />
 <title>Hypothesizing and Confirmation</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <style>
@@ -716,43 +717,240 @@
   .post-body blockquote p:last-child {
     margin-bottom: 0;
   }
-  .post-body .math-text {
-    font-family: Georgia, "Times New Roman", serif;
-    white-space: nowrap;
+  .ep-post mjx-container[display="true"] {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.25em 0;
   }
 
 </style>
 
 <div class="post-body">
 <h2 id="hypothesizing-and-confirmation">Hypothesizing and Confirmation</h2>
-<p>The term "hypothesis" is frequently bastardized. Confirmation, and its counterpart disconfirmation, are also incredibly misunderstood by the general public. A hypothesis is pretty much just a testable guess, normally derived from a theoretical framework. It is a specific, testable statement about what you expect to happen. It's a prediction about reality that you intend to check with evidence. For example, "If plants are given more light, they will grow faster"; this is a hypothesis, it can be wrong but can definitely be tested. It’s different from an axiom (assumed true), a conjecture (unproven mathematical guess), or a proposition (any statement that is true or false but not necessarily testable), in that it directly connected to the idea of testability and should have properties such as verifiability and falsifiability. This normally implies the phenomena referenced by the hypothesis is measurable, and is therefore directly or indirectly observable through empirical data. In other words, hypotheses should be operationalizable, not merely verbal statements. The hypothesis must be expressed in a level of precision necessary to implement some test, and if a hypothesis is not amendable to this, its not testable in a way that can discern its likeliness.</p>
-<p>I'd like to follow this with a few caveats. Scientific practice is often messy, and not defined by one thing such as falsification. Very often, strict falsifiability is not feasible. In practice, this might restrict the applicability of certain testing procedures, such as statistical testing. As Richard McElreath writes in Statistical Rethinking:</p>
+<p>The term “hypothesis” is frequently bastardized. Confirmation, and its counterpart disconfirmation, are also incredibly misunderstood by the general public. Broadly speaking, a scientific hypothesis is a tentative claim about the world that can be investigated empirically, often derived from a theoretical framework. It might propose a relationship, a mechanism, or an explanation for some phenomenon, from which we derive more specific predictions. For example, “If plants are given more light, they will grow faster” is a hypothesis. It can be wrong, and we can design an experiment to find out whether the observations support it.</p>
+<p>It is different in its role from an axiom (a starting assumption in a formal system), a mathematical conjecture, or a proposition that makes no empirically testable claim. In science, the hypothesis has to be expressed precisely enough to allow us to derive observable consequences. The discussion in the <a href="../part-5-data/5%20-%20data_literacy-blogger.html">previous essay on data, statistics, and uncertainty</a> is relevant here: before we can test our plant-growth hypothesis, we need to decide what counts as light exposure, how growth is measured, which plants are being compared, and what process generated the observations. A verbal hypothesis and a statistical model used to test it are not the same thing.</p>
+<p>I’d like to follow this with a few caveats. Scientific practice is often messy, and not defined by one thing such as falsification. Very often, strict falsifiability is not feasible. In practice, this might restrict the applicability of certain testing procedures, such as statistical testing. As Richard McElreath writes in Statistical Rethinking:</p>
 <blockquote>
-  <p>Science is not described by the falsification standard, and Popper recognized that. In fact, deductive falsification is impossible in nearly every scientific context.</p>
-  <ul>
-    <li>Hypotheses are not models. The relations among hypotheses and different kinds of models are complex. Many models correspond to the same hypothesis, and many hypotheses correspond to a single model. This makes strict falsification impossible.</li>
-    <li>Measurement matters. Even when we think the data falsify a model, another observer will debate our methods and measures. They don’t trust the data. Sometimes they are right. (in addition to issues such as false positives and false negatives, observation error)</li>
-  </ul>
+<p>Science is not described by the falsification standard, and Popper recognized that. In fact, deductive falsification is impossible in nearly every scientific context.</p>
+<ul>
+<li>Hypotheses are not models. The relations among hypotheses and different kinds of models are complex. Many models correspond to the same hypothesis, and many hypotheses correspond to a single model. This makes strict falsification impossible.</li>
+<li>Measurement matters. Even when we think the data falsify a model, another observer will debate our methods and measures. They don’t trust the data. Sometimes they are right. (in addition to issues such as false positives and false negatives, observation error)</li>
+</ul>
 </blockquote>
 <p>So in other words, the scientific method is not reducible to a statistical procedure. Statistical evidence is nevertheless an important feature of the process, and statistical methods can relate hypotheses to data, but they are not sufficient.</p>
-<p>We will talk more about this later, but since modern science relies so heavily on procedures from statistics, its impossible to fully conceptually separate hypothesis from statistical inference. There are two concepts that frequently occur in the context of reasoning about hypotheses; confirmation and disconfirmation. Remember that a hypothesis makes a prediction about something; in other words, if the hypothesis were true, we would expect to observe something implied by that hypothesis. These observations are typically encapsulated by a probability distribution, and therefore are described by likelihoods. We have some hypothesis <span class="math-text">H</span>, and we show that it entails some observation <span class="math-text">D</span>. If we look for <span class="math-text">D</span> and don't find it, we must conclude that <span class="math-text">H</span> is false. However, finding <span class="math-text">D</span> tells us nothing certain about <span class="math-text">H</span>, because other hypotheses can also predict <span class="math-text">D</span>. This is why we invoke the notion of likelihoods. If we observe <span class="math-text">D</span>, we can't be certain that <span class="math-text">H</span> explains <span class="math-text">D</span>; but if we measure relative likelihoods, we can find that <span class="math-text">H</span> is most probable relative to alternative hypotheses. This type of reasoning is central to understanding how scientists reason under uncertainty.</p>
-<p>I'll briefly introduce the idea of Bayesian confirmation. The core idea is that a hypothesis wins credit when evidence was more likely if the hypothesis were true than if it weren't. If seeing <span class="math-text">E</span> is more expected under <span class="math-text">H</span> than under “not-<span class="math-text">H</span>,” then <span class="math-text">E</span> confirms <span class="math-text">H</span>. The stronger the shift, the stronger the confirmation. (Formally: confirmation strength is approximately the ratio <span class="math-text">P(E | H) / P(E | &not;H)</span>.) Evidence confirms <span class="math-text">H</span> when <span class="math-text">P(E | H) &gt; P(E | &not;H)</span> and disconfirms when <span class="math-text">P(E | H) &lt; P(E | &not;H)</span>.</p>
-<p>Evidence doesn’t “prove” a hypothesis; it shifts how credible it is. Many different stories can fit the same facts. What matters is which story makes those facts more expected than rival stories. The same observation can match multiple hypotheses, this is the idea of underdetermination. Also, analysis choices matter. What you count, how you measure, which model you use, and when you stop collecting data can all tilt the result without changing the raw facts. Instead of "proof", you should think of "support"; how much evidence tips the scales relative to alternatives, not in isolation. Vague hypotheses also carry little weight; if almost anything you observe feels like confirmation, the statement doesn't discriminate against anything; specific predictions force real tests. Here are a few questions to ask yourself when evaluating a hypothesis:</p>
+<p>Since modern science relies so heavily on statistical procedures, it is impossible to fully separate hypothesizing from statistical inference. But there is an important distinction between deductive and probabilistic reasoning. If a hypothesis <span class="math inline">\(H\)</span>, together with its necessary auxiliary assumptions, logically entails an observation <span class="math inline">\(D\)</span>, then failing to observe <span class="math inline">\(D\)</span> under the specified conditions challenges that conjunction. Observing <span class="math inline">\(D\)</span>, on the other hand, does not establish <span class="math inline">\(H\)</span>, because many competing hypotheses may also entail <span class="math inline">\(D\)</span>.</p>
+<p>Most scientific tests are not of this strictly deductive sort. A hypothesis, represented using a statistical model, typically makes some observations more probable than others. A result can be unlikely under a hypothesis without being logically impossible. We need ways of reasoning about how compatible the observations are with a hypothesized process, how well competing hypotheses account for the same observations, and what standard of evidence we require before drawing a conclusion. Traditional hypothesis testing and Bayesian confirmation approach these questions somewhat differently.</p>
+<h3 id="traditional-statistical-hypothesis-testing">Traditional statistical hypothesis testing</h3>
+<h4 id="the-null-and-alternative-hypotheses">The null and alternative hypotheses</h4>
+<p>In a familiar form of frequentist statistical inference, researchers formulate a null hypothesis, denoted <span class="math inline">\(H_0\)</span>, and an alternative hypothesis, denoted <span class="math inline">\(H_1\)</span> (or <span class="math inline">\(H_a\)</span>).</p>
+<p>The null hypothesis is the proposition under which the test calibrates its behavior. It often represents the absence of an effect or departure from a specified value, but it need not. The alternative defines the departures or competing possibilities that the test is designed to detect. The distinction is procedural: the researcher sets up a specified comparison, with a rule for deciding when the data provide sufficient grounds for rejecting the null model.</p>
+<p>Return to our plant example. Suppose we randomly assign plants to two different light exposures, maintain comparable growing conditions, and measure their growth over a fixed period. Define <span class="math inline">\(\delta\)</span> as the difference in population mean growth between the high-light and low-light conditions, measured in centimeters. A two-sided test might be formulated as</p>
+<p><span class="math display">\[
+H_0:\delta=0,
+\qquad
+H_1:\delta\ne0.
+\]</span></p>
+<p>This test asks whether there is evidence of a difference in either direction. Alternatively, if our research question specifically concerns whether more light increases growth, we might specify a directional test:</p>
+<p><span class="math display">\[
+H_0:\delta\le0,
+\qquad
+H_1:\delta&gt;0.
+\]</span></p>
+<p>A directional or one-sided test should usually be chosen in advance. If we look at the data and then select the direction that produces the most impressive result, we are no longer conducting the same test with the same error guarantees.</p>
+<p>Notice that the statistical hypothesis of zero difference in mean growth is narrower than the underlying scientific claim. It says nothing about the proposed physiological mechanism, how individual plants respond, or whether the effect generalizes to other species and environments. Testing a statistical hypothesis requires auxiliary assumptions about the experimental design, measurement, variability, and sampling process. This is the issue of scientific underdetermination again.</p>
+<h4 id="a-test-statistic-and-a-distribution-under-the-null">A test statistic and a distribution under the null</h4>
+<p>The main idea behind a traditional test is to construct a statistic from the observed data, and ask how that statistic would behave over hypothetical repetitions of the study if the null model were true.</p>
+<p>Suppose our experiment produces an estimated difference in mean growth of <span class="math inline">\(\widehat\delta=2\)</span> centimeters, with a standard error of <span class="math inline">\(0.8\)</span> centimeters. Assume for illustration that the design and sample size justify a normal approximation for the estimated difference and the standard error is sufficiently well estimated. Under <span class="math inline">\(H_0:\delta=0\)</span>, we can form the standardized test statistic</p>
+<p><span class="math display">\[
+z=\frac{\widehat\delta-0}{\widehat{\operatorname{SE}}(\widehat\delta)}
+=\frac{2}{0.8}=2.5.
+\]</span></p>
+<p>Under the null model, <span class="math inline">\(Z\)</span> is approximately standard normal. Our observed difference lies 2.5 estimated standard errors away from the null value. That is the distance measured in units of sampling uncertainty, not in centimeters.</p>
+<p>The two-sided p-value is the probability, assuming the null model and the specified sampling or randomization procedure, of obtaining a statistic at least as far from zero as the one observed:</p>
+<p><span class="math display">\[
+p=P_{H_0}(|Z|\ge2.5)\approx0.0124.
+\]</span></p>
+<p>Results at least this extreme would occur in only about 1.24% of repetitions under the specified null model. This is a statement about the incompatibility of the observation with the null model, not a statement that there is a 1.24% chance the null hypothesis is true. These are two different conditional probabilities.</p>
+<h4 id="significance-levels-errors-and-power">Significance levels, errors, and power</h4>
+<p>How unusual must our result be before we decide to reject the null? In the traditional decision-oriented framework, we can specify a significance level <span class="math inline">\(\alpha\)</span> in advance, for example <span class="math inline">\(\alpha=0.05\)</span>. If the p-value falls at or below this level, we reject <span class="math inline">\(H_0\)</span> according to the testing rule. Otherwise, we fail to reject it.</p>
+<p>The significance level represents a bound on the long-run probability of making a Type I error, a false rejection when the null hypothesis is true, assuming the test’s conditions are satisfied. A test that controls this error at 5% is not making a promise that every individual rejection has only a 5% chance of being wrong.</p>
+<p>A Type II error occurs when we fail to reject the null even though an alternative is true. Its probability, <span class="math inline">\(\beta(\delta)\)</span>, depends on the particular effect being considered. The statistical power of the test at that effect is <span class="math inline">\(1-\beta(\delta)\)</span>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Actual state</th>
+<th>Reject <span class="math inline">\(H_0\)</span></th>
+<th>Fail to reject <span class="math inline">\(H_0\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(H_0\)</span> true</td>
+<td>Type I error (false positive)</td>
+<td>Correct non-rejection</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(H_1\)</span> true</td>
+<td>Correct rejection</td>
+<td>Type II error (false negative)</td>
+</tr>
+</tbody>
+</table></div>
+<p>With a two-sided 5% normal test, the rejection region is approximately <span class="math inline">\(|Z|\ge1.96\)</span>. If the true difference were 2 cm and the standard error were fixed at 0.8 cm, the statistic would be approximately <span class="math inline">\(\mathcal{N}(2.5,1)\)</span>; the probability it lands in the rejection region is roughly 71%. In other words, even when this particular effect is present, repeated experiments of the same size would fail to reject the null around 29% of the time under these assumptions.</p>
+<p>This is one reason a nonsignificant result cannot simply be interpreted as proof that nothing is going on. An underpowered study may be unable to detect a meaningful effect. If the uncertainty interval remains wide, the data may be consistent with both no effect and scientifically important effects. In contrast, a sufficiently precise estimate clustered near zero can provide evidence against effects of a substantively important size. We can design equivalence tests to investigate that possibility by setting a meaningful tolerance <span class="math inline">\(\Delta\)</span> in advance and testing whether the effect lies within <span class="math inline">\((-\Delta,\Delta)\)</span>.</p>
+<p>The choice of a standard is not independent of the consequences of getting things wrong. Holding the study size and design fixed, requiring stronger evidence to reject the null generally lowers the risk of false positives at the cost of a higher risk of false negatives. Increasing sample size or improving measurement and design can help make both kinds of error less likely at a specified alternative.</p>
+<h4 id="what-a-rejection-actually-tells-us">What a rejection actually tells us</h4>
+<p>In the example, <span class="math inline">\(p\approx0.0124\)</span> falls below <span class="math inline">\(0.05\)</span>, so we would reject the null of equal population means under the specified test. But we should also report the effect estimate and uncertainty. The corresponding approximate 95% confidence interval is</p>
+<p><span class="math display">\[
+2\pm1.96(0.8)\approx[0.43,\;3.57]\text{ cm}.
+\]</span></p>
+<p>The estimated effect, sampling uncertainty, and interpretation are substantive parts of the result. A statistically significant difference might be practically trivial, particularly with a huge sample. An important difference may be statistically nonsignificant in a small, noisy study. Neither the p-value nor the confidence interval establishes the validity of the measurements, the causal interpretation, or the credibility of every assumption.</p>
+<p>I would also distinguish the p-value as a graded indication of incompatibility with a null model from a binary reject-or-not-reject decision based on a prespecified significance level. These are connected but distinct ideas. The danger of treating thresholds like they are natural boundaries in the world is that <span class="math inline">\(p=0.049\)</span> and <span class="math inline">\(p=0.051\)</span> are almost indistinguishable as numerical results, yet an arbitrary convention can cause them to be described as fundamentally different findings.</p>
+<p>When researchers search through many hypotheses, outcomes, or model specifications until a significant result appears, the nominal error rate for a single prespecified test no longer describes the whole analysis. For example, 20 independent tests of true null hypotheses, each performed at the 5% level, have probability <span class="math inline">\(1-0.95^{20}\approx64\%\)</span> of producing at least one false rejection. Exploratory work is often valuable, but its results should be distinguished from evidence obtained through planned tests or independent confirmation. The <a href="https://www.amstat.org/asa/files/pdfs/P-ValueStatement.pdf">American Statistical Association’s statement on p-values</a> is useful on this issue and the interpretation of statistical significance more generally.</p>
+<h3 id="bayesian-confirmation-and-the-likelihood-ratio">Bayesian confirmation and the likelihood ratio</h3>
+<p>In the <a href="../part-3-evidence/3%20-%20evidence-blogger.html">earlier essay on evidence</a>, we encountered David Schum’s idea of inferential force: how strongly an item of evidence discriminates between rival accounts of the world. The Bayesian approach provides a particularly intuitive way to formalize this idea.</p>
+<h4 id="likelihood-is-not-the-probability-of-a-hypothesis">Likelihood is not the probability of a hypothesis</h4>
+<p>Suppose we are considering two fully specified hypotheses <span class="math inline">\(H_0\)</span> and <span class="math inline">\(H_1\)</span> and we obtain evidence <span class="math inline">\(E\)</span>. Each hypothesis and its auxiliary assumptions tell us something about how probable the evidence would be. The likelihood ratio in favor of <span class="math inline">\(H_1\)</span> over <span class="math inline">\(H_0\)</span> is</p>
+<p><span class="math display">\[
+\operatorname{LR}_{10}(E)
+=\frac{P(E\mid H_1)}{P(E\mid H_0)}.
+\]</span></p>
+<p>Here we have assumed the denominator is positive. For continuous observations, we use probability densities evaluated at the observation in place of the probabilities of exact values. The evidence is held fixed, and we compare how well the rival hypotheses predict it. A ratio greater than one favors <span class="math inline">\(H_1\)</span> relative to <span class="math inline">\(H_0\)</span>, a ratio below one favors <span class="math inline">\(H_0\)</span>, and a ratio of one does not discriminate between them. The magnitude of the ratio measures the relative predictive support provided by that item of evidence under the specified hypotheses.</p>
+<p>Suppose that we actually observe a difference of exactly 2 cm in our plant experiment (treat this estimated difference as a continuous observation). For a simple illustration, compare two point hypotheses: <span class="math inline">\(H_0:\delta=0\)</span> and <span class="math inline">\(H_1:\delta=2\)</span>. Assume that the standard error is fixed at 0.8 cm under both hypotheses and that the sampling distribution of <span class="math inline">\(\widehat\delta\)</span> is normal. The likelihood of a hypothesized value of <span class="math inline">\(\delta\)</span>, apart from a common constant, is</p>
+<p><span class="math display">\[
+L(\delta;\widehat\delta)
+\propto\exp\left[-\frac{(\widehat\delta-\delta)^2}{2(0.8)^2}\right].
+\]</span></p>
+<p>Hence, for <span class="math inline">\(\widehat\delta=2\)</span>,</p>
+<p><span class="math display">\[
+\operatorname{LR}_{10}
+=\frac{L(2;2)}{L(0;2)}
+=\exp\left[\frac{2^2}{2(0.8)^2}\right]
+\approx22.76.
+\]</span></p>
+<p>The observed estimate has about 22.8 times the probability density under the specified 2 cm effect than under the zero-effect model. Note that this is not the same comparison as our two-sided significance test, where the alternative allowed every nonzero effect. To interpret this ratio as a comparison of prespecified hypotheses, the 2 cm alternative must have been motivated independently of the observed estimate. Choosing the exact observed value afterward gives the alternative an unfair advantage in a simple comparison.</p>
+<h4 id="bayes-theorem-from-inferential-force-to-revised-belief">Bayes’ theorem: from inferential force to revised belief</h4>
+<p>The likelihood ratio tells us how evidence favors one hypothesis relative to another. To move from how probable the evidence is under a hypothesis to how credible the hypothesis is given the evidence, we need to incorporate our starting beliefs or background information.</p>
+<p>Applying Bayes’ theorem gives an especially useful expression in terms of odds:</p>
+<p><span class="math display">\[
+\frac{P(H_1\mid E)}{P(H_0\mid E)}
+=\underbrace{\frac{P(E\mid H_1)}{P(E\mid H_0)}}_{\text{likelihood ratio}}
+\underbrace{\frac{P(H_1)}{P(H_0)}}_{\text{prior odds}}.
+\]</span></p>
+<p>In words: <strong>posterior odds = likelihood ratio × prior odds.</strong></p>
+<p>If the two point hypotheses are the only possibilities in our illustrative Bayesian comparison, and prior information makes the 2 cm effect unlikely, say <span class="math inline">\(P(H_1)=0.10\)</span> and <span class="math inline">\(P(H_0)=0.90\)</span>, the prior odds are <span class="math inline">\(1:9\)</span>. After obtaining the result, the posterior odds in favor of <span class="math inline">\(H_1\)</span> become <span class="math inline">\(22.76/9\approx2.53:1\)</span>. The corresponding posterior probability of <span class="math inline">\(H_1\)</span> is approximately</p>
+<p><span class="math display">\[
+P(H_1\mid E)=\frac{2.53}{1+2.53}\approx0.717.
+\]</span></p>
+<p>The evidence substantially raises our confidence in <span class="math inline">\(H_1\)</span>, from 10% to about 72% within this restricted model comparison. Yet it does not make the proposition certain. If our justified prior odds were different, our posterior odds would also differ. The likelihood ratio remains the same for these two specified models and the same observation.</p>
+<p>This is why <strong>confirmation and acceptance are not synonymous</strong>. Evidence can very substantially confirm a hypothesis relative to our previous state of information without making it credible enough to accept for some purpose. Conversely, evidence can slightly disconfirm a well-supported hypothesis without making it unreasonable to maintain belief in that hypothesis. When <span class="math inline">\(H_0\)</span> and <span class="math inline">\(H_1\)</span> are exhaustive and mutually exclusive with positive prior probabilities, a likelihood ratio above one raises the probability of <span class="math inline">\(H_1\)</span>; it need not raise it above any particular threshold.</p>
+<p>In more realistic scenarios, our hypotheses or models may allow ranges of parameter values rather than a single value. In Bayesian model comparison we then average the likelihood under each model over its within-model prior distribution:</p>
+<p><span class="math display">\[
+m_k(E)=\int p(E\mid\theta_k,H_k)\,
+p(\theta_k\mid H_k)\,d\theta_k,
+\qquad
+BF_{10}=\frac{m_1(E)}{m_0(E)}.
+\]</span></p>
+<p>The quantity <span class="math inline">\(BF_{10}\)</span> is the Bayes factor. For two fully specified point hypotheses it reduces to the likelihood ratio above. In the general case, priors over the parameter values matter as well as the prior odds of the models. A frequentist likelihood-ratio test often compares maximized likelihoods instead; it is not automatically a Bayes factor.</p>
+<p>There is also an issue with cumulative evidence. Suppose we obtain evidence <span class="math inline">\(E_1\)</span> and then <span class="math inline">\(E_2\)</span>. The combined likelihood ratio is</p>
+<p><span class="math display">\[
+\frac{P(E_1,E_2\mid H_1)}{P(E_1,E_2\mid H_0)}
+=\frac{P(E_1\mid H_1)}{P(E_1\mid H_0)}
+\frac{P(E_2\mid E_1,H_1)}{P(E_2\mid E_1,H_0)}.
+\]</span></p>
+<p>If the two observations are conditionally independent under each hypothesis, then the second factor simplifies to the likelihood ratio for <span class="math inline">\(E_2\)</span> alone. If they are not, we have to account for their dependence. This connects to Schum’s discussion of redundancy and synergy: two reports that originate from the same observation may contribute little more than one. Two different measurements made with the same biased instrument do not necessarily provide independent corroboration. We want to learn not simply how much evidence has been collected, but how it is structured and how much it discriminates between the relevant possibilities.</p>
+<h4 id="comparing-the-different-questions">Comparing the different questions</h4>
+<p>For the same estimated 2 cm difference, we obtained several different numerical results. They summarize distinct aspects of inference:</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 40%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Quantity</th>
+<th style="text-align: right;">Illustrative result</th>
+<th>What question is being answered?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Two-sided p-value</td>
+<td style="text-align: right;">0.0124</td>
+<td>How often would a result at least as extreme occur under the null model?</td>
+</tr>
+<tr class="even">
+<td>Likelihood ratio</td>
+<td style="text-align: right;">22.76</td>
+<td>How much better does the specified 2 cm model predict the observed estimate than the zero-effect model?</td>
+</tr>
+<tr class="odd">
+<td>Posterior probability</td>
+<td style="text-align: right;">0.717</td>
+<td>Given the evidence and prior probabilities in the two-model comparison, how probable is the 2 cm model?</td>
+</tr>
+</tbody>
+</table></div>
+<p>The p-value uses tail probabilities under a null model; the likelihood ratio compares the actual observation under specified alternatives; and the posterior probability adds prior information. They are not interchangeable measures. None of them, considered in isolation, establishes what we ought to believe about the original biological hypothesis, let alone what decision we ought to make in response to the result.</p>
+<h3 id="burdens-of-proof-and-standards-of-acceptance-an-analogy-with-law">Burdens of proof and standards of acceptance: an analogy with law</h3>
+<h4 id="who-must-establish-a-claim-and-to-what-standard">Who must establish a claim, and to what standard?</h4>
+<p>In the essay on evidence, we also touched on how law formalizes reasoning about evidence. I find the comparison useful because a legal proceeding makes explicit a distinction that is easy to miss in discussions of science: there is the question of how evidence bears on a proposition, and there is a further question about whether we have sufficient grounds to accept that proposition for some purpose.</p>
+<p>In legal contexts, the burden of proof specifies obligations associated with advancing a claim. Legal discussions distinguish the <a href="https://www.law.cornell.edu/wex/burden_of_production">burden of production</a>, essentially the obligation to put forward sufficient evidence for an issue to be considered, from the <a href="https://www.law.cornell.edu/wex/burden_of_persuasion">burden of persuasion</a>, which concerns the degree to which the party carrying that burden must establish the claim.</p>
+<p>Imagine I assert that an intervention has an effect. There is a parallel epistemic obligation in science: I need to do more than articulate a possible explanation. I need to specify what I mean, make relevant predictions, provide credible observations, and explain why those observations support my claim over alternative explanations. It is not enough to challenge others to demonstrate that I am wrong. At the same time, a well-established claim is not immune to revision when compelling contrary evidence arises.</p>
+<p>Legal systems distinguish standards of proof according to the kind of decision being made. For illustration, common standards in U.S. law include:</p>
 <ul>
-  <li>What are the live alternatives? What else could explain this?</li>
-  <li>What did each hypothesis specifically predict? (Before seeing the data)</li>
-  <li>Would this result have surprised the rival more?</li>
-  <li>What would disconfirm your hypothesis?</li>
-  <li>Did we tune our analysis after seeing results?</li>
-  <li>Does this hold in new data or by a different method?</li>
-  <li>Would those alternatives have expected this result as much as your hypothesis does? If your hypothesis makes the result less surprising than the alternatives, that’s good support. If lots of stories would’ve predicted it, it’s mild at best.</li>
+<li><strong>Preponderance of the evidence:</strong> usually the less demanding civil standard; the fact asserted must be more likely true than false in light of the evidence.</li>
+<li><strong>Clear and convincing evidence:</strong> a more demanding civil standard in certain matters, requiring a substantially stronger basis for accepting a claim.</li>
+<li><strong>Beyond a reasonable doubt:</strong> the demanding standard imposed on the prosecution for establishing guilt in ordinary criminal proceedings. It does not require the elimination of every imaginable doubt.</li>
 </ul>
-<p>This implies a set of red flags. This includes no explicit alternatives considered, vague hypotheses that predict almost anything, only in-sample success, no preregistration or out-of-sample tests, and heavy reliance on one method/measure with no replication by an independent approach. In science, evidence doesn’t prove; it compares. A result raises or lowers our confidence depending on how expected it was under your hypothesis versus the alternatives. Vague claims make everything look like confirmation; specific, risky predictions make support meaningful. Real progress comes from putting rival ideas on the table, making predictions that could fail, and seeing which idea makes the world’s surprises least surprising.</p>
-<p>Evidence that matches the hypothesis is confirming evidence. But confirmation is graded, not all-or-nothing. Some evidence slightly raises confidence, some strongly raises it. A single confirming datapoint means almost nothing unless compared against alternatives. Only seeking confirmation is dangerous. If you only look for confirming evidence, you’ll always find it — because most weak or vague hypotheses can “explain” almost anything after the fact. By searching for anything that confirms the hypothesis, you have not learned anything; you've just collected agreeable anecdotes. Real confirmation involves three disciplines; predictive specificity, active search for disconfirmation, and total evidence (not cherry-picked bits). A single confirming case is cheap, what matters is the entire pattern including:  how often the prediction fails vs. succeeds, whether alternative hypotheses explain the same data better, and whether you saw not only what you expected — but didn’t see what would have refuted it. Confirmation raises your confidence in a hypothesis but only when you’ve given disconfirmation a fair chance to happen. The total balance of evidence is what matters.</p>
+<p>These are general illustrations, not rules for every proceeding or jurisdiction. The <a href="https://www.ca3.uscourts.gov/sites/ca3/files/chapters%201_2_3_%20after%20spring%202026%20meeting.pdf#page=16">Third Circuit’s civil model jury instructions</a>, <a href="https://www.hid.uscourts.gov/cms/assets/c469aec9-f838-4845-ac11-44df5700d995/JMS%20August%207%202023%20Civ%20Jury%20Instrs.pdf#page=36">District of Hawaii civil jury instructions</a>, and <a href="https://www3.ce9.uscourts.gov/jury-instructions/node/881">Ninth Circuit criminal model instructions</a> provide representative formulations.</p>
+<p>The scientific analogy is that what counts as enough evidence may depend on the claim and its consequences. A preliminary result that justifies pursuing a promising research direction need not meet the standard required to conclude that a new mechanism has been established or to justify a consequential intervention. The standards used in science are heterogeneous: they depend on the discipline, the quality of evidence, the proposed decision, and the nature of the competing explanations.</p>
+<h4 id="presumptions-defaults-and-the-difference-between-non-rejection-and-proof">Presumptions, defaults, and the difference between non-rejection and proof</h4>
+<p>The presumption of innocence in a criminal case is a useful procedural analogy for the asymmetric organization of null-hypothesis testing. In the legal example, the prosecution carries the burden of establishing the charged elements to the requisite standard. If it fails to meet that burden, a not-guilty verdict does not represent a factual demonstration of innocence; it represents a failure to establish guilt to that standard under the law.</p>
+<p>Similarly, failing to reject <span class="math inline">\(H_0\)</span> does not prove <span class="math inline">\(H_0\)</span>. It means the specified test has not supplied the requisite grounds to reject it. This makes the analogy useful for readers who interpret a nonsignificant result as a positive demonstration of the absence of an effect.</p>
+<p>But the analogy has limits. The presumption of innocence is a legal and procedural protection, not an empirical probability assignment to innocence. A statistical null hypothesis is a model against which a testing procedure is calibrated, not a universal presumption that nature has no effect, and a rejection is not a legal conviction. Nor is a significance level of 5% equivalent to a legal standard of proof of 95%. It controls a long-run error rate under a specified procedure; it is not the probability that a proposition is false. Legal standards are not prescribed p-values or universally assigned numerical posterior-probability thresholds.</p>
+<h4 id="evidential-strength-versus-a-decision-to-accept">Evidential strength versus a decision to accept</h4>
+<p>Let us consider a hypothetical dispute about a damaged shipment. Suppose a particular mark on a package is much more likely if it was subjected to a certain handling process than if it was transported normally. That mark may provide evidence about the handling process. But there may be alternative explanations for the mark, uncertainty about the reliability of the examination, or uncertainty about how common the handling process is. And even a well-supported conclusion about what happened may not establish all the other facts relevant to resolving the dispute.</p>
+<p>For Bayesian reasoning, it would be a mistake to confuse <span class="math inline">\(P(E\mid H_0)\)</span> with <span class="math inline">\(P(H_0\mid E)\)</span>. This is sometimes called the prosecutor’s fallacy when an evidentiary probability conditional on innocence or an alternative explanation is mistaken for the probability of that explanation given the evidence. A rare observation under one hypothesis is relevant only in comparison with what we expect under credible rivals and the rest of the information available to us.</p>
+<p>A decision-oriented example in science further illustrates this distinction. Suppose <span class="math inline">\(q\)</span> is our posterior probability that a proposition is true. Imagine we have just two actions, accept or do not accept it, and assign costs <span class="math inline">\(C_{\mathrm{FP}}\)</span> to accepting a false proposition and <span class="math inline">\(C_{\mathrm{FN}}\)</span> to withholding acceptance from a true one. If correct decisions have zero loss for illustration, the expected losses are</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb{E}[L(\text{accept})]&amp;=C_{\mathrm{FP}}(1-q),\\
+\mathbb{E}[L(\text{withhold})]&amp;=C_{\mathrm{FN}}q.
+\end{aligned}
+\]</span></p>
+<p>Accepting minimizes expected loss when</p>
+<p><span class="math display">\[
+q&gt;\frac{C_{\mathrm{FP}}}{C_{\mathrm{FP}}+C_{\mathrm{FN}}}.
+\]</span></p>
+<p>Thus, if both kinds of error were equally costly, the simplified decision threshold would be 0.5. If false acceptance were nine times as costly as false nonacceptance, the threshold would be 0.9. These are hypothetical decision rules in an abstract Bayesian model, emphatically not proposed numerical definitions of legal proof standards.</p>
+<p>The example helps separate two issues: the probability assigned to a proposition given the evidence and the standard of acceptance appropriate to a particular decision. In practice, decisions can involve more actions, consequences, ethical constraints, and unresolved uncertainty than this model represents. The choice of evidential standards, as distinct from the calculation of evidential support, is often partly a normative problem. This is true even when the underlying inference is mathematically sophisticated.</p>
+<p>The key difference is that a court generally has an institutional task of reaching a legally operative decision under particular rules. Science is an ongoing, revisable enterprise with no requirement that every contested question be settled at a particular moment. We may regard a claim as well supported for now, suspend judgment, demand further evidence, or use it provisionally while continuing to investigate.</p>
+<h3 id="confirmation-as-a-cumulative-and-critical-process">Confirmation as a cumulative and critical process</h3>
+<p>Evidence does not generally provide deductive proof of a scientific hypothesis; it shifts how credible it is. Many different stories can fit the same facts. What matters is which story makes those facts more expected than rival stories. The same observation can match multiple hypotheses, this is the idea of underdetermination. Also, analysis choices matter. What you count, how you measure, which model you use, and when you stop collecting data can all tilt the result without changing the raw facts. Instead of “proof”, you should think of “support”; how much evidence tips the scales relative to alternatives, not in isolation. Vague hypotheses also carry little weight; if almost anything you observe feels like confirmation, the statement doesn’t discriminate against anything; specific predictions force real tests. Here are a few questions to ask yourself when evaluating a hypothesis:</p>
 <ul>
-  <li><a href="https://en.wikipedia.org/wiki/Category:Hypotheses" target="_blank" rel="noopener">Hypotheses</a></li>
-  <li><a href="https://plato.stanford.edu/entries/confirmation/" target="_blank" rel="noopener">Confirmation</a></li>
-  <li><a href="https://github.com/rmcelreath/stat_rethinking_2023" target="_blank" rel="noopener">Statistical Rethinking</a></li>
+<li>What are the live alternatives? What else could explain this?</li>
+<li>What did each hypothesis specifically predict? (Before seeing the data)</li>
+<li>Would this result have surprised the rival more?</li>
+<li>What would disconfirm your hypothesis?</li>
+<li>Did we tune our analysis after seeing results?</li>
+<li>Does this hold in new data or by a different method?</li>
+<li>Would those alternatives have expected this result as much as your hypothesis does? If your hypothesis makes the result less surprising than the alternatives, that’s good support. If lots of stories would’ve predicted it, it’s mild at best.</li>
+</ul>
+<p>This implies a set of red flags. This includes no explicit alternatives considered, vague hypotheses that predict almost anything, only in-sample success, no preregistration or out-of-sample tests, and heavy reliance on one method/measure with no replication by an independent approach. In empirical science, evidence typically supports or undermines claims rather than proving them deductively. A result raises or lowers our confidence depending on how expected it was under your hypothesis versus the alternatives. Vague claims make everything look like confirmation; specific, risky predictions make support meaningful. Real progress comes from putting rival ideas on the table, making predictions that could fail, and seeing which idea makes the world’s surprises least surprising.</p>
+<p>Evidence that matches a hypothesis can confirm it when that evidence is more expected under the hypothesis than its relevant alternatives. Confirmation is graded, not all-or-nothing. Some evidence slightly raises confidence, some strongly raises it. A single observation can have considerable inferential force if it is highly discriminating, but merely establishing that it is compatible with a hypothesis tells us very little. Only seeking confirmation is dangerous. If you set out to collect only agreeable observations, weak or vague hypotheses can often “explain” almost anything after the fact. You may be accumulating anecdotes without understanding how representative or discriminating they are. Real confirmation involves three disciplines; predictive specificity, active search for disconfirmation, and total evidence (not cherry-picked bits). A single confirming case is cheap, what matters is the entire pattern including: how often the prediction fails vs. succeeds, whether alternative hypotheses explain the same data better, and whether you saw not only what you expected — but didn’t see what would have refuted it. Confirmation raises your confidence in a hypothesis but only when you’ve given disconfirmation a fair chance to happen. The total balance of evidence is what matters.</p>
+<h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ul>
+<li><a href="https://doi.org/10.1080/00031305.2016.1154108">ASA statement on statistical significance and p-values</a></li>
+<li><a href="https://www.law.cornell.edu/wex/burden_of_production">Cornell Legal Information Institute: burden of production</a></li>
+<li><a href="https://www.law.cornell.edu/wex/burden_of_persuasion">Cornell Legal Information Institute: burden of persuasion</a></li>
+<li><a href="https://www.ca3.uscourts.gov/sites/ca3/files/chapters%201_2_3_%20after%20spring%202026%20meeting.pdf#page=16">Third Circuit civil model jury instructions</a></li>
+<li><a href="https://www3.ce9.uscourts.gov/jury-instructions/node/881">Ninth Circuit criminal model jury instructions: presumption of innocence and burden of proof</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Category:Hypotheses">Hypotheses</a></li>
+<li><a href="https://plato.stanford.edu/entries/confirmation/">Confirmation</a></li>
+<li><a href="https://github.com/rmcelreath/stat_rethinking_2023">Statistical Rethinking</a></li>
 </ul>
 </div>
 </article>

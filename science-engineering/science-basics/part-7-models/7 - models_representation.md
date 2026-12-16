@@ -110,18 +110,34 @@ Models are instruments for thinking. Like other instruments, they must be chosen
 
 This is one of the most important habits for understanding scientific claims: do not ask only whether a model is impressive, complex, mathematical, or widely cited. Ask what job it is supposed to do.
 
-A model is a tool for doing something:
 
-* explaining,
-* predicting,
-* estimating,
-* classifying,
-* comparing,
-* exploring possibilities,
-* testing assumptions,
-* identifying mechanisms,
-* communicating ideas,
-* deciding what to measure next.
+### Why build an explicit model?
+
+Joshua Epstein addresses a persistent misunderstanding in [*Why Model?* (2008)](https://www.jasss.org/11/4/12.html): we already reason using tacit models when we imagine what might happen in a system. Formalizing those models lets us inspect their assumptions, check their implications, vary uncertain inputs, and communicate the resulting reasoning. Forecasting is only one of their uses. They can also frame questions, guide observation, isolate dynamics, and help people deliberate.
+
+Consider a library manager who believes that adding insulation will reduce electricity consumption. There are already assumptions embedded in that belief: that much of the present usage is attributable to heating or cooling, that insulation can change that usage, that the installation is feasible, and that other conditions will remain sufficiently comparable. These assumptions exist whether or not the manager writes an equation. Putting them into an explicit model gives us something we can interrogate. Which measurements could distinguish competing accounts of the building's electricity usage? What if the insulation has a much smaller effect than expected? Does the conclusion depend on an assumed relationship between outdoor temperature and the heating system?
+
+An explicit model allows disagreement to be investigated, rather than remaining buried inside people's intuitions. It also makes it easier to identify precisely what we do not know. If a conclusion turns on an uncertain quantity, collecting information about that quantity may be more valuable than indiscriminately collecting additional data.
+
+### Different modeling purposes imply different standards
+
+In [*Different Modelling Purposes* (2019)](https://www.jasss.org/22/3/6.html), Bruce Edmonds and colleagues distinguish seven purposes in social simulation. Their approach is useful more generally: evaluate a representation according to the purpose it claims to fulfill, rather than treating the resemblance of the model to reality as the sole measure of quality.
+
+| Purpose | What the model helps us do | What would make its use convincing? |
+|---|---|---|
+| Description | Characterize observed cases. | Faithfulness to relevant observations. |
+| Explanation | Account for an observed phenomenon. | Credible mechanisms and empirical support. |
+| Prediction | Anticipate evidence not yet known. | Reliable performance on genuinely new observations. |
+| Theoretical exploration | Investigate implications of stipulated mechanisms. | Sound derivations and systematic exploration. |
+| Illustration | Make an idea or possibility understandable. | A clear and correct example. |
+| Analogy | See an unfamiliar problem through a familiar structure. | Useful insights, without assuming equivalence. |
+| Social learning | Help participants articulate and examine differing perspectives. | Meaningful engagement and improved understanding. |
+
+The authors treat description, explanation, and prediction as empirically grounded purposes, in contrast to the other four, whose immediate aims may be theoretical, heuristic, or communicative. Their broader warning is against repurposing a model without establishing its adequacy for the new task.
+
+A useful illustration of our library's electricity usage, for example, might demonstrate why the relationship between insulation and heating costs is plausible. That alone would not establish how many kilowatt-hours this particular library saves, or explain all of its observed energy usage. We would need an empirically grounded model of the building, supported by suitable observations. Even then, fitting historic electricity bills would not automatically establish predictive performance in another building or under new conditions.
+
+This also helps explain why people can disagree about whether a simple or complex model is preferable. If we are teaching a general principle, a model with few moving parts may be more useful. If we are estimating a particular building's energy consumption, the details of its construction, occupancy, climate, and equipment may matter considerably. Simplicity and realism are modeling strategies, not independent guarantees of scientific merit. We have to ask what they contribute to the intended task.
 
 ## Different kinds of scientific models
 
@@ -203,6 +219,106 @@ Mathematical models help scientists:
 
 That does not mean mathematical models remove judgment. They do the opposite: they make judgment more visible.
 
+## Three ways of reasoning with mathematical models
+
+Let us make this discussion more concrete. The next three examples concern a hypothetical public library that is considering building improvements. All the coefficients, costs, savings, and probabilities are invented for illustration; they are not estimates of an actual library's circumstances. The point is not to give an engineering prescription. It is to show different tasks one can perform with a mathematical representation of a system.
+
+### Example 1: Optimization — representing a goal and its constraints
+
+Suppose the library has a limited budget for energy-efficiency retrofits and is considering two kinds of installation packages: lighting upgrades and insulation upgrades. For the sake of this example, assume the cost and estimated monthly electricity savings of each package are as follows.
+
+| Installation package | Cost per package (thousands of dollars) | Electricity saved per month (kWh) | Maximum available |
+|---|---:|---:|---:|
+| Lighting | 2 | 300 | 4 |
+| Insulation | 3 | 500 | 3 |
+
+The library can spend up to \$12,000. Let $x$ be the number of lighting packages and $y$ the number of insulation packages. These are **decision variables**: quantities the decision-maker can choose. The costs, estimated savings, budget, and installation limits are inputs or parameters of the model.
+
+Under the simplifying assumption that costs and electricity savings are additive, we can write two relationships:
+
+$$
+\begin{aligned}
+C(x,y)&=2x+3y,\\
+S(x,y)&=300x+500y.
+\end{aligned}
+$$
+
+Here $C$ represents installation cost in thousands of dollars and $S$ represents estimated monthly electricity savings in kWh. If the goal is to maximize monthly energy savings subject to the budget and the available installation locations, the optimization problem becomes
+
+$$
+\begin{aligned}
+\max_{x,y}\quad &S(x,y)=300x+500y\\
+\text{subject to}\quad &2x+3y\le12,\\
+&0\le x\le4,\quad 0\le y\le3,\\
+&x,y\in\mathbb{Z}.
+\end{aligned}
+$$
+
+The expression we maximize is the **objective function**. It gives us a formal criterion for comparing decisions. The remaining conditions specify the **feasible set**: those decisions that satisfy the model's constraints. Here the variables have to be integers because packages cannot be installed fractionally.
+
+We do not need a sophisticated optimization algorithm to solve this little problem. For each allowable number of insulation packages, determine the largest feasible number of lighting packages. Since both types have positive modeled savings, this gives the best solution for each fixed value of $y$.
+
+| Insulation packages ($y$) | Best feasible lighting packages ($x$) | Total cost (thousands of dollars) | Monthly savings (kWh) |
+|---:|---:|---:|---:|
+| 0 | 4 | 8 | 1,200 |
+| 1 | 4 | 11 | 1,700 |
+| 2 | 3 | 12 | **1,900** |
+| 3 | 1 | 11 | 1,800 |
+
+The model recommends $x=3$, $y=2$ **given the specified objective and constraints**. The combination produces the highest modeled monthly savings of 1,900 kWh while satisfying the budget. This is not something we had to guess: we could derive it by representing the problem precisely.
+
+Notice that identifying the optimum does not tell us whether it is a good decision in every respect. If we change the objective to minimizing the cost of achieving at least 1,500 kWh of monthly savings, the optimal decision changes. Three insulation packages and no lighting packages achieve 1,500 kWh at a cost of \$9,000. The physical assumptions of the model are unchanged, but we asked it to do a different job.
+
+Nor does mathematical optimization establish the accuracy of the relationships used. Does insulation really save 500 kWh per package, regardless of which rooms have efficient lighting? Might energy savings depend on the season or on how the building is used? Is there additional installation labor not accounted for in the cost? These are empirical questions about the adequacy of the representation. The optimizer does not answer them.
+
+This is an important distinction: a mathematical objective expresses **what counts as a good outcome for a particular modeling task**, and the modeled relationships express **how our choices contribute to that outcome**. Neither is automatically supplied by the real world. Readers should be able to inspect both.
+
+### Example 2: Trade-space exploration — reasoning about alternative designs
+
+Instead of asking the optimization model for one best answer, we might want to learn about all of the feasible designs and the compromises between them. This is the idea behind trade-space exploration. A design space consists of available configurations or choices; a performance space represents the consequences of those choices along dimensions of interest.
+
+In the library example, the set of feasible pairs $(x,y)$ is our design space. The corresponding cost and electricity savings give the two-dimensional performance space:
+
+$$
+(x,y)\longmapsto\big(C(x,y),S(x,y)\big).
+$$
+
+We could evaluate every feasible combination to see how the outcomes relate to one another. For instance, five of the many configurations are:
+
+| Design | Packages $(x,y)$ | Cost (thousands of dollars) | Monthly savings (kWh) |
+|---|---|---:|---:|
+| A | (2, 0) | 4 | 600 |
+| B | (3, 0) | 6 | 900 |
+| C | (0, 2) | 6 | 1,000 |
+| D | (0, 3) | 9 | 1,500 |
+| E | (3, 2) | 12 | 1,900 |
+
+Each point in the following trade-space plot is one feasible configuration under the original budget. We prefer more savings and less cost, which means we would like to move upward and to the left. No single point simultaneously minimizes cost and maximizes savings.
+
+![Trade-space plot of feasible retrofit designs. Design B is dominated by C at the same cost; A, C, D, and E are labeled nondominated examples.](img/library-tradespace.png)
+
+The concept of **Pareto dominance** gives us a way to reason about such a plot. For two designs, $a$ and $b$, we say that $a$ dominates $b$ relative to these two objectives if
+
+$$
+C(a)\le C(b),\qquad S(a)\ge S(b),
+$$
+
+and at least one of the inequalities is strict. Design C dominates design B because both cost \$6,000, but C has greater modeled electricity savings. By contrast, C and D represent a trade-off: D saves more electricity but costs more.
+
+The nondominated designs (the highlighted points) form a **Pareto frontier** within this finite set of alternatives. We cannot improve one of the modeled performance dimensions from a frontier point without worsening the other. That does not mean all frontier designs are equally desirable, nor does it select one for us.
+
+Now imagine the library wants to minimize disruption to its visitors as well. Suppose our estimate of installation disruption, in hours, is
+
+$$
+D(x,y)=x+3y.
+$$
+
+Lighting upgrades are modeled as disrupting operations for one hour per package, insulation for three hours per package. Now design B has three hours of disruption and C has six, despite the two having the same cost. B is no longer dominated by C when we consider all three performance dimensions. If the library sets a maximum of four hours of disruption, the feasible set changes, and the previous energy-savings optimum E is not even allowed. Under this new constraint, four lighting packages and no insulation packages yield the highest modeled energy savings (1,200 kWh).
+
+This is why the word trade-space is useful. We are not merely producing an answer; we are using the representation to reason about a system of objectives, constraints, and alternatives. Different stakeholders can see where their preferences conflict. A facilities manager may prioritize energy savings, a finance manager may want to conserve budget, and a librarian may want to protect access during installation. Models can make these competing goals visible without deciding on everyone's behalf how important each one is.
+
+In practice, model-based trade-space analysis can help us find options worth considering, identify inefficient alternatives, explore constraints, and discover where better measurements might change a decision. But the frontier itself is conditional on the assumptions and dimensions included. If the estimated costs or energy savings are wrong, or a relevant performance dimension is missing, apparent dominance may disappear.
+
 ## Fit, validity, and usefulness
 
 Once we understand that models are representations, we can ask how they should be evaluated.
@@ -234,6 +350,14 @@ A model can be evaluated by asking:
 * Is it useful for the decision or explanation at hand?
 
 A model is not automatically good because it is realistic in every detail. Sometimes adding detail makes a model harder to understand, harder to test, and easier to manipulate. The best model is not always the most complex one. The best model is the one that serves the scientific purpose responsibly.
+
+### Verification and validation are not the same task
+
+It is useful to distinguish checking whether we implemented the intended model correctly (**verification**) from determining whether its representation is adequate for a particular empirical or practical use (**validation**). For the library optimization model, verifying the arithmetic tells us the maximum permitted by our equations. It does not tell us whether the electricity savings estimated by those equations are credible.
+
+Edmonds and colleagues emphasize that the relative importance of such checks changes with the modeling purpose. Exploring the consequences of formal assumptions requires especially careful verification; claiming predictive skill requires empirical evaluation using observations genuinely unknown to the modeler. I can verify the toy problems in this essay without validating their inputs against a real building. That is appropriate for their illustrative purpose, but not for an actual procurement decision.
+
+If we wished to apply the retrofit model empirically, we could compare energy usage before and after upgrades under comparable occupancy and environmental conditions, use independent measurements or experiments to test its assumed effects, and investigate the range of conditions under which it works. These would be new tasks, not properties automatically inherited from the original calculation.
 
 ## When models mislead
 
@@ -277,7 +401,7 @@ Scientific maturity often involves knowing not only what a model can do, but whe
 
 ## Explanation and prediction
 
-Models can be used for explanation, prediction, or both. These goals are related, but they are not identical.
+Models can be used for explanation, prediction, or both. These goals are related, but they are not identical. Epstein’s discussion is particularly helpful here: knowing a mechanism can illuminate a phenomenon without allowing us to forecast individual realizations of it. In addition, simply computing an outcome from a model should not be confused with demonstrating predictive skill.
 
 An explanatory model aims to show why or how something happens. It tries to represent mechanisms, causes, structures, or processes. For example, a model explaining how smoking increases lung cancer risk would involve biological mechanisms: exposure to carcinogens, cellular damage, mutation, tumor development, and so on. A model explaining why a bridge collapsed would involve materials, load, design, stress, maintenance, and environmental conditions.
 
@@ -289,7 +413,7 @@ A model can predict well without explaining well. It can use surface patterns, p
 
 Problems arise when we confuse these goals. If we need to intervene, explanation and causality matter. If we simply need to forecast, prediction may be enough. If we need to understand responsibility, fairness, or mechanism, prediction alone is usually insufficient.
 
-Suppose a model predicts that certain students are at risk of dropping out. That may be useful for identifying who needs support. But if the model does not explain why they are at risk, intervention remains difficult. Are students struggling academically? Financially? Socially? Are they facing transportation problems, family obligations, discrimination, health issues, or institutional barriers? Prediction can point to a problem. Explanation helps us decide what to do.
+Suppose a model predicts that certain students are at risk of dropping out. That may be useful for identifying who needs support, provided the model is reliable for that use. But if the model does not explain why they are at risk, intervention remains difficult. Are students struggling academically? Financially? Socially? Are they facing transportation problems, family obligations, discrimination, health issues, or institutional barriers? Prediction can point to a problem. Explanation helps us understand what might be changed, but evidence about interventions is also needed. In the next essay on causality, we will distinguish predicting an outcome from estimating what would happen if we intervened.
 
 ## Models and uncertainty
 
@@ -309,15 +433,85 @@ Good modeling does not pretend these uncertainties disappear. It tries to make t
 
 For non-experts, uncertainty can be frustrating. It may sound like weakness. But in science, openly representing uncertainty is a strength. The real danger is not uncertainty. The danger is false certainty.
 
+### Example 3: Risk analysis — connecting possible decisions to uncertain outcomes
+
+The optimization and trade-space examples treated inputs such as installation cost and energy savings as if they were known. Often, however, we have to make decisions before we know which conditions will occur or how well an intervention will work. A model of risk can help us reason about decisions in those circumstances. This connects back to the [data and uncertainty discussion in Part 5](../part-5-data/5%20-%20data_literacy-blogger.html), where we distinguished variability in a process, uncertainty about parameters, and uncertainty about the structure of the model itself.
+
+Suppose that after considering building upgrades, our hypothetical library is assessing an optional annual maintenance arrangement for its equipment. It wants to understand the financial consequences of a significant equipment breakdown over the next year. We will represent a very simplified version of the decision.
+
+There are two available actions, $a$: operate without the arrangement (A) or pay \$900 for it (B). There are also two mutually exclusive states of the world, $s$: no breakdown during the year or a breakdown. Suppose the probability of a breakdown, denoted $p$, is the same under both decisions; in this example the arrangement helps lower recovery costs rather than prevent the event.
+
+We can then map each combination of decision and uncertain event to a consequence. The loss function $L(a,s)$ represents total monetary cost, including the initial arrangement cost and any subsequent repair costs.
+
+| Action | No breakdown | Breakdown |
+|---|---:|---:|
+| A: No arrangement | \$0 | \$8,000 |
+| B: Maintenance arrangement | \$900 | \$2,900 |
+
+These are assumptions about a hypothetical situation, not measured repair costs. In B we incur \$900 regardless of the outcome and an additional \$2,000 if a breakdown occurs.
+
+For any action, we can characterize the probability distribution of its loss, given a specified $p$. One way to summarize this distribution is the expected loss:
+
+$$
+\mathbb{E}[L(a,S)]
+=\sum_s P(S=s\mid a)L(a,s).
+$$
+
+Here capital $S$ denotes the uncertain event, and lower-case $s$ denotes one of its possible realizations. The conditional probability notation permits actions to change event probabilities in more general models. In our example the probability stays the same, so
+
+$$
+\begin{aligned}
+R_A(p)&=8{,}000p,\\
+R_B(p)&=900+2{,}000p.
+\end{aligned}
+$$
+
+The $R$ functions represent modeled risk in the specific sense of expected monetary loss. Risk can be characterized in other ways, which we will see shortly. If $p=0.20$, then A has expected loss \$1,600 and B has expected loss \$1,300. If our decision rule is to minimize expected monetary loss, B would be preferred under those assumptions.
+
+But we do not know the future, and the value of $p$ may itself be uncertain. We can examine what the model says under alternative estimates:
+
+| Assumed breakdown probability | Expected loss: A | Expected loss: B | Lower expected loss |
+|---:|---:|---:|---|
+| 10% | \$800 | \$1,100 | A |
+| 15% | \$1,200 | \$1,200 | Tie |
+| 20% | \$1,600 | \$1,300 | B |
+| 30% | \$2,400 | \$1,500 | B |
+
+The threshold at which the modeled preference changes is particularly informative:
+
+$$
+8{,}000p=900+2{,}000p
+\quad\Longrightarrow\quad p=0.15.
+$$
+
+Rather than reporting a single preferred decision, we can say that the preference under this expected-loss criterion depends on whether the breakdown probability is above or below 15%. If our evidence cannot reliably establish which side of that threshold we are on, the model has identified something important to investigate. This is an example of sensitivity analysis: it tells us which uncertainties are consequential for a particular decision.
+
+#### Uncertainty about the outcome and uncertainty about the model
+
+We can now distinguish several different uncertainties that arise in this example.
+
+* **Aleatory variability:** even if the breakdown probability were known exactly to be 20%, the actual event would remain uncertain. Most years may have no breakdown, while some have a breakdown.
+* **Parameter uncertainty:** we may be unsure whether $p$ is 10%, 20%, or 30%, or whether a breakdown usually costs the amount assumed.
+* **Measurement and sampling uncertainty:** the estimate of $p$ may have come from incomplete maintenance logs, a small number of comparable buildings, or a definition of breakdown that changed over time.
+* **Structural uncertainty:** the one-breakdown-or-none model may be inadequate. Multiple failures, changing equipment reliability, different severities of damage, or dependencies among events could matter.
+
+Knowing the estimated probability is therefore not the same as knowing the event, or even knowing whether the probability model is appropriate. If good evidence supports a distribution over the unknown inputs, we can propagate those uncertainties through the model and examine the resulting loss distribution, perhaps by repeated simulation. If only a plausible range of values is justified, the threshold calculation and scenario table can remain useful without inventing a probability distribution over those values.
+
+Nor is expected monetary loss the only sensible way to evaluate these decisions. At $p=0.20$, action A has a 20% modeled probability of costing more than \$4,000 during the year; action B has zero probability of doing so under the two-outcome model. The expected losses and the likelihood of exceeding a tolerable cost are distinct risk measures. A model fitted to a longer list of more severe scenarios may yield a different result. A low expected loss can conceal unacceptable worst cases, harms to particular groups, or outcomes not represented by money.
+
+In Part 6 we distinguished the support for a proposition from the standard required to accept it for some purpose. The same issue emerges here. Empirical evidence and models characterize uncertain consequences; the decision-maker has to establish which consequences, risks, and trade-offs are acceptable. Making this explicit helps avoid disguising value judgments as scientific facts.
+
+In this example, the model could guide data collection toward equipment reliability and the actual coverage of the maintenance arrangement. It could reveal assumptions that warrant testing, suggest the need for a more detailed analysis, and help participants understand why their recommendations differ. We have not made a validated forecast about any actual library. We have used a model to make a conditional decision problem intelligible.
+
 ## Multiple models and model pluralism
 
-For complex phenomena, scientists often use more than one model. This is not necessarily a sign of failure. It may be the responsible thing to do. Different models can represent different aspects of the same system. A simple model may reveal a core mechanism. A more complex model may include additional realism. A statistical model may estimate relationships from data. A causal model may clarify assumptions about intervention. A simulation may explore how interactions unfold over time.
+For complex phenomena, scientists often use more than one model. The three illustrative library models already show why: an energy-savings model, a trade-space model, and a breakdown-loss model each answer distinct questions about the same system. This is not necessarily a sign of failure. It may be the responsible thing to do. Different models can represent different aspects of the same system. A simple model may reveal a core mechanism. A more complex model may include additional realism. A statistical model may estimate relationships from data. A causal model may clarify assumptions about intervention. A simulation may explore how interactions unfold over time.
 
 Climate science, epidemiology, economics, ecology, neuroscience, and social science all use multiple models. This is partly because the systems are complex and partly because no single representation captures everything worth knowing.
 
 Consider an epidemic. One model might divide the population into compartments: susceptible, infected, recovered. This can show the basic logic of transmission. Another model might represent contact networks, showing how social structure affects spread. Another might represent households, schools, and workplaces. Another might focus on geography and mobility. Another might estimate parameters from observed case data. Each model leaves things out. Each may reveal something different.
 
-When multiple models with different assumptions point in the same direction, confidence may increase. If several models disagree, that disagreement can be informative too. It can show which assumptions matter, which data are needed, or which parts of the system are poorly understood.
+When multiple independently justified models with substantially different assumptions point in the same direction, confidence may increase. Agreement is less informative if the models share the same flawed input, assumption, or measurement process. If several models disagree, that disagreement can be informative too. It can show which assumptions matter, which data are needed, or which parts of the system are poorly understood.
 
 Model pluralism is especially important when models influence decisions. A policymaker should be cautious about relying on one model as if it were the only possible representation. Comparing models can reveal hidden assumptions and prevent overconfidence.
 
@@ -333,7 +527,7 @@ Then ask what the model includes and what it leaves out. Every model leaves thin
 
 Ask what assumptions the model makes. Are people assumed to act independently? Are effects assumed to be linear? Is the future assumed to resemble the past? Are categories treated as fixed? Are measurements treated as accurate? Are missing data ignored? Are social conditions treated as natural rather than institutional?
 
-Ask what data the model uses. Data is not raw reality. It comes from instruments, surveys, records, platforms, experiments, or institutions. Each source has limitations. A model is only as trustworthy as the measurement and data practices behind it.
+Ask what data the model uses. Data is not raw reality. It comes from instruments, surveys, records, platforms, experiments, or institutions. Each source has limitations. For a model making empirical claims, the measurement and data practices behind it impose important limits on how much trust we can place in its outputs.
 
 Ask how success is judged. Does the model fit past data? Predict new data? Explain a mechanism? Support a decision? Clarify uncertainty? Different standards apply to different goals.
 
@@ -358,3 +552,8 @@ This is why scientific representation must come before simulation. Before we ask
 Scientific models are not failed copies of reality. They are selective representations built for particular purposes. They simplify, abstract, idealize, and organize. They help us explain, predict, estimate, compare, and explore. They can reveal patterns we would not otherwise see and consequences we could not easily reason through on our own.
 
 But models can also mislead when their assumptions are hidden, their limits are ignored, their uncertainty is understated, or their outputs are mistaken for reality itself. The question is not whether a model includes everything. No model does. The question is whether it represents the right things, in the right way, for the purpose at hand. That is the habit of mind scientific literacy requires: not blind trust in models, and not cynical dismissal of them, but careful attention to what they represent, how they simplify, where they apply, and what they allow us to understand.
+
+## Sources and further reading
+
+- [Epstein, Joshua M. (2008). *Why Model?* Journal of Artificial Societies and Social Simulation, 11(4), 12.](https://www.jasss.org/11/4/12.html)
+- [Edmonds, Bruce, et al. (2019). *Different Modelling Purposes*. Journal of Artificial Societies and Social Simulation, 22(3), 6. DOI: 10.18564/jasss.3993.](https://www.jasss.org/22/3/6.html)
