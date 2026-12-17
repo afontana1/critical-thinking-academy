@@ -14,6 +14,7 @@ SKIP_PARTS = {".git"}
 LINKED_ESSAY_DIRS = {Path("policy-politics/trump/html")}
 SERIES_MAIN_POSTS = {
     Path("economics/core-concepts/blog.html"),
+    Path("economics/supply-side-economics/blog.html"),
     Path("philosophy/explanation/blog.html"),
     Path("religion/agnosticism/blog.html"),
     Path("religion/naturalism-against-religion/blog.html"),

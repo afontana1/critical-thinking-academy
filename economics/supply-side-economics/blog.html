@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="A three-part series examining supply-side economics, its persistence in public debate, and the feedback loops that sustain market fundamentalism." />
+    <title>Supply Side Economics</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { margin: 0; }
+      .theme-controls, .ep-post {
+        box-sizing: border-box;
+        width: min(100%, 980px);
+        margin: 0 auto;
+        padding-inline: 1rem;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .theme-controls { display: flex; justify-content: flex-end; padding-block: .75rem .25rem; }
+      .theme-controls button {
+        min-height: 44px;
+        border: 1px solid currentColor;
+        border-radius: 999px;
+        padding: .6rem .85rem;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+      .theme-controls button:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+      .ep-post { padding-block: 1rem 3rem; font-size: 1.075rem; line-height: 1.72; overflow-wrap: break-word; }
+      .ep-post h1, .ep-post h2 { line-height: 1.25; }
+      .ep-post h1 { margin: .5em 0 .65em; font-size: 2rem; }
+      .ep-post h2 { margin: 1.8em 0 .65em; padding-bottom: .25em; border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent); font-size: 1.45rem; }
+      .ep-post p { margin: .75em 0; }
+      .ep-post ol { padding-left: 1.4em; }
+      .ep-post li { margin: 1em 0; }
+      .ep-post a { color: inherit; text-underline-offset: .16em; }
+      .ep-post a:focus-visible, .theme-controls button:focus-visible { outline: 3px solid #60a5fa; outline-offset: 3px; }
+      html[data-cta-theme="light"] { color-scheme: light; background: #fff; color: #1f2937; }
+      html[data-cta-theme="dark"] { color-scheme: dark; background: #111827; color: #e5e7eb; }
+      html[data-cta-theme="dark"] a { color: #93c5fd; }
+      @media (max-width: 720px) {
+        .theme-controls, .ep-post { padding-inline: .85rem; }
+        .ep-post { font-size: 1.04rem; }
+        .ep-post h1 { font-size: 1.65rem; }
+        .ep-post h2 { font-size: 1.28rem; }
+      }
+      @media print { .theme-controls { display: none; } .ep-post { width: 100%; padding: 0; } }
+    </style>
+  </head>
+  <body>
+    <div class="theme-controls">
+      <button class="cta-theme-toggle" type="button" aria-label="Switch color theme">Dark mode</button>
+    </div>
+    <main>
+      <article class="ep-post">
+        <h1>Supply Side Economics</h1>
+        <p>Supply-side economics is often presented as a straightforward route to growth: lower taxes and fewer constraints on business are expected to encourage work, investment, and eventually higher incomes. This series examines the assumptions behind that argument, the evidence offered for it, and the reasons it remains influential in public debate.</p>
+        <p>The three essays move from economic claims to the institutions and incentives that keep those claims in circulation. The first examines the theory and evidence behind supply-side policy. The second looks at the political and intellectual networks that sustain market fundamentalism. The third brings these threads together in a system-dynamics account of how funding, policy, media, and ideology can reinforce one another.</p>
+        <nav aria-labelledby="series-contents">
+          <h2 id="series-contents">Essays in this series</h2>
+          <ol>
+            <li><a href="part1/econ-part1-restructure.html">Supply Side Economics Part 1: Why it is Incorrect</a></li>
+            <li><a href="part2/econ-part2-restructure.html">Supply Side Economics Part 2: Why it Persists</a></li>
+            <li><a href="part3/econ-part3-restructure.html">Supply Side Economics Part 3: The Market Fundamentalism Feedback Loop</a></li>
+          </ol>
+        </nav>
+      </article>
+    </main>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const button = document.querySelector('.cta-theme-toggle');
+        const key = 'cta-color-theme';
+        let saved = null;
+        try { saved = localStorage.getItem(key); } catch (_) {}
+        root.dataset.ctaTheme = saved === 'dark' || saved === 'light'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        const updateButton = () => {
+          const dark = root.dataset.ctaTheme === 'dark';
+          button.textContent = dark ? 'Light mode' : 'Dark mode';
+          button.setAttribute('aria-pressed', String(dark));
+        };
+        button.addEventListener('click', () => {
+          root.dataset.ctaTheme = root.dataset.ctaTheme === 'dark' ? 'light' : 'dark';
+          try { localStorage.setItem(key, root.dataset.ctaTheme); } catch (_) {}
+          updateButton();
+        });
+        updateButton();
+      })();
+    </script>
+  </body>
+</html>
