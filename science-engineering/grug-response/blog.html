@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grug-Brained Development Isn't the Best Advice</title>
+  <meta name="description" content="A critical response to The Grug Brained Developer and its recommendations on complexity, design, testing, and software engineering.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cta-theme-toggle-wrap" data-cta-theme-toggle="">
+    <button aria-label="Switch color theme" aria-pressed="false" class="cta-theme-toggle" type="button">Dark mode</button>
+  </div>
+  <script data-cta-theme-toggle-script="">
+  (() => {
+    const root = document.documentElement;
+    const key = "cta-color-theme";
+    let saved = null;
+    try { saved = localStorage.getItem(key); } catch (_) {}
+    const preferred = saved === "dark" || saved === "light"
+      ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    root.dataset.ctaTheme = preferred;
+
+    const updateButtons = () => {
+      const dark = root.dataset.ctaTheme === "dark";
+      document.querySelectorAll(".cta-theme-toggle").forEach((button) => {
+        button.textContent = dark ? "Light mode" : "Dark mode";
+        button.setAttribute("aria-pressed", String(dark));
+      });
+    };
+
+    document.querySelectorAll(".cta-theme-toggle").forEach((button) => {
+      button.addEventListener("click", () => {
+        const next = root.dataset.ctaTheme === "dark" ? "light" : "dark";
+        root.dataset.ctaTheme = next;
+        try { localStorage.setItem(key, next); } catch (_) {}
+        updateButtons();
+      });
+    });
+    updateButtons();
+  })();
+</script>
+  <main>
+    <article class="ep-post" id="top">
+      <header>
+        <h1>Grug-Brained Development Isn't the Best Advice</h1>
+        <p class="document-subtitle">A response to <a href="https://grugbrain.dev/"><em>The Grug Brained Developer</em></a></p>
+      </header>
+      <nav class="toc" aria-label="Table of contents">
+        <h2>Contents</h2>
+        <ul>
+          <li><a href="#introduction">Introduction</a></li>
+          <li><a href="#engineering-problems">The Nature of Engineering Problems</a>
+            <ul>
+              <li><a href="#complexity">The Eternal Enemy: Complexity</a></li>
+              <li><a href="#saying-no">Saying No and Saying OK</a></li>
+            </ul>
+          </li>
+          <li><a href="#design-and-evolution">Design, Architecture, and System Evolution</a>
+            <ul>
+              <li><a href="#factoring">Factoring Your Code</a></li>
+              <li><a href="#testing">Testing</a></li>
+              <li><a href="#chestertons-fence">Chesterton's Fence</a></li>
+              <li><a href="#microservices">Microservices</a></li>
+            </ul>
+          </li>
+          <li><a href="#programming-principles">Programming Constructs and Design Principles</a>
+            <ul>
+              <li><a href="#separation-of-concerns">Separation of Concerns</a></li>
+              <li><a href="#closures">Closures</a></li>
+              <li><a href="#concurrency">Concurrency</a></li>
+              <li><a href="#apis">APIs</a></li>
+            </ul>
+          </li>
+          <li><a href="#conclusion">Conclusion: Two Perspectives on Software Engineering</a></li>
+        </ul>
+      </nav>
+      <section id="introduction" aria-labelledby="introduction-heading">
+        <h2 id="introduction-heading">Introduction</h2>
+
+        <p><a href="https://grugbrain.dev/"><em>The Grug Brained Developer</em></a> presents a series of recommendations about software development through the persona of a caveman programmer. The central premise is that complexity is the enemy of the developer, and the ensuing advice is largely concerned with keeping code simple, resisting abstractions, and avoiding technological fads. It is an essay with which I agree on considerably fewer points than its seemingly commonsensical framing might suggest.</p>
+
+        <p>The issue is not that developers never overengineer systems. They do. Nor is there anything objectionable about wanting code to be readable and maintainable. My problem is that the essay takes observations about particular kinds of software development and presents them as if they were adequate principles for software engineering generally.</p>
+
+        <p>I do not find the comedic delivery particularly funny, but that is the lesser problem. It obscures the distinction between a joke, a personal frustration, and an actual engineering recommendation. The caveman who values simplicity is repeatedly contrasted with the ostensibly intelligent developer who introduces unnecessary complexity. This framing makes it easy to associate a preference for sophisticated designs with arrogance, without first establishing whether the sophistication is unjustified. I do not find that particularly persuasive as an engineering argument.</p>
+
+        <p>Even the central proposition that complexity is bad is more contentious than it appears. What precisely is complexity? How do we measure it? What happens when decreasing one kind of complexity increases another, or when a supposedly simpler system fails to meet a customer's requirements? The essay does not provide satisfactory answers to these questions, yet many of its subsequent recommendations depend on the proposition being true.</p>
+
+        <p>My perspective is informed by work in data engineering and enterprise systems, including legacy applications and scientific simulations. Concurrency, interoperability, architectural decomposition, and the preservation of institutional knowledge are not incidental concerns in these environments. They can be fundamental to whether a system is capable of meeting its requirements at all.</p>
+
+        <p>Much of the Grug essay is written from the standpoint of the developer who has to understand and modify a codebase. That is an important standpoint, but it is not a sufficient one. The ease with which I can read a program tells me little, by itself, about whether that program is reliable, whether it produces the results its users need, or whether it can evolve to meet their future needs.</p>
+
+        <p>My argument is that software engineering is a discipline of making justified trade-offs under constraints. Design principles have value insofar as they help us accomplish engineering objectives. They are not independent virtues whose maximization takes precedence over satisfying the requirements of a system.</p>
+
+        <p>I will address the recommendations I find most problematic, not because I think they are always wrong, but because advice this broad demands considerably more qualification and justification than the essay supplies.</p>
+      </section>
+      <section id="engineering-problems" aria-labelledby="engineering-problems-heading">
+        <h2 class="part-heading" id="engineering-problems-heading">The Nature of Engineering Problems</h2>
+        <section id="complexity" aria-labelledby="complexity-heading">
+          <h3 class="chapter-heading" id="complexity-heading">1. The Eternal Enemy: Complexity</h3>
+
+          <p>The essay's first proposition is also its most problematic: complexity is bad. The claim is intuitively appealing, but it is not clear enough to be an engineering principle. If complexity means anything that makes a codebase bad, then the proposition is effectively circular. If it refers to a specific property of a system, the author needs to identify that property and establish why reducing it is desirable.</p>
+
+          <p>Complexity science illustrates the problem with treating complexity as a single, universally recognizable characteristic. The <a href="https://serc.carleton.edu/NAGTWorkshops/complexsystems/definitions.html">definitions collected by Carleton's Science Education Resource Center</a> range over interdependence, feedback, nonlinear behavior, and emergent patterns. Warren Weaver distinguished organized from disorganized complexity. These are descriptions of systems, not assessments of whether their existence is regrettable.</p>
+
+          <p>In computer science the word has still other meanings. Computational complexity concerns how resource requirements grow with the size of a problem; Kolmogorov complexity concerns the length of the shortest description of an object in a fixed computational language. Neither is equivalent to the cognitive effort required to understand an implementation. Even within software engineering, there are several different properties that developers might have in mind when calling something complex:</p>
+
+          <table>
+            <thead><tr><th scope="col">Dimension</th><th scope="col">What might it describe?</th></tr></thead>
+            <tbody>
+              <tr><td>Structural</td><td>The organization of components and their dependencies.</td></tr>
+              <tr><td>Behavioral</td><td>The possible states, interactions, and dynamics of a system.</td></tr>
+              <tr><td>Computational</td><td>How time or storage requirements grow with input size.</td></tr>
+              <tr><td>Cognitive</td><td>The mental effort needed to reason about a system.</td></tr>
+              <tr><td>Operational</td><td>The difficulty of deploying, monitoring, and recovering a system.</td></tr>
+            </tbody>
+          </table>
+
+          <p>These dimensions need not move in the same direction. Two engineers can reach different conclusions about which design is more complex while describing the system accurately. There is also a meaningful distinction between a complicated design, with many individually understandable parts, and a complex system whose interactions make its aggregate behavior difficult to predict. Collapsing these distinctions into one pejorative term makes it difficult to reason about either.</p>
+
+          <p>Consider a service that retrieves records from a database. Querying the database on each request is structurally simple. Introducing a cache adds a component, state, expiration policies, and potentially complicated consistency requirements. It may also be the change that allows us to meet our latency and throughput requirements.</p>
+
+          <figure class="editorial-diagram diagram-wide">
+            <div class="diagram-scroll"><img src="img/cache-tradeoff.png" alt="Two architectures: direct database access for every request versus a cache that serves hits immediately and fetches from the database on misses."></div>
+            <figcaption>Adding a cache introduces state and communication paths while potentially reducing repeated computation, database load, and response latency.</figcaption>
+          </figure>
+
+          <p>Which system is more complex? The second contains more components, while the first may impose far more work on the database. Which is the better system? Neither question can be answered adequately without specifying the workload and the requirements, including how fresh the data must be. The assertion that complexity is bad does not help us decide.</p>
+
+          <p>Fred Brooks's distinction between essential and accidental difficulties in <a href="https://courses.cs.duke.edu/fall18/compsci408/readings/no_silver_bullet.pdf"><em>No Silver Bullet</em></a> is much more useful. Some difficulty arises from the problem itself, while other difficulty is introduced by the methods and tools used to solve it. If the supposedly simpler design cannot meet the requirements, we have not simplified the solution to the original engineering problem. We have changed the problem.</p>
+
+          <p>Herbert Simon offers another reason not to make complexity itself the enemy. In <a href="https://cs.brown.edu/courses/csci1810/fall-2024/resources/ch3_readings/Simon%20-The%20Architecture%20of%20Complexity.pdf"><em>The Architecture of Complexity</em></a>, he describes near-decomposability: interactions within subsystems can be stronger than interactions between them. This allows us to reason about a complex system by studying its constituent parts. Appropriate organization and abstraction can make a system tractable without eliminating what makes the system complex.</p>
+
+          <p>In fact, Grug later advocates hiding complexity behind narrow interfaces. Doing this requires precisely the structural and conceptual decisions that the blanket condemnation of complexity encourages us to treat with suspicion. It is not enough to tell developers that complexity is undesirable and then recommend introducing structure when it helps. The missing part is an account of which forms of complexity matter, what they cost, and what benefits justify them.</p>
+
+          <p>The relevant distinction is not between simple and complex systems. It is between designs whose properties are justified by their requirements and constraints and designs that impose costs without offering corresponding benefits. That is a more demanding standard than merely asking which codebase looks simpler.</p>
+        </section>
+
+        <section id="saying-no" aria-labelledby="saying-no-heading">
+          <h3 class="chapter-heading" id="saying-no-heading">2. Saying No and Saying OK</h3>
+
+          <p>The recommendation to say no confuses two different activities: evaluating proposed solutions and rejecting requirements. An engineer should certainly question a feature request that is unnecessary or poorly understood. But the judgment that a feature is unnecessary cannot be made independently of the customer's requirements.</p>
+
+          <p>Suppose a stakeholder asks for a real-time dashboard. If the actual requirement is to make operational data available within five minutes, periodic refreshes may be entirely adequate. If the requirement is ten seconds, the five-minute solution is simply inadequate. In the second case, refusing to implement the needed capability does not constitute good engineering because it reduces the complexity of the application.</p>
+
+          <p>The engineer's role is to identify the underlying need, evaluate alternatives, and communicate the consequences of satisfying or modifying the requirement. If a requirement conflicts with available resources, say so and renegotiate it. Rejecting it unilaterally leaves the engineering problem unsolved.</p>
+
+          <p>The next recommendation, to deliver an approximate 80/20 solution, suffers from the same problem. The number of features implemented is not a measure of the value delivered. Even a very simple model in which requirements have different weights makes this obvious:</p>
+
+          <div class="equation-paragraph">
+            <div class="equation-display">
+              <math display="block" aria-label="V equals the sum, from i equals 1 to n, of w sub i times s sub i">
+                <mi>V</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>w</mi><mi>i</mi></msub><msub><mi>s</mi><mi>i</mi></msub>
+              </math>
+            </div>
+          </div>
+          <p>Here, <em>w</em><sub>i</sub> represents the importance of a requirement and <em>s</em><sub>i</sub> is 1 if it is satisfied and 0 otherwise. If nine requirements each have a weight of 1 and the tenth has a weight of 11, satisfying 90 percent of the requirements yields only 45 percent of their total value under this model. Real requirements can have dependencies, interact with one another, and be difficult to quantify in the first place. The point is that counting features tells us remarkably little about whether we have delivered an adequate system.</p>
+
+          <p>Some requirements are not preferences to be traded off in a weighted calculation. They are conditions of acceptance. A financial application that produces incorrect balances is not redeemed by how nice its dashboard looks. If an omitted feature is necessary to the customer's intended use, calling the remaining system an 80/20 solution does not make it acceptable.</p>
+
+          <p>The suggestion to quietly implement a reduced version rather than tell the project manager is particularly objectionable. If management is overworking developers, imposing unrealistic deadlines, or refusing to negotiate scope, that is an organizational problem. It is not unique to software engineering, and secretly changing what the organization expects to receive is not a sound engineering response to it.</p>
+
+          <p>The manager may represent the customer or may be an intermediary who misunderstands the customer's needs. Either way, developers do not acquire superior knowledge of the intended use merely by being responsible for the implementation. If there is a disagreement about what can or should be delivered, make it explicit. The people responsible for accepting the resulting system need to participate in that decision.</p>
+
+          <p>Saying no is not an engineering principle. Making trade-offs intelligible, challenging unjustified proposals, and refusing to pretend that incompatible requirements and constraints can all be satisfied are far more defensible practices. The distinction matters.</p>
+        </section>
+      </section>
+      <section id="design-and-evolution" aria-labelledby="design-and-evolution-heading">
+        <h2 class="part-heading" id="design-and-evolution-heading">Design, Architecture, and System Evolution</h2>
+
+        <section id="factoring" aria-labelledby="factoring-heading">
+          <h3 class="chapter-heading" id="factoring-heading">3. Factoring Your Code</h3>
+
+          <p>Premature generalization is a real problem, and incremental refactoring is often preferable to a massive redesign. Neither observation establishes that abstraction should generally be delayed. The author treats abstraction as though it were one activity, performed either too early or at the appropriate time, when the term covers fundamentally different design decisions.</p>
+
+          <p>Suppose I am tasked with developing a data ingestion component specifically intended to be reused across several projects. One obtains records from an API, another reads files, and another queries a database. Interoperability and reuse are already requirements. Why would I need to wait until I have implemented three separate versions to start reasoning about a common interface?</p>
+
+          <pre><code class="language-python">from collections.abc import Iterable
+from typing import Protocol
+
+Record = dict[str, object]
+
+class DataSource(Protocol):
+    def extract(self) -&gt; Iterable[Record]:
+        ...</code></pre>
+
+          <p>The interface establishes what the consuming code can expect from a source without committing each implementation to the same acquisition mechanism. Its contract still needs to account for differences in record representation, streaming, error handling, and resource lifecycles. But discovering those differences is part of designing the component, not a reason to postpone all abstraction until the implementations already exist.</p>
+
+          <p>Extracting a function, constructing a domain model, establishing a subsystem boundary, and introducing a generic inheritance hierarchy are not equivalent activities. It is possible to overgeneralize an implementation while failing to define a useful interface. Delaying abstraction can also entrench coupling, duplicate business logic, and create expensive migrations. Why does the essay give so much weight to premature design while treating the cost of insufficient design as an afterthought?</p>
+
+          <p>The suggestion of diverting architecture-minded developers into producing UML diagrams is especially strange. UML is itself a means of abstraction. The distinction between modeling a design and committing it to executable code is legitimate, but modeling is not busywork. In my experience, pressure to complete tickets often encourages developers to arrive at implementations through trial and error instead of reasoning about system structure. A diagram can expose problematic interactions before code is written; a prototype can establish whether an approach actually works. A working demonstration is not evidence that the resulting architecture is well designed, just as a diagram is not evidence that the design will work.</p>
+
+          <p>The preference for gradual refactoring also assumes that the organization allocates time to it. Technical debt, its consequences, and the work necessary to address it need to be communicated to management. Not every refactor is debt repayment; some are necessary to accommodate changing requirements. In either case, prioritizing feature delivery indefinitely is incompatible with the kind of gradual improvement the author recommends.</p>
+
+          <p>There is no generally appropriate point in the development process at which abstractions should be introduced. The question is what we know about the problem, which design commitments those facts justify, and what the costs of introducing or deferring those commitments will be.</p>
+        </section>
+
+        <section id="testing" aria-labelledby="testing-heading">
+          <h3 class="chapter-heading" id="testing-heading">4. Testing</h3>
+
+          <p>The testing section gets the emphasis wrong. Whether tests are easy to write, maintain, or debug matters, but those are not the primary reasons engineers test systems. Before choosing between unit tests, integration tests, or end-to-end tests, we need to understand what properties we are trying to establish and what will happen if those properties do not hold.</p>
+
+          <p>Start with system failure. How can the system fail? What conditions trigger a failure, what other components are affected, and how severe are the consequences? A testing strategy that does not account for these questions can be extensive and still fail to address the most important risks.</p>
+
+          <p>The essay also neglects the difference between verification and validation. The <a href="https://www.nasa.gov/reference/2-0-fundamentals-of-systems-engineering/">NASA Systems Engineering Handbook</a> distinguishes conformance to specified requirements from suitability for intended use. Testing, analysis, inspection, and demonstration can contribute to both. A collection of green checkmarks does not establish that either activity has been performed adequately.</p>
+
+          <p>Suppose a function is tested against twenty small inputs and returns the correct result every time. A family of inputs that produces cubic execution-time growth is not represented adequately in those tests. An upstream component later produces a much larger input, and what appeared to be a correct implementation turns out to violate the user's latency requirement. Functional correctness is not the same thing as system correctness.</p>
+
+          <figure class="editorial-diagram diagram-wide">
+            <div class="diagram-scroll"><img src="img/performance-requirement.png" alt="Illustrative chart comparing linear and cubic execution time. Both are under 500 milliseconds in the small-input test region, but the cubic curve exceeds 500 milliseconds for larger inputs."></div>
+            <figcaption>Illustrative timing models, not benchmark data. Both implementations can return correct results on small inputs, while only one remains within the latency requirement across the input sizes shown.</figcaption>
+          </figure>
+
+          <p>Of course, cubic growth does not automatically imply a latency violation; input bounds, constants, and operating conditions matter. That qualification is precisely the kind of reasoning the testing discussion needs. Unit, integration, and end-to-end testing describe the scope of an investigation, not what the investigation is intended to establish. They do not tell us whether we have examined performance, reliability, security, recovery, or any other relevant requirement.</p>
+
+          <p>Stochastic systems make this distinction especially important. An AI chatbot produces text, but is it text that serves the user's intended purpose? There may be thousands of acceptable responses to one question and many unacceptable responses that are syntactically indistinguishable from acceptable ones. We need to consider factual accuracy, instruction following, repeated trials, and the severity of failure, not merely whether a function returned a value of the expected type. For some systems, defining and measuring acceptable outcomes is a substantial engineering problem in itself.</p>
+
+          <p>The expressed preference against mocking is similarly underjustified. A data pipeline may obtain data from numerous external APIs, run expensive computations, and interact with databases. If the behavior under investigation is how the pipeline responds to a network timeout, requiring an actual timeout from an actual external service is a poor way to obtain reproducible evidence.</p>
+
+          <pre><code class="language-python">from unittest.mock import Mock
+
+def fetch_batch(client):
+    try:
+        return client.fetch()
+    except TimeoutError:
+        return client.fetch()
+
+def test_recovery_after_timeout():
+    client = Mock()
+    client.fetch.side_effect = [
+        TimeoutError(),
+        [{"id": 1}],
+    ]
+
+    assert fetch_batch(client) == [{"id": 1}]
+    assert client.fetch.call_count == 2</code></pre>
+
+          <p>The mock makes the relevant failure deterministic: the first request times out, the second succeeds, and we can verify recovery without an external network dependency. The example is deliberately limited to one retry. It does not establish that the real API behaves as represented by the mock; contract and integration testing address that issue. The fact that mocks can be inaccurate is an argument for choosing the fidelity of the testing environment carefully, not avoiding mocks.</p>
+
+          <p>The same reasoning applies to coverage. I do not care whether 100 percent of a codebase has been executed by its unit tests if the tests have missed the failure modes that threaten its requirements. A sufficiently slow request might occupy a worker, increase queue length, trigger timeouts and retries, and eventually destabilize the entire system. Dean and Barroso discuss how infrequent performance problems at individual components can become significant at system scale in <a href="https://research.google/pubs/the-tail-at-scale/"><em>The Tail at Scale</em></a>. Preventing such failures may require bounded queues, backpressure, isolation, or retry limits. All of these add complexity. If the consequences of failure justify them, that is entirely appropriate.</p>
+
+          <p>There is a distinction between writing implementation tests prematurely and planning verification and validation early. For a system with significant reliability or performance requirements, the latter is exactly what we should be doing. Testing should be derived from what the system must accomplish, how it can fail, and the degree of confidence we need before relying on it. The developer's preferred testing hierarchy is a secondary consideration.</p>
+        </section>
+
+        <section id="chestertons-fence" aria-labelledby="chestertons-fence-heading">
+          <h3 class="chapter-heading" id="chestertons-fence-heading">5. Chesterton's Fence</h3>
+
+          <p>I have direct experience with the kind of problem Chesterton's Fence is meant to address. At various firms I have worked with highly used legacy applications dating back to the 1980s. The original developers were gone and the documentation was missing or inadequate. I have also encountered Fortran code running important simulations, understood by remarkably few people. In those circumstances, indiscriminately deleting or replacing code is unacceptable.</p>
+
+          <p>But understanding that existing systems can have unknown purposes does not tell us why a principle favoring preservation should take precedence over other principles. The original rationale for a design might be obsolete. The cost of patching it may exceed the cost of modernizing it. The expertise needed to support it may continue to disappear. We need to establish the contemporary utility of the system, not simply confirm that its developers once had a reason for building it.</p>
+
+          <p>A zero-based approach asks whether we would adopt the same design under current conditions. Hitchens's Razor reminds us that assertions about hypothetical benefits or risks require evidence. Status quo bias warns against defending a deteriorating system because its operation is familiar. Why should Chesterton's Fence override these considerations? None establishes that a particular change is safe, but neither does the traditional fence argument establish the safety of preserving the system.</p>
+
+          <h4>When absence of evidence matters</h4>
+
+          <p>The epistemic problem with treating unknown risks as an indefinite reason for inaction is similar to the unqualified claim that absence of evidence is not evidence of absence. The claim is false. Let <em>H</em> be the hypothesis that a component has an important undocumented dependency, and <em>E</em> be the event that our investigation discovers evidence of that dependency. Bayes' rule gives us:</p>
+
+          <div class="equation-paragraph">
+            <div class="equation-display">
+              <math display="block" aria-label="Posterior odds of H given no evidence equal the likelihood ratio of no evidence under H versus not H, times the prior odds of H.">
+                <mfrac><mrow><mi>P</mi><mo>(</mo><mi>H</mi><mo>|</mo><mo>¬</mo><mi>E</mi><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><mo>¬</mo><mi>H</mi><mo>|</mo><mo>¬</mo><mi>E</mi><mo>)</mo></mrow></mfrac><mo>=</mo>
+                <mfrac><mrow><mi>P</mi><mo>(</mo><mo>¬</mo><mi>E</mi><mo>|</mo><mi>H</mi><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><mo>¬</mo><mi>E</mi><mo>|</mo><mo>¬</mo><mi>H</mi><mo>)</mo></mrow></mfrac>
+                <mo>×</mo><mfrac><mrow><mi>P</mi><mo>(</mo><mi>H</mi><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><mo>¬</mo><mi>H</mi><mo>)</mo></mrow></mfrac>
+              </math>
+            </div>
+          </div>
+
+          <p>The decisive quantity is the likelihood of obtaining a negative result if the dependency exists, compared with the likelihood of obtaining one if it does not. If the absence of evidence would be considerably more likely in the latter case, it is evidence against the hypothesis. For example, with a prior probability of 50 percent, a 5 percent chance of a negative finding if the dependency exists, and a 95 percent chance if it does not, the posterior probability following a negative finding is only 5 percent. The numbers are illustrative; we need to establish the detection capability of our investigation in practice.</p>
+
+          <p>The reformer who casually inspects an object and cannot see its purpose is a convenient target, but not the relevant counterexample. What about the engineer who has examined execution paths, telemetry, dependency maps, operational documentation, and representative failure scenarios and still found no compelling reason to retain a component? Observability may be imperfect; a rarely used recovery path could still be missed. But an informative investigation changes the evidence. As Kevin Corcoran argues in <a href="https://www.econlib.org/misusing-chestertons-fence/"><em>Misusing Chesterton's Fence</em></a>, invoking the fence again after serious investigation is not an answer to the investigation's conclusions.</p>
+
+          <h4>Deciding what to do</h4>
+
+          <p>Nor is establishing the probability of an adverse outcome sufficient to decide what to do. We must consider the consequences. The issue is ultimately decision-theoretic. For an available action <em>a</em> and our evidence <em>D</em>, we can express its expected utility as:</p>
+
+          <div class="equation-paragraph">
+            <div class="equation-display">
+              <math display="block" aria-label="Expected utility of action a given evidence D equals the sum over outcomes s of their probability given the action and evidence times their utility.">
+                <mi>E</mi><mi>U</mi><mo>(</mo><mi>a</mi><mo>|</mo><mi>D</mi><mo>)</mo><mo>=</mo><munder><mo>∑</mo><mi>s</mi></munder>
+                <mi>P</mi><mo>(</mo><mi>s</mi><mo>|</mo><mi>a</mi><mo>,</mo><mi>D</mi><mo>)</mo><mi>U</mi><mo>(</mo><mi>s</mi><mo>,</mo><mi>a</mi><mo>)</mo>
+              </math>
+            </div>
+          </div>
+
+          <p>Retaining, refactoring, replacing, and retiring a component are all actions with costs, risks, and possible benefits. Severe consequences may also warrant explicit limits on acceptable risk. With a critical legacy simulation, we could build a modern implementation alongside the existing one and compare its numerical behavior before replacing anything. We could document the existing behavior, preserve the old implementation during migration, or continue investigating the consequences of change. A complete causal history of every design decision need not be a condition for modernization if sufficient evidence about present behavior and risks can be obtained.</p>
+
+          <p>There is an additional lesson here that the essay largely misses. If engineers ought to understand why existing fences were built, then organizations ought to record why they build fences in the first place. Architectural decision records, knowledge bases, data lineage, provenance, and documentation are ways to reduce this future uncertainty. They add work, configuration, and sometimes entire subsystems. An insistence on simplicity that discourages such work can create the very problem Chesterton's Fence is meant to prevent.</p>
+        </section>
+
+        <section id="microservices" aria-labelledby="microservices-heading">
+          <h3 class="chapter-heading" id="microservices-heading">6. Microservices</h3>
+
+          <p>The argument against microservices is that factoring a system is already difficult, so why add a network call? As a general architectural recommendation, this is inadequate. It identifies one additional cost of distribution without evaluating the reasons we might accept that cost.</p>
+
+          <p>The environment in which an application will operate is part of the engineering problem. A company can impose a deployment platform, require integrations with existing services, prohibit certain infrastructure configurations, and limit the tools available to individual teams. A cloud-hosted monolith may already depend on distributed infrastructure. If the approved platform supports independent services more readily than a bespoke centralized deployment, the latter need not be operationally simpler. The engineer does not get to design in an environment unconstrained by the organization's infrastructure policies.</p>
+
+          <p>There are also direct reasons to distribute capabilities: independent deployment, different ownership boundaries, different resource profiles, interoperability between runtimes, and reuse by other applications. If several applications require a service that is embedded in a tightly coupled codebase, making that capability independently accessible may be the more defensible architectural decision.</p>
+
+          <figure class="editorial-diagram diagram-wide">
+            <div class="diagram-scroll"><img src="img/deployment-boundaries.png" alt="A modular monolith contains Orders, Inventory and Billing within one deployment, using in-process calls. The distributed design preserves these logical components but places each in an independent deployment with network calls between them."></div>
+            <figcaption>Logical modularity and physical distribution are separate choices. A modular monolith can preserve explicit boundaries without introducing network calls between its modules.</figcaption>
+          </figure>
+
+          <p>A network boundary introduces partial failure, serialization, versioning, and timeout ambiguity as well as latency. Network performance does not eliminate these issues. But the mere existence of a network call does not establish that it is consequential relative to the application's performance requirements, or that the operational costs of distribution exceed the benefits. Those are questions about the system and its environment.</p>
+
+          <p>Scale is not exclusively a function of user traffic. A replicated monolith may handle a very large computational workload, whereas a low-traffic system may need independent release cycles or specialized runtimes. Computation, development, deployment, and organizational ownership can all scale differently. Neither the pro-microservices position nor the pro-monolith position can resolve these issues in the abstract.</p>
+
+          <p>The cost of delaying decomposition is also omitted from the argument. Introducing unstable network boundaries prematurely can be expensive, but so can extracting a service once dependencies and shared state have become entrenched. A modular monolith can preserve options without immediate physical distribution. Where independent deployment is already required or convincingly anticipated, introducing particular boundaries early is not necessarily speculative engineering.</p>
+
+          <p>The meaningful question is not whether to build microservices or a monolith according to a preferred architectural ideology. It is why particular boundaries are necessary, how they should be implemented, and whether each viable architecture meets the requirements at an acceptable cost. The author's one-line objection is not an analysis of those trade-offs.</p>
+        </section>
+      </section>
+      <section id="programming-principles" aria-labelledby="programming-principles-heading">
+        <h2 class="part-heading" id="programming-principles-heading">Programming Constructs and Design Principles</h2>
+
+        <section id="separation-of-concerns" aria-labelledby="separation-of-concerns-heading">
+          <h3 class="chapter-heading" id="separation-of-concerns-heading">7. Separation of Concerns</h3>
+
+          <p>The criticism of separation of concerns is one of the more striking claims in the essay. The author invokes an alternative principle, <a href="https://htmx.org/essays/locality-of-behaviour/"><em>Locality of Behaviour</em></a>, which favors making a unit's behavior apparent on inspection. The problem is not with making code understandable. It is that the argument conflates logical separation of responsibilities with physical separation of source code.</p>
+
+          <p>The example in the linked essay is a button whose event handler can be difficult to locate when it is registered elsewhere in JavaScript. This is an argument against opaque event registration, implicit control flow, and undiscoverable dependencies. None is a necessary consequence of separation of concerns. Placing JavaScript in another file does not automatically create a good modular architecture, just as putting it in the markup does not automatically create a readable one.</p>
+
+          <p>Separation of concerns addresses substantially more consequential problems than whether I have to open another file. It allows us to establish cohesive units with limited dependencies on one another. Presentation code should not generally be responsible for persistence. The rules determining whether data is valid should not be entangled with the mechanism that retrieves the data. Disentangling those responsibilities can make the code independently testable, reusable, maintainable, and easier to extend.</p>
+
+          <p>Take a conventional orchestration function in a data pipeline:</p>
+
+          <pre><code class="language-python">def run_pipeline(source, sink):
+    records = source.extract()
+    checked = validate(records)
+    transformed = transform(checked)
+    sink.load(transformed)</code></pre>
+
+          <p>The behavior is immediately apparent. If I need to modify validation, I inspect or change the validation component. If I need to investigate persistence, I inspect the sink. There is no inherent conflict between locality of behavior and separation of concerns here. Indeed, the concision of this example depends on the fact that each concern has been abstracted and separated.</p>
+
+          <p>David Parnas addresses the more fundamental question in <a href="https://john.cs.olemiss.edu/~hcc/csci658/notes/localcopy/Parnas_Criteria_Decomposing.pdf"><em>On the Criteria to Be Used in Decomposing Systems into Modules</em></a>. Effective decomposition limits the design decisions a developer must understand in order to reason about a particular module. This is precisely why physical proximity is an inadequate criterion. Code can be physically adjacent yet conceptually entangled, or reside in separate files and be straightforward to reason about.</p>
+
+          <p>If organizing a project mechanically by technology creates fragmentation, organize it by feature or responsibility instead. The directory structure can make component locations predictable. Explicit interfaces, IDE navigation, sequence diagrams, and data flow diagrams can help explain their relationships. It is odd to suggest that we ought to compromise separation of concerns before accounting for these readily available ways of addressing discoverability.</p>
+
+          <p>The linked essay acknowledges trade-offs and is less categorical than the Grug version. Even so, I do not see a compelling argument that locality should generally be prioritized over the benefits of modularity. Locality of reasoning is an important property; separation of concerns is often the mechanism by which we achieve it. Opening another file is a poor justification for subjecting unrelated responsibilities to the same changes.</p>
+        </section>
+
+        <section id="closures" aria-labelledby="closures-heading">
+          <h3 class="chapter-heading" id="closures-heading">8. Closures</h3>
+
+          <p>The discussion of closures has a similar defect: the author identifies a problematic use of a programming construct and treats it as evidence against more extensive use of the construct. The invocation of JavaScript's callback hell does not substantiate the claim that closures themselves should be used sparingly.</p>
+
+          <p>A closure retains access to variables in its lexical environment; a callback is a function passed to another operation for subsequent invocation. Callbacks can be closures, but they need not be. Deep nesting and awkward asynchronous control flow are not intrinsic properties of lexical capture. The distinction alone undermines the author's principal example.</p>
+
+          <p>Closures are a natural means of implementing parameterized behavior in Python, and they are particularly useful for decorators. A simple memoization decorator illustrates this:</p>
+
+          <pre><code class="language-python">from functools import wraps
+
+def memoize(func):
+    results = {}
+
+    @wraps(func)
+    def wrapper(key):
+        if key not in results:
+            results[key] = func(key)
+        return results[key]
+
+    return wrapper</code></pre>
+
+          <p>The returned function retains access to <code>func</code> and <code>results</code>. We can add memoization to a computation without embedding the caching concern in the computation itself:</p>
+
+          <pre><code class="language-python">@memoize
+def calculate(n):
+    return sum(i * i for i in range(n))</code></pre>
+
+          <p>This toy implementation has obvious limitations: a single hashable argument, an unbounded cache, and no coordination of concurrent calls. Production code should ordinarily use an appropriate utility such as <code>functools.lru_cache</code>. These constraints are specific and comprehensible. The example nonetheless illustrates how a closure can implement separation of concerns, reuse, and explicit declaration of behavior with very little code.</p>
+
+          <p>For a functional programmer, the advice to use closures sparingly is particularly unconvincing. Higher-order functions, currying, partial application, function composition, and function factories are powerful and often idiomatic. Replacing a closure with a class to retain a parameter may introduce more structure without delivering any corresponding benefit. What is considered clear depends in part on the programming language and paradigm.</p>
+
+          <p>There are genuine reasons to be cautious about a particular closure. Captured mutable state may lead to unexpected effects, retained references may increase memory consumption, and serialization may be difficult in some distributed execution environments. Those are reasons to analyze state, lifetime, and control flow. They are not reasons to treat the number of closures we write as a meaningful engineering metric.</p>
+
+          <p>Do not introduce a closure if another construct solves the problem more clearly or appropriately. Fine. But that is equally true of classes, recursion, interfaces, generics, or any other expressive construct. Without a more specific account of the problem closures pose, the recommendation says little beyond exercising basic engineering judgment.</p>
+        </section>
+
+        <section id="concurrency" aria-labelledby="concurrency-heading">
+          <h3 class="chapter-heading" id="concurrency-heading">9. Concurrency</h3>
+
+          <p>Coming from data engineering, I find the author's expressed fear of concurrency a particularly poor foundation for general advice. Concurrent processing is central to much of the work: ingestion, transformation, scheduling, and loading, whether the applications are batch-oriented or real-time. An implementation that avoids concurrency may be incapable of meeting even its most basic throughput or data freshness requirements.</p>
+
+          <p>Concurrency, parallelism, and distribution are related but distinct. Concurrency concerns the overlapping progress of operations; parallelism concerns simultaneous execution; distribution concerns execution across multiple computing nodes. The ways in which we use these properties differ substantially across workloads, as the following examples show:</p>
+
+          <table>
+            <thead><tr><th scope="col">Execution model</th><th scope="col">Example</th><th scope="col">Engineering concern</th></tr></thead>
+            <tbody>
+              <tr><td>Task concurrency</td><td>Extracting from multiple independent APIs.</td><td>Task dependencies and contention.</td></tr>
+              <tr><td>Data parallelism</td><td>Spark processing separate dataset partitions.</td><td>Partitioning, skew, and aggregation.</td></tr>
+              <tr><td>Pipeline concurrency</td><td>Extracting one batch while transforming another.</td><td>Ordering, buffering, and backpressure.</td></tr>
+              <tr><td>I/O concurrency</td><td>Downloading multiple files or overlapping network and disk operations.</td><td>Connection limits, timeouts, and saturation.</td></tr>
+              <tr><td>Job concurrency</td><td>Running independent customer and inventory ETL jobs.</td><td>Scheduling and resource allocation.</td></tr>
+              <tr><td>Distributed parallelism</td><td>Executing computations across Spark or Flink workers.</td><td>Partial failure and coordination.</td></tr>
+            </tbody>
+          </table>
+
+          <p>These categories overlap, but that is precisely the point. A pipeline processing independent partitions has substantially different risks from multiple threads modifying shared state. Treating all of these situations as though the same problems with concurrency apply indiscriminately obscures the actual engineering issues.</p>
+
+          <p>Take three batches of data and a three-stage pipeline. If each stage takes one time slot per batch, sequential execution takes nine slots. If stages have independent resources, sufficient buffering, and negligible coordination overhead, different batches can occupy different stages simultaneously. The workload then completes in five slots.</p>
+
+          <figure class="editorial-diagram diagram-wide">
+            <div class="diagram-scroll"><img src="img/pipeline-concurrency.png" alt="Two schedules for three stages and three batches. Sequential execution processes batch 1 through extract, transform and load, then batch 2 and batch 3, using nine slots. Concurrent pipeline execution overlaps all three batches and finishes in five slots."></div>
+            <figcaption>Idealized execution of three batches with equal stage durations. Overlapping stages reduces the completion time of the workload; it does not reduce the processing time of an individual batch in this example.</figcaption>
+          </figure>
+
+          <p>For <em>b</em> batches, <em>k</em> stages, and stage duration <em>t</em>, these simplifying assumptions give the following completion times:</p>
+
+          <div class="equation-paragraph">
+            <div class="equation-display">
+              <math display="block" aria-label="Sequential completion time equals b k t. Pipelined completion time equals b plus k minus one times t.">
+                <mtable columnspacing="1em"><mtr><mtd><msub><mi>T</mi><mtext>sequential</mtext></msub></mtd><mtd><mo>=</mo><mi>b</mi><mi>k</mi><mi>t</mi></mtd></mtr><mtr><mtd><msub><mi>T</mi><mtext>pipelined</mtext></msub></mtd><mtd><mo>=</mo><mo>(</mo><mi>b</mi><mo>+</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo>)</mo><mi>t</mi></mtd></mtr></mtable>
+              </math>
+            </div>
+          </div>
+
+          <p>Actual pipelines require characterization of stage durations, resource contention, buffering, partition skew, and failure behavior. The idealized model is not a performance guarantee. It does, however, establish why engineers deliberately introduce such execution models: overlapping work can be necessary to meet requirements that a more straightforward sequential design cannot satisfy.</p>
+
+          <p>Grug's own preferred web request handlers and independent job queues are examples of concurrent execution. If his actual recommendation is to minimize unnecessary shared mutable state and avoid implementing complicated synchronization mechanisms where a well-defined model is available, then it should be stated in those terms. Partitioning, stateless workers, immutable data, idempotence, bounded queues, and declarative execution graphs are mechanisms we employ precisely because they help us manage concurrency.</p>
+
+          <p>The appropriate amount of concurrency is a function of workload, available resources, performance targets, and acceptable failure modes. It can be too little as well as too much. A preference derived from a particular style of web application is not a general answer to the engineering problems of data processing, simulation, high-performance computing, or real-time systems.</p>
+        </section>
+
+        <section id="apis" aria-labelledby="apis-heading">
+          <h3 class="chapter-heading" id="apis-heading">10. APIs</h3>
+
+          <p>The recommendation that APIs should make ordinary operations convenient is relatively uncontroversial. What makes the argument questionable is the extent to which a designer assumes knowledge of the consumer's future needs and takes that assumption as a reason to restrict the interface.</p>
+
+          <p>Pandas is an obvious counterexample to the idea that users' relevant workflows can be enumerated in advance. One can describe its domain as data analysis and transformation, but precisely which transformations will be performed on which datasets, in which combinations, are virtually impossible to anticipate. The expressive capability of the library is part of what makes it useful.</p>
+
+          <pre><code class="language-python">result = (
+    df.loc[df["revenue"] &gt; 1000]
+      .groupby("region")["revenue"]
+      .agg(["mean", "sum", "count"])
+)</code></pre>
+
+          <p>The library's designers do not need to provide a specialized method for this particular analysis. Filtering, grouping, selection, and aggregation are composable operations that give me the means to express it. An API optimized excessively for an anticipated catalog of common operations is liable to restrict the more interesting things its consumers are trying to do.</p>
+
+          <p>This is particularly important in scientific and technical libraries. A convenient function that executes a computation may be enough for some users; others may need control over its numerical precision, convergence criteria, solver, initialization, intermediate outputs, or reproducibility. If the designer decides those capabilities are unnecessary and makes them inaccessible, the simplicity of the interface comes at the consumer's expense.</p>
+
+          <p>That does not entail exposing every internal design decision. Doing so ties consumers to behavior the maintainers may need to change. The distinction is between hiding the implementation and restricting the capability of the interface. Well-designed composable abstractions and stable lower-level contracts can give consumers extensive control without making the internal representation part of the public API.</p>
+
+          <p>The criticism of Java's Stream API also overlooks what that abstraction is for. A list filtering method might be more convenient for a single operation, but streams support the composition and lazy evaluation of multiple intermediate operations before a terminal operation is executed. The inconvenience of one common operation does not establish that the intermediate abstraction is unjustified. Providing both interfaces, as the author’s own layering recommendation suggests, may be a reasonable choice. The example establishes a case for an additional convenience method, not against the more expressive API.</p>
+
+          <p>API design is an engineering decision about expressiveness, interoperability, discoverability, usability, and compatibility. In a general-purpose library, generality is itself a requirement. An API's designer should make common operations convenient where appropriate without presuming to know all the useful operations a consumer may eventually want to express.</p>
+        </section>
+      </section>
+      <section id="conclusion" aria-labelledby="conclusion-heading">
+        <h2 class="part-heading" id="conclusion-heading">Conclusion: Two Perspectives on Software Engineering</h2>
+
+        <p>Taken together, these objections reveal a problem that runs throughout the essay. Grug's recommendations are driven primarily by the frustrations of the developer trying to understand and maintain a codebase. Many of those frustrations are real, but they do not constitute a general account of software engineering.</p>
+
+        <p>A system exists to accomplish something, not merely to provide a pleasant experience for the people implementing it. Its users may require reliability, numerical accuracy, interoperability, throughput, low latency, fault tolerance, or particular operational behavior. Whether a design is easy to comprehend matters. It cannot, by itself, outweigh the other properties upon which the adequacy of the system depends.</p>
+
+        <p>The difference between the two engineering perspectives is therefore more consequential than a disagreement about individual language constructs or architectural patterns. I would characterize their respective emphases as follows:</p>
+
+        <table>
+          <thead><tr><th scope="col">Dimension</th><th scope="col">Grug’s emphasis</th><th scope="col">Requirements-driven engineering</th></tr></thead>
+          <tbody>
+            <tr><td>Primary concern</td><td>Developer comprehension and maintainability.</td><td>System adequacy relative to its intended purpose.</td></tr>
+            <tr><td>Complexity</td><td>Resist unnecessary complexity and favor simplicity.</td><td>Distinguish forms of complexity and justify or manage them.</td></tr>
+            <tr><td>Design decisions</td><td>Prefer restraint, concrete implementations, and gradual change.</td><td>Evaluate alternatives in light of present needs, uncertainty, and future costs.</td></tr>
+            <tr><td>Testing</td><td>Favor practical, maintainable tests.</td><td>Establish confidence through verification and validation, informed by failure modes.</td></tr>
+            <tr><td>Legacy systems</td><td>Be cautious about modifying what is not yet understood.</td><td>Compare the risks and benefits of both preservation and change.</td></tr>
+            <tr><td>Interfaces and implementation</td><td>Make common operations easy to use and understand.</td><td>Balance ease of use with expressive power, composability, and anticipated constraints.</td></tr>
+            <tr><td>Scope</td><td>Lessons from practical development experience.</td><td>Reasoning applicable across different engineering domains and operating environments.</td></tr>
+          </tbody>
+        </table>
+
+        <p>The essay also does not establish a way to resolve the tensions between its recommendations. Delaying abstraction may entrench the coupling that later makes the codebase difficult to maintain. Separation of concerns may provide exactly the locality of reasoning that the author values. Respecting Chesterton's Fence requires documentation and knowledge preservation, potentially adding complexity. Avoiding additional architectural mechanisms may prevent us from addressing severe system failure modes. These are not all logical contradictions, but they are conflicting considerations that a coherent engineering philosophy must be capable of weighing.</p>
+
+        <h3>Putting heuristics in their proper place</h3>
+
+        <p>Design principles should occupy a subordinate position in that philosophy. We begin with the purpose of the system and the requirements and constraints that characterize an acceptable solution. We then evaluate prospective designs using evidence, expected consequences, and the costs of alternative decisions. Heuristics such as simplicity, modularity, and caution around legacy behavior can inform this evaluation. They do not override its objectives.</p>
+
+        <figure class="editorial-diagram">
+          <div class="diagram-scroll"><img src="img/engineering-hierarchy.png" alt="A hierarchy from system purpose and stakeholder needs, through requirements and constraints, to engineering decisions informed by evidence and risk, and finally to design heuristics used to support those decisions."></div>
+          <figcaption>A proposed hierarchy: the objectives of a system give design principles their relevance. Evidence may also motivate explicitly reconsidering the requirements or objectives.</figcaption>
+        </figure>
+
+        <p>This does not require formal analysis of every decision. Where a low-consequence decision is reversible and the problem is well understood, an established heuristic may be a perfectly adequate default. Where the consequences are substantial, the uncertainty is high, or committing to the wrong design will be costly, a more rigorous investigation is warranted. This is itself a trade-off: the cost of making a better-informed decision against the potential cost of making a poor one.</p>
+
+        <p>The questions that should guide these decisions apply regardless of whether we are implementing a web application, a data pipeline, or a numerical simulation:</p>
+
+        <ul>
+          <li>What are we trying to accomplish, and how will we establish that we have accomplished it?</li>
+          <li>Which requirements and constraints actually limit the solutions available to us?</li>
+          <li>What benefits does a design decision provide, and what costs or failure modes does it introduce?</li>
+          <li>What evidence do we have, what are we assuming, and what would change our choice?</li>
+          <li>How do the consequences of making a change compare with the consequences of not making it?</li>
+        </ul>
+
+        <p>Often, the answers will favor a simpler design. Sometimes, they will demand more components, more deliberate abstraction, more documentation, or a more sophisticated execution model. The direction in which a decision takes the system is less important than whether we have a reason for making it.</p>
+
+        <p>There is useful advice in <em>The Grug Brained Developer</em> when we treat it as a collection of observations about problems developers encounter. But its recommendations, as presented, do not amount to a comprehensive or particularly convincing engineering philosophy. The comedic persona makes strong generalizations seem innocuous, when in fact the decisions they concern can be important and the assumptions behind them contentious. A collection of intuitively appealing rules of thumb is no substitute for a framework that explains when the rules apply, which ones take precedence, and what evidence warrants departing from them.</p>
+
+        <p><strong>Simplicity is not the objective of software engineering.</strong> The objective is to build an adequate system under real constraints. Sometimes the best advice is to simplify. Sometimes it is to take on the complexity necessary to solve the problem properly. An engineering principle that cannot distinguish those circumstances is not much of a principle.</p>
+
+        <p class="back-top"><a href="#top">Back to top</a></p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
