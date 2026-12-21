@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Concept reference">
+  <title>Model Surprise, Staleness and Miscalibration | Resilience Engineering</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/site.css">
+  <script defer src="../js/theme.js"></script>
+</head>
+<body>
+<div class="cta-theme-toggle-wrap" data-cta-theme-toggle="">
+<button aria-label="Switch color theme" aria-pressed="false" class="cta-theme-toggle" type="button">Dark mode</button>
+</div>
+<main class="ep-post" id="top">
+  <a href="#article" class="skip-link">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation"><a class="site-home" href="../blog.html">Resilience engineering</a><a href="../blog.html#essays">Essays</a><a href="index.html">Concept index</a><a href="../references.html">References</a></nav>
+  <article id="article">
+    <header><h1>Model Surprise, Staleness and Miscalibration</h1><p class="document-subtitle">Concept reference</p></header>
+
+    <p><strong>Model surprise occurs when the world challenges the assumptions, structure or scope of the representation a unit is using; miscalibration is inaccurate belief about model fit or adaptive limits.</strong></p>
+<p>Known rare events are not the same as events that challenge a model. Refinement can improve predictions for known conditions without ensuring future adequacy. Success in a changing network can conceal the model’s limits, especially where practitioners bridge mismatches. Encountering discrepancies is an opportunity to learn; actors need time, authority and diverse perspectives to examine why they occurred. Some require updating parameters or adding known cases; others demand a new framing. The 2018 theory treats calibration as a recurring problem rather than a one-time achievement.</p>
+<figure class="editorial-diagram diagram-wide">
+<div class="diagram-scroll">
+<img src="img/model-surprise.svg" width="1200" height="680" alt="Rare modeled variation ≠ model surprise" loading="lazy" decoding="async">
+</div>
+<figcaption>
+A low-probability event can fit a model; a structural mismatch can require reframing. These are conceptual cases. Probability alone does not diagnose model adequacy. <a href="img/model-surprise.svg" aria-label="Open full-size SVG: Rare modeled variation ≠ model surprise">Full-size figure</a>
+</figcaption>
+</figure>
+<h2 id="surprise-can-concern-the-frame-not-the-probability">Surprise can concern the frame, not the probability</h2>
+<p>An unlikely occurrence inside a valid model is different from an occurrence that requires revising the assumptions, variables, relationships, boundaries, or interpretation of the model. A rare simulated disturbance may be surprising in ordinary language, but it may not be model surprise. Conversely, a frequently occurring pattern can undermine a model if it reveals a class of interaction that designers assumed impossible or irrelevant. Staleness occurs when useful past models gradually lose fit as the system or surroundings change.</p>
+<p>Miscalibration concerns the relation between confidence and actual fit. A unit can either overestimate or underestimate its own competence or that of another unit. Successful performance interpreted through the wrong lens may strengthen unwarranted confidence, especially when unseen adaptive work buffers errors. Skepticism alone does not ensure calibration; a well-fitting model remains useful.</p>
+<h2 id="two-kinds-of-uncertainty">Two kinds of uncertainty</h2>
+<p>Let a probabilistic model M assign distributions to observations O. A low P_M(O) signals unusual data under M, not proof that M is wrong. A model may also omit a relevant variable, causal path, possible configuration or observation mechanism, making its predictions systematically misleading. High probability for an observed outcome does not establish causal correctness either: different models may predict the same output for different reasons.</p>
+<p>Suppose a model assumes two queues are independent; an unexpected pattern of simultaneous delays is explained ad hoc as rare coincidence. A shared dependency discovered by contrasting perspectives alters the model structure. Test whether this alternative explains patterns across observations, including cases not used to generate it. The lesson is to keep models open to revision, not to assign every unexpected observation to an unmodeled cause.</p>
+<h2 id="revising-frames-under-time-pressure">Revising frames under time pressure</h2>
+<p>Maintain provisional hypotheses and confidence levels; expose assumptions about dependencies and boundaries; identify evidence that would challenge them. In an acute situation, protective measures may be necessary before a complete explanation is available. Seek timely input from actors holding complementary views. Afterwards, investigate how stale assumptions were maintained and whether a new explanation works in other conditions.</p>
+<p>Evidence can include contradictory forecasts, repeated anomalies normalized as exceptions, interference between routines, and circumstances in which practitioners changed how they reasoned. Do not use the label “unknown unknown” as a declaration that nothing can be done. Preparedness can cultivate detection, flexible response, model revision, and access to other perspectives. See <a href="../lecture13/blog.html">Model Surprise</a>, <a href="../references.html#woods2018">Woods 2018</a>, especially S2/S10, <a href="locality.html">locality</a>, <a href="perspective-contrast.html">perspective contrast</a> and <a href="brittleness.html">brittleness</a>.</p>
+<h2 id="scope-and-limits">Scope and limits</h2>
+<p>A model’s imperfection is not an excuse to ignore serious inaccuracies, and adding data alone does not automatically resolve a poor framing.</p>
+
+    <section class="article-end"><h2>Related concepts</h2><p><a href="perspective-contrast.html">Perspective Contrast, Revision and Reframing</a> · <a href="competence-envelope.html">Competence Envelope and Borderlands</a> · <a href="locality.html">Locality and Limits on Perspective</a> · <a href="adaptive-failures.html">Three Patterns of Adaptive Failure</a> <strong>Backlinks from other concepts:</strong> <a href="adaptive-universe.html">The Adaptive Universe</a> · <a href="work-as-done.html">Work as Imagined and Work as Done</a> · <a href="snafu-catching.html">SNAFU Catching and Resilient Performance</a> · <a href="coadaptation.html">Co-adaptation and Efflorescence</a></p>
+<h2>Essays examining this concept</h2><ul><li><a href="../lecture7/blog.html">Resilience Engineering for Systems Engineering</a></li><li><a href="../lecture9/blog.html">The Laws of Fluency and Stretched Systems</a></li><li><a href="../lecture12/blog.html">High-Frequency Trading: A Case Study in Growth and Complexification</a></li><li><a href="../lecture13/blog.html">Model Surprise</a></li></ul><h2>References</h2><ul>
+<li><a href="../references.html#course10">Video 10 — Model Surprise</a></li>
+<li><a href="../references.html#woods2018">Woods, D. D. (2018). The theory of graceful extensibility: basic rules that govern adaptive systems.</a></li>
+</ul>
+</section>
+  </article>
+  <p class="back-top"><a href="#top">Back to top</a></p>
+</main>
+</body>
+</html>

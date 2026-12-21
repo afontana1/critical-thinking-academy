@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="When experience becomes evidence of a model&#x27;s limits rather than another observation inside it.">
+  <title>Model Surprise | Resilience Engineering</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/site.css">
+  <script defer src="../js/theme.js"></script>
+</head>
+<body>
+<div class="cta-theme-toggle-wrap" data-cta-theme-toggle="">
+<button aria-label="Switch color theme" aria-pressed="false" class="cta-theme-toggle" type="button">Dark mode</button>
+</div>
+<main class="ep-post" id="top">
+  <a href="#article" class="skip-link">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation"><a class="site-home" href="../blog.html">Resilience engineering</a><a href="../blog.html#essays">Essays</a><a href="../concept-index/index.html">Concept index</a><a href="../references.html">References</a></nav>
+  <article id="article">
+    <header><p class="chapter-kicker">Essay 13 of 14</p><h1>Model Surprise</h1><p class="document-subtitle">When experience becomes evidence of a model&#x27;s limits rather than another observation inside it.</p><p class="article-source">Based on the corresponding <a href="https://www.youtube.com/watch?v=8VFEIXdQwAI">CSEL BackChannel lecture</a>.</p></header>
+    <nav class="toc article-toc" aria-labelledby="toc-title"><h2 id="toc-title">Table of contents</h2><ol><li><a href="#the-conditional-achievement-of-modeling">The conditional achievement of modeling</a></li><li><a href="#rare-is-not-the-same-as-unmodeled">Rare is not the same as unmodeled</a></li><li><a href="#revision-reframing-and-perspective-contrast">Revision, reframing and perspective contrast</a></li><li><a href="#how-success-supports-miscalibration">How success supports miscalibration</a></li><li><a href="#preparedness-without-complete-prediction">Preparedness without complete prediction</a></li><li><a href="#references">References</a></li></ol></nav>
+    <p>A warehouse produces accurate forecasts of the number of orders it will receive. Staffing and equipment allocations are derived from those forecasts. Then a new sales channel changes the composition of the orders. The number of orders may remain familiar, but the work required per order changes: different preparation steps, expertise, or dependencies become important. The forecast remains accurate on the measure it predicts, while becoming an inadequate guide to the allocation of capacity.</p>
+<p>This illustration captures the distinction the model surprise lecture develops. An event can surprise us because it was unlikely inside a familiar conception of the world. It can also surprise us because it exposes the inadequacy of that conception. The second possibility has consequences that cannot always be addressed by assigning different probabilities to existing categories.</p>
+<h2 id="the-conditional-achievement-of-modeling">The conditional achievement of modeling</h2>
+<p>Models are selective resources for adaptive action. They highlight relationships judged relevant, simplify distinctions, support prediction, and make design and coordination tractable. A model’s usefulness depends on its fit to the purpose and context for which it is used.</p>
+<p>The fit is neither perfect nor permanent. The world changes, the system itself changes, and other units exploit previously successful capabilities. A representation that organized work effectively can become stale. This does not mean abandoning models. It means investigating how they remain relevant and how we can recognize situations in which their assumptions or structure need revision.</p>
+<p>A compelling model simplifies the very complexity that would otherwise restrict effective action. Its danger arises when that simplification ceases to be recognized as conditional. Evidence contradicting the model may then be dismissed as an exception, while new observations are interpreted entirely through categories that have lost their usefulness.</p>
+<p><a href="../concept-index/model-surprise.html">Model surprise</a> arises when encountering a situation reveals a consequential gap in the representation, its assumptions or its scope. The distinction between surprise within the model and surprise about the model is important for the engineering of both robustness and extensibility.</p>
+<h2 id="rare-is-not-the-same-as-unmodeled">Rare is not the same as unmodeled</h2>
+<p>Suppose a probabilistic model <span class="equation-inline" role="math"><span class="math-source">M</span><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="0.86667em" height="0.73333em" viewBox="0 0 13 11" version="1.1" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-0.0000em">
+ <defs>
+  </defs>
+ <g id="m66-figure_1">
+  <g id="m66-text_1">
+
+   <g transform="translate(0 11) scale(0.15 -0.15)">
+    <defs>
+     <path id="m66-DejaVuSans-Oblique-4d" d="M 1081 4666  L 2028 4666  L 2572 1522  L 4378 4666  L 5350 4666  L 4441 0  L 3828 0  L 4622 4091  L 2791 897  L 2175 897  L 1581 4103  L 788 0  L 172 0  L 1081 4666  z " transform="scale(0.015625)" />
+    </defs>
+    <use href="#m66-DejaVuSans-Oblique-4d" transform="translate(0 0.09375)" />
+   </g>
+  </g>
+ </g>
+</svg></span> assigns a small probability to an observation <span class="equation-inline" role="math"><span class="math-source">O</span><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="0.80000em" height="0.86667em" viewBox="0 0 12 13" version="1.1" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-0.0667em">
+ <defs>
+  </defs>
+ <g id="m67-figure_1">
+  <g id="m67-text_1">
+
+   <g transform="translate(0 12) scale(0.15 -0.15)">
+    <defs>
+     <path id="m67-DejaVuSans-Oblique-4f" d="M 2919 4238  Q 2400 4238 2003 3986  Q 1606 3734 1313 3219  Q 1125 2891 1026 2522  Q 928 2153 928 1778  Q 928 1128 1239 775  Q 1550 422 2119 422  Q 2631 422 3032 676  Q 3434 931 3719 1434  Q 3909 1772 4009 2142  Q 4109 2513 4109 2881  Q 4109 3528 3796 3883  Q 3484 4238 2919 4238  z M 2100 -91  Q 1241 -91 748 418  Q 256 928 256 1813  Q 256 2319 448 2847  Q 641 3375 978 3788  Q 1375 4272 1862 4511  Q 2350 4750 2938 4750  Q 3794 4750 4287 4245  Q 4781 3741 4781 2869  Q 4781 2331 4593 1812  Q 4406 1294 4056 872  Q 3656 384 3173 146  Q 2691 -91 2100 -91  z " transform="scale(0.015625)" />
+    </defs>
+    <use href="#m67-DejaVuSans-Oblique-4f" transform="translate(0 0.78125)" />
+   </g>
+  </g>
+ </g>
+</svg></span>. An infrequent outcome may legitimately occur with that probability. The fact that it occurred does not establish that the model is wrong. Even repeated unusual observations require investigation of measurement, selection, contextual change and assumptions.</p>
+<p>A deeper challenge occurs when the structure of the model is inadequate: a relevant relationship is absent, a category combines cases with importantly different consequences, or the representation assumes that two processes are independent when the interaction between them matters. Revising a probability estimate may leave that mismatch unresolved.</p>
+<figure class="editorial-diagram diagram-wide">
+<div class="diagram-scroll">
+<img src="img/model-surprise.svg" width="1200" height="680" alt="Rare modeled variation ≠ model surprise" loading="lazy" decoding="async">
+</div>
+<figcaption>
+A rare event may remain inside the model's represented range. A new relation or invalidated assumption can challenge the representation itself. <a href="img/model-surprise.svg" aria-label="Open full-size SVG: Rare modeled variation ≠ model surprise">Full-size figure</a>
+</figcaption>
+</figure>
+<p>Imagine a service model that treats the delays of two subsystems as independent. Operators discover that their delays sometimes coincide, generating unexpectedly difficult combinations. One account is random coincidence within the modeled distribution. Another is that a probability parameter has been misestimated. A third is a shared dependency that the model omitted. The practical distinction depends on evidence. Clustering does not by itself establish that a shared dependency exists, but examining when the delays occur, what resources the units share, and how their activities interact may reveal a new explanatory structure.</p>
+<p>The common-cause illustration introduced in <a href="../lecture3/blog.html">the essay on robust-yet-fragile performance</a> shows the significance of this distinction. Conditional on a model of independent unavailable components, joint unavailability can be calculated one way. Introducing a shared cause changes the relation among events and thus the implication of the calculation. Merely increasing precision inside the independence model does not supply the omitted relationship.</p>
+<p>Similarly, increasing the size of a historical dataset does not automatically eliminate the problem. If the architecture changes, the distribution of observations may change. Repeatedly seeing a disturbance that was rare for one unit may also be expected in a large network. Frequency and model adequacy are different questions.</p>
+<h2 id="revision-reframing-and-perspective-contrast">Revision, reframing and perspective contrast</h2>
+<p>A model can be revised at different levels. Updating an estimated processing rate or the probability of an anticipated disturbance modifies parameters within the frame. Adding work mixture to the warehouse forecasting model changes what the system represents as relevant. Reconsidering whether the problem is counting orders or regulating a multi-resource workflow may require a more fundamental reframing.</p>
+<p>Neither revision nor reframing is inherently superior. A model that fits well should not be discarded merely because an observation is unusual. A reframing that explains one discrepancy but fails to account for other evidence may be worse than the original. The challenge is to compare explanations and attend to evidence that discriminates among them.</p>
+<figure class="editorial-diagram diagram-wide">
+<div class="diagram-scroll">
+<img src="img/perspective-contrast.svg" width="1200" height="680" alt="Perspective contrast supports model revision" loading="lazy" decoding="async">
+</div>
+<figcaption>
+Different hypotheses can match the same observed output. Useful contrast asks what would be observed differently if one explanation rather than the other were correct. <a href="img/perspective-contrast.svg" aria-label="Open full-size SVG: Perspective contrast supports model revision">Full-size figure</a>
+</figcaption>
+</figure>
+<p>The theory’s statements about <a href="../concept-index/locality.html">locality</a> and the bounds of perspective make this a network problem. Each observer sees circumstances from a particular position with particular goals and signals. One sees a measure of completion time while another sees the conditions affecting actual processing; a third sees downstream consequences. Putting their views together can expose discrepancies that appear unimportant from any single position.</p>
+<p>The aim is not a total, omniscient view. Comparison can reveal which observations are correlated, which distinctions remain unavailable, and what further inquiry is necessary. This is valuable not only after a visible failure but during ordinary activity, when a small discrepancy may indicate a changing model of the system.</p>
+<h2 id="how-success-supports-miscalibration">How success supports miscalibration</h2>
+<p>The problem of calibration is particularly difficult when output continues to meet expectations. A model may appear well calibrated because actors are correcting discrepancies the model does not represent. Their skilled <a href="../concept-index/fluency.html">fluent</a> work conceals the gaps. An observer may infer that the model explains the achieved performance and therefore that the adaptive means used to produce it are unnecessary.</p>
+<p>This process connects model surprise to the laws of stretched systems and net adaptive value. A simplifying account of ordinary function supports withdrawing resources. Continued output validates the account while practitioners compensate. As commitments increase, the edge of competence becomes more consequential even if it remains invisible to an observer using the original model.</p>
+<p>The mismatch can take several forms. A unit may overestimate its own remaining options, underestimate its neighbor’s difficulty, or misjudge how a response would affect another part of the network. <a href="../references.html#woods2018">Woods’s statements on locality, perspective, and miscalibration</a> direct attention to the structural constraints on what adaptive units can know. Improving calibration involves supporting reactions to evidence about the limits of current understanding.</p>
+<h2 id="preparedness-without-complete-prediction">Preparedness without complete prediction</h2>
+<p>Should a system search out every imaginable corner case? Scenario analysis and robust design are indispensable for important modeled challenges; they help establish known protections and appropriate responses. But adding detailed exceptions to a model will not guarantee that future conditions are all representable within its structure.</p>
+<p>A complementary attitude to preparedness asks what happens when the model’s fit is challenged. Are participants able to detect discrepant observations? Can they obtain context from other units? Are assumptions about dependencies and capacities visible enough to examine? Can appropriate goals and responses be revised before available options disappear?</p>
+<figure class="editorial-diagram diagram-wide">
+<div class="diagram-scroll">
+<img src="img/evidence-to-model.svg" width="1200" height="680" alt="From observations to a revisable explanatory model" loading="lazy" decoding="async">
+</div>
+<figcaption>
+A practical pattern of inquiry: reconstruct actual conditions, contrast perspectives, make assumptions explicit, and challenge the resulting explanation against further evidence. <a href="img/evidence-to-model.svg" aria-label="Open full-size SVG: From observations to a revisable explanatory model">Full-size figure</a>
+</figcaption>
+</figure>
+<p>This perspective recognizes the difference between not knowing a particular future challenge and not being able to prepare for novelty at all. Investments in accessible expertise, shared relationships, revisable models and alternative responses may support adaptation across a variety of unfamiliar conditions. They remain finite and imperfect, but can be investigated and improved.</p>
+<p>The final essay examines the significance of that distinction under difficult real-world conditions. A beyond-surge-capacity event challenges an existing arrangement not merely through a larger volume of familiar demand, but through the need to generate effective responses when its practiced abilities are insufficient.</p>
+
+    <section class="article-end" aria-label="Sources"><h2 id="references">References</h2><ul class="reference-list"><li><a href="../references.html#course10">Video 10 — Model Surprise</a></li><li><a href="../references.html#woods2018">Woods, D. D. (2018). The theory of graceful extensibility: basic rules that govern adaptive systems.</a></li><li><a href="../references.html#carlson2002">Carlson, J. M. &amp; Doyle, J. (2002). Complexity and robustness.</a></li><li><a href="../references.html#branlat2010">Branlat, M. &amp; Woods, D. D. (2010). How Do Systems Manage Their Adaptive Capacity to Successfully Handle Disruptions? A Resilience Engineering Perspective.</a></li></ul></section><nav class="essay-nav" aria-label="Essay sequence"><div><span>Previous</span><a href="../lecture12/blog.html">High-Frequency Trading: A Case Study in Growth and Complexification</a></div><div><span>Next</span><a href="../lecture14/blog.html">Beyond Surge Capacity</a></div></nav>
+  </article>
+  <p class="back-top"><a href="#top">Back to top</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The capacity of a network depends on how its locally reasonable adaptations fit together.">
+  <title>Synchronization — An Antidote to System Breakdown | Resilience Engineering</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/site.css">
+  <script defer src="../js/theme.js"></script>
+</head>
+<body>
+<div class="cta-theme-toggle-wrap" data-cta-theme-toggle="">
+<button aria-label="Switch color theme" aria-pressed="false" class="cta-theme-toggle" type="button">Dark mode</button>
+</div>
+<main class="ep-post" id="top">
+  <a href="#article" class="skip-link">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation"><a class="site-home" href="../blog.html">Resilience engineering</a><a href="../blog.html#essays">Essays</a><a href="../concept-index/index.html">Concept index</a><a href="../references.html">References</a></nav>
+  <article id="article">
+    <header><p class="chapter-kicker">Essay 4 of 14</p><h1>Synchronization — An Antidote to System Breakdown</h1><p class="document-subtitle">The capacity of a network depends on how its locally reasonable adaptations fit together.</p><p class="article-source">Based on the corresponding <a href="https://www.youtube.com/watch?v=NZsfRiRwMuM">CSEL BackChannel lecture</a>.</p></header>
+    <nav class="toc article-toc" aria-labelledby="toc-title"><h2 id="toc-title">Table of contents</h2><ol><li><a href="#timing-compatibility-and-the-limits-of-a-shared-plan">Timing, compatibility, and the limits of a shared plan</a></li><li><a href="#the-problem-of-saturation">The problem of saturation</a></li><li><a href="#how-neighboring-units-change-a-focal-units-possibilities">How neighboring units change a focal unit’s possibilities</a></li><li><a href="#preventing-locally-sensible-failure">Preventing locally sensible failure</a></li><li><a href="#references">References</a></li></ol></nav>
+    <p>A team responding to an unusual service disruption may be doing excellent diagnostic work when another department requests a more frequent account of its progress. The request is legitimate: customer-facing personnel have obligations to people who depend on the service. Yet the time taken to compose reports, explain discrepancies, and attend coordination meetings is time unavailable for diagnosis. Both departments can fulfill their local responsibilities while jointly impairing the response.</p>
+<p>This is the problem of cross-purposes. It arises not because the participants are irrational, but because they occupy different positions, have different knowledge and goals, and are coupled by relationships that modify the conditions of each other’s activity. The synchronization lecture explores how locally bounded units can coordinate in ways that preserve collective capacity and prevent the gradual or sudden loss of control.</p>
+<h2 id="timing-compatibility-and-the-limits-of-a-shared-plan">Timing, compatibility, and the limits of a shared plan</h2>
+<p><a href="../concept-index/synchronization.html">Synchronization</a> is sometimes reduced to simultaneity. In an adaptive network, acting together means something broader: maintaining the compatibility of actions as the world and the units’ commitments change. A sending unit may need to prepare a transfer before the receiving unit is ready; a receiving unit may need notice sufficiently early to mobilize qualified staff. A third unit may need to change its own obligations in order for the transfer to fit. Coordinated actions are often intentionally asynchronous.</p>
+<p>A shared plan is valuable because it makes anticipated responsibilities and relationships visible. It becomes a liability if actors cannot revise it when actual work contradicts its assumptions. A sender following a plan may continue to deliver work to a receiver whose resource bottleneck has changed. The receiver’s own view may not contain the wider implications of delaying that work. Synchronization requires a way for the two to renegotiate the arrangement before a local adjustment generates a regional breakdown.</p>
+<p>Consider a handoff expected at time <span class="equation-inline" role="math"><span class="math-source">t_d</span><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="0.86667em" height="0.93333em" viewBox="0 0 13 14" version="1.1" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-0.2000em">
+ <defs>
+  </defs>
+ <g id="m28-figure_1">
+  <g id="m28-text_1">
+
+   <g transform="translate(0 11) scale(0.15 -0.15)">
+    <defs>
+     <path id="m28-DejaVuSans-Oblique-74" d="M 2706 3500  L 2619 3053  L 1472 3053  L 1100 1153  Q 1081 1047 1072 975  Q 1063 903 1063 863  Q 1063 663 1183 572  Q 1303 481 1569 481  L 2150 481  L 2053 0  L 1503 0  Q 991 0 739 200  Q 488 400 488 806  Q 488 878 497 964  Q 506 1050 525 1153  L 897 3053  L 409 3053  L 500 3500  L 978 3500  L 1172 4494  L 1747 4494  L 1556 3500  L 2706 3500  z " transform="scale(0.015625)" />
+     <path id="m28-DejaVuSans-Oblique-64" d="M 2675 525  Q 2444 222 2128 65  Q 1813 -91 1428 -91  Q 903 -91 598 267  Q 294 625 294 1247  Q 294 1766 478 2236  Q 663 2706 1013 3078  Q 1244 3325 1534 3454  Q 1825 3584 2144 3584  Q 2481 3584 2739 3421  Q 2997 3259 3138 2956  L 3513 4863  L 4091 4863  L 3144 0  L 2566 0  L 2675 525  z M 891 1350  Q 891 897 1095 644  Q 1300 391 1663 391  Q 1931 391 2161 520  Q 2391 650 2566 903  Q 2750 1166 2856 1509  Q 2963 1853 2963 2188  Q 2963 2622 2758 2865  Q 2553 3109 2194 3109  Q 1922 3109 1687 2981  Q 1453 2853 1288 2613  Q 1106 2353 998 2009  Q 891 1666 891 1350  z " transform="scale(0.015625)" />
+    </defs>
+    <use href="#m28-DejaVuSans-Oblique-74" transform="translate(0 0.78125)" />
+    <use href="#m28-DejaVuSans-Oblique-64" transform="translate(39.208984 -15.625) scale(0.7)" />
+   </g>
+  </g>
+ </g>
+</svg></span>. If the receiving unit learns about it at <span class="equation-inline" role="math"><span class="math-source">t_s</span><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="0.80000em" height="0.93333em" viewBox="0 0 12 14" version="1.1" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-0.2000em">
+ <defs>
+  </defs>
+ <g id="m29-figure_1">
+  <g id="m29-text_1">
+
+   <g transform="translate(0 11) scale(0.15 -0.15)">
+    <defs>
+     <path id="m29-DejaVuSans-Oblique-74" d="M 2706 3500  L 2619 3053  L 1472 3053  L 1100 1153  Q 1081 1047 1072 975  Q 1063 903 1063 863  Q 1063 663 1183 572  Q 1303 481 1569 481  L 2150 481  L 2053 0  L 1503 0  Q 991 0 739 200  Q 488 400 488 806  Q 488 878 497 964  Q 506 1050 525 1153  L 897 3053  L 409 3053  L 500 3500  L 978 3500  L 1172 4494  L 1747 4494  L 1556 3500  L 2706 3500  z " transform="scale(0.015625)" />
+     <path id="m29-DejaVuSans-Oblique-73" d="M 3200 3397  L 3091 2853  Q 2863 2978 2609 3040  Q 2356 3103 2088 3103  Q 1634 3103 1373 2948  Q 1113 2794 1113 2528  Q 1113 2219 1719 2053  Q 1766 2041 1788 2034  L 1972 1978  Q 2547 1819 2739 1644  Q 2931 1469 2931 1166  Q 2931 609 2489 259  Q 2047 -91 1331 -91  Q 1053 -91 747 -37  Q 441 16 72 128  L 184 722  Q 500 559 806 475  Q 1113 391 1394 391  Q 1816 391 2080 572  Q 2344 753 2344 1031  Q 2344 1331 1650 1516  L 1591 1531  L 1394 1581  Q 956 1697 753 1886  Q 550 2075 550 2369  Q 550 2928 970 3256  Q 1391 3584 2113 3584  Q 2397 3584 2667 3537  Q 2938 3491 3200 3397  z " transform="scale(0.015625)" />
+    </defs>
+    <use href="#m29-DejaVuSans-Oblique-74" transform="translate(0 0.78125)" />
+    <use href="#m29-DejaVuSans-Oblique-73" transform="translate(39.208984 -15.625) scale(0.7)" />
+   </g>
+  </g>
+ </g>
+</svg></span> and needs a lead time <span class="equation-inline" role="math"><span class="math-source">L</span><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="0.60000em" height="0.73333em" viewBox="0 0 9 11" version="1.1" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-0.0000em">
+ <defs>
+  </defs>
+ <g id="m30-figure_1">
+  <g id="m30-text_1">
+
+   <g transform="translate(0 11) scale(0.15 -0.15)">
+    <defs>
+     <path id="m30-DejaVuSans-Oblique-4c" d="M 1075 4666  L 1709 4666  L 909 525  L 3181 525  L 3078 0  L 172 0  L 1075 4666  z " transform="scale(0.015625)" />
+    </defs>
+    <use href="#m30-DejaVuSans-Oblique-4c" transform="translate(0 0.09375)" />
+   </g>
+  </g>
+ </g>
+</svg></span> to make an effective response possible, an elementary timing calculation yields a preparation margin:</p>
+<div class="equation-paragraph"><div class="equation-display" role="math"><span class="math-source">
+m=(t_d-t_s)-L.
+</span><span class="math-render"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="8.20000em" height="1.00000em" viewBox="0 0 123 15" version="1.1" fill="currentColor" aria-hidden="true" focusable="false">
+ <defs>
+  </defs>
+ <g id="m31-figure_1">
+  <g id="m31-text_1">
+
+   <g transform="translate(0 12) scale(0.15 -0.15)">
+    <defs>
+     <path id="m31-DejaVuSans-Oblique-6d" d="M 5747 2113  L 5338 0  L 4763 0  L 5166 2094  Q 5191 2228 5203 2325  Q 5216 2422 5216 2491  Q 5216 2772 5059 2928  Q 4903 3084 4622 3084  Q 4203 3084 3875 2770  Q 3547 2456 3450 1953  L 3066 0  L 2491 0  L 2900 2094  Q 2925 2209 2937 2307  Q 2950 2406 2950 2484  Q 2950 2769 2794 2926  Q 2638 3084 2363 3084  Q 1938 3084 1609 2770  Q 1281 2456 1184 1953  L 800 0  L 225 0  L 909 3500  L 1484 3500  L 1375 2956  Q 1609 3263 1923 3423  Q 2238 3584 2597 3584  Q 2978 3584 3223 3384  Q 3469 3184 3519 2828  Q 3781 3197 4126 3390  Q 4472 3584 4856 3584  Q 5306 3584 5551 3325  Q 5797 3066 5797 2591  Q 5797 2488 5784 2364  Q 5772 2241 5747 2113  z " transform="scale(0.015625)" />
+     <path id="m31-DejaVuSans-3d" d="M 678 2906  L 4684 2906  L 4684 2381  L 678 2381  L 678 2906  z M 678 1631  L 4684 1631  L 4684 1100  L 678 1100  L 678 1631  z " transform="scale(0.015625)" />
+     <path id="m31-DejaVuSans-28" d="M 1984 4856  Q 1566 4138 1362 3434  Q 1159 2731 1159 2009  Q 1159 1288 1364 580  Q 1569 -128 1984 -844  L 1484 -844  Q 1016 -109 783 600  Q 550 1309 550 2009  Q 550 2706 781 3412  Q 1013 4119 1484 4856  L 1984 4856  z " transform="scale(0.015625)" />
+     <path id="m31-DejaVuSans-Oblique-74" d="M 2706 3500  L 2619 3053  L 1472 3053  L 1100 1153  Q 1081 1047 1072 975  Q 1063 903 1063 863  Q 1063 663 1183 572  Q 1303 481 1569 481  L 2150 481  L 2053 0  L 1503 0  Q 991 0 739 200  Q 488 400 488 806  Q 488 878 497 964  Q 506 1050 525 1153  L 897 3053  L 409 3053  L 500 3500  L 978 3500  L 1172 4494  L 1747 4494  L 1556 3500  L 2706 3500  z " transform="scale(0.015625)" />
+     <path id="m31-DejaVuSans-Oblique-64" d="M 2675 525  Q 2444 222 2128 65  Q 1813 -91 1428 -91  Q 903 -91 598 267  Q 294 625 294 1247  Q 294 1766 478 2236  Q 663 2706 1013 3078  Q 1244 3325 1534 3454  Q 1825 3584 2144 3584  Q 2481 3584 2739 3421  Q 2997 3259 3138 2956  L 3513 4863  L 4091 4863  L 3144 0  L 2566 0  L 2675 525  z M 891 1350  Q 891 897 1095 644  Q 1300 391 1663 391  Q 1931 391 2161 520  Q 2391 650 2566 903  Q 2750 1166 2856 1509  Q 2963 1853 2963 2188  Q 2963 2622 2758 2865  Q 2553 3109 2194 3109  Q 1922 3109 1687 2981  Q 1453 2853 1288 2613  Q 1106 2353 998 2009  Q 891 1666 891 1350  z " transform="scale(0.015625)" />
+     <path id="m31-DejaVuSans-2212" d="M 678 2272  L 4684 2272  L 4684 1741  L 678 1741  L 678 2272  z " transform="scale(0.015625)" />
+     <path id="m31-DejaVuSans-Oblique-73" d="M 3200 3397  L 3091 2853  Q 2863 2978 2609 3040  Q 2356 3103 2088 3103  Q 1634 3103 1373 2948  Q 1113 2794 1113 2528  Q 1113 2219 1719 2053  Q 1766 2041 1788 2034  L 1972 1978  Q 2547 1819 2739 1644  Q 2931 1469 2931 1166  Q 2931 609 2489 259  Q 2047 -91 1331 -91  Q 1053 -91 747 -37  Q 441 16 72 128  L 184 722  Q 500 559 806 475  Q 1113 391 1394 391  Q 1816 391 2080 572  Q 2344 753 2344 1031  Q 2344 1331 1650 1516  L 1591 1531  L 1394 1581  Q 956 1697 753 1886  Q 550 2075 550 2369  Q 550 2928 970 3256  Q 1391 3584 2113 3584  Q 2397 3584 2667 3537  Q 2938 3491 3200 3397  z " transform="scale(0.015625)" />
+     <path id="m31-DejaVuSans-29" d="M 513 4856  L 1013 4856  Q 1481 4119 1714 3412  Q 1947 2706 1947 2009  Q 1947 1309 1714 600  Q 1481 -109 1013 -844  L 513 -844  Q 928 -128 1133 580  Q 1338 1288 1338 2009  Q 1338 2731 1133 3434  Q 928 4138 513 4856  z " transform="scale(0.015625)" />
+     <path id="m31-DejaVuSans-Oblique-4c" d="M 1075 4666  L 1709 4666  L 909 525  L 3181 525  L 3078 0  L 172 0  L 1075 4666  z " transform="scale(0.015625)" />
+     <path id="m31-DejaVuSans-2e" d="M 684 794  L 1344 794  L 1344 0  L 684 0  L 684 794  z " transform="scale(0.015625)" />
+    </defs>
+    <use href="#m31-DejaVuSans-Oblique-6d" transform="translate(0 0.125)" />
+    <use href="#m31-DejaVuSans-3d" transform="translate(116.894531 0.125)" />
+    <use href="#m31-DejaVuSans-28" transform="translate(220.166016 0.125)" />
+    <use href="#m31-DejaVuSans-Oblique-74" transform="translate(259.179688 0.125)" />
+    <use href="#m31-DejaVuSans-Oblique-64" transform="translate(298.388672 -16.28125) scale(0.7)" />
+    <use href="#m31-DejaVuSans-2212" transform="translate(365.039062 0.125)" />
+    <use href="#m31-DejaVuSans-Oblique-74" transform="translate(468.310547 0.125)" />
+    <use href="#m31-DejaVuSans-Oblique-73" transform="translate(507.519531 -16.28125) scale(0.7)" />
+    <use href="#m31-DejaVuSans-29" transform="translate(546.723633 0.125)" />
+    <use href="#m31-DejaVuSans-2212" transform="translate(605.219727 0.125)" />
+    <use href="#m31-DejaVuSans-Oblique-4c" transform="translate(708.491211 0.125)" />
+    <use href="#m31-DejaVuSans-2e" transform="translate(764.204102 0.125)" />
+   </g>
+  </g>
+ </g>
+</svg></span></div></div>
+<p>A negative margin indicates that the preparation cannot be completed in the specified window under these simplified assumptions. Suppose a receiving team needs thirty minutes but is notified only ten minutes before handoff. The margin is minus twenty minutes. Even a perfectly clear message arrives too late. Conversely, sufficient lead time does not guarantee that the message is intelligible, the relevant resource available, or the receiving team free of incompatible obligations.</p>
+<figure class="editorial-diagram diagram-wide">
+<div class="diagram-scroll">
+<img src="img/synchronization.svg" width="1200" height="680" alt="Synchronization: prepare before the transfer" loading="lazy" decoding="async">
+</div>
+<figcaption>
+Timing is one condition of effective coordination. A signal must arrive before the relevant opportunity to prepare closes; other constraints also matter. <a href="img/synchronization.svg" aria-label="Open full-size SVG: Synchronization: prepare before the transfer">Full-size figure</a>
+</figcaption>
+</figure>
+<p>Consequently, demanding better communication is not necessarily the answer. Communication consumes scarce attention. Its usefulness depends on which information is exchanged, by whom, at what point, and for what action. A concise signal that a specific capability is about to become unavailable may support adaptation better than an extensive report of completed tasks.</p>
+<h2 id="the-problem-of-saturation">The problem of saturation</h2>
+<p>Finite <a href="../concept-index/adaptive-capacity.html">adaptive capacity</a> establishes the potential for <a href="../concept-index/saturation.html">saturation</a>. A unit can encounter simultaneous or rapidly changing demands for which its remaining repertoire, resources, or time are insufficient. A system nearing saturation may continue to meet its output target by adjusting priorities, deferring work, or compensating through greater effort. The loss of options can precede the visible loss of function.</p>
+<p>A homogeneous queue provides a limited illustration of temporal dynamics. Let backlog <span class="equation-inline" role="math"><span class="math-source">B</span><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="0.73333em" height="0.73333em" viewBox="0 0 11 11" version="1.1" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-0.0000em">
+ <defs>
+  </defs>
+ <g id="m32-figure_1">
+  <g id="m32-text_1">
+
+   <g transform="translate(0 11) scale(0.15 -0.15)">
+    <defs>
+     <path id="m32-DejaVuSans-Oblique-42" d="M 1081 4666  L 2694 4666  Q 3350 4666 3675 4422  Q 4000 4178 4000 3688  Q 4000 3238 3720 2911  Q 3441 2584 2988 2516  Q 3375 2428 3569 2181  Q 3763 1934 3763 1522  Q 3763 819 3242 409  Q 2722 0 1819 0  L 172 0  L 1081 4666  z M 1234 2228  L 903 519  L 1919 519  Q 2491 519 2800 781  Q 3109 1044 3109 1522  Q 3109 1891 2904 2059  Q 2700 2228 2247 2228  L 1234 2228  z M 1606 4147  L 1331 2741  L 2272 2741  Q 2775 2741 3058 2959  Q 3341 3178 3341 3566  Q 3341 3869 3150 4008  Q 2959 4147 2541 4147  L 1606 4147  z " transform="scale(0.015625)" />
+    </defs>
+    <use href="#m32-DejaVuSans-Oblique-42" transform="translate(0 0.09375)" />
+   </g>
+  </g>
+ </g>
+</svg></span> be measured in tasks, incoming rate <span class="equation-inline" role="math"><span class="math-source">\lambda</span><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="0.60000em" height="0.80000em" viewBox="0 0 9 12" version="1.1" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-0.0000em">
+ <defs>
+  </defs>
+ <g id="m33-figure_1">
+  <g id="m33-text_1">
+
+   <g transform="translate(0 12) scale(0.15 -0.15)">
+    <defs>
+     <path id="m33-DejaVuSans-Oblique-3bb" d="M 2350 4316  L 3125 0  L 2516 0  L 2038 2588  L 328 0  L -281 0  L 1903 3356  L 1794 3975  Q 1725 4369 1391 4369  L 1091 4369  L 1184 4863  L 1550 4856  Q 2253 4847 2350 4316  z " transform="scale(0.015625)" />
+    </defs>
+    <use href="#m33-DejaVuSans-Oblique-3bb" transform="translate(0 0.015625)" />
+   </g>
+  </g>
+ </g>
+</svg></span> in tasks per hour, and effective processing rate <span class="equation-inline" role="math"><span class="math-source">\mu</span><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="0.66667em" height="0.86667em" viewBox="0 0 10 13" version="1.1" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-0.2667em">
+ <defs>
+  </defs>
+ <g id="m34-figure_1">
+  <g id="m34-text_1">
+
+   <g transform="translate(0 9) scale(0.15 -0.15)">
+    <defs>
+     <path id="m34-DejaVuSans-Oblique-3bc" d="M -84 -1331  L 856 3500  L 1434 3500  L 1009 1322  Q 997 1256 987 1175  Q 978 1094 978 1013  Q 978 722 1161 565  Q 1344 409 1684 409  Q 2147 409 2431 671  Q 2716 934 2816 1459  L 3213 3500  L 3788 3500  L 3266 809  Q 3253 750 3248 706  Q 3244 663 3244 628  Q 3244 531 3283 486  Q 3322 441 3406 441  Q 3438 441 3492 456  Q 3547 472 3647 513  L 3559 50  Q 3422 -19 3297 -55  Q 3172 -91 3053 -91  Q 2847 -91 2730 40  Q 2613 172 2613 403  Q 2438 153 2195 31  Q 1953 -91 1625 -91  Q 1334 -91 1117 43  Q 900 178 831 397  L 494 -1331  L -84 -1331  z " transform="scale(0.015625)" />
+    </defs>
+    <use href="#m34-DejaVuSans-Oblique-3bc" transform="translate(0 0.3125)" />
+   </g>
+  </g>
+ </g>
+</svg></span> in the same units. A simple fluid approximation for a time interval <span class="equation-inline" role="math"><span class="math-source">\Delta t</span><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1.13333em" height="0.73333em" viewBox="0 0 17 11" version="1.1" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-0.0000em">
+ <defs>
+  </defs>
+ <g id="m35-figure_1">
+  <g id="m35-text_1">
+
+   <g transform="translate(0 11) scale(0.15 -0.15)">
+    <defs>
+     <path id="m35-DejaVuSans-394" d="M 2188 4044  L 906 525  L 3472 525  L 2188 4044  z M 50 0  L 1831 4666  L 2547 4666  L 4325 0  L 50 0  z " transform="scale(0.015625)" />
+     <path id="m35-DejaVuSans-Oblique-74" d="M 2706 3500  L 2619 3053  L 1472 3053  L 1100 1153  Q 1081 1047 1072 975  Q 1063 903 1063 863  Q 1063 663 1183 572  Q 1303 481 1569 481  L 2150 481  L 2053 0  L 1503 0  Q 991 0 739 200  Q 488 400 488 806  Q 488 878 497 964  Q 506 1050 525 1153  L 897 3053  L 409 3053  L 500 3500  L 978 3500  L 1172 4494  L 1747 4494  L 1556 3500  L 2706 3500  z " transform="scale(0.015625)" />
+    </defs>
+    <use href="#m35-DejaVuSans-394" transform="translate(0 0.09375)" />
+    <use href="#m35-DejaVuSans-Oblique-74" transform="translate(68.408203 0.09375)" />
+   </g>
+  </g>
+ </g>
+</svg></span> is</p>
+<div class="equation-paragraph"><div class="equation-display" role="math"><span class="math-source">
+B(t+\Delta t)=\max\{0,B(t)+(\lambda(t)-\mu(t))\Delta t\}.
+</span><span class="math-render"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="20.26667em" height="1.06667em" viewBox="0 0 304 16" version="1.1" fill="currentColor" aria-hidden="true" focusable="false">
+ <defs>
+  </defs>
+ <g id="m36-figure_1">
+  <g id="m36-text_1">
+
+   <g transform="translate(0 12) scale(0.15 -0.15)">
+    <defs>
+     <path id="m36-DejaVuSans-Oblique-42" d="M 1081 4666  L 2694 4666  Q 3350 4666 3675 4422  Q 4000 4178 4000 3688  Q 4000 3238 3720 2911  Q 3441 2584 2988 2516  Q 3375 2428 3569 2181  Q 3763 1934 3763 1522  Q 3763 819 3242 409  Q 2722 0 1819 0  L 172 0  L 1081 4666  z M 1234 2228  L 903 519  L 1919 519  Q 2491 519 2800 781  Q 3109 1044 3109 1522  Q 3109 1891 2904 2059  Q 2700 2228 2247 2228  L 1234 2228  z M 1606 4147  L 1331 2741  L 2272 2741  Q 2775 2741 3058 2959  Q 3341 3178 3341 3566  Q 3341 3869 3150 4008  Q 2959 4147 2541 4147  L 1606 4147  z " transform="scale(0.015625)" />
+     <path id="m36-DejaVuSans-28" d="M 1984 4856  Q 1566 4138 1362 3434  Q 1159 2731 1159 2009  Q 1159 1288 1364 580  Q 1569 -128 1984 -844  L 1484 -844  Q 1016 -109 783 600  Q 550 1309 550 2009  Q 550 2706 781 3412  Q 1013 4119 1484 4856  L 1984 4856  z " transform="scale(0.015625)" />
+     <path id="m36-DejaVuSans-Oblique-74" d="M 2706 3500  L 2619 3053  L 1472 3053  L 1100 1153  Q 1081 1047 1072 975  Q 1063 903 1063 863  Q 1063 663 1183 572  Q 1303 481 1569 481  L 2150 481  L 2053 0  L 1503 0  Q 991 0 739 200  Q 488 400 488 806  Q 488 878 497 964  Q 506 1050 525 1153  L 897 3053  L 409 3053  L 500 3500  L 978 3500  L 1172 4494  L 1747 4494  L 1556 3500  L 2706 3500  z " transform="scale(0.015625)" />
+     <path id="m36-DejaVuSans-2b" d="M 2944 4013  L 2944 2272  L 4684 2272  L 4684 1741  L 2944 1741  L 2944 0  L 2419 0  L 2419 1741  L 678 1741  L 678 2272  L 2419 2272  L 2419 4013  L 2944 4013  z " transform="scale(0.015625)" />
+     <path id="m36-DejaVuSans-394" d="M 2188 4044  L 906 525  L 3472 525  L 2188 4044  z M 50 0  L 1831 4666  L 2547 4666  L 4325 0  L 50 0  z " transform="scale(0.015625)" />
+     <path id="m36-DejaVuSans-29" d="M 513 4856  L 1013 4856  Q 1481 4119 1714 3412  Q 1947 2706 1947 2009  Q 1947 1309 1714 600  Q 1481 -109 1013 -844  L 513 -844  Q 928 -128 1133 580  Q 1338 1288 1338 2009  Q 1338 2731 1133 3434  Q 928 4138 513 4856  z " transform="scale(0.015625)" />
+     <path id="m36-DejaVuSans-3d" d="M 678 2906  L 4684 2906  L 4684 2381  L 678 2381  L 678 2906  z M 678 1631  L 4684 1631  L 4684 1100  L 678 1100  L 678 1631  z " transform="scale(0.015625)" />
+     <path id="m36-DejaVuSans-6d" d="M 3328 2828  Q 3544 3216 3844 3400  Q 4144 3584 4550 3584  Q 5097 3584 5394 3201  Q 5691 2819 5691 2113  L 5691 0  L 5113 0  L 5113 2094  Q 5113 2597 4934 2840  Q 4756 3084 4391 3084  Q 3944 3084 3684 2787  Q 3425 2491 3425 1978  L 3425 0  L 2847 0  L 2847 2094  Q 2847 2600 2669 2842  Q 2491 3084 2119 3084  Q 1678 3084 1418 2786  Q 1159 2488 1159 1978  L 1159 0  L 581 0  L 581 3500  L 1159 3500  L 1159 2956  Q 1356 3278 1631 3431  Q 1906 3584 2284 3584  Q 2666 3584 2933 3390  Q 3200 3197 3328 2828  z " transform="scale(0.015625)" />
+     <path id="m36-DejaVuSans-61" d="M 2194 1759  Q 1497 1759 1228 1600  Q 959 1441 959 1056  Q 959 750 1161 570  Q 1363 391 1709 391  Q 2188 391 2477 730  Q 2766 1069 2766 1631  L 2766 1759  L 2194 1759  z M 3341 1997  L 3341 0  L 2766 0  L 2766 531  Q 2569 213 2275 61  Q 1981 -91 1556 -91  Q 1019 -91 701 211  Q 384 513 384 1019  Q 384 1609 779 1909  Q 1175 2209 1959 2209  L 2766 2209  L 2766 2266  Q 2766 2663 2505 2880  Q 2244 3097 1772 3097  Q 1472 3097 1187 3025  Q 903 2953 641 2809  L 641 3341  Q 956 3463 1253 3523  Q 1550 3584 1831 3584  Q 2591 3584 2966 3190  Q 3341 2797 3341 1997  z " transform="scale(0.015625)" />
+     <path id="m36-DejaVuSans-78" d="M 3513 3500  L 2247 1797  L 3578 0  L 2900 0  L 1881 1375  L 863 0  L 184 0  L 1544 1831  L 300 3500  L 978 3500  L 1906 2253  L 2834 3500  L 3513 3500  z " transform="scale(0.015625)" />
+     <path id="m36-DejaVuSans-7b" d="M 3272 -594  L 3272 -1044  L 3078 -1044  Q 2300 -1044 2036 -812  Q 1772 -581 1772 109  L 1772 856  Q 1772 1328 1603 1509  Q 1434 1691 991 1691  L 800 1691  L 800 2138  L 991 2138  Q 1438 2138 1605 2317  Q 1772 2497 1772 2963  L 1772 3713  Q 1772 4403 2036 4633  Q 2300 4863 3078 4863  L 3272 4863  L 3272 4416  L 3059 4416  Q 2619 4416 2484 4278  Q 2350 4141 2350 3700  L 2350 2925  Q 2350 2434 2208 2212  Q 2066 1991 1722 1913  Q 2069 1828 2209 1606  Q 2350 1384 2350 897  L 2350 122  Q 2350 -319 2484 -456  Q 2619 -594 3059 -594  L 3272 -594  z " transform="scale(0.015625)" />
+     <path id="m36-DejaVuSans-30" d="M 2034 4250  Q 1547 4250 1301 3770  Q 1056 3291 1056 2328  Q 1056 1369 1301 889  Q 1547 409 2034 409  Q 2525 409 2770 889  Q 3016 1369 3016 2328  Q 3016 3291 2770 3770  Q 2525 4250 2034 4250  z M 2034 4750  Q 2819 4750 3233 4129  Q 3647 3509 3647 2328  Q 3647 1150 3233 529  Q 2819 -91 2034 -91  Q 1250 -91 836 529  Q 422 1150 422 2328  Q 422 3509 836 4129  Q 1250 4750 2034 4750  z " transform="scale(0.015625)" />
+     <path id="m36-DejaVuSans-2c" d="M 750 794  L 1409 794  L 1409 256  L 897 -744  L 494 -744  L 750 256  L 750 794  z " transform="scale(0.015625)" />
+     <path id="m36-DejaVuSans-Oblique-3bb" d="M 2350 4316  L 3125 0  L 2516 0  L 2038 2588  L 328 0  L -281 0  L 1903 3356  L 1794 3975  Q 1725 4369 1391 4369  L 1091 4369  L 1184 4863  L 1550 4856  Q 2253 4847 2350 4316  z " transform="scale(0.015625)" />
+     <path id="m36-DejaVuSans-2212" d="M 678 2272  L 4684 2272  L 4684 1741  L 678 1741  L 678 2272  z " transform="scale(0.015625)" />
+     <path id="m36-DejaVuSans-Oblique-3bc" d="M -84 -1331  L 856 3500  L 1434 3500  L 1009 1322  Q 997 1256 987 1175  Q 978 1094 978 1013  Q 978 722 1161 565  Q 1344 409 1684 409  Q 2147 409 2431 671  Q 2716 934 2816 1459  L 3213 3500  L 3788 3500  L 3266 809  Q 3253 750 3248 706  Q 3244 663 3244 628  Q 3244 531 3283 486  Q 3322 441 3406 441  Q 3438 441 3492 456  Q 3547 472 3647 513  L 3559 50  Q 3422 -19 3297 -55  Q 3172 -91 3053 -91  Q 2847 -91 2730 40  Q 2613 172 2613 403  Q 2438 153 2195 31  Q 1953 -91 1625 -91  Q 1334 -91 1117 43  Q 900 178 831 397  L 494 -1331  L -84 -1331  z " transform="scale(0.015625)" />
+     <path id="m36-DejaVuSans-7d" d="M 800 -594  L 1019 -594  Q 1456 -594 1589 -459  Q 1722 -325 1722 122  L 1722 897  Q 1722 1384 1862 1606  Q 2003 1828 2350 1913  Q 2003 1991 1862 2212  Q 1722 2434 1722 2925  L 1722 3700  Q 1722 4144 1589 4280  Q 1456 4416 1019 4416  L 800 4416  L 800 4863  L 997 4863  Q 1775 4863 2036 4633  Q 2297 4403 2297 3713  L 2297 2963  Q 2297 2497 2465 2317  Q 2634 2138 3078 2138  L 3272 2138  L 3272 1691  L 3078 1691  Q 2634 1691 2465 1509  Q 2297 1328 2297 856  L 2297 109  Q 2297 -581 2036 -812  Q 1775 -1044 997 -1044  L 800 -1044  L 800 -594  z " transform="scale(0.015625)" />
+     <path id="m36-DejaVuSans-2e" d="M 684 794  L 1344 794  L 1344 0  L 684 0  L 684 794  z " transform="scale(0.015625)" />
+    </defs>
+    <use href="#m36-DejaVuSans-Oblique-42" transform="translate(0 0.015625)" />
+    <use href="#m36-DejaVuSans-28" transform="translate(68.603516 0.015625)" />
+    <use href="#m36-DejaVuSans-Oblique-74" transform="translate(107.617188 0.015625)" />
+    <use href="#m36-DejaVuSans-2b" transform="translate(166.308594 0.015625)" />
+    <use href="#m36-DejaVuSans-394" transform="translate(269.580078 0.015625)" />
+    <use href="#m36-DejaVuSans-Oblique-74" transform="translate(337.988281 0.015625)" />
+    <use href="#m36-DejaVuSans-29" transform="translate(377.197266 0.015625)" />
+    <use href="#m36-DejaVuSans-3d" transform="translate(435.693359 0.015625)" />
+    <use href="#m36-DejaVuSans-6d" transform="translate(538.964844 0.015625)" />
+    <use href="#m36-DejaVuSans-61" transform="translate(636.376953 0.015625)" />
+    <use href="#m36-DejaVuSans-78" transform="translate(697.65625 0.015625)" />
+    <use href="#m36-DejaVuSans-7b" transform="translate(756.835938 0.015625)" />
+    <use href="#m36-DejaVuSans-30" transform="translate(820.458984 0.015625)" />
+    <use href="#m36-DejaVuSans-2c" transform="translate(884.082031 0.015625)" />
+    <use href="#m36-DejaVuSans-Oblique-42" transform="translate(935.351562 0.015625)" />
+    <use href="#m36-DejaVuSans-28" transform="translate(1003.955078 0.015625)" />
+    <use href="#m36-DejaVuSans-Oblique-74" transform="translate(1042.96875 0.015625)" />
+    <use href="#m36-DejaVuSans-29" transform="translate(1082.177734 0.015625)" />
+    <use href="#m36-DejaVuSans-2b" transform="translate(1140.673828 0.015625)" />
+    <use href="#m36-DejaVuSans-28" transform="translate(1243.945312 0.015625)" />
+    <use href="#m36-DejaVuSans-Oblique-3bb" transform="translate(1282.958984 0.015625)" />
+    <use href="#m36-DejaVuSans-28" transform="translate(1342.138672 0.015625)" />
+    <use href="#m36-DejaVuSans-Oblique-74" transform="translate(1381.152344 0.015625)" />
+    <use href="#m36-DejaVuSans-29" transform="translate(1420.361328 0.015625)" />
+    <use href="#m36-DejaVuSans-2212" transform="translate(1478.857422 0.015625)" />
+    <use href="#m36-DejaVuSans-Oblique-3bc" transform="translate(1582.128906 0.015625)" />
+    <use href="#m36-DejaVuSans-28" transform="translate(1645.751953 0.015625)" />
+    <use href="#m36-DejaVuSans-Oblique-74" transform="translate(1684.765625 0.015625)" />
+    <use href="#m36-DejaVuSans-29" transform="translate(1723.974609 0.015625)" />
+    <use href="#m36-DejaVuSans-29" transform="translate(1762.988281 0.015625)" />
+    <use href="#m36-DejaVuSans-394" transform="translate(1802.001953 0.015625)" />
+    <use href="#m36-DejaVuSans-Oblique-74" transform="translate(1870.410156 0.015625)" />
+    <use href="#m36-DejaVuSans-7d" transform="translate(1909.619141 0.015625)" />
+    <use href="#m36-DejaVuSans-2e" transform="translate(1973.242188 0.015625)" />
+   </g>
+  </g>
+ </g>
+</svg></span></div></div>
+<p>If twelve tasks arrive each hour while ten are processed, a three-hour period accumulates six tasks. When arrivals fall to eight per hour, processing must continue for three more hours to clear the backlog, assuming rates remain constant and no other demands change. The visible end of the arrival peak is not the end of the additional work.</p>
+<figure class="editorial-diagram diagram-wide">
+<div class="diagram-scroll">
+<img src="img/saturation.svg" width="1200" height="680" alt="Saturation: backlog outlasts demand peak" loading="lazy" decoding="async">
+</div>
+<figcaption>
+Illustrative queue accumulation and drainage. This restricted numerical model does not capture differences in urgency, task type, skills or secondary work. <a href="img/saturation.svg" aria-label="Open full-size SVG: Saturation: backlog outlasts demand peak">Full-size figure</a>
+</figcaption>
+</figure>
+<p>Now add the conditions that make actual adaptation interesting. Backlog may generate inquiries, rescheduling, and coordination work that consumes processing capacity. Several tasks may have incompatible deadlines. The relevant expert may be unable to switch contexts rapidly. A low aggregate utilization figure may therefore conceal saturation at a particular resource or constraint. The growing inability to keep pace and compensate for the effects of previous demands is the pattern known as decompensation.</p>
+<p><a href="../concept-index/capacity-for-maneuver.html">Capacity for maneuver</a> shifts attention from current utilization to the set of meaningful options that remain. It asks what a unit can actually do, before the relevant time window closes, to counter a new disturbance or change its way of working. It is not simply the complement of aggregate resource utilization.</p>
+<h2 id="how-neighboring-units-change-a-focal-units-possibilities">How neighboring units change a focal unit’s possibilities</h2>
+<p>The possibilities of an adaptive unit are not solely properties of its internal organization. Neighbors can extend them or constrict them. An upstream unit might defer noncritical work. A peer can provide expertise, or a higher-level unit can relax a conflicting constraint. Alternatively, neighboring units may make demands at the worst moment, reserve the same scarce resource, or require coordination that consumes the remaining attention of the focal unit.</p>
+<p><a href="../concept-index/reciprocity.html">Reciprocity</a> names the ability of units to adapt in ways that make continued effective action possible elsewhere. It is broader than donating resources in response to a formal request. It includes initiative: observing that another unit is approaching a constraint and changing one’s own behavior in a way that creates room for maneuver.</p>
+<figure class="editorial-diagram diagram-wide">
+<div class="diagram-scroll">
+<img src="img/reciprocity.svg" width="1200" height="680" alt="Reciprocity: aid must be usable and sustainable" loading="lazy" decoding="async">
+</div>
+<figcaption>
+Assistance must be useful, timely, and sustainable. The helping unit has its own constraints, and aid may transfer obligations in the other direction. <a href="img/reciprocity.svg" aria-label="Open full-size SVG: Reciprocity: aid must be usable and sustainable">Full-size figure</a>
+</figcaption>
+</figure>
+<p>Help need not be immediately beneficial. An unfamiliar colleague may demand orientation and explanation from the very specialist whose time is scarce. A transfer to another team may relieve ordinary work but consume the expertise that both teams share. Effective reciprocity is therefore informed by an understanding of the other unit’s work and by awareness of the costs of assistance. The design problem involves making aid usable before the critical moment, not merely listing resources potentially available.</p>
+<p>The central distinction is local relief versus regional extension. If A moves work to B and B depends on C, a change beneficial to A may overload B or C. This is the <a href="../concept-index/saturation.html">migration of saturation</a> through the network.</p>
+<figure class="editorial-diagram diagram-wide">
+<div class="diagram-scroll">
+<img src="img/migrating-overload.svg" width="1200" height="680" alt="Migrating overload: local relief can displace pressure" loading="lazy" decoding="async">
+</div>
+<figcaption>
+A focal unit's improved local state can coexist with growing pressure in neighboring units. Redistribution is beneficial only under the conditions that make the resulting arrangement workable. <a href="img/migrating-overload.svg" aria-label="Open full-size SVG: Migrating overload: local relief can displace pressure">Full-size figure</a>
+</figcaption>
+</figure>
+<p>An effective configuration need not require one omniscient controller. Each unit can possess useful local knowledge, authority, and initiative; the larger arrangement can maintain common goals, negotiation mechanisms and cross-unit visibility. <a href="../concept-index/polycentric-governance.html">Polycentric governance</a> becomes important later because it provides a way to think about distributed and overlapping decision centers without reducing coordination to either rigid hierarchy or unconstrained independence.</p>
+<h2 id="preventing-locally-sensible-failure">Preventing locally sensible failure</h2>
+<p>The adaptive-failure framework of <a href="../references.html#branlat2010">Branlat and Woods</a> identifies decompensation, cross-purposes, and getting stuck in outdated behaviors as recurrent problems. Synchronization addresses the conditions that link the first two. When a unit anticipates emerging saturation and neighbors can act in time, the network may avoid the loss of control. When units continue to adjust independently according to stale expectations of one another’s capacity, competing local adaptations can accelerate the same loss.</p>
+<p>The achievement is a network capable of changing the distribution of work and constraints while preserving critical goals. It requires attention to time, usable capacity, the consequences of local priorities, and the ability to revise a shared understanding. But the relationships requiring synchronization do not stand still. Successful innovations change which units depend on which others. The following essay examines the feedback through which this changing tangle becomes more complex.</p>
+
+    <section class="article-end" aria-label="Sources"><h2 id="references">References</h2><ul class="reference-list"><li><a href="../references.html#woods2018">Woods, D. D. (2018). The theory of graceful extensibility: basic rules that govern adaptive systems.</a></li><li><a href="../references.html#branlat2010">Branlat, M. &amp; Woods, D. D. (2010). How Do Systems Manage Their Adaptive Capacity to Successfully Handle Disruptions? A Resilience Engineering Perspective.</a></li></ul></section><nav class="essay-nav" aria-label="Essay sequence"><div><span>Previous</span><a href="../lecture3/blog.html">Robust Yet Fragile — Director&#x27;s Cut</a></div><div><span>Next</span><a href="../lecture5/blog.html">The Science and Pragmatics of RE Through the Lens of Complexification</a></div></nav>
+  </article>
+  <p class="back-top"><a href="#top">Back to top</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Concept reference">
+  <title>Locality and Limits on Perspective | Resilience Engineering</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/site.css">
+  <script defer src="../js/theme.js"></script>
+</head>
+<body>
+<div class="cta-theme-toggle-wrap" data-cta-theme-toggle="">
+<button aria-label="Switch color theme" aria-pressed="false" class="cta-theme-toggle" type="button">Dark mode</button>
+</div>
+<main class="ep-post" id="top">
+  <a href="#article" class="skip-link">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation"><a class="site-home" href="../blog.html">Resilience engineering</a><a href="../blog.html#essays">Essays</a><a href="index.html">Concept index</a><a href="../references.html">References</a></nav>
+  <article id="article">
+    <header><h1>Locality and Limits on Perspective</h1><p class="document-subtitle">Concept reference</p></header>
+
+    <p><strong>All adaptive units and observers have position-dependent constraints on what they know and can do.</strong></p>
+<p>A view close to the work may reveal urgent difficulties and opportunities that a remote aggregate view hides; a broader view may reveal cross-scale consequences that a local actor does not see. The limitation pertains to both information and action: each unit has bounded authority, time and resources. There is no privileged location from which the whole evolving network is known. More data can help but cannot abolish every limit on perspective. This insight is central to understanding why local optimization and management inference can be miscalibrated.</p>
+<figure class="editorial-diagram diagram-wide">
+<div class="diagram-scroll">
+<img src="img/locality.svg" width="1200" height="680" alt="Locality: each observer sees only part" loading="lazy" decoding="async">
+</div>
+<figcaption>
+A central aggregate is also a perspective, not a view from nowhere. The partial views overlap, but no single signal establishes the complete state. <a href="img/locality.svg" aria-label="Open full-size SVG: Locality: each observer sees only part">Full-size figure</a>
+</figcaption>
+</figure>
+<h2 id="all-observations-and-decisions-have-a-location">All observations and decisions have a location</h2>
+<p>Locality describes a structural constraint, not a defect in intelligence or motivation. An operator, executive, analyst or automated service has access to particular signals, effects, goals and response channels. Even a central observer’s view is produced through aggregation, delay, selection and interpretation. Different positions can make different aspects of the same evolving situation salient. The consequence is distributed knowledge and overlapping, sometimes conflicting responsibilities.</p>
+<p>An actor often knows local context more richly than a remote observer but less about wider consequences. The remote observer may see regional trends while missing a transient condition that determines whether an intervention will work locally. Neither perspective can be declared universally privileged.</p>
+<h2 id="observation-model">Observation model</h2>
+<p>In elementary state estimation, let x(t) denote a hidden system condition and y_i(t)=h_i(x(t−τ_i))+ε_i(t) a signal at position i, with perspective-dependent observation function h_i, delay τ_i and noise ε_i. Different states can produce the same y_i: a local observation may be insufficient to discriminate among competing interpretations. Additional perspectives can help if they reveal complementary distinctions, but shared assumptions and correlated observations can limit their value.</p>
+<p>For a distributed service, a front-end dashboard reports normal availability while customers experience some workflows timing out; a billing team sees a queue accumulating; a support team sees a pattern in requests. Each signal is valid within its definition. The discrepancy is a reason to investigate where the local models differ, not an excuse to dismiss one metric.</p>
+<h2 id="design-and-empirical-implications">Design and empirical implications</h2>
+<p>Map who knows what, when and through which channels. Ask which obligations shape attention; who observes downstream consequences; which signal becomes stale and which reports are transformed or lost through aggregation. Compare accounts from the units involved before constructing one narrative. Introduce ways to request context and clarify assumptions across boundaries rather than pretending information can be completely centralized.</p>
+<p><a href="../references.html#woods2018">Woods 2018</a>, statements 8–9, connects locality to limits of perspective. See <a href="perspective-contrast.html">perspective contrast</a>, <a href="model-surprise.html">model surprise</a>, <a href="synchronization.html">synchronization</a> and <a href="polycentric-governance.html">polycentric governance</a>. Locality is not an argument against cross-system monitoring: it is an argument that every view, including the aggregate, remains situated.</p>
+<h2 id="scope-and-limits">Scope and limits</h2>
+<p>Locality is not a claim that local perspectives are always superior, or that global goals are irrelevant.</p>
+
+    <section class="article-end"><h2>Related concepts</h2><p><a href="perspective-contrast.html">Perspective Contrast, Revision and Reframing</a> · <a href="fluency.html">The Law of Fluency</a> · <a href="tangled-networks.html">Tangled Layered Networks and Units of Adaptive Behavior</a> · <a href="model-surprise.html">Model Surprise, Staleness and Miscalibration</a> <strong>Backlinks from other concepts:</strong> <a href="polycentric-governance.html">Polycentric Governance</a></p>
+<h2>Essays examining this concept</h2><ul><li><a href="../lecture5/blog.html">The Science and Pragmatics of RE Through the Lens of Complexification</a></li><li><a href="../lecture7/blog.html">Resilience Engineering for Systems Engineering</a></li><li><a href="../lecture8/blog.html">Lines of Inquiry</a></li><li><a href="../lecture9/blog.html">The Laws of Fluency and Stretched Systems</a></li><li><a href="../lecture13/blog.html">Model Surprise</a></li></ul><h2>References</h2><ul>
+<li><a href="../references.html#woods2018">Woods, D. D. (2018). The theory of graceful extensibility: basic rules that govern adaptive systems.</a></li>
+<li><a href="../references.html#course4">Video 4 — The Science and Pragmatics of RE through the lens of Complexification</a></li>
+</ul>
+</section>
+  </article>
+  <p class="back-top"><a href="#top">Back to top</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,37 @@
+/* Site navigation, not a replacement for the supplied editorial stylesheet. */
+html{scroll-behavior:smooth}
+body{margin:0}
+.ep-post .site-nav{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;padding:0 0 1rem;border-bottom:1px solid var(--rule);font-size:.85rem;align-items:center;margin-bottom:1.6rem}
+.ep-post .site-nav a{text-decoration:none}
+.ep-post .site-nav a:hover{text-decoration:underline}
+.ep-post .site-nav a[aria-current="page"]{font-weight:700;text-decoration:underline}
+.ep-post .site-home{font-weight:700;margin-right:auto}
+.ep-post .article-source{font-size:.88em;color:var(--muted);margin:1rem 0 2rem}
+.ep-post .article-source a{text-decoration:underline}
+.ep-post .series-list{list-style:none;padding:0;max-width:100%}
+.ep-post .series-list li{padding:1rem 0;border-top:1px solid var(--rule);margin:0;display:grid;grid-template-columns:minmax(2.3rem,auto) 1fr;gap:.3rem .9rem}
+.ep-post .series-list .series-no{font-variant-numeric:tabular-nums;font-size:.82em;color:var(--muted);padding-top:.15rem}
+.ep-post .series-list a{font-weight:650}
+.ep-post .series-list p{font-size:.9em;color:var(--muted);margin:.3em 0 0}
+.ep-post .table-scroll{max-width:100%;overflow-x:auto;margin:1.2rem 0}
+.ep-post .table-scroll table{min-width:440px}
+.ep-post .article-end{border-top:1px solid var(--rule);margin-top:3rem;padding-top:1.1rem}
+.ep-post .essay-nav{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+.ep-post .essay-nav div:last-child{text-align:right}
+.ep-post .essay-nav span{display:block;font-size:.75em;color:var(--muted)}
+.ep-post .reference-list{padding-left:1.4rem}
+.ep-post .reference-list li{margin:1.0em 0}
+.ep-post .reference-list li p{margin:.4em 0}
+.ep-post .skip-link{position:absolute;left:-9999px}
+.ep-post .skip-link:focus{left:1rem;top:1rem;z-index:10;background:Canvas;padding:.5rem}
+.ep-post .equation-inline{max-width:100%}
+.ep-post .concept-links{margin-top:1.1rem}
+@media(max-width:600px){.ep-post .site-home{width:100%}.ep-post .essay-nav{grid-template-columns:1fr}.ep-post .essay-nav div:last-child{text-align:left}.ep-post .series-list li{grid-template-columns:2rem 1fr}.ep-post .table-scroll table{min-width:400px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.ep-post .site-nav,.ep-post .essay-nav{display:none}}
+
+/* Always-visible essay table of contents. */
+.ep-post .article-toc ol{margin:.45em 0 .25em;padding-left:1.6em;line-height:1.55}
+.ep-post .article-toc ol ol{margin:.3em 0 .1em;padding-left:1.35em;list-style-type:lower-alpha}
+.ep-post .article-toc li{margin:.3em 0}
+.ep-post .article-toc a{display:inline}

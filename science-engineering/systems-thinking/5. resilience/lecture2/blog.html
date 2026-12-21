@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How interdependent local adaptations create the characteristic combination of strength and vulnerability.">
+  <title>Tangles, Tradeoffs, and Robust Yet Fragile | Resilience Engineering</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/site.css">
+  <script defer src="../js/theme.js"></script>
+</head>
+<body>
+<div class="cta-theme-toggle-wrap" data-cta-theme-toggle="">
+<button aria-label="Switch color theme" aria-pressed="false" class="cta-theme-toggle" type="button">Dark mode</button>
+</div>
+<main class="ep-post" id="top">
+  <a href="#article" class="skip-link">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation"><a class="site-home" href="../blog.html">Resilience engineering</a><a href="../blog.html#essays">Essays</a><a href="../concept-index/index.html">Concept index</a><a href="../references.html">References</a></nav>
+  <article id="article">
+    <header><p class="chapter-kicker">Essay 2 of 14</p><h1>Tangles, Tradeoffs, and Robust Yet Fragile</h1><p class="document-subtitle">How interdependent local adaptations create the characteristic combination of strength and vulnerability.</p><p class="article-source">Based on the corresponding <a href="https://www.youtube.com/watch?v=jOtkDGDiI1Y">CSEL BackChannel lecture</a>.</p></header>
+    <nav class="toc article-toc" aria-labelledby="toc-title"><h2 id="toc-title">Table of contents</h2><ol><li><a href="#the-tangle-instead-of-the-tree">The tangle instead of the tree</a></li><li><a href="#the-unavoidable-geometry-of-competing-objectives">The unavoidable geometry of competing objectives</a></li><li><a href="#the-achievement-that-creates-selective-vulnerability">The achievement that creates selective vulnerability</a></li><li><a href="#the-network-as-a-source-of-extensibility">The network as a source of extensibility</a></li><li><a href="#references">References</a></li></ol></nav>
+    <p>A highly efficient parcel-sorting facility may handle ordinary fluctuations in volume with impressive reliability. Its scanners read labels, routing software assigns destinations, and loading teams organize dispatches. Yet a batch of unreadable labels introduces a different kind of work: decisions about ambiguous destinations, reconciliation of records, and communication with recipient teams. The sorting equipment still performs its intended function. The network surrounding it may nevertheless struggle.</p>
+<p>What has failed in this example? It is not necessarily a particular component. The mismatch resides between the capabilities of several units, the mix of required work, and the relationships through which that work is distributed. A system can consist of competent parts whose combined adaptation is inadequate. The second lecture explains this possibility through tangled layered networks, competing objectives, and robust-yet-fragile behavior.</p>
+<h2 id="the-tangle-instead-of-the-tree">The tangle instead of the tree</h2>
+<p>An organizational chart is often a useful representation of formal responsibilities. A component diagram is a useful representation of selected technical dependencies. Neither, by itself, is a sufficient description of the way work gets done. When a problem occurs, a loading team may depend on a shared expert from another division, a customer-facing team may change promises, and a manager may relax a deadline. Actual dependencies cross the layers represented by conventional diagrams.</p>
+<p>A <a href="../concept-index/tangled-networks.html">tangled layered network</a> (TLN) consists of units of adaptive behavior: loci of activity capable of adjusting behavior to meet local objectives and constraints. An individual, an automated subsystem, a department, or an organization may be the relevant unit, depending on the question. A unit has an internal organization but also participates in relationships that span other levels. The resulting picture is richer than a neat hierarchy of contained and independent subsystems.</p>
+<figure class="editorial-diagram diagram-wide">
+<div class="diagram-scroll">
+<img src="img/tangled-networks.svg" width="1200" height="680" alt="A tangled layered network" loading="lazy" decoding="async">
+</div>
+<figcaption>
+Work transfers, authority, and assistance can connect the same units in different ways. A useful network map distinguishes the relation each edge represents. <a href="img/tangled-networks.svg" aria-label="Open full-size SVG: A tangled layered network">Full-size figure</a>
+</figcaption>
+</figure>
+<p>Consider an edge in a work-transfer graph: if A redirects requests to B, B’s effective demand changes. A shared-resource graph might connect A and B differently, since both depend upon a specialist C. An authority graph determines who can reassign work or relax a goal. The information relationships determine whether A knows anything about the current state of B or C. These layers cannot always be collapsed without sacrificing important distinctions.</p>
+<p>A limited mathematical illustration makes the point. Let <span class="equation-inline" role="math"><span class="math-source">d_j(t)</span><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2.06667em" height="1.13333em" viewBox="0 0 31 17" version="1.1" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-0.3333em">
+ <defs>
+  </defs>
+ <g id="m9-figure_1">
+  <g id="m9-text_1">
+
+   <g transform="translate(0 12) scale(0.15 -0.15)">
+    <defs>
+     <path id="m9-DejaVuSans-Oblique-64" d="M 2675 525  Q 2444 222 2128 65  Q 1813 -91 1428 -91  Q 903 -91 598 267  Q 294 625 294 1247  Q 294 1766 478 2236  Q 663 2706 1013 3078  Q 1244 3325 1534 3454  Q 1825 3584 2144 3584  Q 2481 3584 2739 3421  Q 2997 3259 3138 2956  L 3513 4863  L 4091 4863  L 3144 0  L 2566 0  L 2675 525  z M 891 1350  Q 891 897 1095 644  Q 1300 391 1663 391  Q 1931 391 2161 520  Q 2391 650 2566 903  Q 2750 1166 2856 1509  Q 2963 1853 2963 2188  Q 2963 2622 2758 2865  Q 2553 3109 2194 3109  Q 1922 3109 1687 2981  Q 1453 2853 1288 2613  Q 1106 2353 998 2009  Q 891 1666 891 1350  z " transform="scale(0.015625)" />
+     <path id="m9-DejaVuSans-Oblique-6a" d="M 928 3500  L 1503 3500  L 813 -63  L 809 -78  Q 694 -675 544 -897  Q 403 -1106 132 -1218  Q -138 -1331 -506 -1331  L -722 -1331  L -628 -844  L -481 -844  Q -144 -844 -1 -703  Q 141 -563 238 -63  L 928 3500  z M 1197 4863  L 1772 4863  L 1631 4134  L 1056 4134  L 1197 4863  z " transform="scale(0.015625)" />
+     <path id="m9-DejaVuSans-28" d="M 1984 4856  Q 1566 4138 1362 3434  Q 1159 2731 1159 2009  Q 1159 1288 1364 580  Q 1569 -128 1984 -844  L 1484 -844  Q 1016 -109 783 600  Q 550 1309 550 2009  Q 550 2706 781 3412  Q 1013 4119 1484 4856  L 1984 4856  z " transform="scale(0.015625)" />
+     <path id="m9-DejaVuSans-Oblique-74" d="M 2706 3500  L 2619 3053  L 1472 3053  L 1100 1153  Q 1081 1047 1072 975  Q 1063 903 1063 863  Q 1063 663 1183 572  Q 1303 481 1569 481  L 2150 481  L 2053 0  L 1503 0  Q 991 0 739 200  Q 488 400 488 806  Q 488 878 497 964  Q 506 1050 525 1153  L 897 3053  L 409 3053  L 500 3500  L 978 3500  L 1172 4494  L 1747 4494  L 1556 3500  L 2706 3500  z " transform="scale(0.015625)" />
+     <path id="m9-DejaVuSans-29" d="M 513 4856  L 1013 4856  Q 1481 4119 1714 3412  Q 1947 2706 1947 2009  Q 1947 1309 1714 600  Q 1481 -109 1013 -844  L 513 -844  Q 928 -128 1133 580  Q 1338 1288 1338 2009  Q 1338 2731 1133 3434  Q 928 4138 513 4856  z " transform="scale(0.015625)" />
+    </defs>
+    <use href="#m9-DejaVuSans-Oblique-64" transform="translate(0 0.015625)" />
+    <use href="#m9-DejaVuSans-Oblique-6a" transform="translate(63.476562 -16.390625) scale(0.7)" />
+    <use href="#m9-DejaVuSans-28" transform="translate(85.65918 0.015625)" />
+    <use href="#m9-DejaVuSans-Oblique-74" transform="translate(124.672852 0.015625)" />
+    <use href="#m9-DejaVuSans-29" transform="translate(163.881836 0.015625)" />
+   </g>
+  </g>
+ </g>
+</svg></span> be incoming demand experienced directly by unit <span class="equation-inline" role="math"><span class="math-source">j</span><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="0.33333em" height="1.06667em" viewBox="0 0 5 16" version="1.1" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-0.2667em">
+ <defs>
+  </defs>
+ <g id="m10-figure_1">
+  <g id="m10-text_1">
+
+   <g transform="translate(0 12) scale(0.15 -0.15)">
+    <defs>
+     <path id="m10-DejaVuSans-Oblique-6a" d="M 928 3500  L 1503 3500  L 813 -63  L 809 -78  Q 694 -675 544 -897  Q 403 -1106 132 -1218  Q -138 -1331 -506 -1331  L -722 -1331  L -628 -844  L -481 -844  Q -144 -844 -1 -703  Q 141 -563 238 -63  L 928 3500  z M 1197 4863  L 1772 4863  L 1631 4134  L 1056 4134  L 1197 4863  z " transform="scale(0.015625)" />
+    </defs>
+    <use href="#m10-DejaVuSans-Oblique-6a" transform="translate(0 0.015625)" />
+   </g>
+  </g>
+ </g>
+</svg></span>, and let <span class="equation-inline" role="math"><span class="math-source">q_i(t)</span><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2.06667em" height="1.06667em" viewBox="0 0 31 16" version="1.1" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-0.2667em">
+ <defs>
+  </defs>
+ <g id="m11-figure_1">
+  <g id="m11-text_1">
+
+   <g transform="translate(0 12) scale(0.15 -0.15)">
+    <defs>
+     <path id="m11-DejaVuSans-Oblique-71" d="M 2669 525  Q 2438 222 2123 65  Q 1809 -91 1428 -91  Q 897 -91 595 267  Q 294 625 294 1253  Q 294 1759 480 2231  Q 666 2703 1013 3078  Q 1238 3322 1530 3453  Q 1822 3584 2144 3584  Q 2531 3584 2781 3431  Q 3031 3278 3144 2969  L 3244 3494  L 3822 3494  L 2888 -1319  L 2309 -1319  L 2669 525  z M 891 1338  Q 891 875 1084 633  Q 1278 391 1644 391  Q 2188 391 2572 911  Q 2956 1431 2956 2175  Q 2956 2625 2757 2864  Q 2559 3103 2188 3103  Q 1916 3103 1684 2976  Q 1453 2850 1281 2606  Q 1100 2350 995 2006  Q 891 1663 891 1338  z " transform="scale(0.015625)" />
+     <path id="m11-DejaVuSans-Oblique-69" d="M 1172 4863  L 1747 4863  L 1606 4134  L 1031 4134  L 1172 4863  z M 909 3500  L 1484 3500  L 800 0  L 225 0  L 909 3500  z " transform="scale(0.015625)" />
+     <path id="m11-DejaVuSans-28" d="M 1984 4856  Q 1566 4138 1362 3434  Q 1159 2731 1159 2009  Q 1159 1288 1364 580  Q 1569 -128 1984 -844  L 1484 -844  Q 1016 -109 783 600  Q 550 1309 550 2009  Q 550 2706 781 3412  Q 1013 4119 1484 4856  L 1984 4856  z " transform="scale(0.015625)" />
+     <path id="m11-DejaVuSans-Oblique-74" d="M 2706 3500  L 2619 3053  L 1472 3053  L 1100 1153  Q 1081 1047 1072 975  Q 1063 903 1063 863  Q 1063 663 1183 572  Q 1303 481 1569 481  L 2150 481  L 2053 0  L 1503 0  Q 991 0 739 200  Q 488 400 488 806  Q 488 878 497 964  Q 506 1050 525 1153  L 897 3053  L 409 3053  L 500 3500  L 978 3500  L 1172 4494  L 1747 4494  L 1556 3500  L 2706 3500  z " transform="scale(0.015625)" />
+     <path id="m11-DejaVuSans-29" d="M 513 4856  L 1013 4856  Q 1481 4119 1714 3412  Q 1947 2706 1947 2009  Q 1947 1309 1714 600  Q 1481 -109 1013 -844  L 513 -844  Q 928 -128 1133 580  Q 1338 1288 1338 2009  Q 1338 2731 1133 3434  Q 928 4138 513 4856  z " transform="scale(0.015625)" />
+    </defs>
+    <use href="#m11-DejaVuSans-Oblique-71" transform="translate(0 0.125)" />
+    <use href="#m11-DejaVuSans-Oblique-69" transform="translate(63.476562 -16.28125) scale(0.7)" />
+    <use href="#m11-DejaVuSans-28" transform="translate(85.65918 0.125)" />
+    <use href="#m11-DejaVuSans-Oblique-74" transform="translate(124.672852 0.125)" />
+    <use href="#m11-DejaVuSans-29" transform="translate(163.881836 0.125)" />
+   </g>
+  </g>
+ </g>
+</svg></span> denote the work transferred out of another unit <span class="equation-inline" role="math"><span class="math-source">i</span><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="0.33333em" height="0.80000em" viewBox="0 0 5 12" version="1.1" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-0.0000em">
+ <defs>
+  </defs>
+ <g id="m12-figure_1">
+  <g id="m12-text_1">
+
+   <g transform="translate(0 12) scale(0.15 -0.15)">
+    <defs>
+     <path id="m12-DejaVuSans-Oblique-69" d="M 1172 4863  L 1747 4863  L 1606 4134  L 1031 4134  L 1172 4863  z M 909 3500  L 1484 3500  L 800 0  L 225 0  L 909 3500  z " transform="scale(0.015625)" />
+    </defs>
+    <use href="#m12-DejaVuSans-Oblique-69" transform="translate(0 0.015625)" />
+   </g>
+  </g>
+ </g>
+</svg></span>. If <span class="equation-inline" role="math"><span class="math-source">w_{ij}(t)</span><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2.46667em" height="1.13333em" viewBox="0 0 37 17" version="1.1" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-0.3333em">
+ <defs>
+  </defs>
+ <g id="m13-figure_1">
+  <g id="m13-text_1">
+
+   <g transform="translate(0 12) scale(0.15 -0.15)">
+    <defs>
+     <path id="m13-DejaVuSans-Oblique-77" d="M 544 3500  L 1113 3500  L 1259 684  L 2566 3500  L 3231 3500  L 3425 684  L 4666 3500  L 5241 3500  L 3641 0  L 2969 0  L 2797 2900  L 1459 0  L 781 0  L 544 3500  z " transform="scale(0.015625)" />
+     <path id="m13-DejaVuSans-Oblique-69" d="M 1172 4863  L 1747 4863  L 1606 4134  L 1031 4134  L 1172 4863  z M 909 3500  L 1484 3500  L 800 0  L 225 0  L 909 3500  z " transform="scale(0.015625)" />
+     <path id="m13-DejaVuSans-Oblique-6a" d="M 928 3500  L 1503 3500  L 813 -63  L 809 -78  Q 694 -675 544 -897  Q 403 -1106 132 -1218  Q -138 -1331 -506 -1331  L -722 -1331  L -628 -844  L -481 -844  Q -144 -844 -1 -703  Q 141 -563 238 -63  L 928 3500  z M 1197 4863  L 1772 4863  L 1631 4134  L 1056 4134  L 1197 4863  z " transform="scale(0.015625)" />
+     <path id="m13-DejaVuSans-28" d="M 1984 4856  Q 1566 4138 1362 3434  Q 1159 2731 1159 2009  Q 1159 1288 1364 580  Q 1569 -128 1984 -844  L 1484 -844  Q 1016 -109 783 600  Q 550 1309 550 2009  Q 550 2706 781 3412  Q 1013 4119 1484 4856  L 1984 4856  z " transform="scale(0.015625)" />
+     <path id="m13-DejaVuSans-Oblique-74" d="M 2706 3500  L 2619 3053  L 1472 3053  L 1100 1153  Q 1081 1047 1072 975  Q 1063 903 1063 863  Q 1063 663 1183 572  Q 1303 481 1569 481  L 2150 481  L 2053 0  L 1503 0  Q 991 0 739 200  Q 488 400 488 806  Q 488 878 497 964  Q 506 1050 525 1153  L 897 3053  L 409 3053  L 500 3500  L 978 3500  L 1172 4494  L 1747 4494  L 1556 3500  L 2706 3500  z " transform="scale(0.015625)" />
+     <path id="m13-DejaVuSans-29" d="M 513 4856  L 1013 4856  Q 1481 4119 1714 3412  Q 1947 2706 1947 2009  Q 1947 1309 1714 600  Q 1481 -109 1013 -844  L 513 -844  Q 928 -128 1133 580  Q 1338 1288 1338 2009  Q 1338 2731 1133 3434  Q 928 4138 513 4856  z " transform="scale(0.015625)" />
+    </defs>
+    <use href="#m13-DejaVuSans-Oblique-77" transform="translate(0 0.125)" />
+    <use href="#m13-DejaVuSans-Oblique-69" transform="translate(81.787109 -16.28125) scale(0.7)" />
+    <use href="#m13-DejaVuSans-Oblique-6a" transform="translate(101.235352 -16.28125) scale(0.7)" />
+    <use href="#m13-DejaVuSans-28" transform="translate(123.417969 0.125)" />
+    <use href="#m13-DejaVuSans-Oblique-74" transform="translate(162.431641 0.125)" />
+    <use href="#m13-DejaVuSans-29" transform="translate(201.640625 0.125)" />
+   </g>
+  </g>
+ </g>
+</svg></span> is the fraction or compatible conversion factor reaching <span class="equation-inline" role="math"><span class="math-source">j</span><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="0.33333em" height="1.06667em" viewBox="0 0 5 16" version="1.1" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-0.2667em">
+ <defs>
+  </defs>
+ <g id="m14-figure_1">
+  <g id="m14-text_1">
+
+   <g transform="translate(0 12) scale(0.15 -0.15)">
+    <defs>
+     <path id="m14-DejaVuSans-Oblique-6a" d="M 928 3500  L 1503 3500  L 813 -63  L 809 -78  Q 694 -675 544 -897  Q 403 -1106 132 -1218  Q -138 -1331 -506 -1331  L -722 -1331  L -628 -844  L -481 -844  Q -144 -844 -1 -703  Q 141 -563 238 -63  L 928 3500  z M 1197 4863  L 1772 4863  L 1631 4134  L 1056 4134  L 1197 4863  z " transform="scale(0.015625)" />
+    </defs>
+    <use href="#m14-DejaVuSans-Oblique-6a" transform="translate(0 0.015625)" />
+   </g>
+  </g>
+ </g>
+</svg></span>, a simple representation is</p>
+<div class="equation-paragraph"><div class="equation-display" role="math"><span class="math-source">
+D_j(t)=d_j(t)+\sum_i w_{ij}(t)q_i(t).
+</span><span class="math-render"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="12.53333em" height="2.06667em" viewBox="0 0 188 31" version="1.1" fill="currentColor" aria-hidden="true" focusable="false">
+ <defs>
+  </defs>
+ <g id="m15-figure_1">
+  <g id="m15-text_1">
+
+   <g transform="translate(0 16) scale(0.15 -0.15)">
+    <defs>
+     <path id="m15-DejaVuSans-Oblique-44" d="M 1081 4666  L 2438 4666  Q 3519 4666 4070 4208  Q 4622 3750 4622 2847  Q 4622 2250 4412 1698  Q 4203 1147 3834 769  Q 3463 381 2891 190  Q 2319 0 1538 0  L 172 0  L 1081 4666  z M 1613 4147  L 909 519  L 1734 519  Q 2794 519 3375 1128  Q 3956 1738 3956 2847  Q 3956 3519 3581 3833  Q 3206 4147 2406 4147  L 1613 4147  z " transform="scale(0.015625)" />
+     <path id="m15-DejaVuSans-Oblique-6a" d="M 928 3500  L 1503 3500  L 813 -63  L 809 -78  Q 694 -675 544 -897  Q 403 -1106 132 -1218  Q -138 -1331 -506 -1331  L -722 -1331  L -628 -844  L -481 -844  Q -144 -844 -1 -703  Q 141 -563 238 -63  L 928 3500  z M 1197 4863  L 1772 4863  L 1631 4134  L 1056 4134  L 1197 4863  z " transform="scale(0.015625)" />
+     <path id="m15-DejaVuSans-28" d="M 1984 4856  Q 1566 4138 1362 3434  Q 1159 2731 1159 2009  Q 1159 1288 1364 580  Q 1569 -128 1984 -844  L 1484 -844  Q 1016 -109 783 600  Q 550 1309 550 2009  Q 550 2706 781 3412  Q 1013 4119 1484 4856  L 1984 4856  z " transform="scale(0.015625)" />
+     <path id="m15-DejaVuSans-Oblique-74" d="M 2706 3500  L 2619 3053  L 1472 3053  L 1100 1153  Q 1081 1047 1072 975  Q 1063 903 1063 863  Q 1063 663 1183 572  Q 1303 481 1569 481  L 2150 481  L 2053 0  L 1503 0  Q 991 0 739 200  Q 488 400 488 806  Q 488 878 497 964  Q 506 1050 525 1153  L 897 3053  L 409 3053  L 500 3500  L 978 3500  L 1172 4494  L 1747 4494  L 1556 3500  L 2706 3500  z " transform="scale(0.015625)" />
+     <path id="m15-DejaVuSans-29" d="M 513 4856  L 1013 4856  Q 1481 4119 1714 3412  Q 1947 2706 1947 2009  Q 1947 1309 1714 600  Q 1481 -109 1013 -844  L 513 -844  Q 928 -128 1133 580  Q 1338 1288 1338 2009  Q 1338 2731 1133 3434  Q 928 4138 513 4856  z " transform="scale(0.015625)" />
+     <path id="m15-DejaVuSans-3d" d="M 678 2906  L 4684 2906  L 4684 2381  L 678 2381  L 678 2906  z M 678 1631  L 4684 1631  L 4684 1100  L 678 1100  L 678 1631  z " transform="scale(0.015625)" />
+     <path id="m15-DejaVuSans-Oblique-64" d="M 2675 525  Q 2444 222 2128 65  Q 1813 -91 1428 -91  Q 903 -91 598 267  Q 294 625 294 1247  Q 294 1766 478 2236  Q 663 2706 1013 3078  Q 1244 3325 1534 3454  Q 1825 3584 2144 3584  Q 2481 3584 2739 3421  Q 2997 3259 3138 2956  L 3513 4863  L 4091 4863  L 3144 0  L 2566 0  L 2675 525  z M 891 1350  Q 891 897 1095 644  Q 1300 391 1663 391  Q 1931 391 2161 520  Q 2391 650 2566 903  Q 2750 1166 2856 1509  Q 2963 1853 2963 2188  Q 2963 2622 2758 2865  Q 2553 3109 2194 3109  Q 1922 3109 1687 2981  Q 1453 2853 1288 2613  Q 1106 2353 998 2009  Q 891 1666 891 1350  z " transform="scale(0.015625)" />
+     <path id="m15-DejaVuSans-2b" d="M 2944 4013  L 2944 2272  L 4684 2272  L 4684 1741  L 2944 1741  L 2944 0  L 2419 0  L 2419 1741  L 678 1741  L 678 2272  L 2419 2272  L 2419 4013  L 2944 4013  z " transform="scale(0.015625)" />
+     <path id="m15-DejaVuSansDisplay-2211" d="M 244 6509  L 5803 6509  L 5803 5656  L 1566 5656  L 4534 2488  L 1469 -888  L 5919 -888  L 5919 -1738  L 109 -1738  L 109 -1078  L 3316 2463  L 244 5728  L 244 6509  z " transform="scale(0.015625)" />
+     <path id="m15-DejaVuSans-Oblique-69" d="M 1172 4863  L 1747 4863  L 1606 4134  L 1031 4134  L 1172 4863  z M 909 3500  L 1484 3500  L 800 0  L 225 0  L 909 3500  z " transform="scale(0.015625)" />
+     <path id="m15-DejaVuSans-Oblique-77" d="M 544 3500  L 1113 3500  L 1259 684  L 2566 3500  L 3231 3500  L 3425 684  L 4666 3500  L 5241 3500  L 3641 0  L 2969 0  L 2797 2900  L 1459 0  L 781 0  L 544 3500  z " transform="scale(0.015625)" />
+     <path id="m15-DejaVuSans-Oblique-71" d="M 2669 525  Q 2438 222 2123 65  Q 1809 -91 1428 -91  Q 897 -91 595 267  Q 294 625 294 1253  Q 294 1759 480 2231  Q 666 2703 1013 3078  Q 1238 3322 1530 3453  Q 1822 3584 2144 3584  Q 2531 3584 2781 3431  Q 3031 3278 3144 2969  L 3244 3494  L 3822 3494  L 2888 -1319  L 2309 -1319  L 2669 525  z M 891 1338  Q 891 875 1084 633  Q 1278 391 1644 391  Q 2188 391 2572 911  Q 2956 1431 2956 2175  Q 2956 2625 2757 2864  Q 2559 3103 2188 3103  Q 1916 3103 1684 2976  Q 1453 2850 1281 2606  Q 1100 2350 995 2006  Q 891 1663 891 1338  z " transform="scale(0.015625)" />
+     <path id="m15-DejaVuSans-2e" d="M 684 794  L 1344 794  L 1344 0  L 684 0  L 684 794  z " transform="scale(0.015625)" />
+    </defs>
+    <use href="#m15-DejaVuSans-Oblique-44" transform="translate(0 0.296875)" />
+    <use href="#m15-DejaVuSans-Oblique-6a" transform="translate(77.001953 -16.109375) scale(0.7)" />
+    <use href="#m15-DejaVuSans-28" transform="translate(99.18457 0.296875)" />
+    <use href="#m15-DejaVuSans-Oblique-74" transform="translate(138.198242 0.296875)" />
+    <use href="#m15-DejaVuSans-29" transform="translate(177.407227 0.296875)" />
+    <use href="#m15-DejaVuSans-3d" transform="translate(235.90332 0.296875)" />
+    <use href="#m15-DejaVuSans-Oblique-64" transform="translate(339.174805 0.296875)" />
+    <use href="#m15-DejaVuSans-Oblique-6a" transform="translate(402.651367 -16.109375) scale(0.7)" />
+    <use href="#m15-DejaVuSans-28" transform="translate(424.833984 0.296875)" />
+    <use href="#m15-DejaVuSans-Oblique-74" transform="translate(463.847656 0.296875)" />
+    <use href="#m15-DejaVuSans-29" transform="translate(503.056641 0.296875)" />
+    <use href="#m15-DejaVuSans-2b" transform="translate(561.552734 0.296875)" />
+    <use href="#m15-DejaVuSansDisplay-2211" transform="translate(664.824219 0.296875)" />
+    <use href="#m15-DejaVuSans-Oblique-69" transform="translate(701.824219 -98.798438) scale(0.7)" />
+    <use href="#m15-DejaVuSans-Oblique-77" transform="translate(755.589844 0.296875)" />
+    <use href="#m15-DejaVuSans-Oblique-69" transform="translate(837.376953 -16.109375) scale(0.7)" />
+    <use href="#m15-DejaVuSans-Oblique-6a" transform="translate(856.825195 -16.109375) scale(0.7)" />
+    <use href="#m15-DejaVuSans-28" transform="translate(879.007812 0.296875)" />
+    <use href="#m15-DejaVuSans-Oblique-74" transform="translate(918.021484 0.296875)" />
+    <use href="#m15-DejaVuSans-29" transform="translate(957.230469 0.296875)" />
+    <use href="#m15-DejaVuSans-Oblique-71" transform="translate(996.244141 0.296875)" />
+    <use href="#m15-DejaVuSans-Oblique-69" transform="translate(1059.720703 -16.109375) scale(0.7)" />
+    <use href="#m15-DejaVuSans-28" transform="translate(1081.90332 0.296875)" />
+    <use href="#m15-DejaVuSans-Oblique-74" transform="translate(1120.916992 0.296875)" />
+    <use href="#m15-DejaVuSans-29" transform="translate(1160.125977 0.296875)" />
+    <use href="#m15-DejaVuSans-2e" transform="translate(1199.139648 0.296875)" />
+   </g>
+  </g>
+ </g>
+</svg></span></div></div>
+<p>The expression describes a chosen work-transfer layer, assuming compatible units and a known mapping. It does not encode authority, trust, expertise, or the possibility that this very transaction changes the network. Understanding a tangle calls for tracing those relations rather than merely counting nodes.</p>
+<p>Local behavior therefore has regional consequences. A decision that improves performance for A can consume the resources that B needs to meet its goals. Another decision may release a constraint and extend B’s possibilities. These are the network mechanisms behind <a href="../concept-index/reciprocity.html">reciprocity</a> and <a href="../concept-index/synchronization.html">synchronization</a>, which become central in the fourth essay.</p>
+<h2 id="the-unavoidable-geometry-of-competing-objectives">The unavoidable geometry of competing objectives</h2>
+<p>The second part of the argument concerns <a href="../concept-index/tradeoffs.html">trade-offs</a>. Finite resources, architectures, and current conditions constrain the combinations of goals a unit can achieve. Time spent investigating an ambiguous case cannot simultaneously be devoted to processing ordinary cases, unless work can be reorganized or assigned to complementary capabilities. More exhaustive checks may improve confidence but reduce the speed with which work moves onto another unit. Faster transfer may make a unit look efficient while generating rework elsewhere.</p>
+<p>Trade-offs are often described as if choosing one objective necessarily means retreating from the other. In fact, three things must be distinguished. A unit may make a poor choice inside its feasible region and could improve both objectives. It may move along its current frontier, changing the balance among competing goals. Or it may alter its architecture, shifting the frontier itself. The third possibility is an important engineering ambition.</p>
+<figure class="editorial-diagram diagram-wide">
+<div class="diagram-scroll">
+<img src="img/tradeoffs.svg" width="1200" height="680" alt="Tradespace: frontier versus structural change" loading="lazy" decoding="async">
+</div>
+<figcaption>
+An illustrative tradespace. The current feasible frontier separates achieved combinations from those unavailable under the specified arrangement; a redesigned architecture can make other combinations attainable. <a href="img/tradeoffs.svg" aria-label="Open full-size SVG: Tradespace: frontier versus structural change">Full-size figure</a>
+</figcaption>
+</figure>
+<p>The Pareto frontier is a useful formal representation of the distinction. An alternative dominates another when it is no worse on all selected objectives and better on at least one. A frontier of non-dominated alternatives reveals the trade-offs that remain once plainly inferior combinations have been removed. It does not identify the best balance for a particular set of stakeholders or time horizon.</p>
+<p>The architecture of the parcel facility might combine fast routine sorting with a specialist exception-handling group. The two groups need to exchange enough context to identify the cases belonging to each repertoire. If their relationship is well designed, the larger system can achieve performance combinations neither group could deliver alone. If handoffs are poorly coordinated, however, the exception group may become a persistent bottleneck. The new architecture changes the feasible tradespace; it does not eliminate trade-offs.</p>
+<h2 id="the-achievement-that-creates-selective-vulnerability">The achievement that creates selective vulnerability</h2>
+<p>These considerations explain why a system can be <a href="../concept-index/brittleness.html">robust yet fragile</a>. The theory of highly optimized tolerance developed by <a href="../references.html#carlson2000">Carlson and Doyle</a> shows how designed or evolved systems can achieve impressive tolerance to expected variations while becoming particularly sensitive to other perturbations. <a href="../references.html#alderson2010">Alderson and Doyle’s architectural account</a> connects this tension to the organization of networked infrastructures.</p>
+<p>An extremely well-organized sorting facility depends on the assumptions that make its organization effective. Concentrating ambiguous cases in one location avoids interrupting the main workflow. It also concentrates the consequences when the mix of ambiguous work changes. The very specialization that produces predictable throughput generates a distinct vulnerability. More of the same sorting capacity does not necessarily address it.</p>
+<figure class="editorial-diagram diagram-wide">
+<div class="diagram-scroll">
+<img src="img/brittleness.svg" width="1200" height="680" alt="Robust-yet-fragile: similar success, different edges" loading="lazy" decoding="async">
+</div>
+<figcaption>
+Two schematic performance curves that are similar under familiar variation and very different after the established envelope is challenged. <a href="img/brittleness.svg" aria-label="Open full-size SVG: Robust-yet-fragile: similar success, different edges">Full-size figure</a>
+</figcaption>
+</figure>
+<p>This is more specific than the observation that systems are imperfect. Robustness and vulnerability can arise from the same design. The important empirical task is to identify the mechanism and the class of disturbances against which it is effective. Some fragilities may be mitigated through appropriate architecture; others are consequences of the finite conditions under which any repertoire is organized.</p>
+<p>The term robustness therefore needs a complement: robust to what? The resistance of a controller to certain perturbations, the resilience of a service to familiar disruptions, and the ability of a human-technical network to generate new responses are not equivalent. In conditions that were not adequately modeled, the larger system requires ways to revise its repertoire rather than only increase the number of instances that execute it.</p>
+<h2 id="the-network-as-a-source-of-extensibility">The network as a source of extensibility</h2>
+<p>An adaptation at the boundary might involve redirecting work before an exception queue grows, changing dispatch commitments, obtaining expertise, or reorganizing the relationship between ordinary sorting and reconciliation. The substantive achievement is not simply the number of tasks reassigned; it is the generation of a response that fits the newly encountered constraints.</p>
+<p>But a local transfer can also move the bottleneck. There is a crucial difference between improving A’s metric and extending regional capacity. The latter depends on whether B can integrate the work, whether the shared expert can act, whether deadline changes are understood, and whether the network retains enough capacity for the next challenge.</p>
+<p>Taken together, the three ideas form a coherent position. Tangled networks are the architecture within which units act. Trade-offs are the constraints on the combinations of outcomes they can achieve. Robust-yet-fragile structure is one consequence of organizing finite capabilities for useful performance under particular conditions. The next essay examines why the boundary of that organization deserves attention in its own right.</p>
+
+    <section class="article-end" aria-label="Sources"><h2 id="references">References</h2><ul class="reference-list"><li><a href="../references.html#course2">Video 2 — Tangles, Tradeoffs, and Robust yet Fragile</a></li><li><a href="../references.html#woods2018">Woods, D. D. (2018). The theory of graceful extensibility: basic rules that govern adaptive systems.</a></li><li><a href="../references.html#carlson2002">Carlson, J. M. &amp; Doyle, J. (2002). Complexity and robustness.</a></li><li><a href="../references.html#carlson2000">Carlson, J. M. &amp; Doyle, J. (2000). Highly Optimized Tolerance: Robustness and Design in Complex Systems.</a></li><li><a href="../references.html#alderson2010">Alderson, D. L. &amp; Doyle, J. C. (2010). Contrasting Views of Complexity and Their Implications for Network-Centric Infrastructures.</a></li></ul></section><nav class="essay-nav" aria-label="Essay sequence"><div><span>Previous</span><a href="../lecture1/blog.html">It&#x27;s All About Viability</a></div><div><span>Next</span><a href="../lecture3/blog.html">Robust Yet Fragile — Director&#x27;s Cut</a></div></nav>
+  </article>
+  <p class="back-top"><a href="#top">Back to top</a></p>
+</main>
+</body>
+</html>

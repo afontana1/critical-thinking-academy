@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Concept reference">
+  <title>Trade-offs and Tradespace | Resilience Engineering</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/site.css">
+  <script defer src="../js/theme.js"></script>
+</head>
+<body>
+<div class="cta-theme-toggle-wrap" data-cta-theme-toggle="">
+<button aria-label="Switch color theme" aria-pressed="false" class="cta-theme-toggle" type="button">Dark mode</button>
+</div>
+<main class="ep-post" id="top">
+  <a href="#article" class="skip-link">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation"><a class="site-home" href="../blog.html">Resilience engineering</a><a href="../blog.html#essays">Essays</a><a href="index.html">Concept index</a><a href="../references.html">References</a></nav>
+  <article id="article">
+    <header><h1>Trade-offs and Tradespace</h1><p class="document-subtitle">Concept reference</p></header>
+
+    <p><strong>Trade-offs describe competing desiderata constrained by resources and design; the tradespace represents jointly attainable combinations.</strong></p>
+<p>An idealized frontier distinguishes currently feasible from infeasible combinations of desirable criteria. Units can move toward a frontier, move along it, and sometimes change it through new architecture. A context-sensitive unit changes its balance when conditions change. Multiple interacting units can contribute different abilities and produce a better balance at a higher scale, if coordination costs remain manageable. The course explicitly explores robust optimality versus extensibility and efficiency versus thoroughness; the relevant research also explores acute/chronic and other dimensions. Do not treat a fixed weighted sum as a complete description of a dynamic tradespace.</p>
+<figure class="editorial-diagram diagram-wide">
+<div class="diagram-scroll">
+<img src="img/tradeoffs.svg" width="1200" height="680" alt="Tradespace: frontier versus structural change" loading="lazy" decoding="async">
+</div>
+<figcaption>
+An improvement can shift the feasible frontier rather than merely select another point. Hypothetical benefit dimensions; points are illustrative, not measurements or a universal frontier. <a href="img/tradeoffs.svg" aria-label="Open full-size SVG: Tradespace: frontier versus structural change">Full-size figure</a>
+</figcaption>
+</figure>
+<h2 id="a-trade-off-is-a-relation-not-a-universal-moral-dilemma">A trade-off is a relation, not a universal moral dilemma</h2>
+<p>A decision occurs within a tradespace of achievable combinations of objectives under a particular architecture, resource budget, and environment. A trade-off appears when improvement on one objective restricts improvement on another. It is important to distinguish a hard constraint (no more of a scarce resource is available), a design-dependent trade-off (the current system organizes resources this way) and a governance choice (an actor privileges an objective). A conflict perceived by one actor may be resolvable by changing a dependency or timing.</p>
+<h2 id="multi-objective-formalism">Multi-objective formalism</h2>
+<p>Let F be the feasible strategies and J(a)=(J_1(a),J_2(a)) two benefit measures to maximize. Strategy b dominates a if J_i(b) ≥ J_i(a) for both dimensions and the inequality is strict for at least one. A <strong>Pareto frontier</strong> consists of feasible points not dominated by another feasible point.</p>
+<p>For a hypothetical team, three strategies give scores (routine throughput, ability to handle novel work) of A=(9,3), B=(7,7), C=(4,9). All are non-dominated. D=(6,5) is dominated by B. Selecting A because throughput is easier to count is a choice, not mathematical proof of superiority. If cross-training and modular interfaces make E=(8,8) achievable, the frontier changes: B is now dominated. The numbers are invented ordinal-style illustrative scores; real criteria need validated units, comparable circumstances, uncertainty bounds, and attention to non-substitutable constraints.</p>
+<p>A weighted sum w_1 J_1+w_2 J_2 makes preferences explicit but does not settle who has the right to set the weights, how to compare incommensurable goals, or whether the resulting point respects minimum safety and service requirements. Nonconvex frontiers may also contain non-dominated points that a linear weighting cannot select.</p>
+<h2 id="what-to-investigate">What to investigate</h2>
+<p>Explore <strong>movement along</strong> an existing frontier versus <strong>movement of</strong> the frontier through innovation. Ask where the cost materializes: same unit now, a different unit now, or the same/different unit later. Compare current and future contexts before claiming that a frontier has improved. Investigate the lower-visibility objectives (e.g., time to reconfigure and expertise available) alongside familiar efficiency indicators. Check how pressure moves the decision and whether units can renegotiate objectives.</p>
+<p>Cross-reference <a href="net-adaptive-value.html">net adaptive value</a> for the pair of base and extended performance concerns and <a href="two-horizons.html">two horizons</a> for delayed effects. <a href="../lecture6/blog.html">A Resilience Engineering Look at Tradeoffs</a> treats trade-offs as central to resilience, and <a href="../references.html#tradeoff-reading">Hoffman &amp; Woods</a> offers complementary discussion.</p>
+<h2 id="scope-and-limits">Scope and limits</h2>
+<p>A trade-off is not proof that improvement is impossible, but any new frontier still reflects limits.</p>
+
+    <section class="article-end"><h2>Related concepts</h2><p><a href="net-adaptive-value.html">Net Adaptive Value (NAV)</a> · <a href="two-horizons.html">Acute and Future-Oriented Time Horizons</a> · <a href="robustness.html">Robustness, Reliability and Robust Optimality</a> · <a href="graceful-extensibility.html">Graceful Extensibility</a></p>
+<h2>Essays examining this concept</h2><ul><li><a href="../lecture1/blog.html">It&#x27;s All About Viability</a></li><li><a href="../lecture2/blog.html">Tangles, Tradeoffs, and Robust Yet Fragile</a></li><li><a href="../lecture3/blog.html">Robust Yet Fragile — Director&#x27;s Cut</a></li><li><a href="../lecture6/blog.html">A Resilience Engineering Look at Tradeoffs</a></li><li><a href="../lecture12/blog.html">High-Frequency Trading: A Case Study in Growth and Complexification</a></li></ul><h2>References</h2><ul>
+<li><a href="../references.html#course5">Video 5 — A Resilience Engineering look at Tradeoffs</a></li>
+<li><a href="../references.html#tradeoff-reading">Hoffman, R. R. &amp; Woods, D. D. (2011). Beyond Simon’s Slice: Five Fundamental Trade-Offs that Bound the Performance of Macrocognitive Work Systems.</a></li>
+<li><a href="../references.html#woods2018">Woods, D. D. (2018). The theory of graceful extensibility: basic rules that govern adaptive systems.</a></li>
+</ul>
+</section>
+  </article>
+  <p class="back-top"><a href="#top">Back to top</a></p>
+</main>
+</body>
+</html>

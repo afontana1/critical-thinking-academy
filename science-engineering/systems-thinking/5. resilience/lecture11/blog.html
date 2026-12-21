@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Reliability is an achievement produced by ongoing adaptation, not a guarantee against future breakdown.">
+  <title>Why Do Reliable Systems Fail? | Resilience Engineering</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/site.css">
+  <script defer src="../js/theme.js"></script>
+</head>
+<body>
+<div class="cta-theme-toggle-wrap" data-cta-theme-toggle="">
+<button aria-label="Switch color theme" aria-pressed="false" class="cta-theme-toggle" type="button">Dark mode</button>
+</div>
+<main class="ep-post" id="top">
+  <a href="#article" class="skip-link">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation"><a class="site-home" href="../blog.html">Resilience engineering</a><a href="../blog.html#essays">Essays</a><a href="../concept-index/index.html">Concept index</a><a href="../references.html">References</a></nav>
+  <article id="article">
+    <header><p class="chapter-kicker">Essay 11 of 14</p><h1>Why Do Reliable Systems Fail?</h1><p class="document-subtitle">Reliability is an achievement produced by ongoing adaptation, not a guarantee against future breakdown.</p><p class="article-source">Based on the corresponding <a href="https://www.youtube.com/watch?v=fbwDnpuys7w">CSEL BackChannel lecture</a>.</p></header>
+    <nav class="toc article-toc" aria-labelledby="toc-title"><h2 id="toc-title">Table of contents</h2><ol><li><a href="#the-invisibility-of-ordinary-resilience">The invisibility of ordinary resilience</a></li><li><a href="#excess-brittleness-and-shrinking-options">Excess brittleness and shrinking options</a></li><li><a href="#how-pressure-migrates-during-a-response">How pressure migrates during a response</a></li><li><a href="#management-is-part-of-the-adaptive-network">Management is part of the adaptive network</a></li><li><a href="#references">References</a></li></ol></nav>
+    <p>A dependable digital service is easy to take for granted. Transactions complete, monitoring reports acceptable availability, and most users never see the activity that sustains those results. Then an unfamiliar configuration of partial failures, retries, resource limits, and coordination demands challenges the service in ways its well-tested modes did not adequately represent. To the outside observer, reliability appears to have given way suddenly to failure.</p>
+<p>The question in Woods’s lecture is why systems with genuinely strong histories of performance still experience such challenges. The apparent contradiction diminishes when reliability is understood as an outcome produced by an adaptive network. Previous performance is valuable evidence about past conditions; it is incomplete evidence about the range and sustainability of the responses available when conditions change.</p>
+<h2 id="the-invisibility-of-ordinary-resilience">The invisibility of ordinary resilience</h2>
+<p>A complex system typically does not fit its plans perfectly. The gap between the expected and the actual must be accommodated repeatedly: operators notice discrepancies, reconcile competing work, recognize ambiguous symptoms, enlist expertise, and coordinate changes before a disruption becomes visible. Much of this activity is performed during ordinary, apparently successful operations.</p>
+<p>The phrase <a href="../concept-index/snafu-catching.html">SNAFU catching</a> names this continuous work. It directs attention away from a purely event-centered conception of adaptation. Systems are not simply reliable objects occasionally repaired by heroic intervention. Their reliability can be an ongoing product of many compensations that handle the incomplete fit of procedures, interfaces, representations, and current conditions.</p>
+<figure class="editorial-diagram diagram-wide">
+<div class="diagram-scroll">
+<img src="img/snafu-catching.svg" width="1200" height="680" alt="SNAFU catching: work that avoids visible disruption" loading="lazy" decoding="async">
+</div>
+<figcaption>
+Detecting, making sense of, adapting to and learning from a discrepancy can prevent it from appearing as an adverse event. These activities may overlap or span multiple units. <a href="img/snafu-catching.svg" aria-label="Open full-size SVG: SNAFU catching: work that avoids visible disruption">Full-size figure</a>
+</figcaption>
+</figure>
+<p>The value of this kind of evidence is illustrated by research on technical response work in the <a href="../references.html#stella">STELLA workshop report</a>. What practitioners observe, the knowledge they draw upon, and the relationships through which they coordinate are important to understanding how a difficult case becomes manageable. Richard Cook’s <a href="../references.html#cook">How Complex Systems Fail</a> is also complementary: the production of ordinary safety cannot be understood solely by looking at isolated failures.</p>
+<p>A quietly functioning service can therefore depend on a sophisticated capacity for observing and correcting gaps. If that capacity is poorly understood, an intervention targeting the visible outputs may remove the means that kept the outputs acceptable. This is the <a href="../concept-index/fluency.html">fluency</a> mechanism. High performance makes its own conditions less apparent.</p>
+<p>It would be equally mistaken to romanticize every manual adjustment or workaround. Some are expensive ways to compensate for avoidable structural problems. Others are effective precisely because they respond to circumstances that cannot be fully anticipated. A worthwhile redesign requires understanding their function, the risks they create, and their resource costs.</p>
+<h2 id="excess-brittleness-and-shrinking-options">Excess brittleness and shrinking options</h2>
+<p>Consider a fictitious service engineered to handle the failure of a particular class of components. Its tests demonstrate dependable failover under the modeled cases. An unfamiliar combination of changes produces ambiguous symptoms across several dependencies. Responders must diagnose why routine corrective actions do not restore the expected behavior.</p>
+<p>The prior defenses remain useful where their assumptions hold. But the combined situation reveals excess <a href="../concept-index/brittleness.html">brittleness</a>: the available base responses are not sufficient for the demands they now face. If the organization has withdrawn access to people who understand less-common relationships, or if all available attention is committed to ordinary work, it may have few options for changing the response.</p>
+<p>Readiness must be distinguished from success in the episode itself. The fact that practitioners eventually restore the service reveals their ability to deal with that situation at that time. It may not establish that the network can respond similarly to the next boundary challenge. An extraordinary response can exhaust the scarce capabilities on which continued viability depends.</p>
+<figure class="editorial-diagram diagram-wide">
+<div class="diagram-scroll">
+<img src="img/capacity-for-maneuver.svg" width="1200" height="680" alt="Capacity for maneuver: which responses remain usable?" loading="lazy" decoding="async">
+</div>
+<figcaption>
+Two units with the same nominal slack may have very different maneuvering possibilities if the skills, access or authority required for the next response differ. <a href="img/capacity-for-maneuver.svg" aria-label="Open full-size SVG: Capacity for maneuver: which responses remain usable?">Full-size figure</a>
+</figcaption>
+</figure>
+<p>The difference matters between incidents, when the resources that support extension are less visible. The organization may reasonably seek efficiency gains. Yet cutting a capability simply because it is seldom invoked under ordinary conditions can sacrifice the potential to generate an effective response when novel conditions arise. The significance of a reserve depends on its relevance and accessibility under plausible challenges, not just on its utilization.</p>
+<h2 id="how-pressure-migrates-during-a-response">How pressure migrates during a response</h2>
+<p>During a disruption, restoring one part of a network can alter the demands experienced by another. Work previously accumulated may arrive at a downstream service; a newly restored flow may overload a shared resource; incident coordination may become a bottleneck as requests for information proliferate. The problem can migrate even while a technical component returns to its desired state.</p>
+<figure class="editorial-diagram diagram-wide">
+<div class="diagram-scroll">
+<img src="img/migrating-overload.svg" width="1200" height="680" alt="Migrating overload: local relief can displace pressure" loading="lazy" decoding="async">
+</div>
+<figcaption>
+Local correction may shift the constraint rather than resolve it. The regional effect depends on receiving units' remaining capacity and relationships. <a href="img/migrating-overload.svg" aria-label="Open full-size SVG: Migrating overload: local relief can displace pressure">Full-size figure</a>
+</figcaption>
+</figure>
+<p>Cook and Rasmussen’s <a href="../references.html#going-solid">study of going solid</a> considers how the loss of buffers and increasing coupling can change the character of system behavior in hospital work. The terminology is useful beyond that case when used with care: arrangements that formerly absorbed local variations can become tightly constrained, so a small change generates consequences across distant parts of the network. It does not follow that every incident has the same mechanism.</p>
+<p>The load trajectory of a service and that of its responders are different. User demand may fall before deferred work, reconciliation, recovery of capacity, and examination of remaining uncertainty are complete. The visible service outcome may recover before the system that sustains it is ready for another challenge. This is why an account of resilience needs both the technical process and the distributed conditions of adaptation.</p>
+<h2 id="management-is-part-of-the-adaptive-network">Management is part of the adaptive network</h2>
+<p>An organization’s management is not an external observer able to prescribe unlimited useful action. It is another unit with partial knowledge, competing goals, and finite capacity. Management can make an important contribution by allowing changes in priority, connecting regional perspectives, preserving investments, and mobilizing suitable assistance. It can also unintentionally add pressure by imposing incompatible targets or requesting extensive information from people with little remaining attention.</p>
+<p>The question is not whether control should be local or central in all circumstances. What matters is whether the particular decision can be made where the relevant information and authority are available in time, and whether its effects on other units can be understood. The <a href="../concept-index/synchronization.html">synchronization</a> and <a href="../concept-index/polycentric-governance.html">polycentric governance</a> lenses make these relations visible.</p>
+<p>A useful investigation of an incident examines why ordinary performance was attainable before the event, what changed about the demand or architecture, what helped practitioners recognize and respond to the mismatch, and what capacities were consumed during the response. It also studies the larger set of occasions on which similar discrepancies were successfully handled without becoming incidents. Those observations may identify the conditions that allowed the system to remain reliable.</p>
+<p>The field’s aspiration is not a claim that disruption can be permanently engineered away. It is the ability to maintain trustworthy performance across familiar conditions, recognize its limitations, and sustain the means of adapting as those conditions change. The following essay turns to a different domain where the pursuit of opportunity rather than the immediate handling of disruption is especially visible: a market transformed through technological innovation and co-adaptation.</p>
+
+    <section class="article-end" aria-label="Sources"><h2 id="references">References</h2><ul class="reference-list"><li><a href="../references.html#adobe">Adobe Summit Talk — official companion</a></li><li><a href="../references.html#stella">SNAFU Catchers Consortium / Woods (2017). STELLA workshop report.</a></li><li><a href="../references.html#woods2018">Woods, D. D. (2018). The theory of graceful extensibility: basic rules that govern adaptive systems.</a></li><li><a href="../references.html#cook">Cook, R. I. How Complex Systems Fail.</a></li><li><a href="../references.html#going-solid">Cook, R. &amp; Rasmussen, J. (2005). “Going solid”: a model of system dynamics and consequences for patient safety.</a></li></ul></section><nav class="essay-nav" aria-label="Essay sequence"><div><span>Previous</span><a href="../lecture10/blog.html">Trading Off Two Time Horizons for Seeking Opportunity and Managing Challenges</a></div><div><span>Next</span><a href="../lecture12/blog.html">High-Frequency Trading: A Case Study in Growth and Complexification</a></div></nav>
+  </article>
+  <p class="back-top"><a href="#top">Back to top</a></p>
+</main>
+</body>
+</html>

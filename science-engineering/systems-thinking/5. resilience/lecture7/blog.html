@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The limits of decomposition and static models in the engineering of adaptive networks.">
+  <title>Resilience Engineering for Systems Engineering | Resilience Engineering</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/site.css">
+  <script defer src="../js/theme.js"></script>
+</head>
+<body>
+<div class="cta-theme-toggle-wrap" data-cta-theme-toggle="">
+<button aria-label="Switch color theme" aria-pressed="false" class="cta-theme-toggle" type="button">Dark mode</button>
+</div>
+<main class="ep-post" id="top">
+  <a href="#article" class="skip-link">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation"><a class="site-home" href="../blog.html">Resilience engineering</a><a href="../blog.html#essays">Essays</a><a href="../concept-index/index.html">Concept index</a><a href="../references.html">References</a></nav>
+  <article id="article">
+    <header><p class="chapter-kicker">Essay 7 of 14</p><h1>Resilience Engineering for Systems Engineering</h1><p class="document-subtitle">The limits of decomposition and static models in the engineering of adaptive networks.</p><p class="article-source">Based on the corresponding <a href="https://www.youtube.com/watch?v=EfBjAIttqWI">CSEL BackChannel lecture</a>.</p></header>
+    <nav class="toc article-toc" aria-labelledby="toc-title"><h2 id="toc-title">Table of contents</h2><ol><li><a href="#what-a-disruption-teaches-about-the-model">What a disruption teaches about the model</a></li><li><a href="#emergent-interactions-and-changing-dependencies">Emergent interactions and changing dependencies</a></li><li><a href="#the-boundedness-of-engineering-perspectives">The boundedness of engineering perspectives</a></li><li><a href="#design-for-revision-and-recovery-of-options">Design for revision and recovery of options</a></li><li><a href="#references">References</a></li></ol></nav>
+    <p>Engineering depends upon decomposition. By separating a complicated system into parts, specifying interfaces, and verifying components, engineers make problems tractable that would otherwise be overwhelming. It is a remarkable achievement. Yet the method comes with a condition: the abstractions that permit separate treatment must capture the significant relationships among the parts in the contexts where the system will function.</p>
+<p>Woods’s systems engineering lecture is partly a retrospective account of how events and practical research have challenged established ways of thinking about safety, control and integration. Its significance is not that decomposition is mistaken. It is that engineers need to anticipate what their decomposition excludes, support discovery when it becomes inadequate, and preserve the ability of the operational system to adapt beyond specified modes.</p>
+<h2 id="what-a-disruption-teaches-about-the-model">What a disruption teaches about the model</h2>
+<p>The lecture begins with the aftermath of the Three Mile Island accident and the discipline’s responses to the challenge it posed to assumptions about human-technology systems. Rather than reconstructing that event here, consider the broader epistemic problem it illustrates. The models used to design controls and represent process conditions become part of what operators can observe and understand. An unexpected interaction can challenge not only the behavior of a technical process but also the representation on which diagnosis and intervention depend.</p>
+<p>A disruption is often treated as a test of whether a component conformed to its specification. It can also be a test of whether the specification and interaction model were adequate. A component that functions exactly as designed may participate in a relationship that its designers did not anticipate. Operators may need to recognize a configuration for which training and displays provide incomplete support.</p>
+<p>If the response to every unfamiliar configuration is to find the person or component that deviated from an established specification, the inquiry may miss why the configuration mattered. The intervention becomes an effort to enforce a model whose adequacy is part of what requires investigation.</p>
+<h2 id="emergent-interactions-and-changing-dependencies">Emergent interactions and changing dependencies</h2>
+<p>Consider a fictional network service that decomposes its architecture into request processing, authentication, data access, and background work. Every component passes a suite of tests against its declared interface. Integration is then challenged by an unusual combination: one dependency’s intermittent delay changes the behavior of multiple callers and consumes capacity nominally assigned to unrelated work.</p>
+<p>The interaction is not necessarily visible within any individual component test. A design can have a sneak path, a route of influence beyond the relationships its designers intended to isolate. Nominally separate protections can depend on a common resource. These are reasons to examine relations and combinations as well as component correctness.</p>
+<p>The <a href="../concept-index/tangled-networks.html">tangled layered network</a> concept helps here because an engineering system is not just an architecture of machines. Vendors, designers, integrators, operations staff, specialists, project managers, regulators, and users comprise units with different objectives and constraints. The technical design is shaped by an organizational design, and both change through ongoing work.</p>
+<p>A component team can reasonably meet its contractual milestone by retaining a simplifying assumption. The consequence may be that another team must compensate for the assumption after integrating the components. If the compensatory work succeeds, its significance may be invisible to the original team. During a new challenge, that arrangement can lose the capacity to absorb additional mismatches.</p>
+<figure class="editorial-diagram diagram-wide">
+<div class="diagram-scroll">
+<img src="img/work-as-done.svg" width="1200" height="680" alt="Work imagined versus work performed" loading="lazy" decoding="async">
+</div>
+<figcaption>
+The distinction between planned activity and contextualized activity. A deviation may create value, consume capacity, or do both; its meaning depends on the surrounding constraints. <a href="img/work-as-done.svg" aria-label="Open full-size SVG: Work imagined versus work performed">Full-size figure</a>
+</figcaption>
+</figure>
+<p>This is why <a href="../concept-index/work-as-done.html">work as done</a> is valuable evidence for engineering. It reveals whether work-as-imagined actually represents the conditions of effective function. The difference is not proof, by itself, that a procedure is misguided or a practitioner has acted well. It is a subject for inquiry.</p>
+<h2 id="the-boundedness-of-engineering-perspectives">The boundedness of engineering perspectives</h2>
+<p>A component designer has access to details about a subsystem that a regional operator may not see. The operator knows how it participates in real work, including contingencies not salient from the designer’s point of view. Management may know which organizational commitments restrict what both can do. Integration is a problem of bridging those different perspectives.</p>
+<figure class="editorial-diagram diagram-wide">
+<div class="diagram-scroll">
+<img src="img/locality.svg" width="1200" height="680" alt="Locality: each observer sees only part" loading="lazy" decoding="async">
+</div>
+<figcaption>
+Each participant's view is situated. A regional view can reveal relationships that local specialists miss, yet it can omit the distinctions necessary for effective action. <a href="img/locality.svg" aria-label="Open full-size SVG: Locality: each observer sees only part">Full-size figure</a>
+</figcaption>
+</figure>
+<p>The constraints of <a href="../concept-index/locality.html">locality</a> are not a problem that can be solved once and for all by moving all data to a central location. An aggregate may obscure important timing or contextual differences. A comprehensive map of evolving dependencies can become outdated because teams themselves change the architecture and its use.</p>
+<p>This is not an argument against maps, models, or tests. Their value is in making relationships understandable and helping actors recognize when the current representation no longer fits. They are resources for reasoning, not substitutes for the reasoning that occurs when new conditions emerge.</p>
+<p>Consider two explanations for a growing delay: insufficient processing capability, or waiting on a dependency. A summary metric describing total completion time is compatible with both. The first hypothesis makes investment in throughput appear attractive; the second makes investigation of the dependency more relevant. A comparison of active processing with waiting time could provide a distinction that neither summary view supplies. This is the practical meaning of <a href="../concept-index/perspective-contrast.html">perspective contrast</a>: seeking contrasts that discriminate among explanations.</p>
+<h2 id="design-for-revision-and-recovery-of-options">Design for revision and recovery of options</h2>
+<p>The systems engineering problem expands when we include the conditions for future adaptation. Verification still aims to establish reliable behavior under well-defined requirements. But dependable behavior within an anticipated range should be complemented by designs that support recognition of anomalies, collaboration across roles, and timely changes in the available response.</p>
+<p>This is partly a problem of information design. An alert signaling that a particular component has entered a defined state can be correct and yet fail to support understanding of a changing situation. The useful question is what distinctions operators need to make and what actions become available from those distinctions. More alerts or more precise component data do not necessarily improve the ability to recognize regional dynamics.</p>
+<p>It is also a problem of authority and relationships. A unit may know that its current tasks no longer support critical function but lack authority to alter them. A neighbor may possess relevant knowledge but be unable to contribute it within the relevant time window. Availability of resources on paper is not the same as access to effective alternatives.</p>
+<figure class="editorial-diagram diagram-wide">
+<div class="diagram-scroll">
+<img src="img/evidence-to-model.svg" width="1200" height="680" alt="From observations to a revisable explanatory model" loading="lazy" decoding="async">
+</div>
+<figcaption>
+A revisable engineering inquiry compares operational observations and perspectives, constructs explicit models, and seeks evidence that could challenge them. <a href="img/evidence-to-model.svg" aria-label="Open full-size SVG: From observations to a revisable explanatory model">Full-size figure</a>
+</figcaption>
+</figure>
+<p>A resilience-oriented account of an integration challenge therefore investigates normal work as well as the exceptional episode. Which adaptations kept the previous arrangement functioning? What was assumed about dependencies, and what became newly relevant? Which mechanisms helped participants identify the mismatch and act? What capacity remained after the response? Those questions reveal both opportunities for improving the baseline architecture and opportunities for extending responses beyond it.</p>
+<p>The lecture’s wider lesson is reflexive: engineering itself is an adaptive activity. The methods that made earlier developments possible can become constraining when their assumptions are treated as universally complete. A discipline that learns from the limitations of its own models is practicing the very capability it seeks to build. The next essay locates this challenge in several scientific traditions, each illuminating different aspects of sustained adaptability.</p>
+
+    <section class="article-end" aria-label="Sources"><h2 id="references">References</h2><ul class="reference-list"><li><a href="../references.html#woods2018">Woods, D. D. (2018). The theory of graceful extensibility: basic rules that govern adaptive systems.</a></li><li><a href="../references.html#branlat2010">Branlat, M. &amp; Woods, D. D. (2010). How Do Systems Manage Their Adaptive Capacity to Successfully Handle Disruptions? A Resilience Engineering Perspective.</a></li><li><a href="../references.html#cook">Cook, R. I. How Complex Systems Fail.</a></li></ul></section><nav class="essay-nav" aria-label="Essay sequence"><div><span>Previous</span><a href="../lecture6/blog.html">A Resilience Engineering Look at Tradeoffs</a></div><div><span>Next</span><a href="../lecture8/blog.html">Lines of Inquiry</a></div></nav>
+  </article>
+  <p class="back-top"><a href="#top">Back to top</a></p>
+</main>
+</body>
+</html>

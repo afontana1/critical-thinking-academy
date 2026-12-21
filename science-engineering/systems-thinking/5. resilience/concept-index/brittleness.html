@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Concept reference">
+  <title>Brittleness and Robust Yet Fragile | Resilience Engineering</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/site.css">
+  <script defer src="../js/theme.js"></script>
+</head>
+<body>
+<div class="cta-theme-toggle-wrap" data-cta-theme-toggle="">
+<button aria-label="Switch color theme" aria-pressed="false" class="cta-theme-toggle" type="button">Dark mode</button>
+</div>
+<main class="ep-post" id="top">
+  <a href="#article" class="skip-link">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation"><a class="site-home" href="../blog.html">Resilience engineering</a><a href="../blog.html#essays">Essays</a><a href="index.html">Concept index</a><a href="../references.html">References</a></nav>
+  <article id="article">
+    <header><h1>Brittleness and Robust Yet Fragile</h1><p class="document-subtitle">Concept reference</p></header>
+
+    <p><strong>Brittleness is a precipitous loss of function near or beyond a boundary; robust yet fragile describes excellent tolerance to some disturbances alongside sensitivity to others.</strong></p>
+<p>Carlson and Doyle’s HOT research explains how highly structured designs perform well under specified uncertainty and retain specific vulnerabilities. Woods connects this finding to empirical breakdowns in sociotechnical systems as well as to the problem of continued fitness. An unfamiliar combination can push a system from satisfactory function into rapid loss of control. The lesson is not that engineering is futile; it is that eliminating particular vulnerabilities does not remove the fundamental need for extensibility. Analyze the mechanism behind the transition in each real case.</p>
+<figure class="editorial-diagram diagram-wide">
+<div class="diagram-scroll">
+<img src="img/brittleness.svg" width="1200" height="680" alt="Robust-yet-fragile: similar success, different edges" loading="lazy" decoding="async">
+</div>
+<figcaption>
+Two arrangements can meet routine goals equally well and diverge when challenged. Qualitative performance curves; sharpness and thresholds vary by context. <a href="img/brittleness.svg" aria-label="Open full-size SVG: Robust-yet-fragile: similar success, different edges">Full-size figure</a>
+</figcaption>
+</figure>
+<h2 id="how-success-can-create-selective-vulnerability">How success can create selective vulnerability</h2>
+<p>Robust-yet-fragile behavior is structural: arrangements designed to support types of desired variation create dependence on particular assumptions, components, control mechanisms, or relationships. The same architecture, rather than two unrelated characteristics, can generate both tolerance and susceptibility. Brittleness specifically calls attention to a pronounced loss of function when a boundary is challenged, including inadequate ability to adapt at the edge.</p>
+<p>Effects need not be sharp cliffs in real systems. Delayed adaptation, queues, failures interacting across layers and competing objectives can make the transition gradual, discontinuous or path-dependent. The loss can appear after an organization has successfully absorbed earlier demands, since previous effort changed its remaining capacity.</p>
+<h2 id="conditional-performance-curves">Conditional performance curves</h2>
+<p>Let P(d) denote outcome quality versus a single challenge dimension d, holding other conditions fixed. Two hypothetical designs may achieve approximately equal P(d) in the usual range while having different responses beyond a threshold. One continues at reduced but adequate performance; another rapidly loses function because a key mechanism or assumption no longer applies. This is a projection of richer spaces, not a general topology of fragility.</p>
+<p>A quantitative illustration: if two independent backup mechanisms each have a probability p of unavailability during a specified interval, the probability both are unavailable is p² under independence. But suppose a shared cause occurs with probability q and disables both, and conditional on its absence failures are independent with probability p. Then P(both unavailable)=q+(1−q)p². With p=.02 and q=.01, it is .010396 rather than .0004. These invented values illustrate how a modeled independence assumption can dramatically mask common dependence; they are not estimates for any real system.</p>
+<h2 id="diagnose-before-redesigning">Diagnose before redesigning</h2>
+<p>Inventory the conditions explicitly handled by the architecture and the assumptions it needs. Examine combinations, shared dependencies, changes in coordination, and whether a unit can recover usable options before time-sensitive consequences become irreversible. Seek cases where responses were successful but exhausting. Beware of concluding that all complexity is undesirable: some complexity is what makes normal function reliable.</p>
+<p>The robust-yet-fragile literature in <a href="../references.html#carlson2000">Carlson &amp; Doyle 2000</a>, <a href="../references.html#carlson2002">Carlson &amp; Doyle 2002</a>, and <a href="../references.html#alderson2010">Alderson &amp; Doyle</a> complements <a href="../lecture2/blog.html">Tangles, Tradeoffs, and Robust Yet Fragile</a> and <a href="../lecture3/blog.html">Robust Yet Fragile — Director’s Cut</a>. Contrast <a href="graceful-extensibility.html">graceful extensibility</a>: alternative capacity must be generated or mobilized, not merely assumed present.</p>
+<h2 id="scope-and-limits">Scope and limits</h2>
+<p>Brittleness is not merely poor reliability or a bad component. A system can perform excellently before a rapid collapse.</p>
+
+    <section class="article-end"><h2>Related concepts</h2><p><a href="robustness.html">Robustness, Reliability and Robust Optimality</a> · <a href="competence-envelope.html">Competence Envelope and Borderlands</a> · <a href="graceful-extensibility.html">Graceful Extensibility</a> · <a href="complexification.html">Growth and Complexification</a></p>
+<h2>Essays examining this concept</h2><ul><li><a href="../lecture2/blog.html">Tangles, Tradeoffs, and Robust Yet Fragile</a></li><li><a href="../lecture3/blog.html">Robust Yet Fragile — Director&#x27;s Cut</a></li><li><a href="../lecture11/blog.html">Why Do Reliable Systems Fail?</a></li><li><a href="../lecture13/blog.html">Model Surprise</a></li></ul><h2>References</h2><ul>
+<li><a href="../references.html#carlson2000">Carlson, J. M. &amp; Doyle, J. (2000). Highly Optimized Tolerance: Robustness and Design in Complex Systems.</a></li>
+<li><a href="../references.html#carlson2002">Carlson, J. M. &amp; Doyle, J. (2002). Complexity and robustness.</a></li>
+<li><a href="../references.html#woods2018">Woods, D. D. (2018). The theory of graceful extensibility: basic rules that govern adaptive systems.</a></li>
+</ul>
+</section>
+  </article>
+  <p class="back-top"><a href="#top">Back to top</a></p>
+</main>
+</body>
+</html>

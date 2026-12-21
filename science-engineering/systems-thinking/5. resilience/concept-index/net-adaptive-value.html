@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Concept reference">
+  <title>Net Adaptive Value (NAV) | Resilience Engineering</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/site.css">
+  <script defer src="../js/theme.js"></script>
+</head>
+<body>
+<div class="cta-theme-toggle-wrap" data-cta-theme-toggle="">
+<button aria-label="Switch color theme" aria-pressed="false" class="cta-theme-toggle" type="button">Dark mode</button>
+</div>
+<main class="ep-post" id="top">
+  <a href="#article" class="skip-link">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation"><a class="site-home" href="../blog.html">Resilience engineering</a><a href="../blog.html#essays">Essays</a><a href="index.html">Concept index</a><a href="../references.html">References</a></nav>
+  <article id="article">
+    <header><h1>Net Adaptive Value (NAV)</h1><p class="document-subtitle">Concept reference</p></header>
+
+    <p><strong>A conceptual joint evaluation of robust optimality for base performance and graceful extensibility under challenge, considering resources and constraints.</strong></p>
+<p>The two types of adaptive capacity are both necessary but interdependent. A change may raise ordinary productivity and reduce response options; large untargeted reserves may improve resilience potential but carry unsustainable cost. NAV directs attention to how resources contribute to the two regimes and how those contributions change with context. The 2018 theory emphasizes their respective relations between performance and resources. The lecture asks for separate appreciation of both rather than collapsing performance into one measure. Useful assessment may include observations of normal and challenged operation as well as model limitations.</p>
+<figure class="editorial-diagram diagram-wide">
+<div class="diagram-scroll">
+<img src="img/net-adaptive-value.svg" width="1200" height="680" alt="Net adaptive value: two dimensions" loading="lazy" decoding="async">
+</div>
+<figcaption>
+A comparison should preserve both forms of adaptive value and their trade-off. Illustrative scores only. RO and GE are distinct measures; no universal combined NAV score is implied. <a href="img/net-adaptive-value.svg" aria-label="Open full-size SVG: Net adaptive value: two dimensions">Full-size figure</a>
+</figcaption>
+</figure>
+<h2 id="evaluate-both-base-fitness-and-extendibility">Evaluate both base fitness and extendibility</h2>
+<p>NAV integrates the adaptive value associated with normal/base performance and the value associated with extending performance near saturation. These are interdependent forms of value; both use resources and both are important for continued adaptation. The subtle distinction in <a href="../references.html#woods2018">Woods 2018</a>, §2.4.2, is the change in performance-resource relationship: efficiency gains under familiar conditions may support a comparable outcome using fewer resources; extending performance under pressure may make more effective response possible for a constrained resource level. One should not assume a resource reduction that improves the first also improves the second.</p>
+<p>The total effective range of adaptation matters, along with the ability to sustain the balance over time. The paper does not hand us a universal numerical NAV scoring method. A two-dimensional visualization can preserve the distinction without fabricating an overall scalar or pretending that these dimensions have commensurable units.</p>
+<h2 id="comparing-two-dimensions-illustrative-values">Comparing two dimensions (illustrative values)</h2>
+<p>Use (RO, GE) as a conceptual performance pair: robust optimality in the specified familiar context, graceful extensibility for a specified boundary challenge. For example, posit (hypothetical scores):</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 28%" />
+<col style="width: 28%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Arrangement</th>
+<th style="text-align: right;">RO</th>
+<th style="text-align: right;">GE</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Original</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">6</td>
+<td>Reference point</td>
+</tr>
+<tr class="even">
+<td>Optimized routine setup</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">3</td>
+<td>Base gain, extension loss</td>
+</tr>
+<tr class="odd">
+<td>Prepared reconfiguration</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">8</td>
+<td>Base cost, more extension</td>
+</tr>
+<tr class="even">
+<td>Improved shared architecture</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+<td>Both improve against reference</td>
+</tr>
+</tbody>
+</table></div>
+<p>These scores encode a scenario analyst’s chosen rubric, not empirically valid estimates. The final arrangement dominates the original only under the selected dimensions, context and scoring assumptions. It does not dominate either extreme. If a decision requires thresholds (e.g., minimum base service), check those before considering any aggregate preference score. In real cases use separate context-appropriate evidence rather than scoring by intuition alone.</p>
+<h2 id="evidence-for-each-dimension">Evidence for each dimension</h2>
+<p>For base fitness, examine outcome quality, repeatable throughput, cost and ordinary variation in a reference context. For extension, examine changes in feasible responses during anomalous demand, timely reciprocity, time to mobilize, and remaining capacity after response. Consider what investments enable these results. Compare like challenge classes and account for effort, not merely outcomes. A successful one-time extraordinary response is weak evidence of sustainable extension if subsequent capacity is exhausted.</p>
+<p>The question is not “which dimension is the real resilience score?” but whether architecture and governance allow both to be balanced and improved in changing contexts. Use <a href="tradeoffs.html">tradeoffs</a>, <a href="robustness.html">robustness</a>, <a href="graceful-extensibility.html">graceful extensibility</a>, and the <a href="graceful-extensibility.html#the-ten-proto-theorems">the theory and its ten statements</a>, especially S7. Compare <a href="../lecture6/blog.html">A Resilience Engineering Look at Tradeoffs</a> and <a href="../lecture10/blog.html">Trading Off Two Time Horizons for Seeking Opportunity and Managing Challenges</a>.</p>
+<h2 id="scope-and-limits">Scope and limits</h2>
+<p>NAV is not a universally validated fixed formula, a single KPI, or a permission to arbitrarily weight serious consequences.</p>
+<figure class="editorial-diagram diagram-wide">
+<div class="diagram-scroll">
+<img src="img/nav-performance-resource.svg" width="1200" height="680" alt="Performance/resource relationships in NAV" loading="lazy" decoding="async">
+</div>
+<figcaption>
+Far from saturation and near saturation require different evaluations. Schematic interpretation of Woods (2018), §2.4.2; not empirical curves or equivalent ratios. <a href="img/nav-performance-resource.svg" aria-label="Open full-size SVG: Performance/resource relationships in NAV">Full-size figure</a>
+</figcaption>
+</figure>
+
+    <section class="article-end"><h2>Related concepts</h2><p><a href="robustness.html">Robustness, Reliability and Robust Optimality</a> · <a href="graceful-extensibility.html">Graceful Extensibility</a> · <a href="two-horizons.html">Acute and Future-Oriented Time Horizons</a> · <a href="tradeoffs.html">Trade-offs and Tradespace</a> <strong>Backlinks from other concepts:</strong> <a href="viability.html">Viability</a> · <a href="stretched-systems.html">The Law of Stretched Systems</a></p>
+<h2>Essays examining this concept</h2><ul><li><a href="../lecture3/blog.html">Robust Yet Fragile — Director&#x27;s Cut</a></li><li><a href="../lecture5/blog.html">The Science and Pragmatics of RE Through the Lens of Complexification</a></li><li><a href="../lecture6/blog.html">A Resilience Engineering Look at Tradeoffs</a></li><li><a href="../lecture9/blog.html">The Laws of Fluency and Stretched Systems</a></li><li><a href="../lecture10/blog.html">Trading Off Two Time Horizons for Seeking Opportunity and Managing Challenges</a></li></ul><h2>References</h2><ul>
+<li><a href="../references.html#woods2018">Woods, D. D. (2018). The theory of graceful extensibility: basic rules that govern adaptive systems.</a></li>
+<li><a href="../references.html#course5">Video 5 — A Resilience Engineering look at Tradeoffs</a></li>
+</ul>
+</section>
+  </article>
+  <p class="back-top"><a href="#top">Back to top</a></p>
+</main>
+</body>
+</html>

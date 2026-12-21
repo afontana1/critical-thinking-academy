@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Concept reference">
+  <title>Synchronization | Resilience Engineering</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/site.css">
+  <script defer src="../js/theme.js"></script>
+</head>
+<body>
+<div class="cta-theme-toggle-wrap" data-cta-theme-toggle="">
+<button aria-label="Switch color theme" aria-pressed="false" class="cta-theme-toggle" type="button">Dark mode</button>
+</div>
+<main class="ep-post" id="top">
+  <a href="#article" class="skip-link">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation"><a class="site-home" href="../blog.html">Resilience engineering</a><a href="../blog.html#essays">Essays</a><a href="index.html">Concept index</a><a href="../references.html">References</a></nav>
+  <article id="article">
+    <header><h1>Synchronization</h1><p class="document-subtitle">Concept reference</p></header>
+
+    <p><strong>Adaptively aligning the activities, priorities and timing of different interdependent units so that they reinforce rather than undermine the region’s purposes.</strong></p>
+<p>Synchronization supports productive composition of specialists and protects a network against cross-purposes. In a challenge it includes signals of changing workload, shared goals and awareness of how actions elsewhere affect available options. Units need not work in identical ways or on the same tempo. They may use slowed processes, rapid decisions, asynchronous coordination or differentiated authority to achieve alignment. It is a continuously maintained capability, not a one-time plan or communication ritual.</p>
+<figure class="editorial-diagram diagram-wide">
+<div class="diagram-scroll">
+<img src="img/synchronization.svg" width="1200" height="680" alt="Synchronization: prepare before the transfer" loading="lazy" decoding="async">
+</div>
+<figcaption>
+A signal must arrive early enough for another unit to change plans. Illustrative 30-minute preparation window; communication quality and available resources also matter. <a href="img/synchronization.svg" aria-label="Open full-size SVG: Synchronization: prepare before the transfer">Full-size figure</a>
+</figcaption>
+</figure>
+<h2 id="coordination-is-more-than-simultaneity">Coordination is more than simultaneity</h2>
+<p>Units need to adapt their activities in relation to changes elsewhere. Synchronization addresses the challenge of aligning relevant knowledge, expectations, timing, and action across partial perspectives. Perfectly simultaneous activity is neither necessary nor generally desirable. A unit may need to act early to prepare resources, another may wait for a stable handoff, and another may defer less urgent work. The question is whether the combined activities remain mutually compatible as the situation evolves.</p>
+<p>Coordination can fail even while each unit is nominally performing its own task: a sender believes a receiver has capacity, a receiver believes a handoff will be delayed, and their respective actions jointly create an unexpected queue. Explicit shared plans help but must be revised when actual conditions contradict assumptions.</p>
+<h2 id="timing-and-information-model">Timing and information model</h2>
+<p>If unit A’s decision changes the demand on B at time t_d, and B needs lead time L to prepare, a relevant signal must arrive by t_d−L in an elementary deterministic model. A signal at t_s leaves a preparation margin</p>
+<div class="equation-paragraph"><div class="equation-display" role="math"><span class="math-source">
+m=(t_d-t_s)-L.
+</span><span class="math-render"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="8.20000em" height="1.00000em" viewBox="0 0 123 15" version="1.1" fill="currentColor" aria-hidden="true" focusable="false">
+ <defs>
+  </defs>
+ <g id="m80-figure_1">
+  <g id="m80-text_1">
+
+   <g transform="translate(0 12) scale(0.15 -0.15)">
+    <defs>
+     <path id="m80-DejaVuSans-Oblique-6d" d="M 5747 2113  L 5338 0  L 4763 0  L 5166 2094  Q 5191 2228 5203 2325  Q 5216 2422 5216 2491  Q 5216 2772 5059 2928  Q 4903 3084 4622 3084  Q 4203 3084 3875 2770  Q 3547 2456 3450 1953  L 3066 0  L 2491 0  L 2900 2094  Q 2925 2209 2937 2307  Q 2950 2406 2950 2484  Q 2950 2769 2794 2926  Q 2638 3084 2363 3084  Q 1938 3084 1609 2770  Q 1281 2456 1184 1953  L 800 0  L 225 0  L 909 3500  L 1484 3500  L 1375 2956  Q 1609 3263 1923 3423  Q 2238 3584 2597 3584  Q 2978 3584 3223 3384  Q 3469 3184 3519 2828  Q 3781 3197 4126 3390  Q 4472 3584 4856 3584  Q 5306 3584 5551 3325  Q 5797 3066 5797 2591  Q 5797 2488 5784 2364  Q 5772 2241 5747 2113  z " transform="scale(0.015625)" />
+     <path id="m80-DejaVuSans-3d" d="M 678 2906  L 4684 2906  L 4684 2381  L 678 2381  L 678 2906  z M 678 1631  L 4684 1631  L 4684 1100  L 678 1100  L 678 1631  z " transform="scale(0.015625)" />
+     <path id="m80-DejaVuSans-28" d="M 1984 4856  Q 1566 4138 1362 3434  Q 1159 2731 1159 2009  Q 1159 1288 1364 580  Q 1569 -128 1984 -844  L 1484 -844  Q 1016 -109 783 600  Q 550 1309 550 2009  Q 550 2706 781 3412  Q 1013 4119 1484 4856  L 1984 4856  z " transform="scale(0.015625)" />
+     <path id="m80-DejaVuSans-Oblique-74" d="M 2706 3500  L 2619 3053  L 1472 3053  L 1100 1153  Q 1081 1047 1072 975  Q 1063 903 1063 863  Q 1063 663 1183 572  Q 1303 481 1569 481  L 2150 481  L 2053 0  L 1503 0  Q 991 0 739 200  Q 488 400 488 806  Q 488 878 497 964  Q 506 1050 525 1153  L 897 3053  L 409 3053  L 500 3500  L 978 3500  L 1172 4494  L 1747 4494  L 1556 3500  L 2706 3500  z " transform="scale(0.015625)" />
+     <path id="m80-DejaVuSans-Oblique-64" d="M 2675 525  Q 2444 222 2128 65  Q 1813 -91 1428 -91  Q 903 -91 598 267  Q 294 625 294 1247  Q 294 1766 478 2236  Q 663 2706 1013 3078  Q 1244 3325 1534 3454  Q 1825 3584 2144 3584  Q 2481 3584 2739 3421  Q 2997 3259 3138 2956  L 3513 4863  L 4091 4863  L 3144 0  L 2566 0  L 2675 525  z M 891 1350  Q 891 897 1095 644  Q 1300 391 1663 391  Q 1931 391 2161 520  Q 2391 650 2566 903  Q 2750 1166 2856 1509  Q 2963 1853 2963 2188  Q 2963 2622 2758 2865  Q 2553 3109 2194 3109  Q 1922 3109 1687 2981  Q 1453 2853 1288 2613  Q 1106 2353 998 2009  Q 891 1666 891 1350  z " transform="scale(0.015625)" />
+     <path id="m80-DejaVuSans-2212" d="M 678 2272  L 4684 2272  L 4684 1741  L 678 1741  L 678 2272  z " transform="scale(0.015625)" />
+     <path id="m80-DejaVuSans-Oblique-73" d="M 3200 3397  L 3091 2853  Q 2863 2978 2609 3040  Q 2356 3103 2088 3103  Q 1634 3103 1373 2948  Q 1113 2794 1113 2528  Q 1113 2219 1719 2053  Q 1766 2041 1788 2034  L 1972 1978  Q 2547 1819 2739 1644  Q 2931 1469 2931 1166  Q 2931 609 2489 259  Q 2047 -91 1331 -91  Q 1053 -91 747 -37  Q 441 16 72 128  L 184 722  Q 500 559 806 475  Q 1113 391 1394 391  Q 1816 391 2080 572  Q 2344 753 2344 1031  Q 2344 1331 1650 1516  L 1591 1531  L 1394 1581  Q 956 1697 753 1886  Q 550 2075 550 2369  Q 550 2928 970 3256  Q 1391 3584 2113 3584  Q 2397 3584 2667 3537  Q 2938 3491 3200 3397  z " transform="scale(0.015625)" />
+     <path id="m80-DejaVuSans-29" d="M 513 4856  L 1013 4856  Q 1481 4119 1714 3412  Q 1947 2706 1947 2009  Q 1947 1309 1714 600  Q 1481 -109 1013 -844  L 513 -844  Q 928 -128 1133 580  Q 1338 1288 1338 2009  Q 1338 2731 1133 3434  Q 928 4138 513 4856  z " transform="scale(0.015625)" />
+     <path id="m80-DejaVuSans-Oblique-4c" d="M 1075 4666  L 1709 4666  L 909 525  L 3181 525  L 3078 0  L 172 0  L 1075 4666  z " transform="scale(0.015625)" />
+     <path id="m80-DejaVuSans-2e" d="M 684 794  L 1344 794  L 1344 0  L 684 0  L 684 794  z " transform="scale(0.015625)" />
+    </defs>
+    <use href="#m80-DejaVuSans-Oblique-6d" transform="translate(0 0.125)" />
+    <use href="#m80-DejaVuSans-3d" transform="translate(116.894531 0.125)" />
+    <use href="#m80-DejaVuSans-28" transform="translate(220.166016 0.125)" />
+    <use href="#m80-DejaVuSans-Oblique-74" transform="translate(259.179688 0.125)" />
+    <use href="#m80-DejaVuSans-Oblique-64" transform="translate(298.388672 -16.28125) scale(0.7)" />
+    <use href="#m80-DejaVuSans-2212" transform="translate(365.039062 0.125)" />
+    <use href="#m80-DejaVuSans-Oblique-74" transform="translate(468.310547 0.125)" />
+    <use href="#m80-DejaVuSans-Oblique-73" transform="translate(507.519531 -16.28125) scale(0.7)" />
+    <use href="#m80-DejaVuSans-29" transform="translate(546.723633 0.125)" />
+    <use href="#m80-DejaVuSans-2212" transform="translate(605.219727 0.125)" />
+    <use href="#m80-DejaVuSans-Oblique-4c" transform="translate(708.491211 0.125)" />
+    <use href="#m80-DejaVuSans-2e" transform="translate(764.204102 0.125)" />
+   </g>
+  </g>
+ </g>
+</svg></span></div></div>
+<p>A negative margin indicates this particular preparation is too late. A positive margin is necessary, not sufficient: the message must be understood, the resource usable, and constraints elsewhere accommodated. In actual networks there can be several event windows with variable lead time, and decisions themselves may alter deadlines.</p>
+<p>Illustration: moving 20 support requests to another team requires half an hour for the receiving team to arrange coverage. Notification only ten minutes before transfer leaves a twenty-minute deficit under this assumed preparation model. A different arrangement might defer some requests, provide advance notice, or secure another receiving unit. Increasing message count does not necessarily increase coordination quality.</p>
+<h2 id="evidence-of-synchrony">Evidence of synchrony</h2>
+<p>Look for explicit commitments, acknowledgments, forecasted demand shifts, changes to a shared picture after anomalies, and resolution of goal conflicts. Examine latency, interpretability and cost of coordination. Compare moments at which one unit recognized a changing condition with moments when its neighbors changed their plans. Overcommunication can consume attention; rigid centralized synchronization can slow local response and propagate stale assumptions.</p>
+<p>See <a href="../lecture4/blog.html">Synchronization — An Antidote to System Breakdown</a>, <a href="reciprocity.html">reciprocity</a>, <a href="perspective-contrast.html">perspective contrast</a>, and <a href="tangled-networks.html">TLNs</a>. The core idea is adapting together, not imposing one clock or one view.</p>
+<h2 id="scope-and-limits">Scope and limits</h2>
+<p>Synchronization does not mean all information is centralized, all decisions unanimous, or a unit is fully independent.</p>
+
+    <section class="article-end"><h2>Related concepts</h2><p><a href="tangled-networks.html">Tangled Layered Networks and Units of Adaptive Behavior</a> · <a href="reciprocity.html">Reciprocity, Initiative and Mutual Assistance</a> · <a href="capacity-for-maneuver.html">Capacity for Maneuver (CfM)</a> · <a href="adaptive-failures.html">Three Patterns of Adaptive Failure</a> <strong>Backlinks from other concepts:</strong> <a href="polycentric-governance.html">Polycentric Governance</a> · <a href="beyond-surge.html">Beyond-Surge Capacity</a></p>
+<h2>Essays examining this concept</h2><ul><li><a href="../lecture2/blog.html">Tangles, Tradeoffs, and Robust Yet Fragile</a></li><li><a href="../lecture4/blog.html">Synchronization — An Antidote to System Breakdown</a></li><li><a href="../lecture11/blog.html">Why Do Reliable Systems Fail?</a></li><li><a href="../lecture14/blog.html">Beyond Surge Capacity</a></li></ul><h2>References</h2><ul>
+<li><a href="../references.html#woods2018">Woods, D. D. (2018). The theory of graceful extensibility: basic rules that govern adaptive systems.</a></li>
+<li><a href="../references.html#branlat2010">Branlat, M. &amp; Woods, D. D. (2010). How Do Systems Manage Their Adaptive Capacity to Successfully Handle Disruptions? A Resilience Engineering Perspective.</a></li>
+</ul>
+</section>
+  </article>
+  <p class="back-top"><a href="#top">Back to top</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Concept reference">
+  <title>Three Patterns of Adaptive Failure | Resilience Engineering</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/site.css">
+  <script defer src="../js/theme.js"></script>
+</head>
+<body>
+<div class="cta-theme-toggle-wrap" data-cta-theme-toggle="">
+<button aria-label="Switch color theme" aria-pressed="false" class="cta-theme-toggle" type="button">Dark mode</button>
+</div>
+<main class="ep-post" id="top">
+  <a href="#article" class="skip-link">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation"><a class="site-home" href="../blog.html">Resilience engineering</a><a href="../blog.html#essays">Essays</a><a href="index.html">Concept index</a><a href="../references.html">References</a></nav>
+  <article id="article">
+    <header><h1>Three Patterns of Adaptive Failure</h1><p class="document-subtitle">Concept reference</p></header>
+
+    <p><strong>Three recurrent ways systems lose effective adaptation: decompensation, locally useful but globally damaging action, and persistence with previously successful but stale behaviors.</strong></p>
+<p>Decompensation concerns tempo: the capacity to respond is exhausted as challenges develop and cascade. Cross-purposes concerns interdependence and scale: a local goal-directed response harms the region. Rigidity concerns learning and context: a model or tactic continues after conditions move beyond it. The mechanisms reinforce each other. A stale view can encourage a local decision that overloads another role and leads to decompensation. The opposites are timely anticipation and extension, synchronization and reciprocity, and revision and reframing. Analyze concrete evidence of interactions rather than labeling every adverse result with all three.</p>
+<figure class="editorial-diagram diagram-wide">
+<div class="diagram-scroll">
+<img src="img/adaptive-failures.svg" width="1200" height="680" alt="Three patterns of adaptive failure" loading="lazy" decoding="async">
+</div>
+<figcaption>
+Distinct analytical questions; all three patterns can appear in one episode. Patterns follow Branlat &amp; Woods (2010); arrows and examples are original study interpretations. <a href="img/adaptive-failures.svg" aria-label="Open full-size SVG: Three patterns of adaptive failure">Full-size figure</a>
+</figcaption>
+</figure>
+<h2 id="three-patterns-not-three-mutually-exclusive-root-causes">Three patterns, not three mutually exclusive root causes</h2>
+<p>Branlat and Woods’s framework earns its value by directing attention to how adaptation is organized, rather than assigning a generic label after an undesirable outcome. Each failure pattern asks a different question about the dynamic relation between demand, responses and the network:</p>
+<ol type="1">
+<li><strong>Decompensation:</strong> escalating demands exhaust the system’s ability to keep compensating. Reorganization or mobilization may come too late.</li>
+<li><strong>Working at cross-purposes:</strong> locally reasonable adaptations conflict when combined, because actors have partial views and interact through dependencies or shared goals.</li>
+<li><strong>Getting stuck in outdated behaviors:</strong> previously effective ways of working persist after the assumptions behind them have changed.</li>
+</ol>
+<p>The same episode can exhibit all three. A unit clings to an outdated prioritization scheme; multiple units send work to the same resource; accumulating secondary demand then overwhelms that resource. The labels are analytical patterns rather than a sequence of necessary stages.</p>
+<h2 id="distinguishing-evidence-in-an-episode">Distinguishing evidence in an episode</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pattern</th>
+<th>Evidence to seek</th>
+<th>Counterexample to avoid</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Decompensation</td>
+<td>rising compensatory work, fewer alternatives, inability to recover between demands, nonlinear decline</td>
+<td>every isolated processing error</td>
+</tr>
+<tr class="even">
+<td>Cross-purposes</td>
+<td>interdependent local decisions, incompatible timing or resource usage, transferred constraints</td>
+<td>mere disagreement without operational interaction</td>
+</tr>
+<tr class="odd">
+<td>Outdated behavior</td>
+<td>evidence that model fit changed, signals overlooked or interpreted through old assumptions, unchanged response despite new condition</td>
+<td>continuing a proven method that still fits</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a hypothetical data processing incident: a batch grows beyond routine capability, operations and development independently use the same fallback resource, and a checklist designed for local outages sends both to that same resource. Investigate the growth of queue/work effort, the overlap of decisions and the mismatch of the checklist—not just the final service outcome.</p>
+<h2 id="implications-for-intervention">Implications for intervention</h2>
+<p>Decompensation calls for detecting diminishing options and enabling redistribution/reconfiguration before exhaustion. Cross-purposes calls for revealing relationships, synchronizing and negotiating goal conflicts. Outdated behavior calls for discovering anomalies, contrasting perspectives and revising frames. These are hypotheses for improving the arrangement, not automatic treatments; a new coordination layer might itself add load, and indiscriminate policy changes may destroy working adaptations.</p>
+<p>See <a href="../references.html#branlat2010">Branlat &amp; Woods</a> and <a href="../lecture8/blog.html">Lines of Inquiry</a>. See <a href="saturation.html">saturation</a>, <a href="tangled-networks.html">tangled networks</a>, <a href="model-surprise.html">model surprise</a>, <a href="synchronization.html">synchronization</a> and <a href="perspective-contrast.html">perspective contrast</a>.</p>
+<h2 id="scope-and-limits">Scope and limits</h2>
+<p>Not a taxonomy of human faults; these are emergent patterns of adaptive systems, including well-intentioned actors.</p>
+
+    <section class="article-end"><h2>Related concepts</h2><p><a href="saturation.html">Saturation and Migrating Overload</a> · <a href="synchronization.html">Synchronization</a> · <a href="model-surprise.html">Model Surprise, Staleness and Miscalibration</a> · <a href="perspective-contrast.html">Perspective Contrast, Revision and Reframing</a></p>
+<h2>Essays examining this concept</h2><ul><li><a href="../lecture4/blog.html">Synchronization — An Antidote to System Breakdown</a></li><li><a href="../lecture5/blog.html">The Science and Pragmatics of RE Through the Lens of Complexification</a></li><li><a href="../lecture7/blog.html">Resilience Engineering for Systems Engineering</a></li><li><a href="../lecture8/blog.html">Lines of Inquiry</a></li><li><a href="../lecture9/blog.html">The Laws of Fluency and Stretched Systems</a></li><li><a href="../lecture11/blog.html">Why Do Reliable Systems Fail?</a></li><li><a href="../lecture14/blog.html">Beyond Surge Capacity</a></li></ul><h2>References</h2><ul>
+<li><a href="../references.html#branlat2010">Branlat, M. &amp; Woods, D. D. (2010). How Do Systems Manage Their Adaptive Capacity to Successfully Handle Disruptions? A Resilience Engineering Perspective.</a></li>
+<li><a href="../references.html#woods2018">Woods, D. D. (2018). The theory of graceful extensibility: basic rules that govern adaptive systems.</a></li>
+<li><a href="../references.html#course4">Video 4 — The Science and Pragmatics of RE through the lens of Complexification</a></li>
+</ul>
+</section>
+  </article>
+  <p class="back-top"><a href="#top">Back to top</a></p>
+</main>
+</body>
+</html>

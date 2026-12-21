@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Concept reference">
+  <title>SNAFU Catching and Resilient Performance | Resilience Engineering</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/site.css">
+  <script defer src="../js/theme.js"></script>
+</head>
+<body>
+<div class="cta-theme-toggle-wrap" data-cta-theme-toggle="">
+<button aria-label="Switch color theme" aria-pressed="false" class="cta-theme-toggle" type="button">Dark mode</button>
+</div>
+<main class="ep-post" id="top">
+  <a href="#article" class="skip-link">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation"><a class="site-home" href="../blog.html">Resilience engineering</a><a href="../blog.html#essays">Essays</a><a href="index.html">Concept index</a><a href="../references.html">References</a></nav>
+  <article id="article">
+    <header><h1>SNAFU Catching and Resilient Performance</h1><p class="document-subtitle">Concept reference</p></header>
+
+    <p><strong>The routine skilled activity of noticing and handling the mismatches, disruptions and anomalies that arise despite plans and technology.</strong></p>
+<p>The phrase emphasizes that small difficulties regularly occur and that many are resolved before an external observer sees overt failure. Anticipation, sensemaking, prioritization and coordination are recurring mechanisms. In digital services, technical responders use distributed expertise and models to recognize unfamiliar conditions and keep services useful. This work can be costly and can introduce unintended effects. Research into it identifies what makes continued success possible and how to lower unnecessary coordination burdens. The point is to engineer support rather than depend on unlimited heroics.</p>
+<figure class="editorial-diagram diagram-wide">
+<div class="diagram-scroll">
+<img src="img/snafu-catching.svg" width="1200" height="680" alt="SNAFU catching: work that avoids visible disruption" loading="lazy" decoding="async">
+</div>
+<figcaption>
+A successfully handled discrepancy may leave no incident record. Stages can overlap or span units; a plausible counterfactual is not proof of a prevented outcome. <a href="img/snafu-catching.svg" aria-label="Open full-size SVG: SNAFU catching: work that avoids visible disruption">Full-size figure</a>
+</figcaption>
+</figure>
+<h2 id="the-work-that-prevents-a-deviation-from-becoming-visible-harm">The work that prevents a deviation from becoming visible harm</h2>
+<p>A SNAFU-catching lens examines everyday mismatches among plans, constraints and actual activity before they develop into larger disruptions. People and technology detect anomalous configurations, interpret incomplete cues and adjust activity to preserve important goals. The effective response is often distributed and spans nominal task boundaries. If only adverse outcomes become incidents, the system can accumulate almost no records of the expert activity that prevents them.</p>
+<p>Successful catching is not a perfectly reliable layer added atop an otherwise defective design. It has its own limits, resources and costs. A caught problem may recur because the local adjustment leaves the structural source unchanged. Many independent demands for adjustment can together exceed the capacity for catching, even if each looks minor.</p>
+<h2 id="an-episode-level-representation">An episode-level representation</h2>
+<p>Reconstruct an episode as signal → recognition → interpretation → adaptive response → coordination/verification. These stages need not be sequential, and several units can be active at once. At each step ask what evidence was available, what competing tasks existed and what made the response feasible.</p>
+<p>For illustration, an experienced scheduling coordinator spots a resource conflict before two units commit. She confirms the dependency, brings a third team into the conversation and adjusts timings. No service interruption occurs. A metric counting interruptions would record zero, not the coordination required. If the coordinator is absent and the dependency exists only in her memory, the same path may no longer be caught. The lesson is not simply to write a longer checklist: investigate how the organization can distribute contextual knowledge and support the ability to recognize new variants.</p>
+<h2 id="learning-from-caught-events">Learning from caught events</h2>
+<p>Sample successful episodes under different pressures. Record what was avoided without claiming a definite counterfactual outcome: “had the adjustment not occurred, these were plausible unresolved constraints.” Distinguish detection from interpretation and from the ability to act. Examine which other tasks were deferred and how neighbor support made success possible. Consider how the recurring need to catch errors relates to changing architecture, not an inevitable stream of isolated individual mistakes.</p>
+<p>See <a href="../lecture11/blog.html">Why Do Reliable Systems Fail?</a>, <a href="../references.html#cook">Cook</a>, and the <a href="../references.html#stella">Stella report</a>. The connections to <a href="fluency.html">fluency</a>, <a href="work-as-done.html">work-as-done</a>, <a href="perspective-contrast.html">expert perspective</a>, and <a href="saturation.html">saturation</a> explain why routine success provides evidence that incident statistics alone cannot supply.</p>
+<h2 id="scope-and-limits">Scope and limits</h2>
+<p>Not a synonym for “fix all incidents manually”; automated and organizational support may make people more capable of flexible response.</p>
+
+    <section class="article-end"><h2>Related concepts</h2><p><a href="fluency.html">The Law of Fluency</a> · <a href="work-as-done.html">Work as Imagined and Work as Done</a> · <a href="adaptive-capacity.html">Adaptive Capacity</a> · <a href="model-surprise.html">Model Surprise, Staleness and Miscalibration</a></p>
+<h2>Essays examining this concept</h2><ul><li><a href="../lecture10/blog.html">Trading Off Two Time Horizons for Seeking Opportunity and Managing Challenges</a></li><li><a href="../lecture11/blog.html">Why Do Reliable Systems Fail?</a></li></ul><h2>References</h2><ul>
+<li><a href="../references.html#stella">SNAFU Catchers Consortium / Woods (2017). STELLA workshop report.</a></li>
+<li><a href="../references.html#adobe">Adobe Summit Talk — official companion</a></li>
+<li><a href="../references.html#cook">Cook, R. I. How Complex Systems Fail.</a></li>
+</ul>
+</section>
+  </article>
+  <p class="back-top"><a href="#top">Back to top</a></p>
+</main>
+</body>
+</html>

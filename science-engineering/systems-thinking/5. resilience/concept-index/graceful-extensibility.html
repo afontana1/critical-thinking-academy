@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Concept reference">
+  <title>Graceful Extensibility | Resilience Engineering</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/site.css">
+  <script defer src="../js/theme.js"></script>
+</head>
+<body>
+<div class="cta-theme-toggle-wrap" data-cta-theme-toggle="">
+<button aria-label="Switch color theme" aria-pressed="false" class="cta-theme-toggle" type="button">Dark mode</button>
+</div>
+<main class="ep-post" id="top">
+  <a href="#article" class="skip-link">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation"><a class="site-home" href="../blog.html">Resilience engineering</a><a href="../blog.html#essays">Essays</a><a href="index.html">Concept index</a><a href="../references.html">References</a></nav>
+  <article id="article">
+    <header><h1>Graceful Extensibility</h1><p class="document-subtitle">Concept reference</p></header>
+
+    <p><strong>The potential to extend the effective range of adaptation when surprise challenges the normal capacity of a unit or interacting network.</strong></p>
+<p>This is an active capacity to adjust how the system works: change priorities, bring expertise into action, reorganize relationships, and develop methods that fit unfamiliar demands. It is the complement to robust optimality rather than another name for routine robustness. It can involve trade-offs and sacrifices; it is not unlimited. Early recognition, initiative, reciprocity, and readiness to revise enhance the chance of stretching in time. Reserve resources help, but their ability to become effective depends on relevance and coordination. Sustained adaptability requires maintaining both base and extended capacity through changing conditions.</p>
+<figure class="editorial-diagram diagram-wide">
+<div class="diagram-scroll">
+<img src="img/graceful-extensibility.svg" width="1200" height="680" alt="Graceful extensibility changes the effective range" loading="lazy" decoding="async">
+</div>
+<figcaption>
+The focal unit reorganizes or mobilizes help before exhausting its options. Extension can have costs, shrink other possibilities, and depend on the timing of mobilization. <a href="img/graceful-extensibility.svg" aria-label="Open full-size SVG: Graceful extensibility changes the effective range">Full-size figure</a>
+</figcaption>
+</figure>
+<h2 id="the-capacity-to-adapt-how-adaptation-occurs">The capacity to adapt how adaptation occurs</h2>
+<p>Graceful extensibility concerns the edge of the existing system’s fit. A unit recognizes the risk of exhausting its repertoire or capacity; it changes the effective repertoire, resource allocation or relationships in response. The quality of adaptation depends on timing and whether the altered arrangement addresses the actual challenge. The mechanism can be local (reprioritization, improvisation, repurposing) or distributed (other units shoulder work, supply expertise, alter constraints, or authorize a new action).</p>
+<p>Three moments matter: <strong>before</strong> a challenge, when relationships and mobilizable resources are maintained; <strong>near</strong> the boundary, when saturation risk is recognized and coordinated alternatives are activated; <strong>after</strong>, when capacity is restored, learned from, and renewed. Repeated emergency success by the same exhausted experts may reveal a lack of sustainable extensibility.</p>
+<h2 id="base-and-extended-range">Base and extended range</h2>
+<p>Using the competence-envelope notation, call E_b the challenge conditions handled with existing base capacity. E_e(t) describes additional conditions handled by admissible reconfiguration(s) that are accessible in time. In a simple set picture, E_eff(t)=E_b ∪ E_e(t). This is an explanatory abstraction. A reconfiguration can simultaneously enlarge the range in one direction and shrink it in another; base and extended capacities are interdependent, and a single area or sum need not represent their value.</p>
+<p>A response option a has preparation, mobilization and execution time. If the relevant opportunity window closes in T, even a technically effective a cannot address this episode when t_mobilize(a)+t_execute(a)&gt;T. Thus extensibility depends on accessible repertoire and window, not maximum hypothetical capacity. Available help that needs two days of approvals may not answer a challenge with a two-hour window.</p>
+<p>Example: a service team reaches an unfamiliar demand combination and shifts routine work to a neighboring team while a specialist changes its diagnostic strategy. The neighboring team can restore its normal intake later because it has maintained the requisite backup arrangement. The extension is the coupled change in ability; it is not simply people working longer.</p>
+<h2 id="design-implications">Design implications</h2>
+<ul>
+<li>What conditions expose the boundary of the base repertoire? How was boundary risk detected?</li>
+<li>What mobilization pathways already exist? Can neighbors initiate help without waiting for the focal unit to articulate its need fully?</li>
+<li>Which constraints become binding during extension, and where do they migrate?</li>
+<li>How can the network preserve capacity for the next challenge?</li>
+</ul>
+<p>See <a href="../references.html#woods2018">Woods 2018</a> §§2–3 and the <a href="graceful-extensibility.html#the-ten-proto-theorems">the theory and its ten statements</a>. The paper proposes a theory, not a validated scalar measurement instrument. <a href="reciprocity.html">Reciprocity</a>, <a href="capacity-for-maneuver.html">capacity for maneuver</a>, <a href="net-adaptive-value.html">NAV</a>, and <a href="beyond-surge.html">beyond-surge capacity</a> give complementary lenses.</p>
+<h2 id="scope-and-limits">Scope and limits</h2>
+<p>Graceful extensibility is not just graceful degradation, stockpiling, returning to a prior state, or an outcome of heroic overwork.</p>
+<h2 id="the-ten-proto-theorems">The ten proto-theorems</h2>
+<p>The 2018 theory brings together three clusters of related statements about the adaptive universe. The two starting assumptions are finite resources and continuing change. The following paraphrases summarize the relationships in Table 1 of <a href="../references.html#woods2018">Woods (2018)</a>; the statements are described as proto-theorems rather than universally proved empirical or mathematical laws.</p>
+<figure class="editorial-diagram diagram-wide">
+<div class="diagram-scroll">
+<img src="img/theory-map.svg" width="1200" height="680" alt="Graceful extensibility theory: three linked clusters" loading="lazy" decoding="async">
+</div>
+<figcaption>
+Read the ten proto-theorems as an interconnected account of constraints. Study organization of Woods (2018), Table 1. The clusters are a reading guide, not independent proofs. <a href="img/theory-map.svg" aria-label="Open full-size SVG: Graceful extensibility theory: three linked clusters">Full-size figure</a>
+</figcaption>
+</figure>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Statement</th>
+<th>Core idea and implication</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td>Adaptive ranges have boundaries because resources are finite. Look for what limits the current repertoire.</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td>Conditions that challenge those boundaries will recur as the world changes. Preparation cannot assume all future conditions are modeled.</td>
+</tr>
+<tr class="odd">
+<td>S3</td>
+<td>Units need the potential to extend their effective response near exhaustion. Timing and usable options matter.</td>
+</tr>
+<tr class="even">
+<td>S4</td>
+<td>Individual units cannot independently cover all variation; network coordination is necessary.</td>
+</tr>
+<tr class="odd">
+<td>S5</td>
+<td>Neighboring units can extend or constrict a focal unit’s capacity for maneuver.</td>
+</tr>
+<tr class="even">
+<td>S6</td>
+<td>Pressure from other units changes the position of a unit within its multidimensional tradespace.</td>
+</tr>
+<tr class="odd">
+<td>S7</td>
+<td>Base and extended adaptive capacities both matter, and the resources that sustain them are interdependent.</td>
+</tr>
+<tr class="even">
+<td>S8</td>
+<td>Every adaptive unit is constrained by its location relative to the world and other units.</td>
+</tr>
+<tr class="odd">
+<td>S9</td>
+<td>Perspectives are bounded; contrasting them helps reveal limitations in individual understanding.</td>
+</tr>
+<tr class="even">
+<td>S10</td>
+<td>Models of one’s own and others’ capacity are subject to miscalibration and require revision.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The ten statements connect the apparently different conditions of <a href="saturation.html">saturation</a>, <a href="reciprocity.html">reciprocity</a>, <a href="net-adaptive-value.html">net adaptive value</a>, and <a href="model-surprise.html">model surprise</a>. A major aim of the research is to identify architectures that can sustain both forms of capacity over changing contexts. The theory supplies a framework for that inquiry, not a universal instrument for predicting overload or ranking organizations.</p>
+
+    <section class="article-end"><h2>Related concepts</h2><p><a href="adaptive-capacity.html">Adaptive Capacity</a> · <a href="brittleness.html">Brittleness and Robust Yet Fragile</a> · <a href="capacity-for-maneuver.html">Capacity for Maneuver (CfM)</a> · <a href="reciprocity.html">Reciprocity, Initiative and Mutual Assistance</a> · <a href="net-adaptive-value.html">Net Adaptive Value (NAV)</a> <strong>Backlinks from other concepts:</strong> <a href="tradeoffs.html">Trade-offs and Tradespace</a> · <a href="competence-envelope.html">Competence Envelope and Borderlands</a> · <a href="robustness.html">Robustness, Reliability and Robust Optimality</a> · <a href="beyond-surge.html">Beyond-Surge Capacity</a></p>
+<h2>Essays examining this concept</h2><ul><li><a href="../lecture2/blog.html">Tangles, Tradeoffs, and Robust Yet Fragile</a></li><li><a href="../lecture3/blog.html">Robust Yet Fragile — Director&#x27;s Cut</a></li><li><a href="../lecture5/blog.html">The Science and Pragmatics of RE Through the Lens of Complexification</a></li><li><a href="../lecture6/blog.html">A Resilience Engineering Look at Tradeoffs</a></li><li><a href="../lecture8/blog.html">Lines of Inquiry</a></li><li><a href="../lecture10/blog.html">Trading Off Two Time Horizons for Seeking Opportunity and Managing Challenges</a></li><li><a href="../lecture11/blog.html">Why Do Reliable Systems Fail?</a></li><li><a href="../lecture13/blog.html">Model Surprise</a></li><li><a href="../lecture14/blog.html">Beyond Surge Capacity</a></li></ul><h2>References</h2><ul>
+<li><a href="../references.html#woods2018">Woods, D. D. (2018). The theory of graceful extensibility: basic rules that govern adaptive systems.</a></li>
+<li><a href="../references.html#woods2015">Woods, D. D. (2015). Four concepts for resilience and the implications for the future of resilience engineering.</a></li>
+<li><a href="../references.html#formosa2021">Chuang, S. et al. (2021). Rethinking preparedness planning in disaster emergency care: lessons from a beyond-surge-capacity event.</a></li>
+</ul>
+</section>
+  </article>
+  <p class="back-top"><a href="#top">Back to top</a></p>
+</main>
+</body>
+</html>

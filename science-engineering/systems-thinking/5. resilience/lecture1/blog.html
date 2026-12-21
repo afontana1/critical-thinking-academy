@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Why present success is a poor substitute for the capacity to continue.">
+  <title>It&#x27;s All About Viability | Resilience Engineering</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/site.css">
+  <script defer src="../js/theme.js"></script>
+</head>
+<body>
+<div class="cta-theme-toggle-wrap" data-cta-theme-toggle="">
+<button aria-label="Switch color theme" aria-pressed="false" class="cta-theme-toggle" type="button">Dark mode</button>
+</div>
+<main class="ep-post" id="top">
+  <a href="#article" class="skip-link">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation"><a class="site-home" href="../blog.html">Resilience engineering</a><a href="../blog.html#essays">Essays</a><a href="../concept-index/index.html">Concept index</a><a href="../references.html">References</a></nav>
+  <article id="article">
+    <header><p class="chapter-kicker">Essay 1 of 14</p><h1>It&#x27;s All About Viability</h1><p class="document-subtitle">Why present success is a poor substitute for the capacity to continue.</p><p class="article-source">Based on the corresponding <a href="https://www.youtube.com/watch?v=Y20ssNkxuds">CSEL BackChannel lecture</a>.</p></header>
+    <nav class="toc article-toc" aria-labelledby="toc-title"><h2 id="toc-title">Table of contents</h2><ol><li><a href="#viability-as-a-trajectory">Viability as a trajectory</a></li><li><a href="#opportunity-and-challenge">Opportunity and challenge</a></li><li><a href="#three-constraints-on-adaptation">Three constraints on adaptation</a></li><li><a href="#success-as-a-cause-of-change">Success as a cause of change</a></li><li><a href="#references">References</a></li></ol></nav>
+    <p>The most fundamental question in resilience engineering is not whether a system is functioning well. It is whether it will be able to continue functioning as the conditions of its existence change. A railway network can meet its timetable today by drawing down maintenance capacity. A software service can meet its availability target because specialists repeatedly compensate for deficiencies in the design. A team can complete every request while exhausting the relationships and time it will need for the next unexpected one. All three achieve something valuable; none has established its long-term viability simply by doing so.</p>
+<p>In the opening lecture, Woods places <a href="../concept-index/viability.html">viability</a> at the center of the problem of adaptation. This is a deliberate change of scale. Conventional performance measures often describe the output of a component or organization during a reference period. Viability concerns the trajectory of a system: the continuing achievement of valued purposes and the capacity to respond as the relevant context changes. The two perspectives overlap, but neither can replace the other.</p>
+<h2 id="viability-as-a-trajectory">Viability as a trajectory</h2>
+<p>Imagine a hypothetical regional utility that installs a remote monitoring system. Initially, improved visibility helps crews discover failures more rapidly. The time saved is valuable. Other departments then rely on the expanded monitoring capability, reduce parallel checks, and assign crews a larger service region. The same organization is now able to maintain more equipment than before.</p>
+<p>Suppose an unusual combination of severe weather and communications disruption challenges the new arrangement. The technology has not stopped being valuable merely because it has introduced dependence. The important question is whether the network still has sufficient room to alter its response, mobilize qualified help, or reprioritize critical functions. The expansion of routine capability and the ability to handle future conditions must be examined together.</p>
+<p>A simple state-space model illustrates why viability differs from a performance indicator. Imagine a state <span class="equation-inline" role="math"><span class="math-source">x_t</span><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="0.93333em" height="0.80000em" viewBox="0 0 14 12" version="1.1" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-0.2000em">
+ <defs>
+  </defs>
+ <g id="m1-figure_1">
+  <g id="m1-text_1">
+
+   <g transform="translate(0 9) scale(0.15 -0.15)">
+    <defs>
+     <path id="m1-DejaVuSans-Oblique-78" d="M 3841 3500  L 2234 1784  L 3219 0  L 2559 0  L 1819 1388  L 531 0  L -166 0  L 1556 1844  L 641 3500  L 1300 3500  L 1972 2234  L 3144 3500  L 3841 3500  z " transform="scale(0.015625)" />
+     <path id="m1-DejaVuSans-Oblique-74" d="M 2706 3500  L 2619 3053  L 1472 3053  L 1100 1153  Q 1081 1047 1072 975  Q 1063 903 1063 863  Q 1063 663 1183 572  Q 1303 481 1569 481  L 2150 481  L 2053 0  L 1503 0  Q 991 0 739 200  Q 488 400 488 806  Q 488 878 497 964  Q 506 1050 525 1153  L 897 3053  L 409 3053  L 500 3500  L 978 3500  L 1172 4494  L 1747 4494  L 1556 3500  L 2706 3500  z " transform="scale(0.015625)" />
+    </defs>
+    <use href="#m1-DejaVuSans-Oblique-78" transform="translate(0 0.3125)" />
+    <use href="#m1-DejaVuSans-Oblique-74" transform="translate(59.179688 -16.09375) scale(0.7)" />
+   </g>
+  </g>
+ </g>
+</svg></span> recording not only service output but also deferred maintenance, available skilled capacity, and the constraints on coordination. Let <span class="equation-inline" role="math"><span class="math-source">K_t</span><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1.00000em" height="0.93333em" viewBox="0 0 15 14" version="1.1" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-0.2000em">
+ <defs>
+  </defs>
+ <g id="m2-figure_1">
+  <g id="m2-text_1">
+
+   <g transform="translate(0 11) scale(0.15 -0.15)">
+    <defs>
+     <path id="m2-DejaVuSans-Oblique-4b" d="M 1081 4666  L 1716 4666  L 1331 2700  L 3781 4666  L 4622 4666  L 1850 2438  L 3878 0  L 3109 0  L 1247 2272  L 806 0  L 172 0  L 1081 4666  z " transform="scale(0.015625)" />
+     <path id="m2-DejaVuSans-Oblique-74" d="M 2706 3500  L 2619 3053  L 1472 3053  L 1100 1153  Q 1081 1047 1072 975  Q 1063 903 1063 863  Q 1063 663 1183 572  Q 1303 481 1569 481  L 2150 481  L 2053 0  L 1503 0  Q 991 0 739 200  Q 488 400 488 806  Q 488 878 497 964  Q 506 1050 525 1153  L 897 3053  L 409 3053  L 500 3500  L 978 3500  L 1172 4494  L 1747 4494  L 1556 3500  L 2706 3500  z " transform="scale(0.015625)" />
+    </defs>
+    <use href="#m2-DejaVuSans-Oblique-4b" transform="translate(0 0.09375)" />
+    <use href="#m2-DejaVuSans-Oblique-74" transform="translate(65.576172 -16.3125) scale(0.7)" />
+   </g>
+  </g>
+ </g>
+</svg></span> represent the conditions compatible with critical requirements at time <span class="equation-inline" role="math"><span class="math-source">t</span><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="0.40000em" height="0.73333em" viewBox="0 0 6 11" version="1.1" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-0.0000em">
+ <defs>
+  </defs>
+ <g id="m3-figure_1">
+  <g id="m3-text_1">
+
+   <g transform="translate(0 11) scale(0.15 -0.15)">
+    <defs>
+     <path id="m3-DejaVuSans-Oblique-74" d="M 2706 3500  L 2619 3053  L 1472 3053  L 1100 1153  Q 1081 1047 1072 975  Q 1063 903 1063 863  Q 1063 663 1183 572  Q 1303 481 1569 481  L 2150 481  L 2053 0  L 1503 0  Q 991 0 739 200  Q 488 400 488 806  Q 488 878 497 964  Q 506 1050 525 1153  L 897 3053  L 409 3053  L 500 3500  L 978 3500  L 1172 4494  L 1747 4494  L 1556 3500  L 2706 3500  z " transform="scale(0.015625)" />
+    </defs>
+    <use href="#m3-DejaVuSans-Oblique-74" transform="translate(0 0.78125)" />
+   </g>
+  </g>
+ </g>
+</svg></span>. With an admissible adaptive response <span class="equation-inline" role="math"><span class="math-source">u_t</span><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1.00000em" height="0.80000em" viewBox="0 0 15 12" version="1.1" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-0.2000em">
+ <defs>
+  </defs>
+ <g id="m4-figure_1">
+  <g id="m4-text_1">
+
+   <g transform="translate(0 9) scale(0.15 -0.15)">
+    <defs>
+     <path id="m4-DejaVuSans-Oblique-75" d="M 428 1388  L 838 3500  L 1416 3500  L 1006 1409  Q 975 1256 961 1147  Q 947 1038 947 966  Q 947 700 1109 554  Q 1272 409 1569 409  Q 2031 409 2368 721  Q 2706 1034 2809 1563  L 3194 3500  L 3769 3500  L 3091 0  L 2516 0  L 2631 550  Q 2388 244 2052 76  Q 1716 -91 1338 -91  Q 878 -91 622 161  Q 366 413 366 863  Q 366 956 381 1097  Q 397 1238 428 1388  z " transform="scale(0.015625)" />
+     <path id="m4-DejaVuSans-Oblique-74" d="M 2706 3500  L 2619 3053  L 1472 3053  L 1100 1153  Q 1081 1047 1072 975  Q 1063 903 1063 863  Q 1063 663 1183 572  Q 1303 481 1569 481  L 2150 481  L 2053 0  L 1503 0  Q 991 0 739 200  Q 488 400 488 806  Q 488 878 497 964  Q 506 1050 525 1153  L 897 3053  L 409 3053  L 500 3500  L 978 3500  L 1172 4494  L 1747 4494  L 1556 3500  L 2706 3500  z " transform="scale(0.015625)" />
+    </defs>
+    <use href="#m4-DejaVuSans-Oblique-75" transform="translate(0 0.3125)" />
+    <use href="#m4-DejaVuSans-Oblique-74" transform="translate(63.378906 -16.09375) scale(0.7)" />
+   </g>
+  </g>
+ </g>
+</svg></span> and disturbance <span class="equation-inline" role="math"><span class="math-source">d_t</span><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1.00000em" height="1.00000em" viewBox="0 0 15 15" version="1.1" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-0.2000em">
+ <defs>
+  </defs>
+ <g id="m5-figure_1">
+  <g id="m5-text_1">
+
+   <g transform="translate(0 12) scale(0.15 -0.15)">
+    <defs>
+     <path id="m5-DejaVuSans-Oblique-64" d="M 2675 525  Q 2444 222 2128 65  Q 1813 -91 1428 -91  Q 903 -91 598 267  Q 294 625 294 1247  Q 294 1766 478 2236  Q 663 2706 1013 3078  Q 1244 3325 1534 3454  Q 1825 3584 2144 3584  Q 2481 3584 2739 3421  Q 2997 3259 3138 2956  L 3513 4863  L 4091 4863  L 3144 0  L 2566 0  L 2675 525  z M 891 1350  Q 891 897 1095 644  Q 1300 391 1663 391  Q 1931 391 2161 520  Q 2391 650 2566 903  Q 2750 1166 2856 1509  Q 2963 1853 2963 2188  Q 2963 2622 2758 2865  Q 2553 3109 2194 3109  Q 1922 3109 1687 2981  Q 1453 2853 1288 2613  Q 1106 2353 998 2009  Q 891 1666 891 1350  z " transform="scale(0.015625)" />
+     <path id="m5-DejaVuSans-Oblique-74" d="M 2706 3500  L 2619 3053  L 1472 3053  L 1100 1153  Q 1081 1047 1072 975  Q 1063 903 1063 863  Q 1063 663 1183 572  Q 1303 481 1569 481  L 2150 481  L 2053 0  L 1503 0  Q 991 0 739 200  Q 488 400 488 806  Q 488 878 497 964  Q 506 1050 525 1153  L 897 3053  L 409 3053  L 500 3500  L 978 3500  L 1172 4494  L 1747 4494  L 1556 3500  L 2706 3500  z " transform="scale(0.015625)" />
+    </defs>
+    <use href="#m5-DejaVuSans-Oblique-64" transform="translate(0 0.015625)" />
+    <use href="#m5-DejaVuSans-Oblique-74" transform="translate(63.476562 -16.390625) scale(0.7)" />
+   </g>
+  </g>
+ </g>
+</svg></span>, we might represent a simplified trajectory as</p>
+<div class="equation-paragraph"><div class="equation-display" role="math"><span class="math-source">
+x_{t+1}=f_t(x_t,u_t,d_t),\qquad x_t\in K_t.
+</span><span class="math-render"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="14.80000em" height="1.00000em" viewBox="0 0 222 15" version="1.1" fill="currentColor" aria-hidden="true" focusable="false">
+ <defs>
+  </defs>
+ <g id="m6-figure_1">
+  <g id="m6-text_1">
+
+   <g transform="translate(0 12) scale(0.15 -0.15)">
+    <defs>
+     <path id="m6-DejaVuSans-Oblique-78" d="M 3841 3500  L 2234 1784  L 3219 0  L 2559 0  L 1819 1388  L 531 0  L -166 0  L 1556 1844  L 641 3500  L 1300 3500  L 1972 2234  L 3144 3500  L 3841 3500  z " transform="scale(0.015625)" />
+     <path id="m6-DejaVuSans-Oblique-74" d="M 2706 3500  L 2619 3053  L 1472 3053  L 1100 1153  Q 1081 1047 1072 975  Q 1063 903 1063 863  Q 1063 663 1183 572  Q 1303 481 1569 481  L 2150 481  L 2053 0  L 1503 0  Q 991 0 739 200  Q 488 400 488 806  Q 488 878 497 964  Q 506 1050 525 1153  L 897 3053  L 409 3053  L 500 3500  L 978 3500  L 1172 4494  L 1747 4494  L 1556 3500  L 2706 3500  z " transform="scale(0.015625)" />
+     <path id="m6-DejaVuSans-2b" d="M 2944 4013  L 2944 2272  L 4684 2272  L 4684 1741  L 2944 1741  L 2944 0  L 2419 0  L 2419 1741  L 678 1741  L 678 2272  L 2419 2272  L 2419 4013  L 2944 4013  z " transform="scale(0.015625)" />
+     <path id="m6-DejaVuSans-31" d="M 794 531  L 1825 531  L 1825 4091  L 703 3866  L 703 4441  L 1819 4666  L 2450 4666  L 2450 531  L 3481 531  L 3481 0  L 794 0  L 794 531  z " transform="scale(0.015625)" />
+     <path id="m6-DejaVuSans-3d" d="M 678 2906  L 4684 2906  L 4684 2381  L 678 2381  L 678 2906  z M 678 1631  L 4684 1631  L 4684 1100  L 678 1100  L 678 1631  z " transform="scale(0.015625)" />
+     <path id="m6-DejaVuSans-Oblique-66" d="M 3059 4863  L 2969 4384  L 2419 4384  Q 2106 4384 1964 4261  Q 1822 4138 1753 3809  L 1691 3500  L 2638 3500  L 2553 3053  L 1606 3053  L 1013 0  L 434 0  L 1031 3053  L 481 3053  L 563 3500  L 1113 3500  L 1159 3744  Q 1278 4363 1576 4613  Q 1875 4863 2516 4863  L 3059 4863  z " transform="scale(0.015625)" />
+     <path id="m6-DejaVuSans-28" d="M 1984 4856  Q 1566 4138 1362 3434  Q 1159 2731 1159 2009  Q 1159 1288 1364 580  Q 1569 -128 1984 -844  L 1484 -844  Q 1016 -109 783 600  Q 550 1309 550 2009  Q 550 2706 781 3412  Q 1013 4119 1484 4856  L 1984 4856  z " transform="scale(0.015625)" />
+     <path id="m6-DejaVuSans-2c" d="M 750 794  L 1409 794  L 1409 256  L 897 -744  L 494 -744  L 750 256  L 750 794  z " transform="scale(0.015625)" />
+     <path id="m6-DejaVuSans-Oblique-75" d="M 428 1388  L 838 3500  L 1416 3500  L 1006 1409  Q 975 1256 961 1147  Q 947 1038 947 966  Q 947 700 1109 554  Q 1272 409 1569 409  Q 2031 409 2368 721  Q 2706 1034 2809 1563  L 3194 3500  L 3769 3500  L 3091 0  L 2516 0  L 2631 550  Q 2388 244 2052 76  Q 1716 -91 1338 -91  Q 878 -91 622 161  Q 366 413 366 863  Q 366 956 381 1097  Q 397 1238 428 1388  z " transform="scale(0.015625)" />
+     <path id="m6-DejaVuSans-Oblique-64" d="M 2675 525  Q 2444 222 2128 65  Q 1813 -91 1428 -91  Q 903 -91 598 267  Q 294 625 294 1247  Q 294 1766 478 2236  Q 663 2706 1013 3078  Q 1244 3325 1534 3454  Q 1825 3584 2144 3584  Q 2481 3584 2739 3421  Q 2997 3259 3138 2956  L 3513 4863  L 4091 4863  L 3144 0  L 2566 0  L 2675 525  z M 891 1350  Q 891 897 1095 644  Q 1300 391 1663 391  Q 1931 391 2161 520  Q 2391 650 2566 903  Q 2750 1166 2856 1509  Q 2963 1853 2963 2188  Q 2963 2622 2758 2865  Q 2553 3109 2194 3109  Q 1922 3109 1687 2981  Q 1453 2853 1288 2613  Q 1106 2353 998 2009  Q 891 1666 891 1350  z " transform="scale(0.015625)" />
+     <path id="m6-DejaVuSans-29" d="M 513 4856  L 1013 4856  Q 1481 4119 1714 3412  Q 1947 2706 1947 2009  Q 1947 1309 1714 600  Q 1481 -109 1013 -844  L 513 -844  Q 928 -128 1133 580  Q 1338 1288 1338 2009  Q 1338 2731 1133 3434  Q 928 4138 513 4856  z " transform="scale(0.015625)" />
+     <path id="m6-DejaVuSans-2208" d="M 1072 1959  Q 1094 1728 1291 1353  Q 1522 919 1959 675  Q 2388 438 2850 434  L 5028 434  L 5028 -63  L 2850 -63  Q 2250 -63 1695 246  Q 1141 556 844 1106  Q 547 1656 547 2241  Q 547 2819 844 3369  Q 1141 3919 1695 4231  Q 2250 4544 2850 4544  L 5028 4544  L 5028 4047  L 2850 4047  Q 2388 4044 1959 3803  Q 1525 3556 1291 3125  Q 1091 2750 1063 2459  L 5028 2459  L 5028 1959  L 1072 1959  z " transform="scale(0.015625)" />
+     <path id="m6-DejaVuSans-Oblique-4b" d="M 1081 4666  L 1716 4666  L 1331 2700  L 3781 4666  L 4622 4666  L 1850 2438  L 3878 0  L 3109 0  L 1247 2272  L 806 0  L 172 0  L 1081 4666  z " transform="scale(0.015625)" />
+     <path id="m6-DejaVuSans-2e" d="M 684 794  L 1344 794  L 1344 0  L 684 0  L 684 794  z " transform="scale(0.015625)" />
+    </defs>
+    <use href="#m6-DejaVuSans-Oblique-78" transform="translate(0 0.015625)" />
+    <use href="#m6-DejaVuSans-Oblique-74" transform="translate(59.179688 -16.390625) scale(0.7)" />
+    <use href="#m6-DejaVuSans-2b" transform="translate(100.263672 -16.390625) scale(0.7)" />
+    <use href="#m6-DejaVuSans-31" transform="translate(172.553711 -16.390625) scale(0.7)" />
+    <use href="#m6-DejaVuSans-3d" transform="translate(239.306641 0.015625)" />
+    <use href="#m6-DejaVuSans-Oblique-66" transform="translate(342.578125 0.015625)" />
+    <use href="#m6-DejaVuSans-Oblique-74" transform="translate(377.783203 -16.390625) scale(0.7)" />
+    <use href="#m6-DejaVuSans-28" transform="translate(407.963867 0.015625)" />
+    <use href="#m6-DejaVuSans-Oblique-78" transform="translate(446.977539 0.015625)" />
+    <use href="#m6-DejaVuSans-Oblique-74" transform="translate(506.157227 -16.390625) scale(0.7)" />
+    <use href="#m6-DejaVuSans-2c" transform="translate(536.337891 0.015625)" />
+    <use href="#m6-DejaVuSans-Oblique-75" transform="translate(587.607422 0.015625)" />
+    <use href="#m6-DejaVuSans-Oblique-74" transform="translate(650.986328 -16.390625) scale(0.7)" />
+    <use href="#m6-DejaVuSans-2c" transform="translate(681.166992 0.015625)" />
+    <use href="#m6-DejaVuSans-Oblique-64" transform="translate(732.436523 0.015625)" />
+    <use href="#m6-DejaVuSans-Oblique-74" transform="translate(795.913086 -16.390625) scale(0.7)" />
+    <use href="#m6-DejaVuSans-29" transform="translate(826.09375 0.015625)" />
+    <use href="#m6-DejaVuSans-2c" transform="translate(865.107422 0.015625)" />
+    <use href="#m6-DejaVuSans-Oblique-78" transform="translate(1111.201172 0.015625)" />
+    <use href="#m6-DejaVuSans-Oblique-74" transform="translate(1170.380859 -16.390625) scale(0.7)" />
+    <use href="#m6-DejaVuSans-2208" transform="translate(1220.043945 0.015625)" />
+    <use href="#m6-DejaVuSans-Oblique-4b" transform="translate(1326.635742 0.015625)" />
+    <use href="#m6-DejaVuSans-Oblique-74" transform="translate(1392.211914 -16.390625) scale(0.7)" />
+    <use href="#m6-DejaVuSans-2e" transform="translate(1422.392578 0.015625)" />
+   </g>
+  </g>
+ </g>
+</svg></span></div></div>
+<p>This is an illustrative representation, not a definition or equation asserted in the lecture. The point is that a state can meet today’s requirements while admitting fewer feasible trajectories tomorrow. In complex systems, the function <span class="equation-inline" role="math"><span class="math-source">f_t</span><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="0.66667em" height="1.00000em" viewBox="0 0 10 15" version="1.1" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-0.2000em">
+ <defs>
+  </defs>
+ <g id="m7-figure_1">
+  <g id="m7-text_1">
+
+   <g transform="translate(0 12) scale(0.15 -0.15)">
+    <defs>
+     <path id="m7-DejaVuSans-Oblique-66" d="M 3059 4863  L 2969 4384  L 2419 4384  Q 2106 4384 1964 4261  Q 1822 4138 1753 3809  L 1691 3500  L 2638 3500  L 2553 3053  L 1606 3053  L 1013 0  L 434 0  L 1031 3053  L 481 3053  L 563 3500  L 1113 3500  L 1159 3744  Q 1278 4363 1576 4613  Q 1875 4863 2516 4863  L 3059 4863  z " transform="scale(0.015625)" />
+     <path id="m7-DejaVuSans-Oblique-74" d="M 2706 3500  L 2619 3053  L 1472 3053  L 1100 1153  Q 1081 1047 1072 975  Q 1063 903 1063 863  Q 1063 663 1183 572  Q 1303 481 1569 481  L 2150 481  L 2053 0  L 1503 0  Q 991 0 739 200  Q 488 400 488 806  Q 488 878 497 964  Q 506 1050 525 1153  L 897 3053  L 409 3053  L 500 3500  L 978 3500  L 1172 4494  L 1747 4494  L 1556 3500  L 2706 3500  z " transform="scale(0.015625)" />
+    </defs>
+    <use href="#m7-DejaVuSans-Oblique-66" transform="translate(0 0.015625)" />
+    <use href="#m7-DejaVuSans-Oblique-74" transform="translate(35.205078 -16.390625) scale(0.7)" />
+   </g>
+  </g>
+ </g>
+</svg></span>, the relevant state variables, and even the conditions represented by <span class="equation-inline" role="math"><span class="math-source">K_t</span><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1.00000em" height="0.93333em" viewBox="0 0 15 14" version="1.1" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-0.2000em">
+ <defs>
+  </defs>
+ <g id="m8-figure_1">
+  <g id="m8-text_1">
+
+   <g transform="translate(0 11) scale(0.15 -0.15)">
+    <defs>
+     <path id="m8-DejaVuSans-Oblique-4b" d="M 1081 4666  L 1716 4666  L 1331 2700  L 3781 4666  L 4622 4666  L 1850 2438  L 3878 0  L 3109 0  L 1247 2272  L 806 0  L 172 0  L 1081 4666  z " transform="scale(0.015625)" />
+     <path id="m8-DejaVuSans-Oblique-74" d="M 2706 3500  L 2619 3053  L 1472 3053  L 1100 1153  Q 1081 1047 1072 975  Q 1063 903 1063 863  Q 1063 663 1183 572  Q 1303 481 1569 481  L 2150 481  L 2053 0  L 1503 0  Q 991 0 739 200  Q 488 400 488 806  Q 488 878 497 964  Q 506 1050 525 1153  L 897 3053  L 409 3053  L 500 3500  L 978 3500  L 1172 4494  L 1747 4494  L 1556 3500  L 2706 3500  z " transform="scale(0.015625)" />
+    </defs>
+    <use href="#m8-DejaVuSans-Oblique-4b" transform="translate(0 0.09375)" />
+    <use href="#m8-DejaVuSans-Oblique-74" transform="translate(65.576172 -16.3125) scale(0.7)" />
+   </g>
+  </g>
+ </g>
+</svg></span> can change.</p>
+<figure class="editorial-diagram diagram-wide">
+<div class="diagram-scroll">
+<img src="img/viability.svg" width="1200" height="680" alt="Viability: staying able to continue" loading="lazy" decoding="async">
+</div>
+<figcaption>
+A schematic contrast between continuing to renew mission capability and consuming the capacity that makes future performance possible. The trajectories are illustrative, not empirical measurements. <a href="img/viability.svg" aria-label="Open full-size SVG: Viability: staying able to continue">Full-size figure</a>
+</figcaption>
+</figure>
+<p>Viability is thus not the same as remaining motionless within an accepted range. What counts as valuable may itself change, and sometimes maintaining function requires restructuring the system. A viable trajectory may involve sacrifices and transformations rather than an uncomplicated upward trend. To use the idea carefully, one must identify the valued functions, the participants affected by trade-offs, and the horizon over which those functions must continue.</p>
+<h2 id="opportunity-and-challenge">Opportunity and challenge</h2>
+<p>There are two broad orientations of adaptive activity. One is to seek opportunities: improve a way of working, exploit a new technology, discover a useful relationship, or extend the scope of a service. The other is to handle challenges: counter a disturbance, reconcile incompatible constraints, change priorities, or maintain essential function when the established response is inadequate.</p>
+<p>Neither orientation is optional. A system that never pursues opportunity can lose its fit with a changing world. A system that pursues current gains while consuming the ability to meet future demands can undermine the conditions of its success. More interestingly, the two activities create each other. A new opportunity generates fresh dependencies and challenges; the solution to a challenge can uncover a useful capability.</p>
+<p>This interaction explains why the same intervention may enhance one aspect of viability and constrain another. A utility’s better monitoring creates opportunities for expanded service, but the expansion changes the importance of communications and the work of the crews. The new challenge does not come from an invariant environment alone. It is partly produced by the successful adaptation.</p>
+<p>The distinction develops into the <a href="../concept-index/two-horizons.html">two-horizon framework</a> later in the collection. In the near term, a unit needs to perform its present work well and handle immediate variations. In a broader horizon, it needs to preserve and develop capabilities for opportunities and challenges that may differ from today’s. Neither horizon is intrinsically more legitimate; each draws on the same finite resources.</p>
+<h2 id="three-constraints-on-adaptation">Three constraints on adaptation</h2>
+<p>The theory begins from boundedness and change. Time, attention, materials, expertise, authority, and money are finite. More of a particular resource can enlarge a response repertoire, but cannot render it unlimited. The implication is not merely that units might sometimes run short. Every adaptive arrangement has limits to what it can handle, and some of those limits are difficult to observe until challenged.</p>
+<p>The second condition is continuous change. Computers, markets, infrastructures, regulations, and organizations develop. The history on which a successful design or strategy was based cannot establish a permanent guarantee of its relevance. This is why foreseeing probable disruptions is important but insufficient: the conditions themselves may change.</p>
+<p>The opening lecture makes a further condition salient. Other participants in a system are not passive environmental objects. Their actions alter the constraints of other units; those units respond, modifying the original participant’s context. This is the <a href="../concept-index/adaptive-universe.html">adaptive universe</a>, a world in which both the behavior and the relationships of units evolve.</p>
+<figure class="editorial-diagram diagram-wide">
+<div class="diagram-scroll">
+<img src="img/adaptive-universe.svg" width="1200" height="680" alt="The adaptive universe: coupled change" loading="lazy" decoding="async">
+</div>
+<figcaption>
+Adaptations are coupled. What one unit experiences as an external change may be another unit's deliberate response or pursuit of an opportunity. <a href="img/adaptive-universe.svg" aria-label="Open full-size SVG: The adaptive universe: coupled change">Full-size figure</a>
+</figcaption>
+</figure>
+<p>It follows that predicting an isolated component’s behavior cannot by itself explain the behavior of the wider arrangement. Suppose the improved utility reduces its own workload through automated alerts. Does that gain remain available as a reserve? It may instead become the basis for reallocating work and raising commitments. The changed arrangement may be more productive and also require a different kind of response when challenged.</p>
+<p>The two assumptions and their consequences are developed in <a href="../references.html#woods2018">The Theory of Graceful Extensibility</a>. Woods uses them to explain why surprise and bounded response are recurring concerns, not reasons to abandon engineering. The problem is to build practical capacity for adaptation without assuming one can completely enumerate its future uses.</p>
+<h2 id="success-as-a-cause-of-change">Success as a cause of change</h2>
+<p>This gives us an unsettling interpretation of success. When work is carried out competently, it can become difficult for observers to see the uncertainty, coordination, and expertise it required. A distant observer concludes that what looks easy must be easy. This is the <a href="../concept-index/fluency.html">law of fluency</a>. At the same time, the resources released by an improvement often become the basis of new demands. This is a mechanism behind the <a href="../concept-index/stretched-systems.html">law of stretched systems</a>.</p>
+<p>The combination means that high performance can transform the system and conceal the terms on which that performance is sustained. A manager may withdraw a capability precisely because operators have successfully used it to keep failures from becoming visible. The relevant evidence is not only a record of outcomes but the ordinary and exceptional work that created those outcomes.</p>
+<p>This is why resilience engineering is not a doctrine of adding unspecified slack everywhere. It asks how particular resources and relationships make current and future action possible. Some reserves are poorly matched to the challenges a system faces. Other capacities, apparently unused in quiet conditions, are essential because they support novel combinations. Determining the difference requires examining the adaptive arrangement rather than presuming that smaller costs or larger buffers are always preferable.</p>
+<p>Viability is accordingly an orientation for engineering, not a static certification. The next question is how capability and constraints are distributed across multiple units. That leads to the architecture of <a href="../lecture2/blog.html">tangled layered networks</a> and the trade-offs through which a local gain can become a regional vulnerability.</p>
+
+    <section class="article-end" aria-label="Sources"><h2 id="references">References</h2><ul class="reference-list"><li><a href="../references.html#overview">Foundations of Resilience Engineering — official overview</a></li><li><a href="../references.html#course1">Video 1 — It&#x27;s all about viability</a></li><li><a href="../references.html#woods2018">Woods, D. D. (2018). The theory of graceful extensibility: basic rules that govern adaptive systems.</a></li></ul></section><nav class="essay-nav" aria-label="Essay sequence"><div><span>Previous</span><a href="../blog.html">Introduction</a></div><div><span>Next</span><a href="../lecture2/blog.html">Tangles, Tradeoffs, and Robust Yet Fragile</a></div></nav>
+  </article>
+  <p class="back-top"><a href="#top">Back to top</a></p>
+</main>
+</body>
+</html>
