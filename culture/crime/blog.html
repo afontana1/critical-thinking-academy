@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Crime Statistic Cuts Both Ways</title>
+<style>/* Scoped, responsive editorial layout. All mathematics is rendered locally as embedded SVG. */
+.ep-post { --rule: color-mix(in srgb,currentColor 19%,transparent); --tint:color-mix(in srgb,currentColor 5%,transparent); --muted:color-mix(in srgb,currentColor 76%,transparent); width:min(100%, 1120px); margin:0 auto; padding:1rem clamp(1rem,2.5vw,2rem) 4rem; box-sizing:border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size:1.075rem; line-height:1.72; overflow-wrap:break-word; }
+.ep-post *{box-sizing:border-box}
+.ep-post h1,.ep-post h2,.ep-post h3,.ep-post h4,.ep-post h5,.ep-post h6,.ep-post nav,.ep-post figcaption,.ep-post .back-top,.ep-post .document-subtitle,.ep-post .chapter-kicker,.ep-post .part-kicker{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.3;color:inherit}
+.ep-post h1{font-size:clamp(1.85rem,4vw,2.7rem);letter-spacing:-.04em;margin:.5em 0 .2em;font-weight:750;max-width:100%}
+.ep-post .document-subtitle{font-size:.9em;color:var(--muted);margin:0 0 2.2rem}
+.ep-post p,.ep-post ul,.ep-post ol,.ep-post blockquote{max-width:100%;margin: .9em auto;}
+.ep-post p,.ep-post ul,.ep-post ol,.ep-post blockquote{margin-left:0;margin-right:auto}
+.ep-post p.chapter-lead{font-size:1em;line-height:1.72}
+.ep-post h2{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.025em;margin:3.2rem 0 1.25rem}
+.ep-post h2.part-heading{border-top:2px solid currentColor;padding-top:1.35rem;margin-top:4rem}
+.ep-post .part-kicker,.ep-post .chapter-kicker{display:block;font-size:.72rem;font-weight:700;letter-spacing:.12em;color:var(--muted);margin-bottom:.45rem}
+.ep-post h3{font-size:1.4rem;margin:2.8rem 0 1rem;letter-spacing:-.02em}
+.ep-post .chapter-heading{padding-bottom:.5rem;border-bottom:1px solid var(--rule)}
+.ep-post h4{font-size:1.18rem;margin:2rem 0 .85rem}
+.ep-post .principle-heading,.ep-post .formal-chapter{font-size:1.3rem;margin-top:2.7rem}
+.ep-post h5{font-size:1.05rem;margin:1.7rem 0 .55rem}
+.ep-post h6{font-size:.96rem;margin:1.45rem 0 .5rem}
+.ep-post .section-number{font-variant-numeric:tabular-nums;color:var(--muted)}
+.ep-post .minor-heading{font-size:.84rem;color:var(--muted);letter-spacing:.025em;margin:1.3rem 0 .4rem}
+.ep-post a{color:inherit;text-underline-offset:.18em}
+.ep-post a:focus-visible,.ep-post summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.ep-post li{margin:.45em 0}.ep-post ul,.ep-post ol{padding-left:1.35em}
+.ep-post .principles-index li{padding-left:.3em;margin:.65em 0}
+.ep-post blockquote{border-left:3px solid var(--rule);padding:.5em 1em;font-style:italic;background:var(--tint)}
+.ep-post .principle-statement{font-style:normal;margin:1rem 0;padding:.8rem 1rem;border-left:3px solid currentColor;max-width:100%}
+.ep-post .case-study{max-width:100%;margin:1.5rem 0 2.4rem;padding:1rem 1.15rem;border:1px solid var(--rule);border-radius:.35rem;background:var(--tint)}
+.ep-post .case-label{font-size:.76rem;text-transform:uppercase;letter-spacing:.065em;margin:0 0 .55rem;color:var(--muted)}
+.ep-post .case-study p{margin:.4em 0 0}
+.ep-post figure{margin:1.65rem 0 2rem;max-width:100%;text-align:center}
+.ep-post figure img{max-width:100%;height:auto;display:inline-block}
+.ep-post figure a{margin:0!important}.ep-post figcaption{font-size:.82rem;color:var(--muted);margin:.6em 0 0;text-align:center}
+.ep-post .toc{max-width:100%;border:1px solid var(--rule);padding:1.15rem 1.4rem;margin:2.3rem 0;background:var(--tint);border-radius:.4rem;font-size:.9rem}
+.ep-post .toc h2{font-size:1.2rem;margin:0 0 .65rem}.ep-post .toc p{margin:.4em 0 .8em;color:var(--muted)}
+.ep-post .toc details{border-top:1px solid var(--rule);padding:.8em 0}.ep-post .toc summary{cursor:pointer;font-weight:650}.ep-post .toc ul{margin:.5em 0;line-height:1.5;padding-left:1.4em}.ep-post .toc li{margin:.35em 0}.ep-post .toc a{text-decoration:none}.ep-post .toc a:hover{text-decoration:underline}.ep-post .toc>p:last-child{margin:.7em 0 0;font-weight:650;color:inherit}
+.ep-post .ontology-tree,.ep-post .ontology-tree ul{list-style:none;padding:0;margin-left:0;max-width:none}
+.ep-post .ontology-tree>.ontology-category{border-top:1px solid var(--rule);padding-top:.4em;margin:1.7em 0 2em}
+.ep-post .ontology-category>h4{margin:0 0 .65em}.ep-post .ontology-branch{border-left:1px solid var(--rule);padding-left:1rem!important;margin:1em 0!important}
+.ep-post .ontology-branch>li{margin:.9em 0}.ep-post .ontology-branch .ontology-branch{padding-left:.65rem!important}
+.ep-post .ontogenic-steps>li{margin:1.2em 0}.ep-post .ontogenic-steps h4{margin:.7em 0}
+.ep-post .math-source{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.ep-post .equation-inline{display:inline-block;position:relative;white-space:nowrap;font-size:1.04em;line-height:1;vertical-align:baseline}
+.ep-post .equation-inline svg{display:inline-block;max-width:none;overflow:visible;vertical-align:baseline}
+.ep-post .equation-paragraph{max-width:100%;margin:1.1rem 0 1.3rem}
+.ep-post .equation-display{position:relative;display:block;max-width:100%;padding:1.05rem .8rem;background:var(--tint);border-block:1px solid var(--rule);overflow-x:auto;text-align:center;font-size:1.08em;line-height:1.4;scrollbar-width:thin}
+.ep-post .equation-display .math-render{display:inline-block;min-width:max-content}.ep-post .equation-display svg{max-width:none;display:block;overflow:visible;margin:0 auto}
+.ep-post .notation-reference{max-width:100%;margin:1.5rem 0 2rem}.ep-post .notation-reference h5{margin:0 0 .7rem}
+.ep-post table{width:100%;border-collapse:collapse;font-size:.94em;color:inherit;background:transparent!important}.ep-post th,.ep-post td{padding:.5em .8em;border-bottom:1px solid var(--rule);text-align:left;background:transparent!important}.ep-post th{font-family:system-ui,sans-serif;font-size:.85em}.ep-post td:first-child{width:35%}
+.ep-post .back-top{font-size:.78rem;text-align:right;margin:1.8rem 0 0;max-width:100%;color:var(--muted)}
+.ep-post [id]{scroll-margin-top:1.25rem}
+@media screen and (max-width:720px){.ep-post{font-size:1.04rem}}
+@media(max-width:600px){.ep-post{padding-inline:1rem}.ep-post h3{font-size:1.25rem}.ep-post h4{font-size:1.12rem}.ep-post .principle-heading,.ep-post .formal-chapter{font-size:1.15rem}.ep-post .case-study{padding:.85rem}.ep-post .toc{padding:1rem}.ep-post .ontology-branch{padding-left:.65rem!important}.ep-post .ontology-branch .ontology-branch{padding-left:.4rem!important}.ep-post .equation-display{text-align:left;padding:.8rem .65rem}.ep-post th,.ep-post td{padding:.4em .5em}}
+@media print{.cta-theme-toggle-wrap,.ep-post .back-top{display:none!important}.ep-post{width:100%;max-width:none;padding:0;font-size:11pt;line-height:1.55}.ep-post h2,.ep-post h3,.ep-post h4,.ep-post h5,.ep-post h6{break-after:avoid}.ep-post figure,.ep-post .equation-display{break-inside:avoid}.ep-post .case-study,.ep-post .equation-display{background:transparent}.ep-post .toc{break-inside:avoid}}
+
+/* Visual edition: complementary diagrams and hierarchical definitions. */
+.ep-post .editorial-diagram{margin:1.7rem 0 2rem;padding:1rem 1.1rem .9rem;border:1px solid var(--rule);border-radius:.55rem;background:var(--tint)}
+.ep-post .diagram-scroll{overflow-x:auto;scrollbar-width:thin;text-align:center}
+.ep-post .editorial-diagram img{width:100%;max-width:720px;height:auto;vertical-align:middle;border-radius:.35rem}
+.ep-post .diagram-wide img{max-width:820px}
+.ep-post .editorial-diagram figcaption{line-height:1.5;margin:.8rem 0 0}
+.ep-post .diagram-kicker{font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-right:.4em}
+.ep-post .editorial-diagram figcaption a{white-space:nowrap;margin-left:.6em!important;font-size:.9em}
+html[data-cta-theme="light"] .ep-post .editorial-diagram img{color-scheme:light}
+html[data-cta-theme="dark"] .ep-post .editorial-diagram img{color-scheme:dark}
+.ep-post .ontology-tree>.ontology-category{padding-top:.85em;margin:2.2rem 0 2.6rem}
+.ep-post .ontology-tree .ontology-branch{padding:0!important;margin:.8rem 0 1rem!important;border:0;list-style:none}
+.ep-post .ontology-tree .definition-node{margin:.8rem 0 1.15rem;padding:0;position:relative}
+.ep-post .definition-path{font:600 .72rem/1.4 system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:.02em;color:var(--muted);margin:0 0 .25rem;overflow-wrap:anywhere}
+.ep-post .definition-body{padding:.62rem .85rem;border-left:2px solid var(--rule);background:var(--tint);border-radius:0 .25rem .25rem 0}
+.ep-post .definition-term{font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:.96em;line-height:1.4}
+.ep-post .definition-level-1>li>.definition-body{border-left:3px solid currentColor;padding:.85rem 1rem}
+.ep-post .definition-level-1>li>.definition-body>.definition-term{font-size:1.06em}
+.ep-post .definition-level-2,.ep-post .definition-level-3{margin-left:0!important}
+.ep-post .definition-level-2>li,.ep-post .definition-level-3>li{margin-left:0!important}
+.ep-post .definition-level-2>li>.definition-body,.ep-post .definition-level-3>li>.definition-body{background:transparent}
+.ep-post .concept-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .85rem;margin:.65rem 0 1.1rem;padding:.5rem 0;border-top:1px solid var(--rule);font: .78rem/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--muted)}
+.ep-post .concept-links-label{font-weight:700;letter-spacing:.015em;color:inherit}
+.ep-post .concept-links a{color:inherit;text-underline-offset:.18em}
+.ep-post .notation-jump{font-family:system-ui,sans-serif;font-size:.8em;color:var(--muted);text-decoration:none}
+.ep-post .equation-number{display:block;text-align:right;font: .75rem/1.3 system-ui,sans-serif;margin-top:.25rem;color:var(--muted)}
+.ep-post .equation-number a{text-decoration:none;color:inherit}
+@media(max-width:600px){.ep-post .editorial-diagram{padding:.65rem .55rem}.ep-post .editorial-diagram img{min-width:490px}.ep-post .diagram-wide img{min-width:590px}.ep-post .definition-body{padding:.55rem .65rem}.ep-post .definition-level-1>li>.definition-body{padding:.7rem .75rem}.ep-post .concept-links{gap:.2rem .65rem}}
+@media print{.ep-post .editorial-diagram{background:transparent;border-color:#aaa;break-inside:avoid}.ep-post .editorial-diagram img{min-width:0;max-width:100%;color-scheme:light!important}.ep-post .concept-links{display:none}.ep-post .definition-body{background:transparent}}
+</style>
+<style id="cta-theme-toggle-styles">
+  :root { color-scheme: light dark; }
+  .cta-theme-toggle-wrap {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-end;
+    width: min(100%, 1120px);
+    margin: 0 auto;
+    padding: 0.75rem clamp(1rem,2.5vw,2rem) 0.25rem;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .cta-theme-toggle {
+    appearance: none;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 650;
+    line-height: 1;
+    padding: 0.6rem 0.85rem;
+  }
+  .cta-theme-toggle:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+  .cta-theme-toggle:focus-visible { outline: 3px solid #60a5fa; outline-offset: 3px; }
+  html[data-cta-theme="light"] { color-scheme: light; background: #ffffff; }
+  html[data-cta-theme="light"] body,
+  html[data-cta-theme="light"] .ep-post,
+  html[data-cta-theme="light"] article { background-color: #ffffff; color: #1f2937; }
+  html[data-cta-theme="dark"] { color-scheme: dark; background: #111827; }
+  html[data-cta-theme="dark"] body,
+  html[data-cta-theme="dark"] .ep-post,
+  html[data-cta-theme="dark"] article { background-color: #111827; color: #e5e7eb; }
+  html[data-cta-theme="dark"] a { color: #93c5fd; }
+  html[data-cta-theme="dark"] :where(table, th, td, pre, code, blockquote) {
+    border-color: #4b5563;
+  }
+  html[data-cta-theme="dark"] :where(th, td, pre, blockquote) { background-color: #1f2937; }
+  @media (max-width: 720px) {
+    .cta-theme-toggle-wrap { width: 100%; padding: 0.6rem 0.85rem 0.15rem; }
+    .cta-theme-toggle { min-height: 44px; }
+  }
+</style>
+<style id="article-layout-compatibility">
+  body { margin: 0; }
+  .ep-post .article-table { max-width: 100%; overflow-x: auto; margin: 1.25rem 0; scrollbar-width: thin; }
+  .ep-post .article-table:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .ep-post .article-table table { min-width: 34rem; }
+  .ep-post .article-table .comparison-table { min-width: 43rem; }
+  .ep-post .comparison-table td:first-child { width: auto; }
+  .ep-post .comparison-table th, .ep-post .comparison-table td { vertical-align: top; }
+  .ep-post .data-table :is(th, td):not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+  .ep-post code { overflow-wrap: anywhere; font-size: .91em; }
+  @media print { .ep-post .article-table { overflow: visible; } .ep-post .article-table table { min-width: 0 !important; } .ep-post .article-table thead { display: table-header-group; } .ep-post .article-table tr { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="cta-theme-toggle-wrap" data-cta-theme-toggle="">
+<button aria-label="Switch color theme" aria-pressed="false" class="cta-theme-toggle" type="button">Dark mode</button>
+</div>
+<article class="ep-post" id="article-top" aria-labelledby="article-title"><h1 id="article-title">When the Crime Statistic Cuts Both Ways</h1>
+<p class="document-subtitle"><em>A reductio of racial moralism and its selective use of statistics</em></p>
+<p>There is a familiar trick in racial crime rhetoric: recite a demographic disparity, quietly slip in a causal explanation, and then deliver a moral indictment of millions of people as though the arithmetic itself had proved it. The audience is invited to mistake prejudice for statistical literacy.</p>
+<p>Fine. Let us grant the proposed method for the sake of argument and turn it on the people using it. If criminal-justice disparities are a reliable measure of a group’s moral culture, religious conservatives ought to be delighted to submit Christianity to the same test. I suspect they will find the result considerably less appealing.</p>
+<nav class="toc" aria-label="Contents"><h2>Contents</h2>
+<ul>
+<li><a href="#from-demographic-disparity-to-moral-indictment">From demographic disparity to moral indictment</a></li>
+<li><a href="#now-change-the-demographic">Now change the demographic</a></li>
+<li><a href="#therefore-by-their-own-logic-christianity-has-a-culture-problem">Therefore, by their own logic, Christianity has a culture problem</a></li>
+<li><a href="#walton-the-anatomy-of-the-inference">Walton: the anatomy of the inference</a></li>
+<li><a href="#toulmin-the-missing-warrant-in-plain-sight">Toulmin: the missing warrant, in plain sight</a></li>
+<li><a href="#the-dilemma-defend-the-rule-or-drop-it">The dilemma: defend the rule or drop it</a></li>
+<li><a href="#what-is-the-statistic-really-doing">What is the statistic really doing?</a></li>
+</ul></nav><h2 id="from-demographic-disparity-to-moral-indictment" class="chapter-heading">From demographic disparity to moral indictment</h2>
+<p>In a <a href="https://www.youtube.com/watch?v=WV29R1M25n8">September 2024 Jubilee debate</a>, Charlie Kirk claimed Black Americans were 13–14% of the population, about half of prisoners, and responsible for 58% of murders. He drew the relative conclusion that “blacks commit more crimes than whites do” and then declared, “That’s a culture problem.” When his interlocutor raised historical and economic conditions, Kirk treated the disparity as evidence against that explanation. (<a href="https://pickscribe.com/v/WV29R1M25n8">Transcript</a>, final debate segment.)</p>
+<p>Matt Walsh made the same move in his <a href="https://www.dailywire.com/news/the-jacky-liang-case-is-even-worse-than-we-thought">December 8, 2026 Daily Wire column</a>. After a violent incident, he generalized: “Extremely common among black teens. You never see anyone else doing it.” He then claimed Black Americans accounted for more than half of adolescent school shootings despite being 13% of the population, and insisted on “taking into account how large each particular demographic group actually is.”</p>
+<p>These are not commentators indifferent to religious morality. In his <a href="https://podcasts.apple.com/us/podcast/how-conservatives-embody-biblical-values-live-at-texas-a-m/id1460600818?i=1000707976148">May 2025 Texas A&amp;M speech</a>, Kirk argued that Christian moral inheritance promotes better behavior (<a href="https://pod.wave.co/podcast/the-charlie-kirk-show/how-conservatives-embody-biblical-values-live-at-texas-am-41a79e7a">transcript, about 87:30</a>). Walsh similarly described his <a href="https://www.youtube.com/watch?v=tVrErmab-38">Catholic faith as foundational to his politics</a>. That is what makes the counterexample so pointed.</p>
+<p>Population-adjusted crime data can be useful. The problem is that these commentators turn a disparity into a diagnosis of a whole racial culture. That is a causal and moral claim requiring its own evidence; no allegation of biological determinism is necessary to expose it.</p>
+<p>Even the familiar 13/50 slogan is misleading. <a href="https://ucr.fbi.gov/crime-in-the-u.s/2019/crime-in-the-u.s.-2019/tables/table-43">FBI arrest data for 2019</a> put Black Americans at 51.2% of murder and nonnegligent manslaughter arrests, but 26.6% of reported arrests overall. An arrest is not a conviction, much less a count of every crime committed. And the <a href="https://bjs.ojp.gov/document/p23st.pdf#page=10">Bureau of Justice Statistics</a> reported that Black people were about 33% of state and federal prisoners sentenced to more than one year in 2023—not half.</p>
+<p>The rhetorical pattern is remarkably consistent:</p>
+<ol>
+<li>
+<strong>Establish a disparity.</strong> Compare a demographic’s population share with its share of a criminal-justice outcome.</li>
+<li>
+<strong>Attribute the disparity to culture.</strong> Treat the group’s values or conduct as the explanation, rather than a hypothesis needing investigation.</li>
+<li>
+<strong>Convert a statistical description into a moral indictment.</strong> The problematic result is no longer simply a social problem affecting people in that group; it becomes a problem with <em>the group</em>.</li>
+<li>
+<strong>Dismiss competing explanations.</strong> Raise historical, socioeconomic or institutional factors and risk being told that you are making excuses rather than explaining an outcome.</li>
+</ol>
+<p>The first step is arithmetic, the second causal inference, the third moral judgment, the fourth an attempt to foreclose alternatives. Evidence for one does not establish the others. <strong>The statistic is not the argument. The inference attached to it is.</strong></p>
+<h2 id="now-change-the-demographic" class="chapter-heading">Now change the demographic</h2>
+<p>Nonbelievers offer a particularly revealing test. <a href="https://www.pewresearch.org/religion/2025/02/26/religious-landscape-study-executive-summary/">Pew Research Center’s 2023–24 Religious Landscape Study</a> found that 5% of U.S. adults identify as atheist and 6% as agnostic. Yet <a href="https://www.pewresearch.org/short-reads/2026/03/05/in-the-us-and-other-countries-fewer-people-now-say-its-necessary-to-believe-in-god-to-be-moral/">Pew’s 2025 survey</a> found that 31% of Americans consider belief in God necessary for morality. A <a href="https://doi.org/10.1038/s41562-017-0151">2017 Nature Human Behaviour study</a> of 3,256 participants in 13 countries likewise documented intuitive moral suspicion of atheists. In a <a href="https://news.gallup.com/poll/609344/felonies-old-age-heavily-count-against-candidates.aspx">2024 Gallup poll</a>, 36% of Americans would not vote for an otherwise qualified atheist presidential candidate.</p>
+<p>So what happens when we judge religious identities by their representation in prison? Federal Bureau of Prisons data <a href="https://www.friendlyatheist.com/p/in-2026-atheists-make-up-only-0066">obtained through FOIA</a> and dated May 30, 2026 record 101 self-identified atheists among 153,834 federal prisoners: 0.066%. (<a href="https://docs.google.com/spreadsheets/d/1q0SylyenKpKqsCFG5MDXO1GA_H_CWLL50w8hWVI_2Eo/edit">Source spreadsheet</a>.) Compare that with the documented shares for Catholics and Protestants:</p>
+<div class="article-table" role="region" tabindex="0" aria-label="Religious affiliation comparison">
+<table class="data-table">
+<thead>
+<tr>
+<th align="left" scope="col">Group</th>
+<th align="right" scope="col">U.S. adults</th>
+<th align="right" scope="col">Federal prisoners</th>
+<th align="right" scope="col">Share ratio¹</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Atheist</td>
+<td align="right">5%</td>
+<td align="right">0.066%</td>
+<td align="right">0.013</td>
+</tr>
+<tr>
+<td align="left">Catholic</td>
+<td align="right">19%</td>
+<td align="right">11.8%</td>
+<td align="right">0.621</td>
+</tr>
+<tr>
+<td align="left">Protestant</td>
+<td align="right">40%</td>
+<td align="right">16.3%</td>
+<td align="right">0.408</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>¹ Federal-prison share divided by general adult-population share. This is a descriptive representation index, not a causal or adjusted risk estimate.</em></p>
+<p>The atheist share of federal prisoners is about one seventy-sixth of its share of U.S. adults. Adjust for each group’s population share—the very move Walsh insists upon—and the Catholic representation index is approximately <strong>47 times</strong> the atheist index, while the Protestant index is approximately <strong>31 times</strong> the atheist index. Both Christian categories are underrepresented relative to population parity; the point is their enormous relative disparity with atheists. Kirk himself compared the criminality of one group with another. If that comparative logic licenses a culture indictment, Christianity cannot evade it by changing the benchmark to population parity.</p>
+<p>The state-prison evidence is less complete. The <a href="https://www.usccr.gov/files/2025-04/enforcing-religious-freedoms-in-prison.pdf">U.S. Commission on Civil Rights (2025, table 2.6)</a> reports 0–1% atheist/agnostic identification in selected state facilities, while no-preference categories are much larger. A hypothetical 0.5% applied to the <a href="https://bjs.ojp.gov/document/p23st.pdf#page=6">1.25 million state and federal prisoners</a> would yield roughly 6,000. That is illustrative arithmetic, not a statistically established national estimate. The federal figures and state-facility records provide the documented evidence.</p>
+<p>Some 37% of federal prisoners have no recorded religious preference; others’ affiliation is unknown. Neither category can be equated with religious belief. Recorded affiliation is not private conviction. These limitations are a reason to reject careless moral inference—not to abandon the consistency test.</p>
+<h2 id="therefore-by-their-own-logic-christianity-has-a-culture-problem" class="chapter-heading">Therefore, by their own logic, Christianity has a culture problem</h2>
+<p>Let us perform precisely the operation that Kirk performs when he moves from a racial disparity to a diagnosis of culture. The population-adjusted representation of self-identified Catholics and Protestants in federal prison dwarfs that of self-identified atheists. Apply the proposed racial-crime warrant without modification and we arrive at an extraordinarily inconvenient conclusion:</p>
+<blockquote class="principle-statement">
+<p><strong>Therefore, by their own logic, Christianity has a culture problem.</strong></p>
+</blockquote>
+<p>Moreover, on that logic, atheists—the very people whose morality much of the country regards with suspicion—would possess a vastly superior moral culture to these Christian groups. The logic would demand not that Christians lecture atheists about morality, but that they take lessons from atheists.</p>
+<p>Does that sound like a reckless generalization? Excellent. That is exactly the point. The same sort of leap that sounded like hard-headed analysis when aimed at Black Americans now looks like an absurd reduction of human beings to a demographic ratio.</p>
+<p>I am not advancing the conclusion as a factual indictment of Christianity. I am deriving it from the proposed rule in order to expose that rule. The objection that a federal-prison statistic cannot establish the moral character of Christianity is not an escape from the reductio. It is an admission that the inference itself needs a defense.</p>
+<p>Homicide arrests are not federal imprisonment, but Kirk explicitly invoked imprisonment as well. The rule under examination is the broader principle that disproportionate criminal-justice representation establishes a culture problem. Restricting it to a particular offense or dataset requires a defense of why that measure is a valid indicator of culture or moral worth.</p>
+<h2 id="walton-the-anatomy-of-the-inference" class="chapter-heading">Walton: the anatomy of the inference</h2>
+<p>Douglas Walton analyzes this kind of reasoning as an <strong>argumentation scheme from correlation to cause</strong>. In <a href="https://doi.org/10.1007/978-3-319-19626-8_6"><em>Argument Evaluation and Evidence</em> (2016), chapter 6, pp. 185–186</a>, he treats it as presumptive and defeasible: an association may suggest a causal hypothesis, but critical questions can defeat the inference.</p>
+<p>In a simplified reconstruction:</p>
+<ul>
+<li>
+<strong>Empirical premise:</strong> A and B are statistically associated.</li>
+<li>
+<strong>Causal warrant:</strong> Under appropriate conditions, the association supports the hypothesis that A causes B.</li>
+<li>
+<strong>Tentative conclusion:</strong> A may be causally responsible for B.</li>
+</ul>
+<h3 id="formalizing-the-rule-that-is-actually-at-issue" class="formal-chapter">Formalizing the rule that is actually at issue</h3>
+<p>Let <code>R(G, O)</code> be the representation index for demographic group <code>G</code> with respect to outcome <code>O</code>: the group's share of that outcome divided by its share of the relevant population. Let <code>M(G, H)</code> mean that group G's moral culture is inferior to that of group H.</p>
+<p>The unrestricted claim implicit in the strongest version of the racial-crime argument requires two warrants, not one:</p>
+<ul>
+<li>
+<strong>P1 — causal warrant:</strong> For groups G and H, if <code>R(G, O) &gt; R(H, O)</code>, then G’s culture is responsible for the disparity.</li>
+<li>
+<strong>P2 — moral warrant:</strong> If G’s culture is responsible for the disparity, then <code>M(G, H)</code>.</li>
+<li>
+<strong>P3 — empirical premise:</strong> <code>R(G, O) &gt; R(H, O)</code>.</li>
+<li>
+<strong>C — conclusion:</strong> <code>M(G, H)</code>.</li>
+</ul>
+<p>The deduction is valid <strong>if the warrants are treated as unrestricted, strict premises.</strong> Its problem is that those warrants are unsupported. P3 does not establish P1, and even a demonstrated causal contribution from a particular cultural practice would not establish P2. It would be possible to criticize a demonstrably harmful practice without assigning inferior moral status to an entire demographic.</p>
+<p>Now substitute the groups:</p>
+<div class="article-table" role="region" tabindex="0" aria-label="Parallel applications of the argument">
+<table class="comparison-table">
+<thead>
+<tr>
+<th align="left" scope="col">Application</th>
+<th align="left" scope="col">G</th>
+<th align="left" scope="col">H</th>
+<th align="left" scope="col">Consequence of the proposed warrants</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Racial indictment</td>
+<td align="left">Black Americans</td>
+<td align="left">White Americans</td>
+<td align="left">The alleged defect is in Black culture.</td>
+</tr>
+<tr>
+<td align="left">Religious reductio</td>
+<td align="left">Catholics or Protestants</td>
+<td align="left">Self-identified atheists</td>
+<td align="left">The Christian groups have defective moral cultures relative to atheists.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For the religious substitution, P3 is <code>0.621 &gt; 0.013</code> for Catholics and <code>0.408 &gt; 0.013</code> for Protestants. Under P1 and P2, the second conclusion follows. The religious case is not my empirical verdict. It is an adversarial substitution exposing what the rule demands.</p>
+<h3 id="waltons-seven-critical-questions">Walton’s seven critical questions</h3>
+<p>Walton presents <a href="https://ndl.ethernet.edu.et/bitstream/123456789/13285/1/165.Douglas%20Walton.pdf#page=197">seven critical questions for the causal scheme</a>. The following adapts them directly to these arguments.</p>
+<h4 id="cq1">CQ1. Is the claimed association accurately established?</h4>
+<p>What does the numerator measure—offenses, arrests, convictions, or custody? Who is in the denominator? The racial slogan converts homicide arrests into all crime; the religious figures measure recorded affiliation, not private convictions. Before explaining the disparity, establish what it is.</p>
+<h4 id="cq2">CQ2. Is the association supported by enough observations?</h4>
+<p>Do sufficiently numerous, comparable observations support the pattern across jurisdictions and periods? A striking number is not a stable causal relationship. The selected state-prison records are not a nationwide sample; federal prisoners are not interchangeable with all prisoners. A serious inquiry does not stop at the most flattering snapshot.</p>
+<h4 id="cq3">CQ3. Has the direction of causality been demonstrated?</h4>
+<p>Did religious identity precede imprisonment, or did imprisonment influence identification? Did the alleged cultural conditions precede crime, or did concentrated incarceration help shape those conditions? A snapshot cannot settle temporal order. To assume the direction of causation is to assume what the argument must prove.</p>
+<h4 id="cq4">CQ4. Have plausible common causes been excluded?</h4>
+<p>Age, sex, income, education, neighborhood conditions and the operation of the justice system may be involved. Relevant common causes must be investigated, not dismissed as excuses. No alternative is thereby proved; the point is that an unadjusted ratio cannot adjudicate among rival explanations.</p>
+<h4 id="cq5">CQ5. Is the mechanism direct, indirect, or mediated?</h4>
+<p><em>Culture</em> is not a mechanism. Which practice, attitude or institution is measured and through what pathway does it influence the outcome? If the explanation is family structure, measure it, investigate what shapes it and test its relationship to the outcome. A racial label is not a proxy for evidence of a causal mechanism. Neither is a religious label.</p>
+<h4 id="cq6">CQ6. What are the limits of the association?</h4>
+<p>A relationship within one offense category, jurisdiction or population cannot automatically be generalized to every offense or person. Homicide arrests and federal-prison records have different scopes. A sweeping claim about an entire culture exceeds both datasets.</p>
+<h4 id="cq7">CQ7. Could definitions, classification or measurement changes affect the result?</h4>
+<p>Race and ethnicity classifications, definitions of offenses and the distinction between arrests and convictions matter. So do the categories atheist, agnostic, no preference and unknown. If reclassification changes the ratio, it cannot be treated as a direct measure of moral character.</p>
+<p>These are the obligations of causal argumentation. Ask them of religion and you must also ask them of race.</p>
+<p><strong>An additional, independent moral question:</strong> even if a causal pathway survives all seven questions, what warrants condemning people collectively? This is not merely another question about correlation. It is a challenge to P2, the separate moral bridge. Demonstrating that a practice raises a risk could justify criticizing that practice. It does not entitle you to assign moral guilt by racial or religious membership.</p>
+<p>The burden of proving the cultural explanation rests on its proponent. A critic does not have to prove an entire rival causal theory merely to expose a missing warrant.</p>
+<h2 id="toulmin-the-missing-warrant-in-plain-sight" class="chapter-heading">Toulmin: the missing warrant, in plain sight</h2>
+<p>Stephen Toulmin’s <a href="https://doi.org/10.1017/CBO9780511840005"><em>The Uses of Argument</em> (1958; updated 2003)</a> separates six components: grounds, claim, warrant, backing, qualifier and rebuttal. Crucially, having evidence for a statistic is not the same as having evidence for the conclusion drawn from it. (See <a href="https://owl.purdue.edu/owl/general_writing/academic_writing/historical_perspectives_on_argumentation/toulmin_argument.html">Purdue OWL</a>.)</p>
+<div class="article-table" role="region" tabindex="0" aria-label="Toulmin component comparison">
+<table class="comparison-table">
+<thead>
+<tr>
+<th align="left" scope="col">Component</th>
+<th align="left" scope="col">Racial indictment</th>
+<th align="left" scope="col">Religious reductio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Grounds (data)</strong></td>
+<td align="left">A demographic is disproportionately represented in specified arrests or imprisonment.</td>
+<td align="left">Catholics and Protestants have substantially higher federal-prison representation indices than self-identified atheists.</td>
+</tr>
+<tr>
+<td align="left"><strong>Claim</strong></td>
+<td align="left">Black America has a culture problem.</td>
+<td align="left">On the same logic, Christianity has a culture problem.</td>
+</tr>
+<tr>
+<td align="left"><strong>Warrant</strong></td>
+<td align="left">Disproportionate representation is sufficient evidence of a group’s defective culture.</td>
+<td align="left">The identical rule applied to different identity groups.</td>
+</tr>
+<tr>
+<td align="left"><strong>Backing</strong></td>
+<td align="left">Would require evidence linking identifiable cultural practices causally to the outcome and a separate justification for collective moral blame. The raw ratio supplies neither.</td>
+<td align="left">Exactly the same backing would be required. Mere religious affiliation and prison figures do not supply it.</td>
+</tr>
+<tr>
+<td align="left"><strong>Qualifier</strong></td>
+<td align="left">At most, the disparity makes a particular causal hypothesis worth investigating. It does not establish that hypothesis.</td>
+<td align="left">At most, the difference documents a pattern in recorded affiliation; it establishes no moral hierarchy.</td>
+</tr>
+<tr>
+<td align="left"><strong>Rebuttal / reservation</strong></td>
+<td align="left">The inference fails where measurements differ, alternative mechanisms explain the disparity, or group-level blame is unsupported.</td>
+<td align="left">The same conditions defeat the religious indictment.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="the-data-do-not-back-the-warrant">The data do not back the warrant</h3>
+<p>The distinction between <strong>grounds</strong> and <strong>backing</strong> is the heart of the matter. Suppose the FBI data were flawless and the disparity beyond dispute. Those facts would establish the grounds: the disparity exists.</p>
+<p>To establish that a racial culture caused it requires backing for the causal warrant: evidence supporting the proposed explanation beyond the disparity itself. To convert that explanation into collective moral culpability requires backing for the moral warrant as well.</p>
+<p>Reciting the ratio a second time, only louder, does not fill either evidentiary gap.</p>
+<p>This is why the obvious response to my Christian comparison is so revealing. The moment a critic says, <em>But those figures don't tell you why people are in prison</em>, the critic has correctly identified the missing backing. The moment the critic invokes confounders or the limitations of religious classifications, the critic has rediscovered the proper conditions for the warrant. Those are precisely the analytical safeguards that cannot be discarded in the racial case.</p>
+<h3 id="the-qualifier-is-not-optional-once-the-conclusion-changes">The qualifier is not optional once the conclusion changes</h3>
+<p>If the claim is merely that the racial disparity is worth explaining, I agree. That is a descriptive observation followed by a research question. The same is true of the religious disparity. But if the claim is that the disparity reveals the moral defects of an entire culture, the original observation is no longer doing the work needed to support it.</p>
+<p>The honest qualifier is that the causal interpretation is tentative, contingent on evidence of a mechanism and on the treatment of competing explanations. Compare that with the categorical diagnosis “That’s a culture problem.” The force of the latter conclusion is exactly what the evidence has not earned.</p>
+<h2 id="the-dilemma-defend-the-rule-or-drop-it" class="chapter-heading">The dilemma: defend the rule or drop it</h2>
+<p>The dilemma is straightforward:</p>
+<ol>
+<li>Accept the unrestricted warrants and apply them consistently. Then accept that, relative to atheists, your own Christian groups have a culture problem under those warrants.</li>
+<li>Reject the inference that a disparity by itself licenses a moral or cultural indictment. Then stop using that inference against Black Americans.</li>
+<li>Introduce a principled distinction between the cases. Specify it, supply the relevant evidence, and explain why it repairs the causal and moral warrants in one case but not the other.</li>
+</ol>
+<p>The third option is legitimate scientific reasoning only if there really is a relevant difference. It is not enough to say that race is different from religion, as though naming the categories explains what causes criminal outcomes. Nor is it enough to move the goalposts from incarceration to one favored offense without defending why that outcome is a valid moral measure.</p>
+<p>If exceptions are granted to the religious comparison but refused to the racial comparison for no relevant evidentiary reason, the argument is an instance of <strong>special pleading</strong>. The speaker has not established a universal principle of reasoning. They have applied a principle selectively, preserving it where it condemns an outgroup and discarding it where it reflects poorly on an in-group.</p>
+<p>For commentators who present Christianity as a foundation for better behavior, the tension is particularly acute: their method, applied indiscriminately, produces the opposite ranking relative to atheists. What they cannot have is an allegedly objective method that works by exemption.</p>
+<h2 id="what-is-the-statistic-really-doing" class="chapter-heading">What is the statistic really doing?</h2>
+<p>There is a substantial difference between citing crime data to understand and prevent crime and citing crime data to invite moral judgment of Black people as a population. The first endeavor requires competing hypotheses, careful measurement, causal evidence and a willingness to revise conclusions. The second requires only a sufficiently suggestive number and a receptive audience.</p>
+<p>If the rule is abandoned the moment Christianity is the group being assessed, what reason is left to believe that the original invocation of crime statistics was primarily an exercise in impartial analysis? Perhaps the real function of the number is not to explain crime at all. Perhaps it is to provide a scientific-looking justification for a moral verdict that was already decided.</p>
+<p><strong>By their own logic, Christianity has a culture problem.</strong> If that conclusion suddenly makes correlation, confounding variables, classification and collective blame important, good. Those considerations mattered just as much before Christianity entered the comparison.</p>
+<p>The statistics have not changed the rules of reasoning. Only the target has changed. If the inferential standard changes with it, the statistic is no longer doing the analytical work. The prejudice is.</p>
+</article>
+
+<script data-cta-theme-toggle-script="">
+  (() => {
+    const root = document.documentElement;
+    const key = "cta-color-theme";
+    let saved = null;
+    try { saved = localStorage.getItem(key); } catch (_) {}
+    const preferred = saved === "dark" || saved === "light"
+      ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    root.dataset.ctaTheme = preferred;
+
+    const updateButtons = () => {
+      const dark = root.dataset.ctaTheme === "dark";
+      document.querySelectorAll(".cta-theme-toggle").forEach((button) => {
+        button.textContent = dark ? "Light mode" : "Dark mode";
+        button.setAttribute("aria-pressed", String(dark));
+      });
+    };
+
+    document.querySelectorAll(".cta-theme-toggle").forEach((button) => {
+      button.addEventListener("click", () => {
+        const next = root.dataset.ctaTheme === "dark" ? "light" : "dark";
+        root.dataset.ctaTheme = next;
+        try { localStorage.setItem(key, next); } catch (_) {}
+        updateButtons();
+      });
+    });
+    updateButtons();
+  })();
+</script>
+</body>
+</html>
